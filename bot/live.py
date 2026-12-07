@@ -17,11 +17,11 @@ import traceback
 from datetime import datetime, timedelta, timezone
 
 from bot import run
-from bot.data import AlpacaData
+from bot.data import market_data
 from bot.ledger import Ledger
 from bot.selfupdate import Watcher
 
-CYCLE_DELAY_S = 30      # give Alpaca time to publish the bar that just closed
+CYCLE_DELAY_S = 30      # give the exchange time to publish the candle that just closed
 STOP_CHECK_S = 5       # stop check on open trades every 5 seconds
 
 
@@ -128,7 +128,7 @@ def do_cycle(data):
 
 
 def main():
-    data = AlpacaData()
+    data = market_data()
     next_cycle = first_cycle_time(datetime.now(timezone.utc))
     watcher = Watcher()
     log("live runner started")

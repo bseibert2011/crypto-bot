@@ -33,3 +33,8 @@
   off-schedule cycle. Takes effect after one more setup.sh run.
 - 2026-12-07: fixed: a second lab run on the same day re-added the same strategy under a new id (S120721 = S120720);
   exact copies are now skipped and S120721 is retired.
+- 2026-12-07: switched the contest bot, live lab, past-price test and dashboard to Coinbase prices (Brandon's choice:
+  Coinbase prices, Alpaca's fees). Why: Alpaca's own data only covers its small exchange; in the data check most
+  coins had zero volume in 140-190 of 191 fifteen-minute candles, and one TRUMP candle was 78% off
+  (lab/data-check.md). The coin list is now coins Alpaca can trade that Coinbase also lists (all 32). The live lab
+  started over on the new prices (old books archived on the server). Fees unchanged (0.25%).

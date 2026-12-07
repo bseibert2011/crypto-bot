@@ -19,7 +19,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bot.data import AlpacaData
+from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
 from bot.lab.engine import iso
 from bot.lab.variants import YARDSTICK, params_for
@@ -242,7 +242,7 @@ def main():
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
-    bars5 = fetch_history(AlpacaData(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    bars5 = fetch_history(market_data(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
     out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
     past = {r["id"]: r for r in out["results"]}
     learned = [x for x in learned_exits(act, past, base_p, today, taken | {c["id"] for c in cands})

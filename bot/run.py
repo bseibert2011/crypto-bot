@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot import afterexit
-from bot.data import AlpacaData
+from bot.data import market_data
 from bot.indicators import atr
 from bot.ledger import Ledger, manage_position
 from bot.scoreboard import write_scoreboard
@@ -64,7 +64,7 @@ def cycle(now, data, p):
             uni = {"updated": now.isoformat(), "symbols": syms}
     symbols = sorted(set(uni.get("symbols", [])) | set(ledger.positions))
     if not symbols:
-        return {"error": "no symbols from Alpaca"}, ledger
+        return {"error": "no coins found to trade"}, ledger
 
     b15 = data.bars(symbols, "15Min", now - timedelta(days=2), now)
     b1h = data.bars(symbols, "1Hour", now - timedelta(days=4), now)
@@ -148,7 +148,7 @@ def main():
         print("server runner is live; GitHub run standing aside")
         return 0
     p = json.loads((ROOT / "config" / "params.json").read_text())
-    summary, _ = cycle(now, AlpacaData(), p)
+    summary, _ = cycle(now, market_data(), p)
     print(json.dumps(summary, indent=1))
     return 1 if "error" in summary else 0
 

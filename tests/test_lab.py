@@ -340,3 +340,20 @@ def test_second_run_same_day_never_readds_a_copy():
     assert [c["id"] for c in again] == [c["id"] for c in first if c["id"] != winner["id"]]   # same ideas, same ids
     renamed = {**winner, "id": "ZZ", "name": "other name"}
     assert manage.fingerprint(renamed) == manage.fingerprint(winner)
+
+
+def test_lab_starts_fresh_when_the_price_source_changes(tmp_path):
+    from bot.lab import live
+    d = tmp_path / "live"
+    lab = live.Lab(d)
+    lab.books["A"].cash = 123.0
+    lab.save([{"strategy": "A", "ts": "2026-12-07T20:00:00+00:00", "symbol": "DOGE/USD", "side": "buy", "price": 1, "dollars": 200}])
+    raw = json.loads((d / "books.json").read_text())
+    raw["data"] = "alpaca"
+    (d / "books.json").write_text(json.dumps(raw))
+    fresh = live.Lab(d)
+    assert fresh.books["A"].cash == 500 and not (d / "trades.csv").exists()
+    arch = [p for p in d.iterdir() if p.name.startswith("archive-alpaca-")]
+    assert len(arch) == 1 and (arch[0] / "trades.csv").exists()
+    fresh.save([])
+    assert live.Lab(d).books["A"].cash == 500                  # same source again: books kept

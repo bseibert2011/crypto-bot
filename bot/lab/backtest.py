@@ -1,9 +1,9 @@
-"""Replay months of past Alpaca prices through every lab strategy, in 5-minute steps.
+"""Replay months of past Coinbase prices through every lab strategy, in 5-minute steps.
 
     python -m bot.lab.backtest --days 90
 
 Writes lab/backtest/results.json and lab/backtest/README.md. Runs on GitHub Actions (workflow "lab backtest"),
-because that is where Alpaca's price history is reachable.
+because GitHub can reach the price history quickly.
 
 Honest limits: steps are 5 minutes, so stops are checked against each 5-minute candle's low (fills at the stop,
 or the candle's open if price gapped through it); "every 1 min" strategies are live-lab only; fills use the last
@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot import afterexit
-from bot.data import AlpacaData
+from bot.data import AlpacaData, market_data
 from bot.indicators import atr
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.variants import active, params_for
@@ -29,6 +29,12 @@ STEP = timedelta(minutes=5)
 
 
 def fetch_history(data, symbols, start, end, timeframe="5Min", batch=6):
+    if not isinstance(data, AlpacaData):              # Coinbase: one coin at a time, it pages by itself
+        out = {}
+        for s in symbols:
+            out[s] = data.bars([s], timeframe, start, end).get(s) or []
+            print(f"  fetched {s}: {len(out[s])} candles", flush=True)
+        return {s: v for s, v in out.items() if v}
     out = {s: [] for s in symbols}
     for i in range(0, len(symbols), batch):
         group = symbols[i:i + batch]
@@ -209,7 +215,7 @@ def write_report(out, folder):
     fmt = lambda v, suf="": "—" if v is None else f"{v}{suf}"
     lines = [
         "# Strategy lab: past-price test", "",
-        f"Replayed {out['days']} days of real Alpaca prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
+        f"Replayed {out['days']} days of real Coinbase prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
         "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
         "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Status |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
@@ -238,7 +244,7 @@ def main():
     end -= timedelta(minutes=end.minute % 5)
     start = end - timedelta(days=a.days + WARMUP_DAYS)
     print(f"fetching {len(symbols)} coins, {a.days + WARMUP_DAYS} days of 5-min candles", flush=True)
-    bars5 = fetch_history(AlpacaData(), symbols, start, end)
+    bars5 = fetch_history(market_data(), symbols, start, end)
     print(f"got {sum(len(v) for v in bars5.values())} candles for {len(bars5)} coins; replaying", flush=True)
     out = run_backtest(bars5, base_p, progress=lambda t: print("  at", iso(t), flush=True))
     write_report(out, ROOT / "lab" / "backtest")

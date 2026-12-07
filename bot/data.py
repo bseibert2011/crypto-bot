@@ -1,4 +1,6 @@
-"""Alpaca crypto market data (free, no login needed) - the same prices Grok's Alpaca bot trades on."""
+"""Market data. The bot uses Coinbase prices (bot/coinbase.py) since 2026-12-07: Alpaca's own data only covers its
+small exchange (most candles had zero volume; see lab/data-check.md). AlpacaData stays for finding which coins Alpaca
+can trade (where real money would go) and for the data check. Use market_data() to get the source in use."""
 import time
 from datetime import datetime, timedelta
 
@@ -11,6 +13,17 @@ CANDIDATES = [
     "RENDER", "SUI", "ADA", "HYPE", "POL", "LDO", "SKY", "FIL", "ATOM", "NEAR", "APT", "TON", "TAO",
 ]
 TF_MINUTES = {"1Min": 1, "5Min": 5, "15Min": 15, "1Hour": 60}
+
+
+SOURCE = "coinbase"
+
+
+def market_data():
+    """The price source every part of the bot uses."""
+    if SOURCE == "coinbase":
+        from bot.coinbase import CoinbaseData
+        return CoinbaseData()
+    return AlpacaData()
 
 
 def _parse(ts):

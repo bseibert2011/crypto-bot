@@ -21,7 +21,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot import afterexit
-from bot.data import AlpacaData
+from bot import data as market
+from bot.data import market_data
 from bot.indicators import atr, ema
 from bot.lab import variants as V
 from bot.lab.engine import aggregate, iso, parse, split_forming, stats, step
@@ -66,6 +67,9 @@ class Lab:
             d = json.loads((self.dir / "books.json").read_text())
         except (OSError, ValueError):
             d = {}
+        if d and d.get("data", "alpaca") != market.SOURCE:
+            self._archive(d.get("data", "alpaca"))   # results on another price source don't mix with these
+            d = {}
         self.started = d.get("started") or iso(datetime.now(timezone.utc))
         self.books = {vid: Ledger(b) for vid, b in d.get("books", {}).items()}
         self.curve = d.get("curve", {})
@@ -73,6 +77,14 @@ class Lab:
         self.retired = d.get("retired", {})        # id -> final report card
         self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
         self.reload(datetime.now(timezone.utc), {})
+
+    def _archive(self, old):
+        dest = self.dir / f"archive-{old}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in ("books.json", "trades.csv", "after_exit.csv", "summary.json"):
+            if (self.dir / name).exists():
+                os.replace(self.dir / name, dest / name)
+        log(f"price source changed from {old} to {market.SOURCE}: old lab books moved to {dest.name}, fresh start")
 
     def reload(self, now, prices):
         """Follow lab/strategies.json: fresh books for new strategies, final scores for retired ones."""
@@ -100,7 +112,8 @@ class Lab:
     def save(self, new_trades):
         write_atomic(self.dir / "books.json", json.dumps(
             {"started": self.started, "books": {k: b.to_dict() for k, b in self.books.items()},
-             "curve": self.curve, "joined": self.joined, "retired": self.retired, "strategies": self.strategies}))
+             "curve": self.curve, "joined": self.joined, "retired": self.retired, "strategies": self.strategies,
+             "data": market.SOURCE}))
         if new_trades:
             path = self.dir / "trades.csv"
             new = not path.exists()
@@ -220,7 +233,7 @@ class Lab:
 
 
 def main():
-    data, lab, cache, last_minute, prices = AlpacaData(), Lab(), {}, None, {}
+    data, lab, cache, last_minute, prices = market_data(), Lab(), {}, None, {}
     watcher = Watcher()
     log("strategy lab started: " + ", ".join(v["id"] for v in lab.strategies))
     while True:

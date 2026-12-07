@@ -5,7 +5,7 @@
 /api/bars    price candles for one coin (?symbol=PEPE/USD&tf=1Min|5Min|15Min|1Hour)
 /api/price   latest price for one coin (?symbol=PEPE/USD), polled every 2 seconds by the chart
 
-It only reads the files the bot writes and Alpaca's free price data. It never trades or writes anything.
+It only reads the files the bot writes and Coinbase's free price data. It never trades or writes anything.
 """
 import csv
 import json
@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from bot import run
-from bot.data import TF_MINUTES, AlpacaData
+from bot.data import TF_MINUTES, market_data
 from bot.ledger import Ledger
 from bot.selfupdate import Watcher
 
@@ -227,7 +227,7 @@ def make_handler(data):
 
 def main():
     port = int(os.environ.get("DASH_PORT", "8080"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), make_handler(AlpacaData()))
+    server = ThreadingHTTPServer(("0.0.0.0", port), make_handler(market_data()))
     print(f"dashboard on port {port}", flush=True)
     watcher = Watcher()
 
