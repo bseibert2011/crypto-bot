@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Crypto Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#262d36;--ink:#e8edf2;--dim:#8b97a5;--up:#2fbf71;--down:#ff5d5d;--accent:#7aa2ff;--warn:#ffb400}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:0 max(3vw,16px) 40px}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1}
+h2{font-size:17px;font-weight:600;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.sub{color:var(--dim);font-size:14px}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dim)}
+.dot.ok{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 25%,transparent)}
+.dot.late{background:var(--warn)}.dot.bad{background:var(--down)}
+.kpis{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+.kpi{background:var(--panel);padding:12px 14px}
+.kpi .l{color:var(--dim);font-size:13px}
+.kpi .v{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:600;white-space:nowrap}
+.kpi.main .v{font-size:clamp(30px,4vw,42px);font-weight:700}
+.kpi .s{font-size:13px;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.chartbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:#1f2630;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:32px}
+button.on{background:var(--accent);border-color:var(--accent);color:#0b1020;font-weight:600}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#price{height:420px}#equity{height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:5px}
+.pos{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;cursor:pointer}
+.pos:hover{border-color:var(--accent)}
+.pos .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pos .sym{font-weight:600;font-size:16px}
+.pos .g{font-family:"Inter Tight",sans-serif;font-size:24px;font-weight:700;white-space:nowrap}
+.pos dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:13px}
+.pos dt{color:var(--dim)}.pos dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:6px;background:#262d36;border-radius:3px;margin-top:10px;position:relative;overflow:hidden}
+.meter span{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:#1f2630;color:var(--dim);margin-left:6px}
+.tag.trail{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{color:var(--dim);font-weight:500;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #1d232b;text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+.view{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:14px}
+.mode{font-weight:600;padding:2px 10px;border-radius:12px;background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up)}
+.mode.off{background:color-mix(in srgb,var(--down) 22%,transparent);color:var(--down)}
+.empty{color:var(--dim);font-size:14px;padding:10px 0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.err{background:color-mix(in srgb,var(--down) 18%,var(--panel));border:1px solid var(--down);border-radius:8px;padding:8px 12px;margin-top:12px;font-size:14px}
+@media(max-width:900px){.grid,.row2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.main{grid-column:1/-1}#price{height:340px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Claude's crypto bot</h1><div class="sub">Paper money · friendly contest with Grok's bot · $500 start</div></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></div>
+</header>
+<div id="err" class="err" hidden></div>
+
+<section class="kpis" id="kpis">
+  <div class="kpi main"><div class="l">Total value</div><div class="v" id="k-eq">—</div><div class="s" id="k-eq-s">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Today</div><div class="v" id="k-day">—</div><div class="s muted" id="k-day-s">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Cash</div><div class="v" id="k-cash">—</div><div class="s muted" id="k-cash-s">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Vault (locked profit)</div><div class="v" id="k-vault">—</div><div class="s muted">half of each win</div></div>
+  <div class="kpi"><div class="l">Closed trades</div><div class="v" id="k-closed">—</div><div class="s" id="k-closed-s">&nbsp;</div></div>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <div class="chartbar">
+      <div class="chips" id="chips"></div>
+      <div class="chips"><select id="pick" aria-label="Any coin"></select><span id="tfs" class="chips"></span></div>
+    </div>
+    <div id="price"></div>
+    <div class="legend"><span><i style="color:var(--accent)"></i>Entry</span><span><i style="color:var(--down)"></i>Stop (sells if price falls here)</span><span>▲ buy &nbsp;▼ sell</span><span id="lastPx"></span></div>
+  </section>
+  <aside class="card"><h2>Open trades <span class="muted" id="posCount"></span></h2><div id="positions"></div></aside>
+</div>
+
+<div class="row2">
+  <section class="card"><h2>Total value over time</h2><div id="equity"></div></section>
+  <section class="card"><h2>Today's market view</h2><div id="view" class="view"></div>
+    <h2 style="margin-top:16px">Rules</h2><div class="sub" id="rules"></div></section>
+</div>
+
+<section class="card" style="margin-top:16px"><h2>Trade history</h2>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th></tr></thead><tbody id="trades"></tbody></table></div>
+</section>
+
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = {sym: null, tf: "15Min", state: null, bars: [], userPicked: false};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const usd = (v, d = 2) => v == null ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
+const signed = v => v == null ? "—" : (v >= 0 ? "+" : "-") + usd(Math.abs(v));
+const pct = (v, d = 1) => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%";
+const decimals = p => !p ? 2 : p >= 1000 ? 2 : p >= 1 ? 4 : Math.min(12, Math.ceil(-Math.log10(p)) + 3);
+const px = p => p == null ? "—" : "$" + Number(p).toFixed(decimals(p));
+const cls = v => v == null ? "" : v >= 0 ? "up" : "down";
+const short = s => String(s).replace("/USD", "");
+const tz = t => t - new Date(t * 1000).getTimezoneOffset() * 60;   // show times in the viewer's local time
+const when = iso => new Date(iso).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.floor(m / 60) + " h " + (m % 60) + " min ago"; };
+const held = h => h == null ? "" : h < 1 ? Math.round(h * 60) + " min" : h.toFixed(1) + " h";
+const set = (id, text, c) => { const e = $(id); e.textContent = text; if (c !== undefined) e.className = e.className.replace(/\b(up|down)\b/g, "").trim() + " " + c; };
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); kids.forEach(k => e.append(k)); return e; };
+
+function showError(msg) { $("err").hidden = !msg; $("err").textContent = msg || ""; }
+
+if (!window.LightweightCharts) { showError("The chart library didn't load. Check your internet connection and refresh."); }
+const LC = window.LightweightCharts;
+const base = {autoSize: true, layout: {background: {color: "transparent"}, textColor: css("--dim"), fontFamily: "Inter, sans-serif"},
+  grid: {vertLines: {color: "#1d232b"}, horzLines: {color: "#1d232b"}}, rightPriceScale: {borderColor: css("--line")},
+  timeScale: {borderColor: css("--line"), timeVisible: true, secondsVisible: false}, crosshair: {mode: 0}};
+const priceChart = LC && LC.createChart($("price"), base);
+const candles = priceChart && priceChart.addCandlestickSeries({upColor: css("--up"), downColor: css("--down"), wickUpColor: css("--up"), wickDownColor: css("--down"), borderVisible: false});
+const eqChart = LC && LC.createChart($("equity"), {...base, handleScroll: false, handleScale: false});
+const eqLine = eqChart && eqChart.addBaselineSeries({baseValue: {type: "price", price: 500}, topLineColor: css("--up"), bottomLineColor: css("--down"),
+  topFillColor1: "rgba(47,191,113,.28)", topFillColor2: "rgba(47,191,113,.02)", bottomFillColor1: "rgba(255,93,93,.02)", bottomFillColor2: "rgba(255,93,93,.28)", lineWidth: 2,
+  priceFormat: {type: "price", precision: 2, minMove: .01}});
+let lines = [];
+
+async function getJSON(url) { const r = await fetch(url, {cache: "no-store"}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); return r.json(); }
+
+function renderKpis(s) {
+  const total = s.equity - s.start_cash;
+  set("k-eq", usd(s.equity)); set("k-eq-s", signed(total) + " (" + pct(total / s.start_cash, 2) + ") since start", cls(total));
+  if (s.day_start) { const d = s.tradable - s.day_start; set("k-day", signed(d), cls(d)); set("k-day-s", pct(d / s.day_start, 2) + " · pauses at " + pct(-s.daily_halt_pct, 0)); }
+  set("k-cash", usd(s.cash)); set("k-cash-s", usd(s.tradable - s.cash) + " in trades");
+  set("k-vault", usd(s.vault));
+  set("k-closed", s.closed + (s.closed ? " · " + Math.round(s.wins / s.closed * 100) + "% won" : ""));
+  set("k-closed-s", signed(s.realized) + " realized", cls(s.realized));
+  const age = s.last_cycle ? (Date.now() - new Date(s.last_cycle)) / 60000 : null;
+  $("dot").className = "dot " + (age == null ? "" : age < 20 ? "ok" : age < 45 ? "late" : "bad");
+  $("statusText").textContent = age == null ? "No server check yet" : (age < 20 ? "Live · " : age < 45 ? "Late · " : "Server quiet · ") + "last check " + ago(s.last_cycle);
+}
+
+function renderPositions(s) {
+  const box = $("positions"); box.replaceChildren();
+  $("posCount").textContent = s.positions.length + " of " + s.max_positions;
+  if (!s.positions.length) box.append(el("div", {className: "empty", textContent: "No open trades. The bot is waiting for a breakout."}));
+  for (const p of s.positions) {
+    const room = p.to_stop_pct == null ? null : Math.min(1, Math.abs(p.to_stop_pct) / 0.12);
+    const card = el("div", {className: "pos", title: "Show on chart"}, [
+      el("div", {className: "hd"}, [el("span", {className: "sym", textContent: short(p.symbol)}, [p.trailing ? el("span", {className: "tag trail", textContent: "trailing"}) : ""]),
+        el("span", {className: "g " + cls(p.pnl), textContent: pct(p.pnl_pct, 2)})]),
+      el("dl", {}, [["Profit", signed(p.pnl)], ["Bought at", px(p.entry)], ["Now", px(p.price)], ["Stop", px(p.stop)],
+        ["Room to stop", p.to_stop_pct == null ? "—" : (Math.abs(p.to_stop_pct) * 100).toFixed(1) + "%"], ["Invested", usd(p.cost)], ["Opened", when(p.opened)]]
+        .flatMap(([a, b]) => [el("dt", {textContent: a}), el("dd", {textContent: b})])),
+      el("div", {className: "meter", title: "Distance from price down to the stop"}, [el("span", {style: "width:" + ((room ?? 0) * 100).toFixed(0) + "%"})])]);
+    card.onclick = () => choose(p.symbol, true);
+    box.append(card);
+  }
+}
+
+function renderTrades(s) {
+  const body = $("trades"); body.replaceChildren();
+  const rows = s.trades.slice().reverse();
+  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 8, className: "empty", textContent: "No trades yet."})]));
+  for (const t of rows) {
+    const sell = t.side === "sell";
+    const tr = el("tr", {}, [when(t.ts), short(t.symbol), sell ? "Sell" : "Buy", px(t.price), usd(t.dollars),
+      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : "", sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "breakout",
+      sell ? held(t.held_hours) : ""].map(v => el("td", {textContent: v})));
+    if (sell) tr.children[5].className = cls(t.pnl);
+    tr.style.cursor = "pointer"; tr.onclick = () => choose(t.symbol, true);
+    body.append(tr);
+  }
+}
+
+function renderView(s) {
+  const v = s.market_view || {}, box = $("view"); box.replaceChildren();
+  if (!v.date) { box.append(el("span", {className: "muted", textContent: "No market view for the last two days, so the bot trades normally."})); }
+  else {
+    box.append(el("span", {className: "mode" + (v.mode === "risk_off" ? " off" : ""), textContent: v.mode === "risk_off" ? "Risk-off: no new buys" : "Normal"}),
+      el("span", {className: "muted", textContent: v.date}), el("div", {textContent: v.note || ""}));
+    if ((v.avoid || []).length) box.append(el("div", {textContent: "Avoiding: " + v.avoid.map(short).join(", ")}));
+    if ((v.favor || []).length) box.append(el("div", {textContent: "Favoring: " + v.favor.map(short).join(", ")}));
+  }
+  $("rules").textContent = `Buys a coin when it breaks above its 20-bar high on heavy volume in an uptrend, holding at most ${Math.round(s.max_positions)} trades at once. ` +
+    `Each trade has a stop that trails up as it gains. Stops new buys if trading money falls to ${usd(s.floor, 0)} or the day is down ${Math.round(s.daily_halt_pct * 100)}%.`;
+}
+
+function renderChips(s) {
+  const syms = [...new Set([...s.positions.map(p => p.symbol), ...s.trades.slice().reverse().map(t => t.symbol), "BTC/USD", "ETH/USD", "SOL/USD"])].slice(0, 8);
+  if (!S.sym || (!S.userPicked && s.positions.length && !s.positions.some(p => p.symbol === S.sym))) S.sym = s.positions[0]?.symbol || "BTC/USD";
+  const chips = $("chips"); chips.replaceChildren(...syms.map(x => { const b = el("button", {textContent: short(x), className: x === S.sym ? "on" : ""}); b.onclick = () => choose(x, true); return b; }));
+  const pick = $("pick");
+  if (pick.options.length !== s.universe.length + 1) {
+    pick.replaceChildren(el("option", {value: "", textContent: "Any coin…"}), ...s.universe.map(x => el("option", {value: x, textContent: short(x)})));
+    pick.onchange = () => pick.value && choose(pick.value, true);
+  }
+}
+
+function drawLines(s) {
+  if (!candles) return;
+  lines.forEach(l => candles.removePriceLine(l)); lines = [];
+  const p = s.positions.find(p => p.symbol === S.sym);
+  if (p) {
+    lines.push(candles.createPriceLine({price: p.entry, color: css("--accent"), lineWidth: 1, lineStyle: 2, title: "entry"}));
+    lines.push(candles.createPriceLine({price: p.stop, color: css("--down"), lineWidth: 2, lineStyle: 2, title: p.trailing ? "trailing stop" : "stop"}));
+  }
+  const last = s.prices[S.sym];
+  $("lastPx").textContent = last ? short(S.sym) + " now " + px(last) : "";
+  if (last && S.bars.length) {   // move the newest candle with the live price
+    const b = S.bars[S.bars.length - 1];
+    b.close = last; b.high = Math.max(b.high, last); b.low = Math.min(b.low, last);
+    candles.update(b);
+  }
+}
+
+function drawMarkers(s) {
+  if (!candles || !S.bars.length) return;
+  const step = {"5Min": 300, "15Min": 900, "1Hour": 3600}[S.tf], first = S.bars[0].time;
+  const m = s.trades.filter(t => t.symbol === S.sym).map(t => {
+    const ts = tz(Math.floor(Date.parse(t.ts) / 1000 / step) * step), sell = t.side === "sell";
+    return {time: ts, position: sell ? "aboveBar" : "belowBar", shape: sell ? "arrowDown" : "arrowUp",
+      color: sell ? (t.pnl >= 0 ? css("--up") : css("--down")) : css("--accent"), text: sell ? "Sell " + signed(t.pnl) : "Buy " + usd(t.dollars, 0)};
+  }).filter(x => x.time >= first).sort((a, b) => a.time - b.time);
+  candles.setMarkers(m);
+}
+
+async function loadBars() {
+  if (!candles) return;
+  const sym = S.sym, tf = S.tf;
+  try {
+    const r = await getJSON(`/api/bars?symbol=${encodeURIComponent(sym)}&tf=${tf}`);
+    if (sym !== S.sym || tf !== S.tf) return;
+    S.bars = r.bars.map(b => ({time: tz(Date.parse(b.t) / 1000), open: b.o, high: b.h, low: b.l, close: b.c}));
+    const d = decimals(S.bars.at(-1)?.close);
+    candles.applyOptions({priceFormat: {type: "price", precision: d, minMove: 10 ** -d}});
+    candles.setData(S.bars);
+    if (S.state) { drawMarkers(S.state); drawLines(S.state); }
+  } catch (e) { showError("Couldn't load prices for " + short(sym) + ": " + e.message); }
+}
+
+function choose(sym, byUser) {
+  if (byUser) S.userPicked = true;
+  const changed = sym !== S.sym; S.sym = sym;
+  if (S.state) renderChips(S.state);
+  if (changed) { S.bars = []; candles && candles.setData([]); priceChart && priceChart.timeScale().fitContent(); loadBars().then(() => priceChart.timeScale().fitContent()); refresh(); }
+}
+
+async function refresh() {
+  try {
+    const s = await getJSON("/api/state" + (S.sym ? "?watch=" + encodeURIComponent(S.sym) : ""));
+    S.state = s; showError("");
+    const before = S.sym;
+    renderKpis(s); renderChips(s);
+    if (before && before !== S.sym) { S.bars = []; loadBars().then(() => priceChart && priceChart.timeScale().fitContent()); } renderPositions(s); renderTrades(s); renderView(s); drawLines(s); drawMarkers(s);
+    if (eqLine) {
+      eqLine.applyOptions({baseValue: {type: "price", price: s.start_cash}});
+      const seen = new Map(); s.equity_series.forEach(r => seen.set(tz(Math.floor(Date.parse(r.ts) / 1000)), r.equity));
+      eqLine.setData([...seen].sort((a, b) => a[0] - b[0]).map(([time, value]) => ({time, value})));
+    }
+  } catch (e) { showError("Can't reach the bot's server right now (" + e.message + "). Retrying…"); }
+}
+
+$("tfs").replaceChildren(...[["5Min", "5m"], ["15Min", "15m"], ["1Hour", "1h"]].map(([v, t]) => {
+  const b = el("button", {textContent: t, className: v === S.tf ? "on" : ""});
+  b.onclick = () => { S.tf = v; [...$("tfs").children].forEach(x => x.className = x === b ? "on" : ""); loadBars().then(() => priceChart.timeScale().fitContent()); };
+  return b;
+}));
+
+refresh().then(() => loadBars()).then(() => { priceChart && priceChart.timeScale().fitContent(); eqChart && eqChart.timeScale().fitContent(); });
+setInterval(refresh, 5000);
+setInterval(loadBars, 30000);
+}
+</script>
+</body>
+</html>
