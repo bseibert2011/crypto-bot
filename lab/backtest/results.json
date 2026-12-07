@@ -1,6 +1,6 @@
 {
- "from": "2026-09-08T20:30:00Z",
- "to": "2026-12-07T20:30:00Z",
+ "from": "2026-09-08T21:15:00Z",
+ "to": "2026-12-07T21:10:00Z",
  "days": 90.0,
  "coins": 32,
  "results": [
@@ -21,6 +21,13 @@
    "trades_per_day": 0.09,
    "first_half_pct": 4.32,
    "second_half_pct": -2.64,
+   "exits": {
+    "judged": 8,
+    "too_early_pct": 25.0,
+    "good_pct": 62.5,
+    "about_right_pct": 12.5,
+    "avg_missed_when_early_pct": 5.38
+   },
    "status": "new idea (not added)"
   },
   {
@@ -40,10 +47,17 @@
    "trades_per_day": 0.1,
    "first_half_pct": -0.36,
    "second_half_pct": -2.46,
+   "exits": {
+    "judged": 9,
+    "too_early_pct": 55.6,
+    "good_pct": 44.4,
+    "about_right_pct": 0.0,
+    "avg_missed_when_early_pct": 9.79
+   },
    "status": "new idea (not added)"
   },
   {
-   "id": "S120728",
+   "id": "S120729",
    "name": "Volume spike +4.7% on 5.0x volume \u00b7 15m",
    "check_every": 15,
    "about": "Buys a 15-minute candle up 4.7%+ on 5.0x volume; stop 2.5 ATR (max 12%), trails from 1.4x risk at 2.9 ATR, gives up after 24h under +1.3%.",
@@ -59,6 +73,13 @@
    "trades_per_day": 0.14,
    "first_half_pct": -1.15,
    "second_half_pct": -10.05,
+   "exits": {
+    "judged": 13,
+    "too_early_pct": 38.5,
+    "good_pct": 61.5,
+    "about_right_pct": 0.0,
+    "avg_missed_when_early_pct": 20.8
+   },
    "status": "new idea (not added)"
   },
   {
@@ -78,6 +99,13 @@
    "trades_per_day": 0.33,
    "first_half_pct": 8.99,
    "second_half_pct": -18.67,
+   "exits": {
+    "judged": 30,
+    "too_early_pct": 46.7,
+    "good_pct": 30.0,
+    "about_right_pct": 23.3,
+    "avg_missed_when_early_pct": 14.43
+   },
    "status": "new idea (not added)"
   },
   {
@@ -97,6 +125,39 @@
    "trades_per_day": 0.69,
    "first_half_pct": -7.68,
    "second_half_pct": -6.77,
+   "exits": {
+    "judged": 60,
+    "too_early_pct": 51.7,
+    "good_pct": 23.3,
+    "about_right_pct": 25.0,
+    "avg_missed_when_early_pct": 15.94
+   },
+   "status": "active"
+  },
+  {
+   "id": "S120721",
+   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
+   "check_every": 5,
+   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
+   "value": 430.32,
+   "return_pct": -13.94,
+   "closed": 62,
+   "wins": 24,
+   "win_rate": 38.7,
+   "avg_win": 12.3,
+   "avg_loss": -9.6,
+   "profit_factor": 0.81,
+   "max_drawdown_pct": -32.11,
+   "trades_per_day": 0.69,
+   "first_half_pct": -7.68,
+   "second_half_pct": -6.77,
+   "exits": {
+    "judged": 60,
+    "too_early_pct": 51.7,
+    "good_pct": 23.3,
+    "about_right_pct": 25.0,
+    "avg_missed_when_early_pct": 15.94
+   },
    "status": "active"
   },
   {
@@ -116,6 +177,13 @@
    "trades_per_day": 0.69,
    "first_half_pct": -6.14,
    "second_half_pct": -10.26,
+   "exits": {
+    "judged": 62,
+    "too_early_pct": 32.3,
+    "good_pct": 43.5,
+    "about_right_pct": 24.2,
+    "avg_missed_when_early_pct": 7.56
+   },
    "status": "new idea (not added)"
   },
   {
@@ -135,6 +203,13 @@
    "trades_per_day": 0.49,
    "first_half_pct": -3.37,
    "second_half_pct": -15.16,
+   "exits": {
+    "judged": 44,
+    "too_early_pct": 45.5,
+    "good_pct": 43.2,
+    "about_right_pct": 11.4,
+    "avg_missed_when_early_pct": 17.05
+   },
    "status": "active"
   },
   {
@@ -154,10 +229,17 @@
    "trades_per_day": 0.5,
    "first_half_pct": -5.39,
    "second_half_pct": -15.32,
+   "exits": {
+    "judged": 45,
+    "too_early_pct": 51.1,
+    "good_pct": 40.0,
+    "about_right_pct": 8.9,
+    "avg_missed_when_early_pct": 16.8
+   },
    "status": "active"
   },
   {
-   "id": "S120729",
+   "id": "S120730",
    "name": "Buy the dip, RSI under 35, Bitcoin-up only \u00b7 15m",
    "check_every": 15,
    "about": "Hourly trend up, buys when the 15-minute RSI is under 35 and turning up; only while Bitcoin is above its 200-hour average; stop 3.9 ATR (max 19%), trails from 1.5x risk at 2.1 ATR, gives up after 48h under +2.8%.",
@@ -173,6 +255,13 @@
    "trades_per_day": 0.59,
    "first_half_pct": -18.09,
    "second_half_pct": -6.3,
+   "exits": {
+    "judged": 53,
+    "too_early_pct": 28.3,
+    "good_pct": 34.0,
+    "about_right_pct": 37.7,
+    "avg_missed_when_early_pct": 11.18
+   },
    "status": "new idea (not added)"
   },
   {
@@ -192,6 +281,13 @@
    "trades_per_day": 0.54,
    "first_half_pct": -8.28,
    "second_half_pct": -17.15,
+   "exits": {
+    "judged": 49,
+    "too_early_pct": 28.6,
+    "good_pct": 36.7,
+    "about_right_pct": 34.7,
+    "avg_missed_when_early_pct": 12.21
+   },
    "status": "active"
   },
   {
@@ -211,10 +307,17 @@
    "trades_per_day": 0.48,
    "first_half_pct": -19.48,
    "second_half_pct": -9.68,
+   "exits": {
+    "judged": 43,
+    "too_early_pct": 23.3,
+    "good_pct": 34.9,
+    "about_right_pct": 41.9,
+    "avg_missed_when_early_pct": 9.31
+   },
    "status": "new idea (not added)"
   },
   {
-   "id": "S120725",
+   "id": "S120726",
    "name": "Buy the dip, RSI under 24, Bitcoin-up only \u00b7 5m",
    "check_every": 5,
    "about": "Hourly trend up, buys when the 15-minute RSI is under 24 and turning up; only while Bitcoin is above its 200-hour average; stop 1.6 ATR (max 11%), trails from 2.9x risk at 5.0 ATR, gives up after 8h under +2.6%.",
@@ -230,6 +333,13 @@
    "trades_per_day": 1.1,
    "first_half_pct": -15.39,
    "second_half_pct": -14.43,
+   "exits": {
+    "judged": 99,
+    "too_early_pct": 29.3,
+    "good_pct": 32.3,
+    "about_right_pct": 38.4,
+    "avg_missed_when_early_pct": 9.63
+   },
    "status": "new idea (not added)"
   },
   {
@@ -249,6 +359,13 @@
    "trades_per_day": 1.76,
    "first_half_pct": -3.71,
    "second_half_pct": -25.96,
+   "exits": {
+    "judged": 154,
+    "too_early_pct": 31.2,
+    "good_pct": 33.8,
+    "about_right_pct": 35.1,
+    "avg_missed_when_early_pct": 11.39
+   },
    "status": "new idea (not added)"
   },
   {
@@ -266,8 +383,15 @@
    "profit_factor": 0.6,
    "max_drawdown_pct": -32.41,
    "trades_per_day": 1.23,
-   "first_half_pct": -22.31,
-   "second_half_pct": -8.81,
+   "first_half_pct": -22.36,
+   "second_half_pct": -8.75,
+   "exits": {
+    "judged": 111,
+    "too_early_pct": 33.3,
+    "good_pct": 37.8,
+    "about_right_pct": 28.8,
+    "avg_missed_when_early_pct": 10.19
+   },
    "status": "active"
   },
   {
@@ -287,6 +411,13 @@
    "trades_per_day": 0.72,
    "first_half_pct": -0.95,
    "second_half_pct": -28.73,
+   "exits": {
+    "judged": 65,
+    "too_early_pct": 33.8,
+    "good_pct": 30.8,
+    "about_right_pct": 35.4,
+    "avg_missed_when_early_pct": 9.01
+   },
    "status": "new idea (not added)"
   },
   {
@@ -294,8 +425,8 @@
    "name": "Current entries, wide exits",
    "check_every": 15,
    "about": "Same buys; more room to swing before stopping out, holds runners longer.",
-   "value": 325.66,
-   "return_pct": -34.87,
+   "value": 325.69,
+   "return_pct": -34.86,
    "closed": 112,
    "wins": 39,
    "win_rate": 34.8,
@@ -304,8 +435,15 @@
    "profit_factor": 0.62,
    "max_drawdown_pct": -41.08,
    "trades_per_day": 1.24,
-   "first_half_pct": -10.04,
-   "second_half_pct": -27.6,
+   "first_half_pct": -10.1,
+   "second_half_pct": -27.55,
+   "exits": {
+    "judged": 111,
+    "too_early_pct": 34.2,
+    "good_pct": 36.0,
+    "about_right_pct": 29.7,
+    "avg_missed_when_early_pct": 10.32
+   },
    "status": "active"
   },
   {
@@ -325,6 +463,13 @@
    "trades_per_day": 0.82,
    "first_half_pct": -27.86,
    "second_half_pct": -12.9,
+   "exits": {
+    "judged": 74,
+    "too_early_pct": 25.7,
+    "good_pct": 44.6,
+    "about_right_pct": 29.7,
+    "avg_missed_when_early_pct": 8.63
+   },
    "status": "active"
   },
   {
@@ -332,8 +477,8 @@
    "name": "Breakout, no filters",
    "check_every": 15,
    "about": "Breakout on volume without the hourly-trend or Bitcoin checks.",
-   "value": 301.07,
-   "return_pct": -39.79,
+   "value": 301.08,
+   "return_pct": -39.78,
    "closed": 180,
    "wins": 62,
    "win_rate": 34.4,
@@ -342,8 +487,15 @@
    "profit_factor": 0.6,
    "max_drawdown_pct": -46.92,
    "trades_per_day": 2.0,
-   "first_half_pct": -16.02,
-   "second_half_pct": -28.3,
+   "first_half_pct": -16.13,
+   "second_half_pct": -28.2,
+   "exits": {
+    "judged": 178,
+    "too_early_pct": 33.7,
+    "good_pct": 32.6,
+    "about_right_pct": 33.7,
+    "avg_missed_when_early_pct": 8.34
+   },
    "status": "active"
   },
   {
@@ -351,18 +503,25 @@
    "name": "Current bot, looks every 5 min",
    "check_every": 5,
    "about": "Same rules, but can buy while the 15-minute candle is still forming.",
-   "value": 284.43,
-   "return_pct": -43.11,
-   "closed": 161,
+   "value": 284.37,
+   "return_pct": -43.13,
+   "closed": 162,
    "wins": 52,
-   "win_rate": 32.3,
+   "win_rate": 32.1,
    "avg_win": 5.68,
-   "avg_loss": -4.68,
+   "avg_loss": -4.64,
    "profit_factor": 0.58,
    "max_drawdown_pct": -50.63,
-   "trades_per_day": 1.79,
-   "first_half_pct": -19.37,
-   "second_half_pct": -29.45,
+   "trades_per_day": 1.8,
+   "first_half_pct": -19.42,
+   "second_half_pct": -29.42,
+   "exits": {
+    "judged": 160,
+    "too_early_pct": 32.5,
+    "good_pct": 38.8,
+    "about_right_pct": 28.7,
+    "avg_missed_when_early_pct": 10.13
+   },
    "status": "active"
   },
   {
@@ -370,18 +529,25 @@
    "name": "Looser breakout, every 5 min",
    "check_every": 5,
    "about": "Looser breakout, can buy mid-candle.",
-   "value": 279.84,
-   "return_pct": -44.03,
-   "closed": 170,
+   "value": 280.1,
+   "return_pct": -43.98,
+   "closed": 171,
    "wins": 50,
-   "win_rate": 29.4,
+   "win_rate": 29.2,
    "avg_win": 5.94,
-   "avg_loss": -4.3,
+   "avg_loss": -4.26,
    "profit_factor": 0.58,
    "max_drawdown_pct": -51.77,
-   "trades_per_day": 1.89,
-   "first_half_pct": -16.3,
-   "second_half_pct": -33.13,
+   "trades_per_day": 1.9,
+   "first_half_pct": -16.35,
+   "second_half_pct": -33.03,
+   "exits": {
+    "judged": 169,
+    "too_early_pct": 33.1,
+    "good_pct": 34.9,
+    "about_right_pct": 32.0,
+    "avg_missed_when_early_pct": 10.55
+   },
    "status": "active"
   },
   {
@@ -389,8 +555,8 @@
    "name": "Looser breakout",
    "check_every": 15,
    "about": "12-candle high on 1.5x volume. More trades, more noise.",
-   "value": 241.06,
-   "return_pct": -51.79,
+   "value": 241.88,
+   "return_pct": -51.62,
    "closed": 165,
    "wins": 49,
    "win_rate": 29.7,
@@ -399,8 +565,15 @@
    "profit_factor": 0.47,
    "max_drawdown_pct": -52.42,
    "trades_per_day": 1.83,
-   "first_half_pct": -27.84,
-   "second_half_pct": -33.18,
+   "first_half_pct": -27.89,
+   "second_half_pct": -32.91,
+   "exits": {
+    "judged": 162,
+    "too_early_pct": 34.0,
+    "good_pct": 35.8,
+    "about_right_pct": 30.2,
+    "avg_missed_when_early_pct": 10.53
+   },
    "status": "active"
   },
   {
@@ -420,6 +593,13 @@
    "trades_per_day": 3.0,
    "first_half_pct": -35.53,
    "second_half_pct": -29.56,
+   "exits": {
+    "judged": 270,
+    "too_early_pct": 33.3,
+    "good_pct": 33.3,
+    "about_right_pct": 33.3,
+    "avg_missed_when_early_pct": 11.78
+   },
    "status": "active"
   },
   {
@@ -437,8 +617,15 @@
    "profit_factor": 0.43,
    "max_drawdown_pct": -59.44,
    "trades_per_day": 1.89,
-   "first_half_pct": -36.75,
-   "second_half_pct": -34.83,
+   "first_half_pct": -37.04,
+   "second_half_pct": -34.53,
+   "exits": {
+    "judged": 170,
+    "too_early_pct": 33.5,
+    "good_pct": 31.8,
+    "about_right_pct": 34.7,
+    "avg_missed_when_early_pct": 10.3
+   },
    "status": "active"
   },
   {
@@ -456,10 +643,17 @@
    "profit_factor": 0.39,
    "max_drawdown_pct": -60.55,
    "trades_per_day": 1.7,
-   "first_half_pct": -39.49,
-   "second_half_pct": -34.59,
+   "first_half_pct": -39.58,
+   "second_half_pct": -34.48,
+   "exits": {
+    "judged": 153,
+    "too_early_pct": 33.3,
+    "good_pct": 37.9,
+    "about_right_pct": 28.8,
+    "avg_missed_when_early_pct": 11.45
+   },
    "status": "active"
   }
  ],
- "tested_new": 30
+ "tested_new": 33
 }
