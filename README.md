@@ -1,6 +1,6 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 06, 11:53 PM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 07, 01:06 AM ET_
 
 | | |
 |---|---|
@@ -22,9 +22,9 @@ No closed trades yet.
 
 ```mermaid
 xychart-beta
-  x-axis ["12/06 23h", "12/06 23h"]
+  x-axis ["12/06 23h", "12/06 23h", "12/07 01h"]
   y-axis "USD" 490 --> 510
-  line [500.00, 500.00]
+  line [500.00, 500.00, 500.00]
 ```
 
 ---
