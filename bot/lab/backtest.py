@@ -198,7 +198,7 @@ def write_report(out, folder):
     for i, r in enumerate(out["results"], 1):
         lines.append(f"| {i} | {r['id']}. {r['name']} | {r['check_every']} min | ${r['value']:.2f} | {r['return_pct']:+.1f}% | "
                      f"{r['closed']} | {fmt(r['trades_per_day'])} | {fmt(r['win_rate'], '%')} | {fmt(r['profit_factor'])} | "
-                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get("first_half_pct"), "%")} | {fmt(r.get("second_half_pct"), "%")} |")
+                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} |")
     lines += ["", "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     (folder / "README.md").write_text("\n".join(lines))
