@@ -4,6 +4,7 @@
   but on time, every time.
 - Between cycles, a stop check on open trades every 5 seconds, selling at the bid the moment price
   reaches the stop, the way a real-money bot would.
+- New code pulled from GitHub is picked up by restarting right after a cycle (systemd starts it again).
 - The books are saved to GitHub after every cycle and every stop sale, so the scoreboard and the daily
   market view keep working. A heartbeat (state/live.json) tells the GitHub run to stand aside; if this
   server stops for 40+ minutes, GitHub takes over again on its own.
@@ -18,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from bot import run
 from bot.data import AlpacaData
 from bot.ledger import Ledger
+from bot.selfupdate import Watcher
 
 CYCLE_DELAY_S = 30      # give Alpaca time to publish the bar that just closed
 STOP_CHECK_S = 5       # stop check on open trades every 5 seconds
@@ -36,6 +38,18 @@ def next_cycle_time(now):
     base = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
     t = base + timedelta(seconds=CYCLE_DELAY_S)
     return t if t > now else t + timedelta(minutes=15)
+
+
+def first_cycle_time(now):
+    """On start: cycle straight away, unless a cycle already ran in the last 15 minutes (a restart to pick up new
+    code), in which case wait for the next scheduled one so no extra off-schedule cycle happens."""
+    hb = run._json(run.ROOT / "state" / "live.json", {})
+    try:
+        if now - datetime.fromisoformat(hb["last_cycle"]) < timedelta(minutes=15):
+            return next_cycle_time(now)
+    except (KeyError, ValueError, TypeError):
+        pass
+    return now
 
 
 def check_stops(now, data, p):
@@ -76,7 +90,8 @@ def copy_lab_results():
     """Put the strategy lab's latest scoreboard and trades (server-only files) where GitHub can see them."""
     try:
         src = run.ROOT / "lab" / "live"
-        for name, dest in (("summary.json", "live-summary.json"), ("trades.csv", "live-trades.csv")):
+        for name, dest in (("summary.json", "live-summary.json"), ("trades.csv", "live-trades.csv"),
+                           ("after_exit.csv", "live-after-exit.csv")):
             if (src / name).exists():
                 (run.ROOT / "lab" / dest).write_bytes((src / name).read_bytes())
     except OSError:
@@ -114,7 +129,8 @@ def do_cycle(data):
 
 def main():
     data = AlpacaData()
-    next_cycle = datetime.now(timezone.utc)          # one cycle straight away on start
+    next_cycle = first_cycle_time(datetime.now(timezone.utc))
+    watcher = Watcher()
     log("live runner started")
     while True:
         now = datetime.now(timezone.utc)
@@ -122,6 +138,9 @@ def main():
             if now >= next_cycle:
                 do_cycle(data)
                 next_cycle = next_cycle_time(datetime.now(timezone.utc))
+                if watcher.changed():                # new code pulled from GitHub: restart on it, between cycles
+                    log("new code arrived; restarting to use it")
+                    return 0
             else:
                 sold = check_stops(now.replace(microsecond=0), data, params())
                 if sold:

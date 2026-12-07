@@ -30,6 +30,19 @@ every lab strategy except A keeps trading down to $100 (contest bot: $250) and o
 drop (contest bot: 10%). New ideas also try different bet sizes (25-60% a trade) and 1-3 trades at once. Half of
 every profit still goes to the vault: that's Brandon's rule. These live under "house" in `lab/strategies.json`.
 
+## Learning when to sell
+
+Every sale (contest bot, live lab and past-price test) is watched for 24 hours afterwards (`bot/afterexit.py`):
+- **Sold too early**: the price rose one risk unit (R = how far the trade's first stop was below its entry, 3-15%)
+  above the sell price before it fell one R below it. Holding on would have paid.
+- **Good exit**: it fell one R first. Holding would have lost, or been stopped out anyway, even if it rose later.
+- **About right**: neither within 24 hours.
+
+Each day the job looks at the 3 best strategies with 15+ judged sales. Mostly too early (35%+ and more than good
+exits) -> it tests a version with more room (wider trailing stop, starts trailing later, longer before giving up).
+Mostly good exits (50%+) -> a version that takes profit sooner. These "learned exits" versions then compete like
+any new idea. Files: `data/after_exit.csv` (contest bot), `lab/live-after-exit.csv` (live lab).
+
 ## Rules the daily job follows
 
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**

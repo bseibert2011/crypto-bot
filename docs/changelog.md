@@ -25,3 +25,9 @@
   and pause only after a 25% day; new ideas vary bet size and trades at once; up to 2 live trials a day; only a 50%
   live loss retires a strategy on its own. Fixed: a trial now goes to the best idea with enough trades, not only the
   single best. Contest bot unchanged.
+- 2026-12-07: every sale is now watched for 24 hours to judge the exit (sold too early / good exit / about right;
+  bot/afterexit.py) for the contest bot, the live lab and the past-price test. The daily lab job uses it to test
+  looser- or tighter-exit versions of its best strategies. Shown on the dashboard. Contest bot trading unchanged
+  (it only records the check).
+- 2026-12-07: the contest bot's server runner also restarts itself on new code, right after a cycle, without an extra
+  off-schedule cycle. Takes effect after one more setup.sh run.

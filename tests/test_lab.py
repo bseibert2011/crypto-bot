@@ -304,3 +304,28 @@ def test_random_bet_sizes_never_exceed_the_account():
         s = c["set"]
         if "max_positions" in s:
             assert s["max_positions"] * s["position_pct"] <= 1.0001
+
+
+def test_learned_exit_versions_follow_the_exit_report():
+    act = [{"id": "A", "name": "Current bot", "family": "breakout", "check_every": 15, "set": {}},
+           {"id": "B", "name": "Five", "family": "breakout", "check_every": 5, "set": {"vol_mult": 2.5}},
+           {"id": "C", "name": "Quiet", "family": "breakout", "check_every": 5, "set": {}}]
+    past = {"A": {"return_pct": -30, "exits": {"judged": 40, "too_early_pct": 50.0, "good_pct": 30.0, "avg_missed_when_early_pct": 9.0}},
+            "B": {"return_pct": -20, "exits": {"judged": 40, "too_early_pct": 20.0, "good_pct": 60.0}},
+            "C": {"return_pct": -10, "exits": {"judged": 5, "too_early_pct": 90.0, "good_pct": 0.0}}}   # too few to judge
+    out = manage.learned_exits(act, past, P, "2026-12-08", set())
+    by = {o["parent"]: o for o in out}
+    assert set(by) == {"A", "B"}
+    loose, tight = by["A"]["set"], by["B"]["set"]
+    assert loose["trail_atr"][0][1] == P["trail_atr"][0][1] + 1 and loose["time_stop_hours"] == P["time_stop_hours"] * 2
+    assert tight["trail_atr"][0][1] == P["trail_atr"][0][1] - 1 and tight["vol_mult"] == 2.5
+    assert by["A"]["name"] == "Current bot · looser exits" and by["A"]["origin"] == "learned"
+    assert "50.0% were too early (missing 9.0% on those)" in by["A"]["about"]
+    again = manage.learned_exits([{**by["A"], "status": "active"}], {by["A"]["id"]: past["A"]}, P, "2026-12-09", set())
+    assert again[0]["name"] == "Current bot · looser exits"          # names don't pile up
+
+
+def test_past_test_reports_exits(market):
+    out = backtest.run_backtest(market, P)
+    a = next(r for r in out["results"] if r["id"] == "A")
+    assert "exits" in a and (a["exits"]["judged"] == 0 or 0 <= a["exits"]["too_early_pct"] <= 100)

@@ -108,3 +108,14 @@ def test_watcher_notices_new_code(tmp_path):
     f.write_text("x = 22\n")
     os.utime(f, ns=(1, 1))
     assert w.changed()
+
+
+def test_restart_waits_for_next_scheduled_cycle(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    assert live.first_cycle_time(T0) == T0                                    # no heartbeat: cycle now
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "live.json").write_text(json.dumps({"last_cycle": T0.isoformat()}))
+    t = T0 + timedelta(minutes=1)
+    assert live.first_cycle_time(t) == T0 + timedelta(minutes=15, seconds=live.CYCLE_DELAY_S)
+    late = T0 + timedelta(minutes=40)
+    assert live.first_cycle_time(late) == late                                # long gap: catch up straight away

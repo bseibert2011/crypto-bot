@@ -5,6 +5,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from bot import afterexit
 from bot.data import AlpacaData
 from bot.indicators import atr
 from bot.ledger import Ledger, manage_position
@@ -118,6 +119,11 @@ def cycle(now, data, p):
     state_dir.mkdir(exist_ok=True)
     (state_dir / "ledger.json").write_text(json.dumps(ledger.to_dict(), indent=1))
     (state_dir / "universe.json").write_text(json.dumps(uni, indent=1))
+    try:                                 # watch each sale for 24h to learn if it was a good exit; never blocks trading
+        with (ROOT / "data" / "trades.csv").open() as f:
+            afterexit.update(ROOT / "data" / "after_exit.csv", list(csv.DictReader(f)), data, now)
+    except Exception as e:               # noqa: BLE001
+        print(f"after-exit check skipped: {e}", file=sys.stderr)
     write_scoreboard(ROOT, ledger, prices, p, now, view)
     return {"symbols": len(symbols), "with_15m_bars": sum(1 for v in b15.values() if len(v) >= 22),
             "with_1h_bars": sum(1 for v in b1h.values() if len(v) >= p["trend_ema_1h"]),

@@ -10,12 +10,14 @@ or the candle's open if price gapped through it); "every 1 min" strategies are l
 price plus the usual slippage and fees, with no extra spread.
 """
 import argparse
+import bisect
 import json
 import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from bot import afterexit
 from bot.data import AlpacaData
 from bot.indicators import atr
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
@@ -83,6 +85,12 @@ class Coin:
         while self.k1h < len(self.t1h) and self.t1h[self.k1h] + timedelta(hours=1) <= now:
             self.k1h += 1
         return new
+
+    def after(self, t0):
+        """5-minute candles in the 24 hours after t0 (for judging exits)."""
+        i = bisect.bisect_left(self.t5, t0)
+        j = bisect.bisect_left(self.t5, t0 + afterexit.WINDOW)
+        return self.b5[i:j]
 
     def last_close(self):
         return self.b5[self.i5 - 1]["c"] if self.i5 else None
@@ -181,6 +189,9 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             mid = c[len(c) // 2]
             st["first_half_pct"] = round((mid / base_p["start_cash"] - 1) * 100, 2)
             st["second_half_pct"] = round((c[-1] / mid - 1) * 100, 2)
+        judged = [afterexit.judge(t, coins[t["symbol"]].after(parse(t["ts"])), last)
+                  for t in trades[vid] if t["side"] == "sell" and t["symbol"] in coins]
+        st["exits"] = afterexit.summarize(judged)
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
@@ -200,16 +211,19 @@ def write_report(out, folder):
         "# Strategy lab: past-price test", "",
         f"Replayed {out['days']} days of real Alpaca prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
         "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
-        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Status |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Status |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     if out.get("tested_new"):
         lines.insert(3, f"Also tested {out['tested_new']} brand-new strategy ideas today; the 10 best are listed as \"new idea\".\n")
     for i, r in enumerate(out["results"], 1):
         lines.append(f"| {i} | {r['id']}. {r['name']} | {r['check_every']} min | ${r['value']:.2f} | {r['return_pct']:+.1f}% | "
                      f"{r['closed']} | {fmt(r['trades_per_day'])} | {fmt(r['win_rate'], '%')} | {fmt(r['profit_factor'])} | "
-                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} | {r.get('status', 'active')} |")
-    lines += ["", "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
+                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} | {fmt((r.get('exits') or {}).get('too_early_pct'), '%')} | {fmt((r.get('exits') or {}).get('good_pct'), '%')} | {r.get('status', 'active')} |")
+    lines += ["", "Sold too early / good exits: after each sale the price was watched for 24 hours. Too early = it rose one "
+              "risk unit (the trade's first stop distance) before falling one; good exit = it fell first (holding would have lost "
+              "or been stopped out anyway). The rest were about right.", "",
+              "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     (folder / "README.md").write_text("\n".join(lines))
 

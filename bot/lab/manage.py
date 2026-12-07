@@ -22,7 +22,7 @@ from pathlib import Path
 from bot.data import AlpacaData
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
 from bot.lab.engine import iso
-from bot.lab.variants import YARDSTICK
+from bot.lab.variants import YARDSTICK, params_for
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
@@ -102,6 +102,52 @@ def make_candidates(today, taken, n=NEW_PER_DAY):
         i += 1
         if sid not in taken:
             out.append(random_strategy(r, sid, today))
+    return out
+
+
+LEARN_MIN_EXITS = 15
+EXIT_SUFFIXES = (" · looser exits", " · tighter exits")
+
+
+def learned_exits(active, past, base_p, today, taken, top=3):
+    """Learn from how the best strategies' sales turned out over the next 24 hours. Mostly sold too early -> a
+    version that gives trades more room. Mostly good exits -> a version that takes profit sooner. The new versions
+    then compete like any new idea."""
+    ranked = sorted((s for s in active if (past.get(s["id"], {}).get("exits") or {}).get("judged", 0) >= LEARN_MIN_EXITS),
+                    key=lambda s: -past[s["id"]]["return_pct"])
+    out, n = [], 1
+    for s in ranked[:top]:
+        ex, p = past[s["id"]]["exits"], params_for(s, base_p)
+        if ex["too_early_pct"] >= 35 and ex["too_early_pct"] > ex["good_pct"]:
+            mode = "looser"
+            new = {"trail_atr": [[th, round(m + 1, 1)] for th, m in p["trail_atr"]],
+                   "trail_start_r": round(min(3.0, p["trail_start_r"] + 0.5), 1),
+                   "stop_atr": round(min(4.0, p["stop_atr"] + 0.5), 1),
+                   "time_stop_hours": min(72, int(p["time_stop_hours"] * 2))}
+            how = "gives trades more room: wider trailing stop, trails later, longer before giving up"
+        elif ex["good_pct"] >= 50:
+            mode = "tighter"
+            new = {"trail_atr": [[th, round(max(1.5, m - 1), 1)] for th, m in p["trail_atr"]],
+                   "trail_start_r": round(max(0.5, p["trail_start_r"] - 0.5), 1),
+                   "time_stop_hours": max(6, int(p["time_stop_hours"] // 2))}
+            how = "takes profit sooner: closer trailing stop that starts earlier, gives up sooner"
+        else:
+            continue
+        while True:
+            sid = f"T{today[5:7]}{today[8:10]}{n:02d}"
+            n += 1
+            if sid not in taken:
+                break
+        name = s["name"]
+        for suf in EXIT_SUFFIXES:
+            name = name.replace(suf, "")
+        early = ex.get("avg_missed_when_early_pct")
+        out.append({"id": sid, "name": f"{name} · {mode} exits", "family": s["family"], "check_every": s["check_every"],
+                    "set": {**s.get("set", {}), **new}, "origin": "learned", "parent": s["id"], "added": today,
+                    "status": "candidate",
+                    "about": f"Same buys as {s['id']}. After its sales in the 90-day test, {ex['too_early_pct']}% were too early"
+                             + (f" (missing {early}% on those)" if early else "") + f" and {ex['good_pct']}% were good exits, "
+                             f"so this version {how}."})
     return out
 
 
@@ -189,6 +235,14 @@ def main():
     bars5 = fetch_history(AlpacaData(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
     out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
     past = {r["id"]: r for r in out["results"]}
+    learned = learned_exits(act, past, base_p, today, taken | {c["id"] for c in cands})
+    if learned:                       # versions of the best strategies with exits adjusted from their own results
+        print(f"testing {len(learned)} learned-exit versions", flush=True)
+        extra = run_backtest(bars5, base_p, variants=learned)
+        out["results"] += extra["results"]
+        out["trades"].update(extra["trades"])
+        past.update({r["id"]: r for r in extra["results"]})
+        cands += learned
     try:
         live = json.loads((lab / "live-summary.json").read_text())
     except (OSError, ValueError):

@@ -107,18 +107,18 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 
 <section class="card" style="margin-top:16px"><h2>Strategy lab <span class="muted" id="labNote"></span></h2>
   <div class="sub" style="margin-bottom:8px">Every strategy trades its own $500 of play money under the contest bot's house rules and fees. Each day the lab tests 30 new ideas on 90 days of past prices, adds winners and retires losers on its own. The contest bot only switches strategy with Brandon's OK. <b>Click a strategy</b> to see its trades on the chart.</div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live return</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 days</th><th>Past trades</th><th>Past won</th><th>Past worst drop</th></tr></thead><tbody id="lab"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 d</th><th>Past trades</th><th>Past won</th><th title="Worst drop in the 90-day test">Past drop</th><th title="Share of sales in the 90-day test where the price kept rising afterwards">Sold early</th></tr></thead><tbody id="lab"></tbody></table></div>
   <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
 </section>
 
 <div class="row2" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
   <section class="card"><h2>Lab trades, live <span class="muted" id="feedNote"></span></h2>
-    <div class="feed scroll"><table><thead><tr><th>Time</th><th>Strategy</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount / profit</th><th>Why</th></tr></thead><tbody id="labFeed"></tbody></table></div></section>
+    <div class="feed scroll"><table><thead><tr><th>Time</th><th>Strategy</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount / profit</th><th>Why / after the sale</th></tr></thead><tbody id="labFeed"></tbody></table></div></section>
   <section class="card"><h2>What the lab changed</h2><div class="feed" id="changes"></div></section>
 </div>
 
 <section class="card" style="margin-top:16px"><h2>Trade history</h2>
-  <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th></tr></thead><tbody id="trades"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th><th title="Price watched for 24 hours after each sale">After the sale (24 h)</th></tr></thead><tbody id="trades"></tbody></table></div>
 </section>
 
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -194,13 +194,13 @@ function renderPositions(s) {
 function renderTrades(s) {
   const body = $("trades"); body.replaceChildren();
   const rows = s.trades.slice().reverse();
-  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 8, className: "empty", textContent: "No trades yet."})]));
+  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 9, className: "empty", textContent: "No trades yet."})]));
   for (const t of rows) {
     const sell = t.side === "sell";
     const tr = el("tr", {}, [when(t.ts), short(t.symbol), sell ? "Sell" : "Buy", px(t.price), usd(t.dollars),
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : "", sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "breakout",
-      sell ? held(t.held_hours) : ""].map(v => el("td", {textContent: v})));
-    if (sell) tr.children[5].className = cls(t.pnl);
+      sell ? held(t.held_hours) : "", sell ? afterText(t) : ""].map(v => el("td", {textContent: v})));
+    if (sell) { tr.children[5].className = cls(t.pnl); tr.children[8].className = afterCls(t); }
     tr.style.cursor = "pointer"; tr.onclick = () => choose(t.symbol, true);
     body.append(tr);
   }
@@ -219,6 +219,14 @@ function renderView(s) {
     `Each trade has a stop that trails up as it gains. Stops new buys if trading money falls to ${usd(s.floor, 0)} or the day is down ${Math.round(s.daily_halt_pct * 100)}%.`;
 }
 
+function afterText(t) {
+  const a = t.after; if (!a) return t.side === "sell" ? "watching…" : "";
+  const v = a.verdict === "sold too early" ? "Too early: rose " + pct(a.missed_pct / 100) : a.verdict === "good exit" ? "Good exit: fell " + pct(a.dodged_pct / 100)
+    : a.verdict === "about right" ? "About right" : "Watching " + Math.round(a.watched_hours) + "/24 h (" + pct(a.end_pct / 100) + " so far)";
+  return v;
+}
+const afterCls = t => !t.after ? "muted" : t.after.verdict === "sold too early" ? "down" : t.after.verdict === "good exit" ? "up" : "muted";
+
 function labName(lab, id) { return id + ". " + (((lab.info || {})[id] || {}).name || ""); }
 
 function renderLab(s) {
@@ -230,7 +238,7 @@ function renderLab(s) {
   if (live) notes.push("· " + liveRows.length + " running, live for " + (live.days < 1 ? Math.round(live.days * 24) + " h" : live.days.toFixed(1) + " days"));
   if (past) notes.push("· last past test " + when(past.to) + (past.tested_new ? ", " + past.tested_new + " new ideas tried" : ""));
   $("labNote").textContent = notes.join(" ");
-  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 12, className: "empty", textContent: "The lab hasn't reported yet."})]));
+  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 13, className: "empty", textContent: "The lab hasn't reported yet."})]));
   const pct1 = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
   rows.forEach((r, i) => {
     const L = liveRows.length ? r : null, P = pastBy[r.id];
@@ -238,13 +246,16 @@ function renderLab(s) {
       L ? usd(L.value) : "—", L ? pct1(L.return_pct) : "—", L ? String(L.closed) : "—", L && L.win_rate != null ? L.win_rate + "%" : "—",
       L && L.open && L.open.length ? L.open.map(o => short(o.symbol) + " " + pct(o.pnl_pct)).join(", ") : "—",
       P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "next test"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
-      P ? P.max_drawdown_pct.toFixed(1) + "%" : "—"];
+      P ? P.max_drawdown_pct.toFixed(1) + "%" : "—", P && P.exits && P.exits.judged ? P.exits.too_early_pct + "%" : "—"];
     const tr = el("tr", {title: r.about || "", className: "click" + (S.lab === r.id ? " sel" : "")}, cells.map(v => el("td", {textContent: v})));
     if (L) tr.children[4].className = cls(L.return_pct);
     if (P) tr.children[8].className = cls(P.return_pct);
     const nameCell = tr.children[1];
+    nameCell.style.whiteSpace = tr.children[7].style.whiteSpace = "normal";      // let long names and lists wrap
+    nameCell.style.minWidth = "15em";
     if (r.id === "A") nameCell.append(el("span", {className: "tag", textContent: "contest bot"}));
     if (r.origin === "search") nameCell.append(el("span", {className: "tag auto", textContent: "found by lab"}));
+    if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned exits"}));
     if (r.joined && Date.now() - new Date(r.joined) < 48 * 3600e3 && live && live.days > 2) nameCell.append(el("span", {className: "tag new", textContent: "new"}));
     tr.onclick = () => { S.lab = S.lab === r.id ? null : r.id; renderLab(S.state); drawMarkers(S.state); drawLines(S.state);
       const o = (r.open || [])[0], t = (lab.trades || []).filter(t => t.strategy === r.id).at(-1);
@@ -270,7 +281,7 @@ function renderLab(s) {
     const nm = labName(lab, t.strategy);
     const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), sell ? "Sell" : "Buy", px(t.price),
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "signal"].map(v => el("td", {textContent: v})));
-    if (sell) tr.children[5].className = cls(t.pnl);
+    if (sell) { tr.children[5].className = cls(t.pnl); tr.children[6].append(el("div", {className: afterCls(t), style: "font-size:12px", textContent: afterText(t)})); }
     tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };
     feed.append(tr);
   }

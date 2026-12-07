@@ -73,7 +73,7 @@ def read_json(name, default):
 def read_csv(name):
     try:
         with (run.ROOT / name).open() as f:
-            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy") else v) for k, v in r.items()}
+            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy", "verdict", "done") else v) for k, v in r.items()}
                     for r in csv.DictReader(f)]
     except OSError:
         return []
@@ -83,6 +83,17 @@ def check_symbol(sym):
     if not sym or not SYMBOL_RE.match(sym):
         raise BadRequest("bad symbol")
     return sym
+
+
+def with_exit_checks(trades, rows):
+    """Add the 24-hour after-sale verdict to each sell."""
+    by = {(str(r.get("strategy") or ""), str(r["ts"]), r["symbol"]): r for r in rows}
+    for t in trades:
+        r = by.get((str(t.get("strategy") or ""), str(t["ts"]), t["symbol"])) if t.get("side") == "sell" else None
+        if r:
+            t["after"] = {"verdict": r["verdict"], "missed_pct": _num(r["missed_pct"]), "dodged_pct": _num(r["dodged_pct"]),
+                          "end_pct": _num(r["end_pct"]), "watched_hours": _num(r["watched_hours"])}
+    return trades
 
 
 def lab_state(prices=None):
@@ -105,6 +116,7 @@ def lab_state(prices=None):
     trades = read_csv("lab/live/trades.csv") or read_csv("lab/live-trades.csv")
     for t in trades:
         t["strategy"] = str(t.get("strategy"))
+    trades = with_exit_checks(trades[-300:], read_csv("lab/live/after_exit.csv") or read_csv("lab/live-after-exit.csv"))
     return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
             "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info}
 
@@ -134,7 +146,7 @@ def build_state(data, now, watch=None):
             "opened": pos["opened"], "price": px, "value": value, "pnl": value - pos["cost"],
             "pnl_pct": value / pos["cost"] - 1, "to_stop_pct": (pos["stop"] / px - 1) if px else None})
 
-    trades = read_csv("data/trades.csv")
+    trades = with_exit_checks(read_csv("data/trades.csv"), read_csv("data/after_exit.csv"))
     sells = [t for t in trades if t.get("side") == "sell"]
     wins = [t for t in sells if (t.get("pnl") or 0) > 0]
     tradable = ledger.tradable(prices)

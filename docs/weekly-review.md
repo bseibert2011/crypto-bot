@@ -3,7 +3,10 @@
 1. Read data/trades.csv (sells carry pnl, reason, held_hours, mfe = best gain reached,
    mae = worst dip, first_stop, trailed), data/equity.csv, config/params.json, config/bounds.json.
 2. Report: total value vs $500, vault, trades, win rate, average win vs average loss, biggest win/loss.
-3. Exit lessons (the main point):
+3. Exit lessons (the main point). Start with data/after_exit.csv: every sale is watched for 24 hours (bot/afterexit.py).
+   "sold too early" = price rose one risk unit (R, the first stop distance) before falling one; "good exit" = it fell
+   first; "about right" = neither. Report the counts and the average missed gain on early exits. Also look at
+   lab/live-after-exit.csv and the "Sold too early" column in lab/backtest/README.md for the lab strategies.
    - Winners that gave back a lot (mfe much bigger than final gain) -> trailing stop may be too loose or start too late.
    - Losers that were stopped and then would have worked (look at later prices) -> starting stop may be too tight.
    - Time stops: did they save money or cut trades that later ran?

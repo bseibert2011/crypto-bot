@@ -1,8 +1,8 @@
 """Lets the lab and dashboard services pick up new code on their own.
 
-The contest bot's runner pulls the repo from GitHub every 15 minutes. The lab and dashboard notice when any code
-file changed since they started and exit; systemd restarts them straight away on the new code. (The contest bot
-itself only changes code when Brandon re-runs deploy/setup.sh.)
+The contest bot's runner pulls the repo from GitHub every 15 minutes. The lab, the dashboard and the contest bot's
+runner notice when any code file changed since they started and exit (the runner only right after a cycle);
+systemd restarts them straight away on the new code.
 """
 from pathlib import Path
 

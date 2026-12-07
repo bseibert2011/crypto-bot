@@ -20,6 +20,7 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from bot import afterexit
 from bot.data import AlpacaData
 from bot.indicators import atr, ema
 from bot.lab import variants as V
@@ -33,7 +34,7 @@ LOOP_S = 10
 MINUTE_DELAY_S = 20
 CURVE_MAX = 3000
 FIELDS = ["strategy", "ts", "symbol", "side", "price", "qty", "dollars", "stop", "pnl", "pnl_pct",
-          "reason", "held_hours", "mfe", "mae", "score"]
+          "reason", "held_hours", "mfe", "mae", "score", "entry", "first_stop"]
 
 
 def log(msg):
@@ -103,6 +104,15 @@ class Lab:
         if new_trades:
             path = self.dir / "trades.csv"
             new = not path.exists()
+            if not new:
+                with path.open() as f:
+                    header = f.readline().strip().split(",")
+                if header != FIELDS:            # older file: rewrite it with the current columns first
+                    old = self.all_trades()
+                    with path.open("w", newline="") as f:
+                        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+                        w.writeheader()
+                        w.writerows(old)
             with path.open("a", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
                 if new:
@@ -198,6 +208,11 @@ class Lab:
                 trades.append({"strategy": v["id"], **t})
         prices = {s: (m["bid"] + m["ask"]) / 2 for s, m in market.items() if m["bid"] and m["ask"]}
         cache["prices"] = prices
+        if now.minute % 15 == 3:                # watch lab sales for 24h to learn which exits were good
+            try:
+                afterexit.update(self.dir / "after_exit.csv", self.all_trades(), data, now)
+            except Exception:                   # noqa: BLE001 - never blocks the lab
+                log("after-exit check failed:\n" + traceback.format_exc())
         if now.minute == 0:
             for v in self.strategies:
                 self.curve[v["id"]] = (self.curve.get(v["id"], []) + [[iso(now), round(self.books[v["id"]].equity(prices), 4)]])[-CURVE_MAX:]
