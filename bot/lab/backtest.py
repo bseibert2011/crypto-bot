@@ -148,6 +148,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
     pars = {v["id"]: params_for(v, base_p) for v in tested}
     trades = {v["id"]: [] for v in tested}
     curve = {v["id"]: [] for v in tested}
+    pend = {v["id"]: {} for v in tested}          # waiting limit buys
     btc = coins.get("BTC/USD")
 
     now, steps = first, 0
@@ -176,7 +177,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                         if s not in win_cache:
                             win_cache[s] = m["_c"].window(now) if not on15 else (m["_c"].b15[max(0, m["_c"].k15 - 60):m["_c"].k15], 1.0)
                         m["b15"], m["frac"] = win_cache[s]
-                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look, btc_trend)
+                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look, btc_trend, pend[vid])
                 if on15 and now.minute == 0:
                     prices = {s: m["bid"] for s, m in market.items()}
                     curve[vid].append(books[vid].equity(prices))

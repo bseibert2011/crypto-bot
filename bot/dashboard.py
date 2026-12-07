@@ -73,7 +73,7 @@ def read_json(name, default):
 def read_csv(name):
     try:
         with (run.ROOT / name).open() as f:
-            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy", "verdict", "done") else v) for k, v in r.items()}
+            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy", "verdict", "done", "order") else v) for k, v in r.items()}
                     for r in csv.DictReader(f)]
     except OSError:
         return []

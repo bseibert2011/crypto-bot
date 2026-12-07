@@ -407,3 +407,63 @@ def test_dip_and_cross_can_ignore_the_trend_when_told():
     m = {"b15": b, "frac": 1.0, "trend": False, "btc_4h": 0.0}
     assert signals.rsi_dip(m, P) is None
     assert signals.rsi_dip(m, {**P, "use_trend": False}) is not None
+
+
+# ---------- limit-order buys
+def _mkt(bid=1.0, ask=1.001, base=None, atr=0.02):
+    return {"DOGE/USD": {"bid": bid, "ask": ask, "atr": atr, "trend": True, "frac": 1.0,
+                         "b15": [{"t": engine.iso(T0), "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}], "base": base or []}}
+
+
+def _c(minute, low, high=1.01):
+    return {"t": engine.iso(T0 + timedelta(minutes=minute)), "o": 1.0, "h": high, "l": low, "c": 1.0, "v": 1}
+
+
+LIM = {"id": "X", "family": "random", "check_every": 1, "set": {}}
+
+
+def _p(**kw):
+    return {**P, "rand_pct": 1.0, "entry_order": "limit", "limit_wait_min": 15, **kw}
+
+
+def test_limit_buy_waits_then_fills_at_its_price_with_the_lower_fee():
+    led, pend, p = engine.fresh_book(P), {}, _p()
+    now = T0 + timedelta(minutes=1)
+    assert engine.step(led, LIM, p, now, _mkt(base=[_c(0, 0.99)]), 0.0, True, None, pend) == []
+    assert "DOGE/USD" in pend and not led.positions and pend["DOGE/USD"]["limit"] == 1.0
+    t = engine.step(led, LIM, p, now + timedelta(minutes=1), _mkt(base=[_c(0, 0.99), _c(1, 0.995)]), 0.0, False, None, pend)
+    assert t[0]["price"] == 1.0 and t[0]["order"] == "limit" and not pend
+    pos = led.positions["DOGE/USD"]
+    assert pos["qty"] == pytest.approx(t[0]["dollars"] * (1 - engine.MAKER_FEE) / 1.0)
+    market = engine.fresh_book(P)
+    m = engine.step(market, {**LIM}, {**P, "rand_pct": 1.0}, now, _mkt(), 0.0, True, None, {})
+    assert m[0]["price"] > t[0]["price"]                      # a market buy pays the ask plus slippage
+
+
+def test_limit_buy_needs_a_trade_below_and_expires():
+    led, pend, p = engine.fresh_book(P), {}, _p()
+    now = T0 + timedelta(minutes=1)
+    engine.step(led, LIM, p, now, _mkt(base=[_c(0, 0.99)]), 0.0, True, None, pend)
+    engine.step(led, LIM, p, now + timedelta(minutes=1), _mkt(base=[_c(1, 1.0)]), 0.0, False, None, pend)
+    assert "DOGE/USD" in pend and not led.positions               # only touched the price: not filled
+    engine.step(led, LIM, p, now + timedelta(minutes=16), _mkt(base=[_c(15, 1.0)]), 0.0, False, None, pend)
+    assert not pend and not led.positions                          # time ran out: cancelled
+    assert led.cash == 500
+
+
+def test_limit_buys_hold_their_slot_and_money():
+    led, pend = engine.fresh_book(P), {}
+    p = _p(max_positions=1)
+    mk = {**_mkt(), "PEPE/USD": _mkt()["DOGE/USD"]}
+    engine.step(led, LIM, p, T0 + timedelta(minutes=1), mk, 0.0, True, None, pend)
+    assert len(pend) == 1                                         # one slot, already taken by the waiting order
+
+
+def test_limit_strategies_run_in_the_past_test(market):
+    v = [{"id": "LIM", "name": "lim", "family": "breakout", "check_every": 15, "set": {"entry_order": "limit", "use_trend": False, "vol_mult": 1.2}},
+         {"id": "MKT", "name": "mkt", "family": "breakout", "check_every": 15, "set": {"use_trend": False, "vol_mult": 1.2}}]
+    out = backtest.run_backtest(market, P, variants=v)
+    lim = [t for t in out["trades"]["LIM"] if t["side"] == "buy"]
+    mkt = [t for t in out["trades"]["MKT"] if t["side"] == "buy"]
+    assert mkt and all(t.get("order") == "limit" for t in lim)
+    assert len(lim) <= len(mkt) + 2                               # some limit buys never fill

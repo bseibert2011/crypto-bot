@@ -41,3 +41,6 @@
 - 2026-12-07: lab built for many more trades: 10 new hand-made strategies (O-Z: fast/loose, momentum, bounce, any-trend,
   and two random-entry controls), new entry ideas momentum and drop_bounce, up to 40 strategies, 40 new ideas a day
   with up to 4 live trials. Contest bot unchanged.
+- 2026-12-07: lab can test limit-order buying (0.15% fee, no slippage, may not fill); added LA-L7, limit versions of the
+  contest rules, the three near-break-even ideas and the random control. The daily job now tries limit buys in 40% of
+  new ideas. Contest bot unchanged.

@@ -100,6 +100,12 @@ def random_strategy(r, sid, today):
     s["trail_atr"] = [[0.0, k], [0.10, round(k + 1, 1)], [0.25, round(k + 2, 1)]]
     s["time_stop_hours"] = r.choice([6, 8, 12, 24, 48, 72])
     s["time_stop_min_gain"] = round(r.uniform(0.0, 0.04), 3)
+    if r.random() < 0.4:                       # buy with a limit order: lower fee, no spread, but may not fill
+        s["entry_order"] = "limit"
+        s["limit_offset"] = r.choice([0.0, 0.0, 0.0025, 0.005, 0.01])
+        s["limit_wait_min"] = r.choice([5, 15, 30, 60, 120])
+        title += ", limit buys"
+        words.append(f"buys with a limit order {s['limit_offset'] * 100:.2g}% under the bid, waiting up to {s['limit_wait_min']} min")
     if r.random() < 0.5:                       # bet size and how many at once
         s["position_pct"] = round(r.uniform(0.25, 0.6), 2)
         s["max_positions"] = r.choice([1, 2, 3])

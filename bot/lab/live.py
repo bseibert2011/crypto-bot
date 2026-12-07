@@ -35,7 +35,7 @@ LOOP_S = 10
 MINUTE_DELAY_S = 20
 CURVE_MAX = 3000
 FIELDS = ["strategy", "ts", "symbol", "side", "price", "qty", "dollars", "stop", "pnl", "pnl_pct",
-          "reason", "held_hours", "mfe", "mae", "score", "entry", "first_stop"]
+          "reason", "held_hours", "mfe", "mae", "score", "entry", "first_stop", "order", "waited_min"]
 
 
 def log(msg):
@@ -75,6 +75,7 @@ class Lab:
         self.curve = d.get("curve", {})
         self.joined = d.get("joined", {})          # when each strategy got its $500 here
         self.retired = d.get("retired", {})        # id -> final report card
+        self.pending = d.get("pending", {})        # id -> waiting limit buys
         self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
         self.reload(datetime.now(timezone.utc), {})
 
@@ -106,6 +107,7 @@ class Lab:
             self.retired[vid] = {**card, "open": []}
             self.books.pop(vid)
             self.curve.pop(vid, None)
+            self.pending.pop(vid, None)
         self.strategies = want
 
     # ---------- files
@@ -113,7 +115,7 @@ class Lab:
         write_atomic(self.dir / "books.json", json.dumps(
             {"started": self.started, "books": {k: b.to_dict() for k, b in self.books.items()},
              "curve": self.curve, "joined": self.joined, "retired": self.retired, "strategies": self.strategies,
-             "data": market.SOURCE}))
+             "data": market.SOURCE, "pending": self.pending}))
         if new_trades:
             path = self.dir / "trades.csv"
             new = not path.exists()
@@ -157,7 +159,9 @@ class Lab:
                 "open": [{"symbol": sym, "entry": p["entry"], "stop": p["stop"], "qty": p["qty"], "cost": p["cost"],
                           "opened": p["opened"], "trailing": p["trailing"],
                           "pnl_pct": (prices.get(sym, p["entry"]) * p["qty"]) / p["cost"] - 1}
-                         for sym, p in led.positions.items()]}
+                         for sym, p in led.positions.items()],
+                "waiting": [{"symbol": sym, "limit": o["limit"], "expires": o["expires"]}
+                            for sym, o in self.pending.get(vid, {}).items()]}
 
     def summary(self, prices, now):
         trades = self.all_trades()
@@ -217,7 +221,8 @@ class Lab:
                     m["b15"], m["frac"] = m["_done"][-60:], 1.0
                 else:
                     m["b15"], m["frac"] = m["_done"][-59:] + [m["_forming"]], m["_frac"]
-            for t in step(self.books[v["id"]], v, V.params_for(v, base), now, market, btc_4h, look, btc.get("_long")):
+            pend = self.pending.setdefault(v["id"], {})
+            for t in step(self.books[v["id"]], v, V.params_for(v, base), now, market, btc_4h, look, btc.get("_long"), pend):
                 trades.append({"strategy": v["id"], **t})
         prices = {s: (m["bid"] + m["ask"]) / 2 for s, m in market.items() if m["bid"] and m["ask"]}
         cache["prices"] = prices

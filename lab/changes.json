@@ -94,5 +94,13 @@
   "name": "Momentum +2.7% in 2 candles \u00b7 5m",
   "reason": "one of today's best new ideas: beat the contest rules by 13.6 points in the 90-day test; live trial (-9.9%, 65 trades, profit factor 0.8)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "LA-L7",
+  "name": "9 limit-order versions (contest rules, 3 near-break-even ideas, random control)",
+  "reason": "costs (~0.7% a round trip) are what sink every strategy on clean prices; limit buys pay 0.15% and no spread. Each runs beside its market-order twin",
+  "by": "Claude"
  }
 ]

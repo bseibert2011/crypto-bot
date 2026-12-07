@@ -50,6 +50,16 @@ The lab now runs up to 40 strategies, including fast and loose ones that look fo
 important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
 good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
 
+## Cheaper buying: limit orders
+
+On clean Coinbase prices every strategy lost, mostly to costs: about 0.7% per buy-and-sell (0.25% fee and 0.1%
+slippage each way). A strategy can set "entry_order": "limit" to buy with a limit order instead: it waits at the bid
+(or "limit_offset" lower) for up to "limit_wait_min" minutes, pays Alpaca's 0.15% maker fee and no slippage, and only
+fills if the price trades below the limit (a mere touch doesn't count, since other orders may be ahead). Unfilled
+orders are cancelled. The catch: limit buys miss many of the moves that run straight up. LA-L7 are limit versions of
+the contest rules, the three closest-to-profitable ideas and the random control, each running beside its twin.
+Exits stay market orders (stops have to be sure to fill).
+
 ## Rules the daily job follows
 
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**

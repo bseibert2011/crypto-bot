@@ -244,7 +244,8 @@ function renderLab(s) {
     const L = liveRows.length ? r : null, P = pastBy[r.id];
     const cells = [String(i + 1), r.id + ". " + r.name, r.check_every + " min",
       L ? usd(L.value) : "—", L ? pct1(L.return_pct) : "—", L ? String(L.closed) : "—", L && L.win_rate != null ? L.win_rate + "%" : "—",
-      L && L.open && L.open.length ? L.open.map(o => short(o.symbol) + " " + pct(o.pnl_pct)).join(", ") : "—",
+      L && ((L.open || []).length || (L.waiting || []).length) ? (L.open || []).map(o => short(o.symbol) + " " + pct(o.pnl_pct))
+        .concat((L.waiting || []).map(w => short(w.symbol) + " waiting @ " + px(w.limit))).join(", ") : "—",
       P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "next test"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
       P ? P.max_drawdown_pct.toFixed(1) + "%" : "—", P && P.exits && P.exits.judged ? P.exits.too_early_pct + "%" : "—"];
     const tr = el("tr", {title: r.about || "", className: "click" + (S.lab === r.id ? " sel" : "")}, cells.map(v => el("td", {textContent: v})));
@@ -280,7 +281,7 @@ function renderLab(s) {
     const sell = t.side === "sell", k = key(t);
     const nm = labName(lab, t.strategy);
     const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), sell ? "Sell" : "Buy", px(t.price),
-      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "signal"].map(v => el("td", {textContent: v})));
+      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
     if (sell) { tr.children[5].className = cls(t.pnl); tr.children[6].append(el("div", {className: afterCls(t), style: "font-size:12px", textContent: afterText(t)})); }
     tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };
     feed.append(tr);

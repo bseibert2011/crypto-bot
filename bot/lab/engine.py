@@ -47,10 +47,38 @@ def split_forming(agg, minutes, now):
     return clean[:-1], clean[-1], min(frac, 1.0)
 
 
-def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None):
-    """market: {symbol: {"b15", "frac", "trend", "atr", "base": new fine candles, "bid", "ask"}}.
-    look: True if this strategy may look for new buys now. Returns the trades made."""
+MAKER_FEE = 0.0015        # Alpaca's fee for limit orders that wait on the book (market orders: 0.25%)
+
+
+def _fill_limits(ledger, pending, p, now, market):
+    """Limit buys waiting on the book: filled at the limit price once the price trades below it (not just touches,
+    since other orders at that price may be ahead of ours); cancelled when their time runs out."""
     trades = []
+    for sym, o in list(pending.items()):
+        m = market.get(sym) or {}
+        fresh = [b for b in m.get("base") or [] if b["t"] >= o["placed_bar"]]
+        hit = next((b for b in fresh if b["l"] < o["limit"]), None)
+        if hit and sym not in ledger.positions:
+            pending.pop(sym)
+            dollars = min(o["dollars"], ledger.cash)
+            if dollars >= 10:
+                stop = initial_stop(o["limit"], m.get("atr") or o["atr"], p)
+                t = ledger.buy(sym, o["limit"], dollars, stop, now, {**p, "slippage": 0.0, "fee": p.get("maker_fee", MAKER_FEE)},
+                               info={"score": o["score"], "order": "limit", "waited_min": round((now - parse(o["placed"])).total_seconds() / 60, 1)})
+                ledger.positions[sym]["last_bar"] = hit["t"]
+                trades.append(t)
+        elif now >= parse(o["expires"]):
+            pending.pop(sym)
+    return trades
+
+
+def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=None):
+    """market: {symbol: {"b15", "frac", "trend", "atr", "base": new fine candles, "bid", "ask"}}.
+    look: True if this strategy may look for new buys now. pending: this strategy's waiting limit buys (dict, kept
+    between calls) when it buys with limit orders ("entry_order": "limit"). Returns the trades made."""
+    trades = []
+    limit = p.get("entry_order") == "limit"
+    pending = {} if pending is None else pending
     prices = {s: (m["bid"] + m["ask"]) / 2 for s, m in market.items() if m.get("bid") and m.get("ask")}
 
     for sym in list(ledger.positions):
@@ -62,22 +90,34 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None):
             price = m["bid"] if ex["reason"] == "time" and m.get("bid") else ex["price"]
             trades.append(ledger.sell(sym, price, ex["reason"], now, p))
 
+    if limit:
+        trades += _fill_limits(ledger, pending, p, now, market)
+
     if look:
         fn = FAMILIES[variant["family"]]
         picks = []
         for sym, m in market.items():
-            if sym in ledger.positions or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
+            if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
                 continue
             score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym}, p)
             if score is not None:
                 picks.append((score, sym))
         for score, sym in sorted(picks, reverse=True):
-            if not ledger.can_open(prices, now, p):
+            if not ledger.can_open(prices, now, p) or len(ledger.positions) + len(pending) >= p["max_positions"]:
                 break
-            dollars = min(p["position_pct"] * ledger.tradable(prices), ledger.cash)
+            free = ledger.cash - sum(o["dollars"] for o in pending.values())
+            dollars = min(p["position_pct"] * ledger.tradable(prices), free)
             if dollars < 10:
                 break
             m = market[sym]
+            if limit:                         # post a buy at (or below) the bid and wait for the price to come to it
+                px = m["bid"] or m["ask"]
+                last = m["base"][-1]["t"] if m.get("base") else iso(now)
+                nxt = iso(parse(last) + timedelta(minutes=1)) if m.get("base") else iso(now)
+                pending[sym] = {"limit": px * (1 - p.get("limit_offset", 0.0)), "dollars": dollars, "atr": m["atr"],
+                                "score": round(score, 4), "placed": iso(now), "placed_bar": nxt,
+                                "expires": iso(now + timedelta(minutes=p.get("limit_wait_min", 15)))}
+                continue
             stop = initial_stop(m["ask"] * (1 + p["slippage"]), m["atr"], p)
             trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, p, info={"score": round(score, 4)}))
             ledger.positions[sym]["last_bar"] = m["base"][-1]["t"] if m.get("base") else None
