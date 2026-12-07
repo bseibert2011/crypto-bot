@@ -125,8 +125,22 @@ def cycle(now, data, p):
             "data_calls": data.calls}, ledger
 
 
+LIVE_GRACE_MIN = 40     # the server runner checks in every 15 min; after 40 quiet min GitHub takes over
+
+
+def live_runner_active(now):
+    hb = _json(ROOT / "state" / "live.json", {})
+    try:
+        return now - datetime.fromisoformat(hb["last_cycle"]) < timedelta(minutes=LIVE_GRACE_MIN)
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
 def main():
     now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    if live_runner_active(now):
+        print("server runner is live; GitHub run standing aside")
+        return 0
     p = json.loads((ROOT / "config" / "params.json").read_text())
     summary, _ = cycle(now, AlpacaData(), p)
     print(json.dumps(summary, indent=1))
