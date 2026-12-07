@@ -1,0 +1,17 @@
+# Weekly review (Claude, Sundays) - how the bot learns
+
+1. Read data/trades.csv (sells carry pnl, reason, held_hours, mfe = best gain reached,
+   mae = worst dip, first_stop, trailed), data/equity.csv, config/params.json, config/bounds.json.
+2. Report: total value vs $500, vault, trades, win rate, average win vs average loss, biggest win/loss.
+3. Exit lessons (the main point):
+   - Winners that gave back a lot (mfe much bigger than final gain) -> trailing stop may be too loose or start too late.
+   - Losers that were stopped and then would have worked (look at later prices) -> starting stop may be too tight.
+   - Time stops: did they save money or cut trades that later ran?
+   Test any idea by replaying the logged trades and the 15-minute bars before changing anything.
+4. Changes:
+   - Need 20+ closed trades in total before any setting changes. Before that, report only.
+   - Small change (within 20% of the current value and inside bounds.json): edit config/params.json,
+     add a dated line to docs/changelog.md explaining why in plain English, commit to main.
+   - Bigger change: put it on a branch review/YYYY-MM-DD with a pull request into main for Brandon to approve.
+   - Never change start_cash, vault_share, floor, fee or slippage. Never touch code or workflows. Never edit the ledger.
+5. Finish with a 3-line summary for Brandon's phone: value and change this week, the main lesson, what changed (or PR link).
