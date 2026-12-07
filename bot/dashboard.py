@@ -2,7 +2,8 @@
 
 /            the page (dashboard/index.html)
 /api/state   books, open trades with live prices, trade history, balance history, market view
-/api/bars    price candles for one coin (?symbol=PEPE/USD&tf=5Min|15Min|1Hour)
+/api/bars    price candles for one coin (?symbol=PEPE/USD&tf=1Min|5Min|15Min|1Hour)
+/api/price   latest price for one coin (?symbol=PEPE/USD), polled every 2 seconds by the chart
 
 It only reads the files the bot writes and Alpaca's free price data. It never trades or writes anything.
 """
@@ -25,8 +26,7 @@ from bot.ledger import Ledger
 
 PAGE = Path(__file__).resolve().parent.parent / "dashboard" / "index.html"
 SYMBOL_RE = re.compile(r"^[A-Z0-9]{1,12}/USD$")
-HISTORY_DAYS = {"5Min": 1, "15Min": 3, "1Hour": 10}
-TF_MINUTES = {**TF_MINUTES, "5Min": 5}
+HISTORY_DAYS = {"1Min": 0.25, "5Min": 1, "15Min": 3, "1Hour": 10}
 
 _cache, _lock = {}, threading.Lock()
 
@@ -135,6 +135,14 @@ def build_bars(data, now, symbol, tf):
     return {"symbol": symbol, "tf": tf, "bars": cached(f"b:{symbol}:{tf}", 20, fetch)}
 
 
+def build_price(data, symbol):
+    symbol = check_symbol(symbol)
+    q = cached("p:" + symbol, 1, lambda: data.latest_quotes([symbol])).get(symbol) or {}
+    if not (q.get("ap") and q.get("bp")):
+        return {"symbol": symbol, "price": None, "t": None}
+    return {"symbol": symbol, "price": (q["ap"] + q["bp"]) / 2, "t": q.get("t")}
+
+
 def make_handler(data):
     class Handler(BaseHTTPRequestHandler):
         def _send(self, code, body, ctype):
@@ -160,6 +168,8 @@ def make_handler(data):
                     return self._json(build_state(data, now, q.get("watch")))
                 if u.path == "/api/bars":
                     return self._json(build_bars(data, now, q.get("symbol"), q.get("tf", "15Min")))
+                if u.path == "/api/price":
+                    return self._json(build_price(data, q.get("symbol")))
                 return self._send(404, b"not found", "text/plain")
             except BadRequest as e:
                 return self._json({"error": str(e)}, 400)

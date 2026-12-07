@@ -84,7 +84,7 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
       <div class="chips"><select id="pick" aria-label="Any coin"></select><span id="tfs" class="chips"></span></div>
     </div>
     <div id="price"></div>
-    <div class="legend"><span><i style="color:var(--accent)"></i>Entry</span><span><i style="color:var(--down)"></i>Stop (sells if price falls here)</span><span>▲ buy &nbsp;▼ sell</span><span id="lastPx"></span></div>
+    <div class="legend"><span><i style="color:var(--accent)"></i>Entry</span><span><i style="color:var(--down)"></i>Stop (sells if price falls here)</span><span>▲ buy &nbsp;▼ sell</span><span id="lastPx" style="font-weight:600"></span></div>
   </section>
   <aside class="card"><h2>Open trades <span class="muted" id="posCount"></span></h2><div id="positions"></div></aside>
 </div>
@@ -103,7 +103,8 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 <script>
 {
 const $ = id => document.getElementById(id);
-const S = {sym: null, tf: "15Min", state: null, bars: [], userPicked: false};
+const S = {sym: null, tf: "5Min", state: null, bars: [], userPicked: false, last: null};
+const STEP = {"1Min": 60, "5Min": 300, "15Min": 900, "1Hour": 3600};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const usd = (v, d = 2) => v == null ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
 const signed = v => v == null ? "—" : (v >= 0 ? "+" : "-") + usd(Math.abs(v));
@@ -146,12 +147,13 @@ function renderKpis(s) {
   set("k-closed-s", signed(s.realized) + " realized", cls(s.realized));
   const age = s.last_cycle ? (Date.now() - new Date(s.last_cycle)) / 60000 : null;
   $("dot").className = "dot " + (age == null ? "" : age < 20 ? "ok" : age < 45 ? "late" : "bad");
-  $("statusText").textContent = age == null ? "No server check yet" : (age < 20 ? "Live · " : age < 45 ? "Late · " : "Server quiet · ") + "last check " + ago(s.last_cycle);
+  $("statusText").textContent = age == null ? "No server check yet" : (age < 20 ? "Bot running · " : age < 45 ? "Bot late · " : "Bot quiet · ") + "last 15-min decision " + ago(s.last_cycle) + " · prices update every 2 sec";
 }
 
 function renderPositions(s) {
   const box = $("positions"); box.replaceChildren();
-  $("posCount").textContent = s.positions.length + " of " + s.max_positions;
+  const free = s.max_positions - s.positions.length;
+  $("posCount").textContent = "· " + s.positions.length + " open, room for " + free + " more (max " + Math.round(s.max_positions) + ")";
   if (!s.positions.length) box.append(el("div", {className: "empty", textContent: "No open trades. The bot is waiting for a breakout."}));
   for (const p of s.positions) {
     const room = p.to_stop_pct == null ? null : Math.min(1, Math.abs(p.to_stop_pct) / 0.12);
@@ -214,18 +216,33 @@ function drawLines(s) {
     lines.push(candles.createPriceLine({price: p.entry, color: css("--accent"), lineWidth: 1, lineStyle: 2, title: "entry"}));
     lines.push(candles.createPriceLine({price: p.stop, color: css("--down"), lineWidth: 2, lineStyle: 2, title: p.trailing ? "trailing stop" : "stop"}));
   }
-  const last = s.prices[S.sym];
-  $("lastPx").textContent = last ? short(S.sym) + " now " + px(last) : "";
-  if (last && S.bars.length) {   // move the newest candle with the live price
-    const b = S.bars[S.bars.length - 1];
-    b.close = last; b.high = Math.max(b.high, last); b.low = Math.min(b.low, last);
-    candles.update(b);
-  }
+  tick(s.prices[S.sym]);
+}
+
+// Move the chart with the live price. When a new period starts, open a new candle instead of stretching the old one.
+function tick(price) {
+  if (!price || !candles || !S.bars.length) return;
+  const prev = S.last; S.last = price;
+  const lp = $("lastPx");
+  lp.textContent = short(S.sym) + " now " + px(price);
+  lp.className = prev == null || prev === price ? "" : price > prev ? "up" : "down";
+  const step = STEP[S.tf], bucket = tz(Math.floor(Date.now() / 1000 / step) * step);
+  let b = S.bars[S.bars.length - 1];
+  if (bucket > b.time) { b = {time: bucket, open: b.close, high: price, low: price, close: price}; S.bars.push(b); }
+  else if (bucket === b.time) { b.close = price; b.high = Math.max(b.high, price); b.low = Math.min(b.low, price); }
+  else return;
+  candles.update(b);
+}
+
+async function fastPrice() {
+  if (!S.sym || document.hidden) return;
+  const sym = S.sym;
+  try { const r = await getJSON("/api/price?symbol=" + encodeURIComponent(sym)); if (sym === S.sym) tick(r.price); } catch (e) { /* the 5-second refresh reports problems */ }
 }
 
 function drawMarkers(s) {
   if (!candles || !S.bars.length) return;
-  const step = {"5Min": 300, "15Min": 900, "1Hour": 3600}[S.tf], first = S.bars[0].time;
+  const step = STEP[S.tf], first = S.bars[0].time;
   const m = s.trades.filter(t => t.symbol === S.sym).map(t => {
     const ts = tz(Math.floor(Date.parse(t.ts) / 1000 / step) * step), sell = t.side === "sell";
     return {time: ts, position: sell ? "aboveBar" : "belowBar", shape: sell ? "arrowDown" : "arrowUp",
@@ -245,12 +262,13 @@ async function loadBars() {
     candles.applyOptions({priceFormat: {type: "price", precision: d, minMove: 10 ** -d}});
     candles.setData(S.bars);
     if (S.state) { drawMarkers(S.state); drawLines(S.state); }
+    if (S.last) tick(S.last);
   } catch (e) { showError("Couldn't load prices for " + short(sym) + ": " + e.message); }
 }
 
 function choose(sym, byUser) {
   if (byUser) S.userPicked = true;
-  const changed = sym !== S.sym; S.sym = sym;
+  const changed = sym !== S.sym; S.sym = sym; if (changed) S.last = null;
   if (S.state) renderChips(S.state);
   if (changed) { S.bars = []; candles && candles.setData([]); priceChart && priceChart.timeScale().fitContent(); loadBars().then(() => priceChart.timeScale().fitContent()); refresh(); }
 }
@@ -270,7 +288,7 @@ async function refresh() {
   } catch (e) { showError("Can't reach the bot's server right now (" + e.message + "). Retrying…"); }
 }
 
-$("tfs").replaceChildren(...[["5Min", "5m"], ["15Min", "15m"], ["1Hour", "1h"]].map(([v, t]) => {
+$("tfs").replaceChildren(...[["1Min", "1m"], ["5Min", "5m"], ["15Min", "15m"], ["1Hour", "1h"]].map(([v, t]) => {
   const b = el("button", {textContent: t, className: v === S.tf ? "on" : ""});
   b.onclick = () => { S.tf = v; [...$("tfs").children].forEach(x => x.className = x === b ? "on" : ""); loadBars().then(() => priceChart.timeScale().fitContent()); };
   return b;
@@ -279,6 +297,7 @@ $("tfs").replaceChildren(...[["5Min", "5m"], ["15Min", "15m"], ["1Hour", "1h"]].
 refresh().then(() => loadBars()).then(() => { priceChart && priceChart.timeScale().fitContent(); eqChart && eqChart.timeScale().fitContent(); });
 setInterval(refresh, 5000);
 setInterval(loadBars, 30000);
+setInterval(fastPrice, 2000);
 }
 </script>
 </body>

@@ -10,7 +10,7 @@ CANDIDATES = [
     "LTC", "BCH", "UNI", "AAVE", "DOT", "XTZ", "SUSHI", "YFI", "CRV", "BAT", "GRT", "MKR", "ARB", "ONDO",
     "RENDER", "SUI", "ADA", "HYPE", "POL", "LDO", "SKY", "FIL", "ATOM", "NEAR", "APT", "TON", "TAO",
 ]
-TF_MINUTES = {"15Min": 15, "1Hour": 60}
+TF_MINUTES = {"1Min": 1, "5Min": 5, "15Min": 15, "1Hour": 60}
 
 
 def _parse(ts):

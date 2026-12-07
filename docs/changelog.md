@@ -8,3 +8,6 @@
 - 2026-12-07: added a live, read-only dashboard served by the droplet on port 8080 (bot/dashboard.py,
   dashboard/index.html): live price candles with buys, sells, entry and stop lines, open trades, balance over time,
   trade history and the market view. Strategy settings unchanged.
+- 2026-12-07: dashboard: the chart price now ticks every 2 seconds and starts a new candle on time; added a 1-minute
+  view and fixed the 5-minute view (it returned a server error); "Open trades" now reads "1 open, room for 1 more
+  (max 2)". Needs the dashboard service restarted to pick up. Strategy settings unchanged.

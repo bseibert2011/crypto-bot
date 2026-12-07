@@ -65,3 +65,41 @@ def test_server_serves_page_and_api(books):
         assert e.value.code == 404
     finally:
         srv.shutdown()
+
+
+class _Resp:
+    status_code = 200
+
+    def __init__(self, j):
+        self._j = j
+
+    def json(self):
+        return self._j
+
+
+class _Session:
+    """Stands in for Alpaca: one finished bar and one still forming."""
+    def __init__(self, now, minutes):
+        done = (now - timedelta(minutes=2 * minutes)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        live = (now - timedelta(minutes=minutes // 2 or 0, seconds=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.bars = [{"t": done, "o": 1, "h": 1, "l": 1, "c": 1, "v": 1},
+                     {"t": live, "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}]
+
+    def get(self, url, params, timeout):
+        return _Resp({"bars": {"DOGE/USD": self.bars}})
+
+
+@pytest.mark.parametrize("tf,minutes", [("1Min", 1), ("5Min", 5), ("15Min", 15), ("1Hour", 60)])
+def test_every_chart_timeframe_loads_with_forming_candle(tf, minutes):
+    from datetime import datetime, timezone
+    from bot.data import AlpacaData
+    dashboard._cache.clear()
+    now = datetime(2026, 12, 7, 19, 7, 40, tzinfo=timezone.utc)
+    r = dashboard.build_bars(AlpacaData(_Session(now, minutes)), now, "DOGE/USD", tf)
+    assert len(r["bars"]) == 2      # the candle still forming is included so the chart can move with it
+
+
+def test_price_endpoint(books):
+    assert dashboard.build_price(FakeData({}), "DOGE/USD")["price"] == pytest.approx(1.045)
+    with pytest.raises(dashboard.BadRequest):
+        dashboard.build_price(FakeData({}), "../x")
