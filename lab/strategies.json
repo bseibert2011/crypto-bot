@@ -295,50 +295,6 @@
    }
   },
   {
-   "id": "S120721",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.024,
-    "spike_vol": 3.2,
-    "stop_atr": 3.5,
-    "stop_max": 0.1,
-    "trail_start_r": 2.6,
-    "trail_atr": [
-     [
-      0.0,
-      5.1
-     ],
-     [
-      0.1,
-      6.1
-     ],
-     [
-      0.25,
-      7.1
-     ]
-    ],
-    "time_stop_hours": 12,
-    "time_stop_min_gain": 0.022,
-    "position_pct": 0.5,
-    "max_positions": 2
-   },
-   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
-   "origin": "search",
-   "added": "2026-12-07",
-   "status": "retired",
-   "past_test": {
-    "return_pct": -13.94,
-    "closed": 62,
-    "win_rate": 38.7,
-    "profit_factor": 0.81,
-    "max_drawdown_pct": -32.11
-   },
-   "retired_at": "2026-12-07",
-   "reason": "exact copy of S120720 (a bug, now fixed)"
-  },
-  {
    "id": "O",
    "name": "Fast breakout, no filters",
    "family": "breakout",
@@ -589,6 +545,219 @@
    "origin": "claude",
    "added": "2026-12-07",
    "status": "active"
+  },
+  {
+   "id": "S120708",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 1.6,
+    "stop_max": 0.1,
+    "trail_start_r": 2.2,
+    "trail_atr": [
+     [
+      0.0,
+      3.9
+     ],
+     [
+      0.1,
+      4.9
+     ],
+     [
+      0.25,
+      5.9
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.034,
+    "position_pct": 0.33,
+    "max_positions": 1
+   },
+   "about": "Buys a 15-minute candle up 2.0%+ on 5.0x volume; bets 33% a trade, up to 1 at once; stop 1.6 ATR (max 10%), trails from 2.2x risk at 3.9 ATR, gives up after 12h under +3.4%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "active",
+   "past_test": {
+    "return_pct": -1.08,
+    "closed": 87,
+    "win_rate": 39.1,
+    "profit_factor": 0.98,
+    "max_drawdown_pct": -15.01
+   }
+  },
+  {
+   "id": "S120728",
+   "name": "Momentum +4.8% in 6 candles \u00b7 15m",
+   "family": "momentum",
+   "check_every": 15,
+   "set": {
+    "mom_bars": 6,
+    "mom_pct": 0.048,
+    "mom_vol": 1.5,
+    "stop_atr": 2.3,
+    "stop_max": 0.15,
+    "trail_start_r": 2.2,
+    "trail_atr": [
+     [
+      0.0,
+      2.8
+     ],
+     [
+      0.1,
+      3.8
+     ],
+     [
+      0.25,
+      4.8
+     ]
+    ],
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.32,
+    "max_positions": 3
+   },
+   "about": "Buys a coin up 4.8%+ over the last 6 candles and still rising, on 1.5x volume; bets 32% a trade, up to 3 at once; stop 2.3 ATR (max 15%), trails from 2.2x risk at 2.8 ATR, gives up after 72h under +2.9%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "active",
+   "past_test": {
+    "return_pct": -3.81,
+    "closed": 109,
+    "win_rate": 33.9,
+    "profit_factor": 0.95,
+    "max_drawdown_pct": -23.54
+   }
+  },
+  {
+   "id": "S120731",
+   "name": "Bounce after a 8% drop \u00b7 5m",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "drop_bars": 5,
+    "drop_pct": 0.084,
+    "bounce_vol": 2.3,
+    "stop_atr": 2.5,
+    "stop_max": 0.1,
+    "trail_start_r": 0.7,
+    "trail_atr": [
+     [
+      0.0,
+      2.2
+     ],
+     [
+      0.1,
+      3.2
+     ],
+     [
+      0.25,
+      4.2
+     ]
+    ],
+    "time_stop_hours": 6,
+    "time_stop_min_gain": 0.027
+   },
+   "about": "After a 8%+ drop over 5 candles, buys the first up candle on 2.3x volume; stop 2.5 ATR (max 10%), trails from 0.7x risk at 2.2 ATR, gives up after 6h under +2.7%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "active",
+   "past_test": {
+    "return_pct": -3.87,
+    "closed": 59,
+    "win_rate": 44.1,
+    "profit_factor": 0.91,
+    "max_drawdown_pct": -14.08
+   }
+  },
+  {
+   "id": "S120734",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m",
+   "family": "momentum",
+   "check_every": 5,
+   "set": {
+    "mom_bars": 2,
+    "mom_pct": 0.027,
+    "mom_vol": 2.3,
+    "stop_atr": 3.4,
+    "stop_max": 0.12,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      5.9
+     ],
+     [
+      0.1,
+      6.9
+     ],
+     [
+      0.25,
+      7.9
+     ]
+    ],
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.27,
+    "max_positions": 1
+   },
+   "about": "Buys a coin up 2.7%+ over the last 2 candles and still rising, on 2.3x volume; bets 27% a trade, up to 1 at once; stop 3.4 ATR (max 12%), trails from 2.0x risk at 5.9 ATR, gives up after 48h under +2.9%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "active",
+   "past_test": {
+    "return_pct": -9.89,
+    "closed": 65,
+    "win_rate": 33.8,
+    "profit_factor": 0.8,
+    "max_drawdown_pct": -24.04
+   }
+  },
+  {
+   "id": "S120721",
+   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.024,
+    "spike_vol": 3.2,
+    "stop_atr": 3.5,
+    "stop_max": 0.1,
+    "trail_start_r": 2.6,
+    "trail_atr": [
+     [
+      0.0,
+      5.1
+     ],
+     [
+      0.1,
+      6.1
+     ],
+     [
+      0.25,
+      7.1
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.022,
+    "position_pct": 0.5,
+    "max_positions": 2
+   },
+   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "retired",
+   "past_test": {
+    "return_pct": -13.94,
+    "closed": 62,
+    "win_rate": 38.7,
+    "profit_factor": 0.81,
+    "max_drawdown_pct": -32.11
+   },
+   "retired_at": "2026-12-07",
+   "reason": "exact copy of S120720 (a bug, now fixed)"
   }
  ]
 }

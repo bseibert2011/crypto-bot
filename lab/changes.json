@@ -62,5 +62,37 @@
   "name": "10 high-activity strategies incl. 2 random controls",
   "reason": "Brandon wants far more trades to learn from: fast/loose versions of every idea, new momentum and bounce ideas, and random-entry controls to beat",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "S120708",
+  "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
+  "reason": "one of today's best new ideas: beat the contest rules by 22.4 points in the 90-day test; live trial (-1.1%, 87 trades, profit factor 0.98)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "S120728",
+  "name": "Momentum +4.8% in 6 candles \u00b7 15m",
+  "reason": "one of today's best new ideas: beat the contest rules by 19.7 points in the 90-day test; live trial (-3.8%, 109 trades, profit factor 0.95)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "S120731",
+  "name": "Bounce after a 8% drop \u00b7 5m",
+  "reason": "one of today's best new ideas: beat the contest rules by 19.6 points in the 90-day test; live trial (-3.9%, 59 trades, profit factor 0.91)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "S120734",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m",
+  "reason": "one of today's best new ideas: beat the contest rules by 13.6 points in the 90-day test; live trial (-9.9%, 65 trades, profit factor 0.8)",
+  "by": "daily lab job"
  }
 ]
