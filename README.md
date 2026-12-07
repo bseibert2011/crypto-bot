@@ -1,6 +1,6 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 06, 11:51 PM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 06, 11:53 PM ET_
 
 | | |
 |---|---|
@@ -17,6 +17,15 @@ None right now - waiting for a breakout.
 ## Last 15 closed trades
 
 No closed trades yet.
+
+## Total value over time
+
+```mermaid
+xychart-beta
+  x-axis ["12/06 23h", "12/06 23h"]
+  y-axis "USD" 490 --> 510
+  line [500.00, 500.00]
+```
 
 ---
 Rules: up to 2 trades at a time, 40% of trading money each; half of every profit goes to the vault; no new trades after a 10% drop in a day. Fees (0.25%) and slippage are charged on every fill. Design: `docs/superpowers/specs/2026-12-07-crypto-bot-design.md`.
