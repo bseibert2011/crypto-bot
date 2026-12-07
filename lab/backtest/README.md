@@ -6,28 +6,29 @@ Also tested 30 brand-new strategy ideas today; the 10 best are listed as "new id
 
 | Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | S120726. Volume spike +4.6% on 2.5x volume, Bitcoin-up only · 5m | 5 min | $488.26 | -2.4% | 10 | 0.11 | 50.0% | 0.82 | -11.3% | 2.76% | -4.97% | new idea (not added) |
-| 2 | S120712. Volume spike +4.8% on 4.4x volume, Bitcoin-up only · 15m | 15 min | $471.81 | -5.6% | 8 | 0.09 | 37.5% | 0.32 | -6.2% | -3.06% | -2.66% | new idea (not added) |
-| 3 | S120704. Volume spike +3.5% on 4.6x volume, Bitcoin-up only · 15m | 15 min | $467.17 | -6.6% | 11 | 0.12 | 27.3% | 0.49 | -9.3% | -1.68% | -4.97% | new idea (not added) |
-| 4 | S120727. Volume spike +4.6% on 3.7x volume, Bitcoin-up only · 5m | 5 min | $457.84 | -8.4% | 9 | 0.1 | 33.3% | 0.41 | -12.8% | -1.52% | -7.02% | new idea (not added) |
-| 5 | S120721. Volume spike +2.4% on 3.2x volume · 5m | 5 min | $440.80 | -11.8% | 62 | 0.69 | 38.7% | 0.81 | -28.0% | -6.74% | -5.47% | new idea (not added) |
-| 6 | S120717. Breakout 32-candle high, 3.6x volume · 5m | 5 min | $432.58 | -13.5% | 156 | 1.73 | 30.8% | 0.85 | -33.5% | 6.36% | -18.66% | new idea (not added) |
-| 7 | S120729. Breakout 24-candle high, 3.3x volume, Bitcoin-up only · 15m | 15 min | $426.63 | -14.7% | 64 | 0.71 | 35.9% | 0.7 | -25.7% | -3.14% | -11.9% | new idea (not added) |
-| 8 | S120715. Volume spike +5.3% on 3.8x volume · 5m | 5 min | $422.67 | -15.5% | 9 | 0.1 | 33.3% | 0.4 | -21.1% | 0.6% | -15.97% | new idea (not added) |
-| 9 | S120716. Volume spike +5.5% on 3.3x volume · 5m | 5 min | $414.59 | -17.1% | 9 | 0.1 | 33.3% | 0.31 | -22.6% | 0.94% | -17.86% | new idea (not added) |
-| 10 | S120730. Breakout 41-candle high, 3.2x volume, Bitcoin-up only · 5m | 5 min | $410.01 | -18.0% | 88 | 0.98 | 29.5% | 0.71 | -29.0% | -6.63% | -12.18% | new idea (not added) |
-| 11 | I. Volume spike | 5 min | $409.86 | -18.0% | 44 | 0.49 | 43.2% | 0.64 | -25.5% | -3.37% | -15.16% | active |
-| 12 | N. Volume spike, tight exits | 5 min | $400.56 | -19.9% | 45 | 0.5 | 44.4% | 0.57 | -24.1% | -5.39% | -15.32% | active |
-| 13 | E. Looser breakout, every 5 min | 5 min | $388.26 | -22.4% | 121 | 1.34 | 35.5% | 0.72 | -33.0% | -16.3% | -7.22% | active |
-| 14 | M. Big breakouts | 5 min | $379.97 | -24.0% | 49 | 0.54 | 30.6% | 0.53 | -31.2% | -8.28% | -17.15% | active |
-| 15 | B. Current bot, looks every 5 min | 5 min | $379.11 | -24.2% | 113 | 1.26 | 35.4% | 0.69 | -32.2% | -19.37% | -5.96% | active |
-| 16 | F. Breakout, no filters | 15 min | $378.93 | -24.2% | 128 | 1.42 | 39.1% | 0.68 | -31.9% | -16.02% | -9.75% | active |
-| 17 | K. Current entries, wide exits | 15 min | $376.63 | -24.7% | 93 | 1.03 | 34.4% | 0.68 | -31.7% | -10.04% | -16.27% | active |
-| 18 | J. Current entries, tight exits | 15 min | $354.28 | -29.1% | 145 | 1.61 | 35.2% | 0.59 | -29.3% | -29.14% | 0.0% | active |
-| 19 | A. Current bot | 15 min | $354.23 | -29.1% | 111 | 1.23 | 36.9% | 0.6 | -32.4% | -22.31% | -8.81% | active |
-| 20 | D. Looser breakout | 15 min | $348.40 | -30.3% | 109 | 1.21 | 32.1% | 0.57 | -31.1% | -27.84% | -3.43% | active |
-| 21 | G. Buy the dip | 15 min | $337.69 | -32.5% | 83 | 0.92 | 31.3% | 0.52 | -36.1% | -32.46% | 0.0% | active |
-| 22 | H. Moving-average cross | 15 min | $322.47 | -35.5% | 90 | 1.0 | 37.8% | 0.48 | -35.5% | -35.51% | 0.0% | active |
-| 23 | L. Current bot, only when Bitcoin is trending up | 15 min | $314.16 | -37.2% | 74 | 0.82 | 27.0% | 0.35 | -37.2% | -27.86% | -12.9% | active |
+| 1 | S120706. Volume spike +5.3% on 2.2x volume, Bitcoin-up only · 5m | 5 min | $507.84 | +1.6% | 8 | 0.09 | 50.0% | 1.16 | -7.9% | 4.32% | -2.64% | new idea (not added) |
+| 2 | S120705. Volume spike +4.3% on 3.2x volume, Bitcoin-up only · 15m | 15 min | $485.93 | -2.8% | 9 | 0.1 | 22.2% | 0.66 | -6.8% | -0.36% | -2.46% | new idea (not added) |
+| 3 | S120728. Volume spike +4.7% on 5.0x volume · 15m | 15 min | $444.60 | -11.1% | 13 | 0.14 | 53.8% | 0.54 | -15.9% | -1.15% | -10.05% | new idea (not added) |
+| 4 | S120713. Volume spike +3.3% on 3.3x volume · 5m | 5 min | $443.19 | -11.4% | 30 | 0.33 | 36.7% | 0.78 | -26.3% | 8.99% | -18.67% | new idea (not added) |
+| 5 | S120720. Volume spike +2.4% on 3.2x volume · 5m | 5 min | $430.32 | -13.9% | 62 | 0.69 | 38.7% | 0.81 | -32.1% | -7.68% | -6.77% | active |
+| 6 | S120707. Breakout 35-candle high, 3.0x volume, Bitcoin-up only · 5m | 5 min | $421.15 | -15.8% | 62 | 0.69 | 25.8% | 0.57 | -24.2% | -6.14% | -10.26% | new idea (not added) |
+| 7 | I. Volume spike | 5 min | $409.86 | -18.0% | 44 | 0.49 | 43.2% | 0.64 | -25.5% | -3.37% | -15.16% | active |
+| 8 | N. Volume spike, tight exits | 5 min | $400.56 | -19.9% | 45 | 0.5 | 44.4% | 0.57 | -24.1% | -5.39% | -15.32% | active |
+| 9 | S120729. Buy the dip, RSI under 35, Bitcoin-up only · 15m | 15 min | $383.77 | -23.2% | 53 | 0.59 | 32.1% | 0.51 | -27.5% | -18.09% | -6.3% | new idea (not added) |
+| 10 | M. Big breakouts | 5 min | $379.97 | -24.0% | 49 | 0.54 | 30.6% | 0.53 | -31.2% | -8.28% | -17.15% | active |
+| 11 | S120711. Breakout 13-candle high, 3.1x volume, Bitcoin-up only · 5m | 5 min | $363.63 | -27.3% | 43 | 0.48 | 9.3% | 0.34 | -30.7% | -19.48% | -9.68% | new idea (not added) |
+| 12 | S120725. Buy the dip, RSI under 24, Bitcoin-up only · 5m | 5 min | $362.01 | -27.6% | 99 | 1.1 | 31.3% | 0.48 | -32.6% | -15.39% | -14.43% | new idea (not added) |
+| 13 | S120702. Breakout 44-candle high, 4.0x volume · 15m | 15 min | $356.48 | -28.7% | 158 | 1.76 | 34.2% | 0.69 | -42.8% | -3.71% | -25.96% | new idea (not added) |
+| 14 | A. Current bot | 15 min | $354.23 | -29.1% | 111 | 1.23 | 36.9% | 0.6 | -32.4% | -22.31% | -8.81% | active |
+| 15 | S120717. Moving-average cross, Bitcoin-up only · 5m | 5 min | $352.95 | -29.4% | 65 | 0.72 | 27.7% | 0.58 | -41.7% | -0.95% | -28.73% | new idea (not added) |
+| 16 | K. Current entries, wide exits | 15 min | $325.66 | -34.9% | 112 | 1.24 | 34.8% | 0.62 | -41.1% | -10.04% | -27.6% | active |
+| 17 | L. Current bot, only when Bitcoin is trending up | 15 min | $314.16 | -37.2% | 74 | 0.82 | 27.0% | 0.35 | -37.2% | -27.86% | -12.9% | active |
+| 18 | F. Breakout, no filters | 15 min | $301.07 | -39.8% | 180 | 2.0 | 34.4% | 0.6 | -46.9% | -16.02% | -28.3% | active |
+| 19 | B. Current bot, looks every 5 min | 5 min | $284.43 | -43.1% | 161 | 1.79 | 32.3% | 0.58 | -50.6% | -19.37% | -29.45% | active |
+| 20 | E. Looser breakout, every 5 min | 5 min | $279.84 | -44.0% | 170 | 1.89 | 29.4% | 0.58 | -51.8% | -16.3% | -33.13% | active |
+| 21 | D. Looser breakout | 15 min | $241.06 | -51.8% | 165 | 1.83 | 29.7% | 0.47 | -52.4% | -27.84% | -33.18% | active |
+| 22 | J. Current entries, tight exits | 15 min | $227.08 | -54.6% | 270 | 3.0 | 31.1% | 0.48 | -54.6% | -35.53% | -29.56% | active |
+| 23 | G. Buy the dip | 15 min | $206.09 | -58.8% | 170 | 1.89 | 31.2% | 0.43 | -59.4% | -36.75% | -34.83% | active |
+| 24 | H. Moving-average cross | 15 min | $197.93 | -60.4% | 153 | 1.7 | 34.0% | 0.39 | -60.5% | -39.49% | -34.59% | active |
 
 Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.
