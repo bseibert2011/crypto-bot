@@ -71,3 +71,28 @@ def test_github_run_proceeds_without_heartbeat(tmp_path, monkeypatch):
 
 def test_stops_are_checked_every_few_seconds():
     assert live.STOP_CHECK_S <= 5
+
+
+def test_save_copies_lab_results(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    (tmp_path / "lab" / "live").mkdir(parents=True)
+    (tmp_path / "lab" / "live" / "summary.json").write_text('{"results": []}')
+    live.copy_lab_results()
+    assert (tmp_path / "lab" / "live-summary.json").read_text() == '{"results": []}'
+    assert not (tmp_path / "lab" / "live-trades.csv").exists()
+
+
+def test_books_save_even_without_lab_folder(tmp_path, monkeypatch):
+    import subprocess
+    setup(tmp_path, monkeypatch)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "t@t"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "t"], check=True)
+    for d in ("data", "state"):
+        (tmp_path / d).mkdir()
+    (tmp_path / "data" / "trades.csv").write_text("x\n")
+    (tmp_path / "README.md").write_text("x\n")
+    monkeypatch.setattr(live.time, "sleep", lambda s: None)
+    live.save("test")                        # push fails (no remote) but the commit must happen
+    log = subprocess.run(["git", "-C", str(tmp_path), "log", "--stat", "--format=%s"], capture_output=True, text=True).stdout
+    assert "data/trades.csv" in log

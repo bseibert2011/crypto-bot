@@ -42,3 +42,9 @@ recent closed trades, win rate, equity chart.
 
 ## Non-goals
 No real money. No connection to Brandon's Alpaca accounts. Never touches the options bot.
+
+## Addendum 2026-12-07: strategy lab
+Brandon: one trade a day is too little data; test many strategies on live data like Grok's strategies lab; asked why
+decisions are only every 15 minutes. Agreed: stops checked every 5 seconds; a strategy lab (docs/lab.md) with a
+past-price test and a live lab, including the contest rules checked every 1 and 5 minutes; a lab winner replaces
+the contest strategy only after Brandon says yes.

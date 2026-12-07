@@ -72,8 +72,22 @@ def pull():
         log("pull failed; carrying on with local copy")
 
 
+def copy_lab_results():
+    """Put the strategy lab's latest scoreboard and trades (server-only files) where GitHub can see them."""
+    try:
+        src = run.ROOT / "lab" / "live"
+        for name, dest in (("summary.json", "live-summary.json"), ("trades.csv", "live-trades.csv")):
+            if (src / name).exists():
+                (run.ROOT / "lab" / dest).write_bytes((src / name).read_bytes())
+    except OSError:
+        pass
+
+
 def save(message):
+    copy_lab_results()
     git("add", "data", "state", "README.md")
+    if (run.ROOT / "lab").is_dir():
+        git("add", "lab")           # separate call: a missing folder must never stop the books being saved
     if git("diff", "--cached", "--quiet").returncode == 0:
         return True
     git("commit", "-qm", message)

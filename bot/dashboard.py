@@ -84,6 +84,13 @@ def check_symbol(sym):
     return sym
 
 
+def lab_state():
+    """Strategy lab scoreboards: live (server file, or the copy saved to GitHub) and the past-price test."""
+    live = read_json("lab/live/summary.json", None) or read_json("lab/live-summary.json", None)
+    past = read_json("lab/backtest/results.json", None)
+    return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None}
+
+
 def build_state(data, now, watch=None):
     p = json.loads((run.ROOT / "config" / "params.json").read_text())
     led = read_json("state/ledger.json", None)
@@ -120,6 +127,7 @@ def build_state(data, now, watch=None):
         "trades": trades[-200:], "equity_series": equity, "universe": universe,
         "market_view": run.market_view(now), "last_cycle": hb.get("last_cycle"),
         "cooldown": {s: t for s, t in ledger.cooldown.items() if datetime.fromisoformat(t) > now},
+        "lab": lab_state(),
     }
 
 

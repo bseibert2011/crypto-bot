@@ -1,0 +1,227 @@
+"""Replay months of past Alpaca prices through every lab strategy, in 5-minute steps.
+
+    python -m bot.lab.backtest --days 90
+
+Writes lab/backtest/results.json and lab/backtest/README.md. Runs on GitHub Actions (workflow "lab backtest"),
+because that is where Alpaca's price history is reachable.
+
+Honest limits: steps are 5 minutes, so stops are checked against each 5-minute candle's low (fills at the stop,
+or the candle's open if price gapped through it); "every 1 min" strategies are live-lab only; fills use the last
+price plus the usual slippage and fees, with no extra spread.
+"""
+import argparse
+import json
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from bot.data import AlpacaData
+from bot.indicators import atr
+from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
+from bot.lab.variants import VARIANTS, params_for
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+WARMUP_DAYS = 3
+STEP = timedelta(minutes=5)
+
+
+def fetch_history(data, symbols, start, end, timeframe="5Min", batch=6):
+    out = {s: [] for s in symbols}
+    for i in range(0, len(symbols), batch):
+        group = symbols[i:i + batch]
+        params = {"symbols": ",".join(group), "timeframe": timeframe, "limit": 10000,
+                  "start": iso(start), "end": iso(end)}
+        token = None
+        for _ in range(2000):
+            if token:
+                params["page_token"] = token
+            j = data._get("/bars", params)
+            if not j:
+                break
+            for s, bars in (j.get("bars") or {}).items():
+                out.setdefault(s, []).extend(bars)
+            token = j.get("next_page_token")
+            if not token:
+                break
+            time.sleep(0.35)                 # stay well under Alpaca's free rate limit
+        print(f"  fetched {', '.join(group)}", flush=True)
+    return {s: sorted(v, key=lambda b: b["t"]) for s, v in out.items() if v}
+
+
+def _ema_series(closes, period):
+    k, out, e = 2 / (period + 1), [], None
+    for c in closes:
+        e = c if e is None else c * k + e * (1 - k)
+        out.append(e)
+    return out
+
+
+class Coin:
+    """Pointers into one coin's history so each step only looks at what was known then."""
+    def __init__(self, b5):
+        self.b5 = b5
+        self.t5 = [parse(b["t"]) for b in b5]
+        self.b15 = [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(b5, 15)]
+        self.t15 = [parse(b["t"]) for b in self.b15]
+        h = aggregate(b5, 60)
+        self.c1h = [b["c"] for b in h]
+        self.t1h = [parse(b["t"]) for b in h]
+        self.ema1h = _ema_series(self.c1h, 50)
+        self.i5 = self.k15 = self.k1h = 0
+        self.atr_k, self.atr_v = -1, None
+
+    def advance(self, now):
+        """Move pointers so everything up to `now` (a 5-minute close) is known. Returns the new 5-min candle or None."""
+        new = None
+        while self.i5 < len(self.b5) and self.t5[self.i5] + STEP <= now:
+            new = self.b5[self.i5] if self.t5[self.i5] + STEP == now else new
+            self.i5 += 1
+        while self.k15 < len(self.b15) and self.t15[self.k15] + timedelta(minutes=15) <= now:
+            self.k15 += 1
+        while self.k1h < len(self.t1h) and self.t1h[self.k1h] + timedelta(hours=1) <= now:
+            self.k1h += 1
+        return new
+
+    def last_close(self):
+        return self.b5[self.i5 - 1]["c"] if self.i5 else None
+
+    def atr15(self, p):
+        if self.atr_k != self.k15:
+            self.atr_k, self.atr_v = self.k15, atr(self.b15[max(0, self.k15 - 15):self.k15], p["atr_period"])
+        return self.atr_v
+
+    def trend(self):
+        if self.k1h < 50:
+            return None
+        return self.c1h[self.k1h - 1] > self.ema1h[self.k1h - 1]
+
+    def window(self, now):
+        """Recent 15-min candles; adds the forming one if `now` is mid-candle. Returns (candles, frac)."""
+        done = self.b15[max(0, self.k15 - 60):self.k15]
+        bucket = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
+        if bucket == now:
+            return done, 1.0
+        part, j = None, self.i5 - 1
+        while j >= 0 and self.t5[j] >= bucket:
+            b = self.b5[j]
+            part = dict(b) if part is None else {"t": b["t"], "o": b["o"], "h": max(part["h"], b["h"]),
+                                                 "l": min(part["l"], b["l"]), "c": part["c"], "v": part["v"] + b["v"]}
+            j -= 1
+        if part is None:
+            return done, 1.0
+        part["t"] = iso(bucket)
+        return done + [part], (now - bucket) / timedelta(minutes=15)
+
+
+def run_backtest(bars5, base_p, variants=VARIANTS, warmup_days=WARMUP_DAYS, progress=None):
+    coins = {s: Coin(b) for s, b in bars5.items() if b}
+    if not coins:
+        raise ValueError("no price history")
+    first = min(c.t5[0] for c in coins.values())
+    last = max(c.t5[-1] for c in coins.values()) + STEP
+    first = first.replace(minute=first.minute - first.minute % 15, second=0, microsecond=0) + timedelta(minutes=15)
+    trade_from = first + timedelta(days=warmup_days)
+    tested = [v for v in variants if v["check_every"] in (5, 15)]
+    books = {v["id"]: fresh_book(params_for(v, base_p)) for v in tested}
+    pars = {v["id"]: params_for(v, base_p) for v in tested}
+    trades = {v["id"]: [] for v in tested}
+    curve = {v["id"]: [] for v in tested}
+    btc = coins.get("BTC/USD")
+
+    now, steps = first, 0
+    while now <= last:
+        new = {s: c.advance(now) for s, c in coins.items()}
+        if now >= trade_from:
+            on15 = now.minute % 15 == 0
+            look_any = {v["id"]: (on15 if v["check_every"] == 15 else True) for v in tested}
+            btc_4h = None
+            if btc and btc.k15 >= 17:
+                btc_4h = btc.b15[btc.k15 - 1]["c"] / btc.b15[btc.k15 - 17]["c"] - 1
+            market = {}
+            for s, c in coins.items():
+                px = c.last_close()
+                if px is None:
+                    continue
+                market[s] = {"bid": px, "ask": px, "atr": c.atr15(base_p), "trend": c.trend(),
+                             "base": [new[s]] if new[s] else [], "b15": None, "frac": 1.0, "_c": c}
+            win_cache = {}
+            for v in tested:
+                vid, p = v["id"], pars[v["id"]]
+                look = look_any[vid]
+                if look:
+                    for s, m in market.items():
+                        if s not in win_cache:
+                            win_cache[s] = m["_c"].window(now) if not on15 else (m["_c"].b15[max(0, m["_c"].k15 - 60):m["_c"].k15], 1.0)
+                        m["b15"], m["frac"] = win_cache[s]
+                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look)
+                if on15 and now.minute == 0:
+                    prices = {s: m["bid"] for s, m in market.items()}
+                    curve[vid].append(books[vid].equity(prices))
+        now += STEP
+        steps += 1
+        if progress and steps % 2000 == 0:
+            progress(now)
+
+    days = max((last - trade_from).total_seconds() / 86400, 1e-9)
+    results = []
+    for v in tested:
+        vid = v["id"]
+        st = stats(trades[vid], curve[vid], base_p["start_cash"], days)
+        c = curve[vid]
+        if len(c) >= 4:
+            mid = c[len(c) // 2]
+            st["first_half_pct"] = round((mid / base_p["start_cash"] - 1) * 100, 2)
+            st["second_half_pct"] = round((c[-1] / mid - 1) * 100, 2)
+        results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v["about"], **st})
+    results.sort(key=lambda r: -r["value"])
+    return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
+            "results": results, "trades": trades}
+
+
+def write_report(out, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    slim = {k: v for k, v in out.items() if k != "trades"}
+    (folder / "results.json").write_text(json.dumps(slim, indent=1))
+    rows = []
+    for vid, ts in out["trades"].items():
+        rows += [{"strategy": vid, **{k: t.get(k) for k in ("ts", "symbol", "side", "price", "dollars", "pnl", "reason", "held_hours", "mfe", "mae")}} for t in ts]
+    (folder / "trades.json").write_text(json.dumps(rows))
+    fmt = lambda v, suf="": "—" if v is None else f"{v}{suf}"
+    lines = [
+        "# Strategy lab: past-price test", "",
+        f"Replayed {out['days']} days of real Alpaca prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
+        "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
+        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for i, r in enumerate(out["results"], 1):
+        lines.append(f"| {i} | {r['id']}. {r['name']} | {r['check_every']} min | ${r['value']:.2f} | {r['return_pct']:+.1f}% | "
+                     f"{r['closed']} | {fmt(r['trades_per_day'])} | {fmt(r['win_rate'], '%')} | {fmt(r['profit_factor'])} | "
+                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get("first_half_pct"), "%")} | {fmt(r.get("second_half_pct"), "%")} |")
+    lines += ["", "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
+              "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
+    (folder / "README.md").write_text("\n".join(lines))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=90)
+    a = ap.parse_args()
+    base_p = json.loads((ROOT / "config" / "params.json").read_text())
+    symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
+    end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    end -= timedelta(minutes=end.minute % 5)
+    start = end - timedelta(days=a.days + WARMUP_DAYS)
+    print(f"fetching {len(symbols)} coins, {a.days + WARMUP_DAYS} days of 5-min candles", flush=True)
+    bars5 = fetch_history(AlpacaData(), symbols, start, end)
+    print(f"got {sum(len(v) for v in bars5.values())} candles for {len(bars5)} coins; replaying", flush=True)
+    out = run_backtest(bars5, base_p, progress=lambda t: print("  at", iso(t), flush=True))
+    write_report(out, ROOT / "lab" / "backtest")
+    for r in out["results"]:
+        print(f"{r['id']} {r['name']:<34} ${r['value']:>8.2f} {r['return_pct']:+6.1f}%  trades {r['closed']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

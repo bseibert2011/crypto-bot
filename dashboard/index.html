@@ -95,6 +95,11 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
     <h2 style="margin-top:16px">Rules</h2><div class="sub" id="rules"></div></section>
 </div>
 
+<section class="card" style="margin-top:16px"><h2>Strategy lab <span class="muted" id="labNote"></span></h2>
+  <div class="sub" style="margin-bottom:8px">Each strategy trades its own $500 of play money under the same house rules and fees. The contest bot only switches strategy with Brandon's OK.</div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live return</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past test</th><th>Past trades</th><th>Past won</th><th>Past worst drop</th></tr></thead><tbody id="lab"></tbody></table></div>
+</section>
+
 <section class="card" style="margin-top:16px"><h2>Trade history</h2>
   <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th></tr></thead><tbody id="trades"></tbody></table></div>
 </section>
@@ -197,6 +202,32 @@ function renderView(s) {
     `Each trade has a stop that trails up as it gains. Stops new buys if trading money falls to ${usd(s.floor, 0)} or the day is down ${Math.round(s.daily_halt_pct * 100)}%.`;
 }
 
+function renderLab(s) {
+  const lab = s.lab || {}, live = lab.live, past = lab.past, body = $("lab"); body.replaceChildren();
+  const pastBy = Object.fromEntries(((past && past.results) || []).map(r => [r.id, r]));
+  const liveRows = (live && live.results) || [];
+  const rows = liveRows.length ? liveRows : ((past && past.results) || []);
+  const notes = [];
+  if (live) notes.push("· live for " + (live.days < 1 ? Math.round(live.days * 24) + " h" : live.days.toFixed(1) + " days"));
+  if (past) notes.push("· past test: " + past.days + " days, " + past.coins + " coins");
+  $("labNote").textContent = notes.join(" ");
+  if (!rows.length) { body.append(el("tr", {}, [el("td", {colSpan: 12, className: "empty", textContent: "The lab hasn't reported yet. It starts once the server is updated."})])); return; }
+  rows.forEach((r, i) => {
+    const L = liveRows.length ? r : null, P = pastBy[r.id];
+    const pct1 = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+    const cells = [String(i + 1), r.id + ". " + r.name, r.check_every + " min",
+      L ? usd(L.value) : "—", L ? pct1(L.return_pct) : "—", L ? String(L.closed) : "—", L && L.win_rate != null ? L.win_rate + "%" : "—",
+      L && L.open && L.open.length ? L.open.map(o => short(o.symbol) + " " + pct(o.pnl_pct)).join(", ") : "—",
+      P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "—"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
+      P ? P.max_drawdown_pct.toFixed(1) + "%" : (L ? L.max_drawdown_pct.toFixed(1) + "%" : "—")];
+    const tr = el("tr", {title: r.about}, cells.map(v => el("td", {textContent: v})));
+    if (L) tr.children[4].className = cls(L.return_pct);
+    if (P) tr.children[8].className = cls(P.return_pct);
+    if (r.id === "A") tr.children[1].append(el("span", {className: "tag", textContent: "contest bot"}));
+    body.append(tr);
+  });
+}
+
 function renderChips(s) {
   const syms = [...new Set([...s.positions.map(p => p.symbol), ...s.trades.slice().reverse().map(t => t.symbol), "BTC/USD", "ETH/USD", "SOL/USD"])].slice(0, 8);
   if (!S.sym || (!S.userPicked && s.positions.length && !s.positions.some(p => p.symbol === S.sym))) S.sym = s.positions[0]?.symbol || "BTC/USD";
@@ -279,7 +310,7 @@ async function refresh() {
     S.state = s; showError("");
     const before = S.sym;
     renderKpis(s); renderChips(s);
-    if (before && before !== S.sym) { S.bars = []; loadBars().then(() => priceChart && priceChart.timeScale().fitContent()); } renderPositions(s); renderTrades(s); renderView(s); drawLines(s); drawMarkers(s);
+    if (before && before !== S.sym) { S.bars = []; loadBars().then(() => priceChart && priceChart.timeScale().fitContent()); } renderPositions(s); renderTrades(s); renderView(s); renderLab(s); drawLines(s); drawMarkers(s);
     if (eqLine) {
       eqLine.applyOptions({baseValue: {type: "price", price: s.start_cash}});
       const seen = new Map(); s.equity_series.forEach(r => seen.set(tz(Math.floor(Date.parse(r.ts) / 1000)), r.equity));

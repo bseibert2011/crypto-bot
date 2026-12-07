@@ -93,18 +93,37 @@ Environment=PYTHONUNBUFFERED=1 DASH_PORT=8080
 [Install]
 WantedBy=multi-user.target
 EOF
+cat > /etc/systemd/system/$SERVICE-lab.service <<EOF
+[Unit]
+Description=Claude crypto bot strategy lab (play money, separate from the contest bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=$USER_NAME
+WorkingDirectory=$DIR
+ExecStart=$DIR/.venv/bin/python -u -m bot.lab.live
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+EOF
 if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow 8080/tcp >/dev/null; fi
 systemctl daemon-reload
-systemctl enable $SERVICE $SERVICE-dashboard >/dev/null 2>&1
-systemctl restart $SERVICE $SERVICE-dashboard     # picks up any new code
+systemctl enable $SERVICE $SERVICE-dashboard $SERVICE-lab >/dev/null 2>&1
+systemctl restart $SERVICE $SERVICE-dashboard $SERVICE-lab     # picks up any new code
 sleep 20
 systemctl --no-pager --lines=5 status $SERVICE || true
 systemctl --no-pager --lines=3 status $SERVICE-dashboard || true
+systemctl --no-pager --lines=3 status $SERVICE-lab || true
 IP=$(curl -fs -m 3 http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address || hostname -I | awk '{print $1}')
 
 echo
 echo "Done. Claude's bot now runs 24/7 on this server (paper money)."
 echo "  Dashboard:     http://$IP:8080"
 echo "  Live log:      journalctl -u $SERVICE -f"
+echo "  Lab log:       journalctl -u $SERVICE-lab -f"
 echo "  Stop / start:  systemctl stop $SERVICE  /  systemctl start $SERVICE"
 echo "  Update:        run this setup script again (safe to repeat)"

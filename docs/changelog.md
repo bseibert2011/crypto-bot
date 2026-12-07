@@ -13,3 +13,6 @@
   (max 2)". Needs the dashboard service restarted to pick up. Strategy settings unchanged.
 - 2026-12-07: the server now checks stops every 5 seconds instead of every minute (bot/live.py), so a crash is sold
   faster. Strategy settings unchanged.
+- 2026-12-07: added the strategy lab (docs/lab.md): a past-price test of 10 strategies on GitHub (Sundays and on
+  demand) and a live lab on the server where 11 strategies trade play money side by side, shown on the dashboard.
+  The contest bot is unchanged; a lab winner only takes over with Brandon's OK.
