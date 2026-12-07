@@ -337,6 +337,258 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "O",
+   "name": "Fast breakout, no filters",
+   "family": "breakout",
+   "check_every": 1,
+   "set": {
+    "breakout_lookback": 8,
+    "vol_mult": 1.3,
+    "use_trend": false,
+    "use_btc_filter": false,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 0.5,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Any 8-candle high on 1.3x volume, no trend or Bitcoin checks, looked for every minute; quick exits. Built to trade a lot.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "P",
+   "name": "Fast breakout, no filters, every 5 min",
+   "family": "breakout",
+   "check_every": 5,
+   "set": {
+    "breakout_lookback": 8,
+    "vol_mult": 1.3,
+    "use_trend": false,
+    "use_btc_filter": false,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 0.5,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Same as O but looks every 5 minutes (so it can also be tested on past prices).",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "Q",
+   "name": "Momentum burst",
+   "family": "momentum",
+   "check_every": 5,
+   "set": {
+    "mom_bars": 2,
+    "mom_pct": 0.015,
+    "mom_vol": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys a coin up 1.5%+ over the last two 15-minute candles and still rising, on 1.5x volume. No trend check.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "R",
+   "name": "Momentum burst, every minute",
+   "family": "momentum",
+   "check_every": 1,
+   "set": {
+    "mom_bars": 2,
+    "mom_pct": 0.015,
+    "mom_vol": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 0.5,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Same idea as Q, looked for every minute, quick exits.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "U",
+   "name": "Bounce after a drop",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "drop_bars": 4,
+    "drop_pct": 0.05,
+    "bounce_vol": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "After a 5%+ drop within an hour, buys the first up candle on 1.5x volume. Made for falling markets.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "V",
+   "name": "Small volume spike, no filters, every minute",
+   "family": "vol_spike",
+   "check_every": 1,
+   "set": {
+    "spike_pct": 0.01,
+    "spike_vol": 1.5,
+    "use_btc_filter": false,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 0.5,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Any candle up 1%+ on 1.5x volume, looked for every minute; quick exits.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "W",
+   "name": "Buy the dip, any trend",
+   "family": "rsi_dip",
+   "check_every": 5,
+   "set": {
+    "rsi_max": 30,
+    "use_trend": false,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Oversold (RSI under 30) and starting to bounce, even in a downtrend.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "X",
+   "name": "Moving-average cross, any trend",
+   "family": "ema_cross",
+   "check_every": 5,
+   "set": {
+    "use_trend": false,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Fast average crosses above slow on 15-minute candles, even in a downtrend.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "Y",
+   "name": "Random entries (control)",
+   "family": "random",
+   "check_every": 5,
+   "set": {
+    "rand_pct": 0.01,
+    "rand_seed": 1,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys at random, with normal exits. The yardstick for luck: a strategy that can't beat this has no real edge.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "Z",
+   "name": "Random entries, quick exits (control)",
+   "family": "random",
+   "check_every": 5,
+   "set": {
+    "rand_pct": 0.01,
+    "rand_seed": 2,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 0.5,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Buys at random with quick exits: tells us how much of a result comes from the exits alone.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
   }
  ]
 }

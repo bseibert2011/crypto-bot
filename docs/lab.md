@@ -43,14 +43,21 @@ exits) -> it tests a version with more room (wider trailing stop, starts trailin
 Mostly good exits (50%+) -> a version that takes profit sooner. These "learned exits" versions then compete like
 any new idea. Files: `data/after_exit.csv` (contest bot), `lab/live-after-exit.csv` (live lab).
 
+## More data (Brandon, 2026-12-07: "try a little of everything")
+
+The lab now runs up to 40 strategies, including fast and loose ones that look for buys every minute, new entry ideas
+(momentum bursts, bounces after a drop) and two **random-entry controls** (Y, Z). The controls answer the most
+important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
+good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
+
 ## Rules the daily job follows
 
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**
   of the 90 days, worst drop smaller than 30%.
-- **Live trial** (when nothing passes): up to 2 of the best new ideas that beat strategy A by 5+ points with 15+
+- **Live trial** (when nothing passes): up to 4 of the best new ideas that beat strategy A by 5+ points with 15+
   trades and profit factor 0.8+. Keeps fresh ideas rotating in.
 - **Retire**: down 50% live; or, after 7+ days live and 8+ live trades, more than 3 points behind strategy A live
-  and also losing in the 90-day test (profit factor under 1). At 18 strategies, the weakest one 3+ days old makes
+  and also losing in the 90-day test (profit factor under 1). At 40 strategies, the weakest one 3+ days old makes
   room for a better newcomer.
 
 Claude can also add or retire strategies by hand (edit `lab/strategies.json`, note it in `lab/changes.json` with

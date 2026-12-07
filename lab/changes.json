@@ -54,5 +54,13 @@
   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
   "reason": "exact copy of S120720 added by a second run on the same day (bug fixed)",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "added",
+  "id": "O-Z",
+  "name": "10 high-activity strategies incl. 2 random controls",
+  "reason": "Brandon wants far more trades to learn from: fast/loose versions of every idea, new momentum and bounce ideas, and random-entry controls to beat",
+  "by": "Claude"
  }
 ]

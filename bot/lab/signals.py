@@ -6,6 +6,8 @@ frac (how much of that last candle has happened, 1.0 = finished), trend (hourly 
 average; None = not enough history), btc_4h (Bitcoin's change over 4 hours, or None), btc_trend (Bitcoin's
 hourly close above its 200-hour average; None = not enough history).
 """
+import hashlib
+
 from bot.indicators import ema
 
 
@@ -54,7 +56,7 @@ def rsi(closes, period=14):
 
 def rsi_dip(m, p):
     b = m["b15"]
-    if len(b) < 20 or m["trend"] is not True or not _btc_ok(m, p):
+    if len(b) < 20 or not _trend_ok(m, p) or not _btc_ok(m, p):
         return None
     closes = [x["c"] for x in b]
     r = rsi(closes[:-1])
@@ -67,7 +69,7 @@ def rsi_dip(m, p):
 
 def ema_cross(m, p):
     b = m["b15"]
-    if len(b) < 40 or m["trend"] is not True or not _btc_ok(m, p):
+    if len(b) < 40 or not _trend_ok(m, p) or not _btc_ok(m, p):
         return None
     closes = [x["c"] for x in b]
     before = ema(closes[:-1], 9) - ema(closes[:-1], 21)
@@ -90,4 +92,49 @@ def vol_spike(m, p):
     return last["v"] / (avg * m["frac"])
 
 
-FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike}
+def momentum(m, p):
+    """Price up mom_pct or more over the last mom_bars candles, still rising, on above-normal volume."""
+    b, k = m["b15"], int(p.get("mom_bars", 3))
+    if len(b) < max(k, 20) + 2 or not _btc_ok(m, p) or not _trend_ok(m, {**p, "use_trend": p.get("use_trend", False)}):
+        return None
+    last, base = b[-1], b[-k - 1]
+    gain = last["c"] / base["c"] - 1 if base["c"] else 0
+    if gain < p.get("mom_pct", 0.02) or last["c"] <= last["o"]:
+        return None
+    avg = sum(x["v"] for x in b[-21:-1]) / 20
+    if avg <= 0 or last["v"] < p.get("mom_vol", 1.5) * avg * m["frac"]:
+        return None
+    return gain * 100
+
+
+def drop_bounce(m, p):
+    """After a sharp drop (drop_pct over drop_bars candles), buy the first up candle on heavy volume."""
+    b, k = m["b15"], int(p.get("drop_bars", 4))
+    if len(b) < max(k, 20) + 2 or not _btc_ok(m, {**p, "use_btc_filter": p.get("use_btc_filter", False)}):
+        return None
+    last, prev = b[-1], b[-k - 1:-1]
+    top = max(x["h"] for x in prev)
+    low = min(x["l"] for x in prev + [last])
+    if not top or low / top - 1 > -p.get("drop_pct", 0.05):
+        return None
+    if last["c"] <= last["o"] or last["c"] <= b[-2]["c"]:
+        return None
+    avg = sum(x["v"] for x in b[-21:-1]) / 20
+    if avg <= 0 or last["v"] < p.get("bounce_vol", 1.5) * avg * m["frac"]:
+        return None
+    return (1 - low / top) * 100
+
+
+def random_entry(m, p):
+    """The control group: buys at random (about rand_pct of the time per coin per look). Any strategy worth keeping
+    must beat this. Repeatable: the same coin and candle always give the same answer."""
+    b = m["b15"]
+    if not b:
+        return None
+    h = hashlib.sha256(f"{m.get('symbol')}|{b[-1]['t']}|{round(m['frac'], 3)}|{p.get('rand_seed', 1)}".encode()).digest()
+    u = int.from_bytes(h[:8], "big") / 2 ** 64
+    return 1 - u if u < p.get("rand_pct", 0.02) else None
+
+
+FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
+            "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry}

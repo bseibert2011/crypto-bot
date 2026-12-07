@@ -38,3 +38,6 @@
   coins had zero volume in 140-190 of 191 fifteen-minute candles, and one TRUMP candle was 78% off
   (lab/data-check.md). The coin list is now coins Alpaca can trade that Coinbase also lists (all 32). The live lab
   started over on the new prices (old books archived on the server). Fees unchanged (0.25%).
+- 2026-12-07: lab built for many more trades: 10 new hand-made strategies (O-Z: fast/loose, momentum, bounce, any-trend,
+  and two random-entry controls), new entry ideas momentum and drop_bounce, up to 40 strategies, 40 new ideas a day
+  with up to 4 live trials. Contest bot unchanged.

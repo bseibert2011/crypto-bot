@@ -26,8 +26,8 @@ from bot.lab.variants import YARDSTICK, params_for
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
-NEW_PER_DAY = 30
-MAX_ACTIVE = 18
+NEW_PER_DAY = 40
+MAX_ACTIVE = 40          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
@@ -36,7 +36,7 @@ PROMOTE = {"closed": 30, "profit_factor": 1.2, "max_drawdown_pct": -30.0}
 EXPLORE_BEAT_A = 5.0
 EXPLORE_MIN_PF = 0.8
 EXPLORE_MIN_TRADES = 15
-EXPLORE_PER_DAY = 2
+EXPLORE_PER_DAY = 4
 # live retirement
 RETIRE_MIN_DAYS = 7
 RETIRE_MIN_TRADES = 8
@@ -45,13 +45,14 @@ RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its mone
 
 
 def random_strategy(r, sid, today):
-    fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross"], [0.45, 0.25, 0.15, 0.15])[0]
+    fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce"],
+                    [0.30, 0.18, 0.12, 0.10, 0.18, 0.12])[0]
     every = r.choice([5, 15])
     s, words = {}, []
     btc_up = r.random() < 0.4
     if fam == "breakout":
-        s["breakout_lookback"] = r.randint(8, 48)
-        s["vol_mult"] = round(r.uniform(1.5, 4.0), 1)
+        s["breakout_lookback"] = r.randint(6, 48)
+        s["vol_mult"] = round(r.uniform(1.2, 4.0), 1)
         if r.random() < 0.25:
             s["use_trend"] = False
         if r.random() < 0.25:
@@ -60,17 +61,34 @@ def random_strategy(r, sid, today):
         words.append(f"Buys a break above the {s['breakout_lookback']}-candle high on {s['vol_mult']}x normal volume"
                      + ("" if s.get("use_trend") is False else ", hourly trend up"))
     elif fam == "vol_spike":
-        s["spike_pct"] = round(r.uniform(0.02, 0.06), 3)
-        s["spike_vol"] = round(r.uniform(2.0, 5.0), 1)
+        s["spike_pct"] = round(r.uniform(0.01, 0.06), 3)
+        s["spike_vol"] = round(r.uniform(1.5, 5.0), 1)
         title = f"Volume spike +{s['spike_pct'] * 100:.1f}% on {s['spike_vol']}x volume"
         words.append(f"Buys a 15-minute candle up {s['spike_pct'] * 100:.1f}%+ on {s['spike_vol']}x volume")
     elif fam == "rsi_dip":
         s["rsi_max"] = r.randint(20, 35)
         title = f"Buy the dip, RSI under {s['rsi_max']}"
         words.append(f"Hourly trend up, buys when the 15-minute RSI is under {s['rsi_max']} and turning up")
+    elif fam == "momentum":
+        s["mom_bars"] = r.randint(1, 6)
+        s["mom_pct"] = round(r.uniform(0.01, 0.05), 3)
+        s["mom_vol"] = round(r.uniform(1.0, 3.0), 1)
+        title = f"Momentum +{s['mom_pct'] * 100:.1f}% in {s['mom_bars']} candles"
+        words.append(f"Buys a coin up {s['mom_pct'] * 100:.1f}%+ over the last {s['mom_bars']} candles and still rising, "
+                     f"on {s['mom_vol']}x volume")
+    elif fam == "drop_bounce":
+        s["drop_bars"] = r.randint(2, 8)
+        s["drop_pct"] = round(r.uniform(0.03, 0.10), 3)
+        s["bounce_vol"] = round(r.uniform(1.0, 3.0), 1)
+        title = f"Bounce after a {s['drop_pct'] * 100:.0f}% drop"
+        words.append(f"After a {s['drop_pct'] * 100:.0f}%+ drop over {s['drop_bars']} candles, buys the first up candle "
+                     f"on {s['bounce_vol']}x volume")
     else:
         title = "Moving-average cross"
-        words.append("Buys when the 9 average crosses above the 21 on 15-minute candles, hourly trend up")
+        words.append("Buys when the 9 average crosses above the 21 on 15-minute candles")
+    if fam in ("rsi_dip", "ema_cross") and r.random() < 0.4:
+        s["use_trend"] = False
+        title += ", any trend"
     if btc_up:
         s["btc_daily"] = True
         title += ", Bitcoin-up only"

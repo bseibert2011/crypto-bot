@@ -184,7 +184,7 @@ def test_new_ideas_are_varied_valid_and_repeatable():
     a = manage.make_candidates("2026-12-08", set())
     b = manage.make_candidates("2026-12-08", set())
     assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
-    assert {c["family"] for c in a} == set(signals.FAMILIES)
+    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random"}       # the control is hand-made only
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
     assert manage.make_candidates("2026-12-09", set())[0]["set"] != a[0]["set"]
@@ -278,14 +278,18 @@ def test_live_lab_adds_and_retires_from_the_file(tmp_path, monkeypatch):
     assert [r["id"] for r in s["results"]] == ["A"] and s["retired"][0]["id"] == "Z"
 
 
-def test_trial_skips_ideas_with_too_few_trades_and_caps_at_two():
+def test_trial_skips_ideas_with_too_few_trades_and_has_a_daily_cap():
     mk = lambda i: {"id": f"S12080{i}", "name": f"c{i}", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
     cands = [mk(i) for i in range(4)]
     past = {"A": _res(-30, pf=0.6), "S120800": _res(-2, closed=10, pf=0.9),       # best, but only 10 trades
             "S120801": _res(-12, pf=0.85, h1=6, h2=-18), "S120802": _res(-14, pf=0.81, h1=-1, h2=-13),
             "S120803": _res(-15, pf=0.83, h1=-1, h2=-14)}
     doc, ch = manage.decide({**_doc(), "_candidates": cands}, past, None, "2026-12-08")
-    assert [c["id"] for c in ch] == ["S120801", "S120802"]
+    assert [c["id"] for c in ch] == ["S120801", "S120802", "S120803"][:manage.EXPLORE_PER_DAY]
+    many = [mk(i) for i in range(1, 9)]
+    past.update({c["id"]: _res(-15, pf=0.82, h1=-1, h2=-14) for c in many[3:]})
+    doc, ch = manage.decide({**_doc(), "_candidates": many}, past, None, "2026-12-08")
+    assert len(ch) == manage.EXPLORE_PER_DAY
 
 
 def test_lab_house_rules_are_looser_except_for_the_contest_rules():
@@ -357,3 +361,49 @@ def test_lab_starts_fresh_when_the_price_source_changes(tmp_path):
     assert len(arch) == 1 and (arch[0] / "trades.csv").exists()
     fresh.save([])
     assert live.Lab(d).books["A"].cash == 500                  # same source again: books kept
+
+
+# ---------- new entry ideas
+def _bars(closes, vols=None, opens=None):
+    vols = vols or [100] * len(closes)
+    out = []
+    for i, c in enumerate(closes):
+        o = opens[i] if opens else (closes[i - 1] if i else c)
+        out.append({"t": engine.iso(T0 + timedelta(minutes=15 * i)), "o": o, "h": max(o, c) * 1.001, "l": min(o, c) * 0.999, "c": c, "v": vols[i]})
+    return out
+
+
+def test_momentum_fires_on_a_strong_run_only():
+    flat = [1.0] * 25
+    run = flat + [1.01, 1.025, 1.04]
+    m = {"b15": _bars(run, [100] * 27 + [300]), "frac": 1.0, "trend": False, "btc_4h": 0.0}
+    p = {**P, "mom_bars": 3, "mom_pct": 0.03, "mom_vol": 2.0}
+    assert signals.momentum(m, p) is not None
+    assert signals.momentum({**m, "b15": _bars(run, [100] * 28)}, p) is None                 # no volume
+    assert signals.momentum({**m, "b15": _bars(flat + [1.01, 1.012, 1.015], [100] * 27 + [300])}, p) is None
+
+
+def test_drop_bounce_needs_a_drop_then_an_up_candle():
+    drop = [1.0] * 22 + [0.97, 0.94, 0.92]
+    m = {"b15": _bars(drop + [0.935], [100] * 25 + [250]), "frac": 1.0, "trend": False, "btc_4h": -0.05}
+    p = {**P, "drop_bars": 4, "drop_pct": 0.06, "bounce_vol": 2.0}
+    assert signals.drop_bounce(m, p) is not None                                              # ignores Bitcoin by default
+    assert signals.drop_bounce({**m, "b15": _bars(drop + [0.91], [100] * 25 + [250])}, p) is None     # still falling
+    assert signals.drop_bounce({**m, "b15": _bars([1.0] * 25 + [1.01], [100] * 25 + [250])}, p) is None  # no drop
+
+
+def test_random_control_is_repeatable_and_about_the_right_rate():
+    hits = 0
+    for i in range(4000):
+        m = {"b15": [{"t": f"2026-12-07T{i:05d}", "c": 1}], "frac": 1.0, "symbol": "DOGE/USD"}
+        a = signals.random_entry(m, {"rand_pct": 0.05})
+        assert a == signals.random_entry(dict(m), {"rand_pct": 0.05})
+        hits += a is not None
+    assert 120 < hits < 280
+
+
+def test_dip_and_cross_can_ignore_the_trend_when_told():
+    b = _bars([1.0 - 0.004 * i for i in range(25)] + [0.905])
+    m = {"b15": b, "frac": 1.0, "trend": False, "btc_4h": 0.0}
+    assert signals.rsi_dip(m, P) is None
+    assert signals.rsi_dip(m, {**P, "use_trend": False}) is not None
