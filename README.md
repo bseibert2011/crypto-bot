@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 07, 04:25 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 07, 05:45 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$504.43** (+0.9% vs $500.00 start) |
+| **Total value** | **$498.49** (-0.3% vs $500.00 start) |
 | Vault (locked profit) | $0.00 |
-| Trading money | $504.43 (stops opening trades at $250.00) |
+| Trading money | $498.49 (stops opening trades at $250.00) |
 | Cash | $300.00 |
 | Closed trades | 0 (0 wins, 0% win rate), net $0.00 |
 
@@ -14,7 +14,7 @@ _Paper money. Updated every 15 minutes. Last update: Dec 07, 04:25 AM ET_
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| PEPE/USD | 3.69369e-06 | 3.785e-06 | +2.5% | 3.54594e-06 | Dec 07 02:52 AM |
+| PEPE/USD | 3.69369e-06 | 3.675e-06 | -0.5% | 3.54594e-06 | Dec 07 02:52 AM |
 
 ## Last 15 closed trades
 
@@ -24,9 +24,9 @@ No closed trades yet.
 
 ```mermaid
 xychart-beta
-  x-axis ["12/06 23h", "12/06 23h", "12/07 01h", "12/07 02h", "12/07 04h"]
+  x-axis ["12/06 23h", "12/06 23h", "12/07 01h", "12/07 02h", "12/07 04h", "12/07 05h"]
   y-axis "USD" 489 --> 515
-  line [500.00, 500.00, 500.00, 499.03, 504.43]
+  line [500.00, 500.00, 500.00, 499.03, 504.43, 498.49]
 ```
 
 ---
