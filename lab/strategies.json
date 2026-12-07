@@ -327,14 +327,16 @@
    "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
    "origin": "search",
    "added": "2026-12-07",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": -13.94,
     "closed": 62,
     "win_rate": 38.7,
     "profit_factor": 0.81,
     "max_drawdown_pct": -32.11
-   }
+   },
+   "retired_at": "2026-12-07",
+   "reason": "exact copy of S120720 (a bug, now fixed)"
   }
  ]
 }

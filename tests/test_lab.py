@@ -183,7 +183,7 @@ from bot.lab import manage
 def test_new_ideas_are_varied_valid_and_repeatable():
     a = manage.make_candidates("2026-12-08", set())
     b = manage.make_candidates("2026-12-08", set())
-    assert a == b and len(a) == manage.NEW_PER_DAY and len({c["id"] for c in a}) == len(a)
+    assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
     assert {c["family"] for c in a} == set(signals.FAMILIES)
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
@@ -329,3 +329,14 @@ def test_past_test_reports_exits(market):
     out = backtest.run_backtest(market, P)
     a = next(r for r in out["results"] if r["id"] == "A")
     assert "exits" in a and (a["exits"]["judged"] == 0 or 0 <= a["exits"]["too_early_pct"] <= 100)
+
+
+def test_second_run_same_day_never_readds_a_copy():
+    first = manage.make_candidates("2026-12-08", set())
+    winner = {**first[4], "status": "active"}
+    again = manage.make_candidates("2026-12-08", {winner["id"]}, known={manage.fingerprint(winner)})
+    assert winner["id"] not in {c["id"] for c in again}
+    assert manage.fingerprint(winner) not in {manage.fingerprint(c) for c in again}
+    assert [c["id"] for c in again] == [c["id"] for c in first if c["id"] != winner["id"]]   # same ideas, same ids
+    renamed = {**winner, "id": "ZZ", "name": "other name"}
+    assert manage.fingerprint(renamed) == manage.fingerprint(winner)

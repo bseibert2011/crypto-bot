@@ -46,5 +46,13 @@
   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
   "reason": "one of today's best new ideas: beat the contest rules by 15.2 points in the 90-day test; live trial (-13.9%, 62 trades, profit factor 0.81)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-07",
+  "action": "retired",
+  "id": "S120721",
+  "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
+  "reason": "exact copy of S120720 added by a second run on the same day (bug fixed)",
+  "by": "Claude"
  }
 ]

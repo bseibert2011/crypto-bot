@@ -31,3 +31,5 @@
   (it only records the check).
 - 2026-12-07: the contest bot's server runner also restarts itself on new code, right after a cycle, without an extra
   off-schedule cycle. Takes effect after one more setup.sh run.
+- 2026-12-07: fixed: a second lab run on the same day re-added the same strategy under a new id (S120721 = S120720);
+  exact copies are now skipped and S120721 is retired.

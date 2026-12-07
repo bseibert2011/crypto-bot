@@ -94,14 +94,23 @@ def random_strategy(r, sid, today):
             "about": "; ".join(words) + ".", "origin": "search", "added": today, "status": "candidate"}
 
 
-def make_candidates(today, taken, n=NEW_PER_DAY):
+def fingerprint(s):
+    """Two strategies with the same entry idea, timing and settings are the same strategy, whatever their names."""
+    return json.dumps([s.get("family"), s.get("check_every"), s.get("set", {})], sort_keys=True)
+
+
+def make_candidates(today, taken, n=NEW_PER_DAY, known=()):
+    """Today's new ideas. The same date always gives the same ideas with the same ids, and ids already used or exact
+    copies of known strategies are skipped, so a second run on the same day never re-adds a strategy under a new name."""
     r = random.Random(f"lab-{today}")
-    out, i = [], 1
-    while len(out) < n:
+    seen, out = set(known), []
+    for i in range(1, n + 1):
         sid = f"S{today[5:7]}{today[8:10]}{i:02d}"
-        i += 1
-        if sid not in taken:
-            out.append(random_strategy(r, sid, today))
+        c = random_strategy(r, sid, today)          # always drawn, so the ids keep matching the same ideas
+        if sid in taken or fingerprint(c) in seen:
+            continue
+        seen.add(fingerprint(c))
+        out.append(c)
     return out
 
 
@@ -225,7 +234,8 @@ def main():
     doc = json.loads((lab / "strategies.json").read_text())
     today = datetime.now(timezone.utc).date().isoformat()
     taken = {s["id"] for s in doc["strategies"]}
-    cands = make_candidates(today, taken)
+    known = {fingerprint(s) for s in doc["strategies"]}
+    cands = make_candidates(today, taken, known=known)
     act = [s for s in doc["strategies"] if s.get("status", "active") == "active"]
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
     symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
@@ -235,7 +245,8 @@ def main():
     bars5 = fetch_history(AlpacaData(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
     out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
     past = {r["id"]: r for r in out["results"]}
-    learned = learned_exits(act, past, base_p, today, taken | {c["id"] for c in cands})
+    learned = [x for x in learned_exits(act, past, base_p, today, taken | {c["id"] for c in cands})
+               if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
         extra = run_backtest(bars5, base_p, variants=learned)
