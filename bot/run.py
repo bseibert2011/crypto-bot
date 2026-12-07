@@ -119,7 +119,9 @@ def cycle(now, data, p):
     (state_dir / "ledger.json").write_text(json.dumps(ledger.to_dict(), indent=1))
     (state_dir / "universe.json").write_text(json.dumps(uni, indent=1))
     write_scoreboard(ROOT, ledger, prices, p, now, view)
-    return {"symbols": len(symbols), "signals": len(signals), "trades": len(trades), **eq,
+    return {"symbols": len(symbols), "with_15m_bars": sum(1 for v in b15.values() if len(v) >= 22),
+            "with_1h_bars": sum(1 for v in b1h.values() if len(v) >= p["trend_ema_1h"]),
+            "quotes": len(quotes), "btc_4h": btc_4h, "signals": len(signals), "trades": len(trades), **eq,
             "data_calls": data.calls}, ledger
 
 
