@@ -1,6 +1,6 @@
 {
  "from": "2026-09-08T21:15:00Z",
- "to": "2026-12-07T21:10:00Z",
+ "to": "2026-12-07T21:15:00Z",
  "days": 90.0,
  "coins": 32,
  "results": [
@@ -57,7 +57,7 @@
    "status": "new idea (not added)"
   },
   {
-   "id": "S120729",
+   "id": "S120728",
    "name": "Volume spike +4.7% on 5.0x volume \u00b7 15m",
    "check_every": 15,
    "about": "Buys a 15-minute candle up 4.7%+ on 5.0x volume; stop 2.5 ATR (max 12%), trails from 1.4x risk at 2.9 ATR, gives up after 24h under +1.3%.",
@@ -110,32 +110,6 @@
   },
   {
    "id": "S120720",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
-   "check_every": 5,
-   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
-   "value": 430.32,
-   "return_pct": -13.94,
-   "closed": 62,
-   "wins": 24,
-   "win_rate": 38.7,
-   "avg_win": 12.3,
-   "avg_loss": -9.6,
-   "profit_factor": 0.81,
-   "max_drawdown_pct": -32.11,
-   "trades_per_day": 0.69,
-   "first_half_pct": -7.68,
-   "second_half_pct": -6.77,
-   "exits": {
-    "judged": 60,
-    "too_early_pct": 51.7,
-    "good_pct": 23.3,
-    "about_right_pct": 25.0,
-    "avg_missed_when_early_pct": 15.94
-   },
-   "status": "active"
-  },
-  {
-   "id": "S120721",
    "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
    "check_every": 5,
    "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
@@ -239,7 +213,7 @@
    "status": "active"
   },
   {
-   "id": "S120730",
+   "id": "S120729",
    "name": "Buy the dip, RSI under 35, Bitcoin-up only \u00b7 15m",
    "check_every": 15,
    "about": "Hourly trend up, buys when the 15-minute RSI is under 35 and turning up; only while Bitcoin is above its 200-hour average; stop 3.9 ATR (max 19%), trails from 1.5x risk at 2.1 ATR, gives up after 48h under +2.8%.",
@@ -317,7 +291,7 @@
    "status": "new idea (not added)"
   },
   {
-   "id": "S120726",
+   "id": "S120725",
    "name": "Buy the dip, RSI under 24, Bitcoin-up only \u00b7 5m",
    "check_every": 5,
    "about": "Hourly trend up, buys when the 15-minute RSI is under 24 and turning up; only while Bitcoin is above its 200-hour average; stop 1.6 ATR (max 11%), trails from 2.9x risk at 5.0 ATR, gives up after 8h under +2.6%.",
@@ -655,5 +629,5 @@
    "status": "active"
   }
  ],
- "tested_new": 33
+ "tested_new": 31
 }
