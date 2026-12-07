@@ -1,5 +1,10 @@
 {
  "_note": "Strategies the lab tests. Changed by the daily lab job and by Claude; the live lab and past-price test reload it on their own. The contest bot never reads this file.",
+ "house": {
+  "floor": 100.0,
+  "daily_halt_pct": 0.25
+ },
+ "_house_note": "Looser rules for lab strategies (not A): keep trading down to $100 instead of $250, pause for the day only after a 25% drop instead of 10%. Strategies may also set their own trade size (position_pct) and number of trades at once (max_positions).",
  "strategies": [
   {
    "id": "A",

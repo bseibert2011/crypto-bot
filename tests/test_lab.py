@@ -212,7 +212,7 @@ def test_one_half_wonder_is_not_added_but_best_idea_gets_a_trial():
     c = {"id": "S120801", "name": "lucky", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
     past = {"A": _res(-30, pf=0.6), "S120801": _res(5, h1=20, h2=-12, pf=1.3)}
     doc, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-08")
-    assert [x["reason"] for x in ch][0].startswith("best new idea")         # beat A by 35 points: live trial
+    assert [x["reason"] for x in ch][0].startswith("one of today's best new ideas")   # beat A by 35 points: live trial
     past["S120801"] = _res(-28, pf=0.7)                                        # only 2 points better: no trial
     doc, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-08")
     assert ch == [] and all(s["id"] != "S120801" for s in doc["strategies"])
@@ -276,3 +276,31 @@ def test_live_lab_adds_and_retires_from_the_file(tmp_path, monkeypatch):
     assert "Z" in again.retired and set(again.books) == {"A"}
     s = again.summary({}, T0 + timedelta(hours=1))
     assert [r["id"] for r in s["results"]] == ["A"] and s["retired"][0]["id"] == "Z"
+
+
+def test_trial_skips_ideas_with_too_few_trades_and_caps_at_two():
+    mk = lambda i: {"id": f"S12080{i}", "name": f"c{i}", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
+    cands = [mk(i) for i in range(4)]
+    past = {"A": _res(-30, pf=0.6), "S120800": _res(-2, closed=10, pf=0.9),       # best, but only 10 trades
+            "S120801": _res(-12, pf=0.85, h1=6, h2=-18), "S120802": _res(-14, pf=0.81, h1=-1, h2=-13),
+            "S120803": _res(-15, pf=0.83, h1=-1, h2=-14)}
+    doc, ch = manage.decide({**_doc(), "_candidates": cands}, past, None, "2026-12-08")
+    assert [c["id"] for c in ch] == ["S120801", "S120802"]
+
+
+def test_lab_house_rules_are_looser_except_for_the_contest_rules():
+    house = {"floor": 100.0, "daily_halt_pct": 0.25}
+    a = params_for({"id": "A", "set": {}}, P, house)
+    x = params_for({"id": "X", "set": {"position_pct": 0.5}}, P, house)
+    assert a["floor"] == P["floor"] and a["daily_halt_pct"] == P["daily_halt_pct"]
+    assert x["floor"] == 100 and x["daily_halt_pct"] == 0.25 and x["position_pct"] == 0.5
+    assert x["vault_share"] == P["vault_share"] == 0.5                        # Brandon's vault rule always stays
+    from bot.lab import variants
+    assert variants.load()["house"]["floor"] < P["floor"]
+
+
+def test_random_bet_sizes_never_exceed_the_account():
+    for c in manage.make_candidates("2026-12-10", set(), n=200):
+        s = c["set"]
+        if "max_positions" in s:
+            assert s["max_positions"] * s["position_pct"] <= 1.0001

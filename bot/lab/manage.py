@@ -32,14 +32,16 @@ RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
 PROMOTE = {"closed": 30, "profit_factor": 1.2, "max_drawdown_pct": -30.0}
-# otherwise the best new idea still gets a live trial if it beat strategy A by this many points
+# otherwise the best new ideas still get a live trial if they beat strategy A by this many points
 EXPLORE_BEAT_A = 5.0
-EXPLORE_MIN_PF = 0.85
+EXPLORE_MIN_PF = 0.8
+EXPLORE_MIN_TRADES = 15
+EXPLORE_PER_DAY = 2
 # live retirement
 RETIRE_MIN_DAYS = 7
 RETIRE_MIN_TRADES = 8
 RETIRE_BEHIND_A = 3.0
-RETIRE_BIG_LOSS = -40.0
+RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its money is cut for that alone
 
 
 def random_strategy(r, sid, today):
@@ -80,6 +82,12 @@ def random_strategy(r, sid, today):
     s["trail_atr"] = [[0.0, k], [0.10, round(k + 1, 1)], [0.25, round(k + 2, 1)]]
     s["time_stop_hours"] = r.choice([6, 8, 12, 24, 48, 72])
     s["time_stop_min_gain"] = round(r.uniform(0.0, 0.04), 3)
+    if r.random() < 0.5:                       # bet size and how many at once
+        s["position_pct"] = round(r.uniform(0.25, 0.6), 2)
+        s["max_positions"] = r.choice([1, 2, 3])
+        if s["max_positions"] * s["position_pct"] > 1:
+            s["position_pct"] = round(1 / s["max_positions"], 2)
+        words.append(f"bets {s['position_pct'] * 100:.0f}% a trade, up to {s['max_positions']} at once")
     words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), trails from {s['trail_start_r']}x risk at "
                  f"{k} ATR, gives up after {s['time_stop_hours']}h under +{s['time_stop_min_gain'] * 100:.1f}%")
     return {"id": sid, "name": f"{title} · {every}m", "family": fam, "check_every": every, "set": s,
@@ -135,11 +143,15 @@ def decide(doc, past, live, today):
     cands = sorted((c for c in doc.get("_candidates", []) if c["id"] in past), key=lambda c: -past[c["id"]]["return_pct"])
     strong = [c for c in cands if _passes(past[c["id"]])][:3]
     picks = [(c, "made money in both halves of the 90-day test") for c in strong]
-    if not picks and cands and a_past is not None:
-        best = past[cands[0]["id"]]
-        if best["closed"] >= 20 and best["return_pct"] >= a_past + EXPLORE_BEAT_A and (best.get("profit_factor") or 0) >= EXPLORE_MIN_PF:
-            picks = [(cands[0], f"best new idea today: beat the contest rules by {best['return_pct'] - a_past:.1f} points "
-                                f"in the 90-day test; live trial")]
+    if not picks and a_past is not None:
+        for c in cands:
+            r = past[c["id"]]
+            if (r["closed"] >= EXPLORE_MIN_TRADES and r["return_pct"] >= a_past + EXPLORE_BEAT_A
+                    and (r.get("profit_factor") or 0) >= EXPLORE_MIN_PF):
+                picks.append((c, f"one of today's best new ideas: beat the contest rules by {r['return_pct'] - a_past:.1f} "
+                                 f"points in the 90-day test; live trial"))
+            if len(picks) == EXPLORE_PER_DAY:
+                break
     for c, why in picks:
         if len([s for s in strategies if s.get("status", "active") == "active"]) >= MAX_ACTIVE:
             worst = sorted((s for s in strategies if s.get("status", "active") == "active" and s["id"] != YARDSTICK

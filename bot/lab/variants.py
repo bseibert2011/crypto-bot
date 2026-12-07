@@ -7,6 +7,10 @@ Every strategy starts with $500 of play money and follows the contest bot's hous
 candle closes, 5 or 1 = also while it is forming) or the exit settings differ.
 
 Strategy A is the contest bot's own rules: the yardstick. It is never retired.
+
+Lab strategies (all but A) use looser house rules from "house" in lab/strategies.json, so they can take risks,
+lose and keep trading long enough to learn: Brandon asked (2026-12-07) for room for big losses and big wins.
+The vault rule (half of every profit locked away) always stays: that one is Brandon's.
 """
 import json
 from pathlib import Path
@@ -27,8 +31,12 @@ def active(path=PATH):
     return [s for s in load(path).get("strategies", []) if s.get("status", "active") == "active"]
 
 
-def params_for(variant, base):
+def params_for(variant, base, house=None):
+    """Contest settings, then the lab's looser house rules (not for A, which mirrors the contest bot exactly),
+    then the strategy's own settings."""
     p = dict(base)
+    if variant.get("id") != YARDSTICK:
+        p.update(load().get("house", {}) if house is None else house)
     p.update(variant.get("set", {}))
     return p
 

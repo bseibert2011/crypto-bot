@@ -25,13 +25,18 @@ Claude may add and remove lab strategies on its own judgment. Switching the **co
 
 Strategy A (the contest bot's rules) is the yardstick and is never retired.
 
+**Looser house rules for the lab** (Brandon, 2026-12-07: room to make mistakes and lose, and to go for big wins):
+every lab strategy except A keeps trading down to $100 (contest bot: $250) and only pauses for the day after a 25%
+drop (contest bot: 10%). New ideas also try different bet sizes (25-60% a trade) and 1-3 trades at once. Half of
+every profit still goes to the vault: that's Brandon's rule. These live under "house" in `lab/strategies.json`.
+
 ## Rules the daily job follows
 
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**
   of the 90 days, worst drop smaller than 30%.
-- **Live trial** (when nothing passes): the single best new idea, if it beat strategy A by 5+ points with 20+
-  trades and profit factor 0.85+. Keeps fresh ideas rotating in.
-- **Retire**: down 40% live; or, after 7+ days live and 8+ live trades, more than 3 points behind strategy A live
+- **Live trial** (when nothing passes): up to 2 of the best new ideas that beat strategy A by 5+ points with 15+
+  trades and profit factor 0.8+. Keeps fresh ideas rotating in.
+- **Retire**: down 50% live; or, after 7+ days live and 8+ live trades, more than 3 points behind strategy A live
   and also losing in the 90-day test (profit factor under 1). At 18 strategies, the weakest one 3+ days old makes
   room for a better newcomer.
 

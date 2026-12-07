@@ -21,3 +21,7 @@
   N (volume spike, tight exits). Dashboard shows every lab trade live and what the lab changed. Contest bot unchanged.
 - 2026-12-07: the lab and dashboard services restart themselves when new code arrives from GitHub (bot/selfupdate.py),
   so lab updates no longer need setup.sh re-run. The contest bot still only updates through setup.sh.
+- 2026-12-07: looser lab guardrails (Brandon: room for big losses and big wins): lab strategies trade down to $100
+  and pause only after a 25% day; new ideas vary bet size and trades at once; up to 2 live trials a day; only a 50%
+  live loss retires a strategy on its own. Fixed: a trial now goes to the best idea with enough trades, not only the
+  single best. Contest bot unchanged.
