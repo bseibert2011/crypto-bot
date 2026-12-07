@@ -1,0 +1,2 @@
+strategy,ts,symbol,side,price,qty,dollars,stop,pnl,pnl_pct,reason,held_hours,mfe,mae,score
+H,2026-12-07T19:45:00+00:00,PEPE/USD,buy,3.6736699999999997e-06,54305367.6568663,200.0,3.5267231999999995e-06,,,,,,,1.0573
