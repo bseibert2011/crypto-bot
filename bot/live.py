@@ -2,7 +2,7 @@
 
 - A full cycle 30 seconds after every 15-minute bar closes: the same decisions the GitHub run makes,
   but on time, every time.
-- Between cycles, a stop check on open trades every minute, selling at the bid the moment price
+- Between cycles, a stop check on open trades every 5 seconds, selling at the bid the moment price
   reaches the stop, the way a real-money bot would.
 - The books are saved to GitHub after every cycle and every stop sale, so the scoreboard and the daily
   market view keep working. A heartbeat (state/live.json) tells the GitHub run to stand aside; if this
@@ -20,7 +20,7 @@ from bot.data import AlpacaData
 from bot.ledger import Ledger
 
 CYCLE_DELAY_S = 30      # give Alpaca time to publish the bar that just closed
-STOP_CHECK_S = 60
+STOP_CHECK_S = 5       # stop check on open trades every 5 seconds
 
 
 def log(msg):

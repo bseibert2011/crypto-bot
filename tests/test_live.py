@@ -67,3 +67,7 @@ def test_github_run_stands_aside_while_server_is_live(tmp_path, monkeypatch):
 def test_github_run_proceeds_without_heartbeat(tmp_path, monkeypatch):
     setup(tmp_path, monkeypatch)
     assert not run.live_runner_active(T0)
+
+
+def test_stops_are_checked_every_few_seconds():
+    assert live.STOP_CHECK_S <= 5
