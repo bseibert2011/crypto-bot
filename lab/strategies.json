@@ -1,0 +1,251 @@
+{
+ "_note": "Strategies the lab tests. Changed by the daily lab job and by Claude; the live lab and past-price test reload it on their own. The contest bot never reads this file.",
+ "strategies": [
+  {
+   "id": "A",
+   "name": "Current bot",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {},
+   "about": "Breakout to a 20-candle high on 2x volume, hourly trend up, Bitcoin not falling. Looks every 15 min.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "B",
+   "name": "Current bot, looks every 5 min",
+   "family": "breakout",
+   "check_every": 5,
+   "set": {},
+   "about": "Same rules, but can buy while the 15-minute candle is still forming.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "C",
+   "name": "Current bot, looks every 1 min",
+   "family": "breakout",
+   "check_every": 1,
+   "set": {},
+   "about": "Same rules, checked every minute. Live lab only (past data is in 5-minute steps).",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "D",
+   "name": "Looser breakout",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "breakout_lookback": 12,
+    "vol_mult": 1.5
+   },
+   "about": "12-candle high on 1.5x volume. More trades, more noise.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "E",
+   "name": "Looser breakout, every 5 min",
+   "family": "breakout",
+   "check_every": 5,
+   "set": {
+    "breakout_lookback": 12,
+    "vol_mult": 1.5
+   },
+   "about": "Looser breakout, can buy mid-candle.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "F",
+   "name": "Breakout, no filters",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "use_btc_filter": false
+   },
+   "about": "Breakout on volume without the hourly-trend or Bitcoin checks.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "G",
+   "name": "Buy the dip",
+   "family": "rsi_dip",
+   "check_every": 15,
+   "set": {
+    "rsi_max": 30
+   },
+   "about": "Hourly trend up, but the 15-minute chart is oversold (RSI under 30) and starting to bounce.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "H",
+   "name": "Moving-average cross",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {},
+   "about": "Fast average (9) crosses above slow average (21) on 15-min candles, hourly trend up.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "I",
+   "name": "Volume spike",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.03,
+    "spike_vol": 3.0
+   },
+   "about": "A candle up 3%+ on 3x volume, Bitcoin not falling. Looks every 5 min.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "J",
+   "name": "Current entries, tight exits",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 8
+   },
+   "about": "Same buys; takes profit sooner with a closer trailing stop and gives up after 8 hours.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "K",
+   "name": "Current entries, wide exits",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "stop_atr": 3.0,
+    "stop_max": 0.15,
+    "trail_atr": [
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.1,
+      5.0
+     ],
+     [
+      0.25,
+      6.0
+     ]
+    ],
+    "time_stop_hours": 48
+   },
+   "about": "Same buys; more room to swing before stopping out, holds runners longer.",
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active"
+  },
+  {
+   "id": "L",
+   "name": "Current bot, only when Bitcoin is trending up",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "btc_daily": true
+   },
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active",
+   "about": "Current rules, but stays in cash unless Bitcoin is above its 200-hour average (about 8 days)."
+  },
+  {
+   "id": "M",
+   "name": "Big breakouts",
+   "family": "breakout",
+   "check_every": 5,
+   "set": {
+    "breakout_lookback": 48,
+    "vol_mult": 2.5,
+    "btc_daily": true,
+    "stop_atr": 3.0,
+    "stop_max": 0.15,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.1,
+      5.0
+     ],
+     [
+      0.25,
+      6.0
+     ]
+    ],
+    "time_stop_hours": 48
+   },
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active",
+   "about": "Only 12-hour highs on 2.5x volume with Bitcoin trending up; wide stops, holds runners up to 2 days. Fewer, bigger trades so fees bite less."
+  },
+  {
+   "id": "N",
+   "name": "Volume spike, tight exits",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.03,
+    "spike_vol": 3.0,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      2.0
+     ],
+     [
+      0.1,
+      2.5
+     ],
+     [
+      0.25,
+      3.0
+     ]
+    ],
+    "time_stop_hours": 8
+   },
+   "origin": "claude",
+   "added": "2026-12-07",
+   "status": "active",
+   "about": "The past test's best entry idea, taking profit sooner and giving up after 8 hours."
+  }
+ ]
+}

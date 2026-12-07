@@ -16,3 +16,8 @@
 - 2026-12-07: added the strategy lab (docs/lab.md): a past-price test of 10 strategies on GitHub (Sundays and on
   demand) and a live lab on the server where 11 strategies trade play money side by side, shown on the dashboard.
   The contest bot is unchanged; a lab winner only takes over with Brandon's OK.
+- 2026-12-07: the lab now runs itself (Brandon's OK): a daily job tests 30 new strategy ideas on 90 days of prices,
+  adds winners and retires losers (rules in docs/lab.md). Added L (Bitcoin-trend filter), M (big breakouts),
+  N (volume spike, tight exits). Dashboard shows every lab trade live and what the lab changed. Contest bot unchanged.
+- 2026-12-07: the lab and dashboard services restart themselves when new code arrives from GitHub (bot/selfupdate.py),
+  so lab updates no longer need setup.sh re-run. The contest bot still only updates through setup.sh.

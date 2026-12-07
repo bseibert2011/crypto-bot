@@ -1,9 +1,11 @@
-"""Live strategy lab: every strategy in variants.py trades its own $500 of play money on live Alpaca prices.
+"""Live strategy lab: every active strategy in lab/strategies.json trades its own $500 of play money on live
+Alpaca prices.
 
 Runs as its own service on the server (claude-crypto-bot-lab), separate from the contest bot, so a problem here
 can never touch the contest bot's trades. It never trades real money and never changes the contest bot.
 
-- Every minute (20 s after the minute, once Alpaca has published it): new 1-minute candles and prices; each
+- Every minute (20 s after the minute, once Alpaca has published it): reloads lab/strategies.json (new strategies
+  get a fresh $500, retired ones stop and keep their final score), gets new 1-minute candles and prices; each
   strategy manages its open trades and, if it is one of its times to look, looks for buys.
 - Every 10 seconds in between: stop check on the lab's open trades at the live price (sells at the bid).
 - Files: lab/live/ on the server only (books.json, trades.csv, summary.json). The contest bot's runner copies
@@ -20,15 +22,18 @@ from pathlib import Path
 
 from bot.data import AlpacaData
 from bot.indicators import atr, ema
+from bot.lab import variants as V
 from bot.lab.engine import aggregate, iso, parse, split_forming, stats, step
-from bot.lab.variants import VARIANTS, params_for
 from bot.ledger import Ledger
+from bot.selfupdate import Watcher
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DIR = ROOT / "lab" / "live"
 LOOP_S = 10
 MINUTE_DELAY_S = 20
 CURVE_MAX = 3000
+FIELDS = ["strategy", "ts", "symbol", "side", "price", "qty", "dollars", "stop", "pnl", "pnl_pct",
+          "reason", "held_hours", "mfe", "mae", "score"]
 
 
 def log(msg):
@@ -53,39 +58,56 @@ def universe():
 
 
 class Lab:
-    def __init__(self, folder=DIR):
-        self.dir = folder
+    def __init__(self, folder=DIR, strategies_path=V.PATH):
+        self.dir, self.spath = folder, strategies_path
         self.dir.mkdir(parents=True, exist_ok=True)
         try:
             d = json.loads((self.dir / "books.json").read_text())
         except (OSError, ValueError):
-            d = {"started": iso(datetime.now(timezone.utc)), "books": {}, "curve": {}}
-        self.started = d["started"]
-        self.books = {vid: Ledger(b) for vid, b in d["books"].items()}
+            d = {}
+        self.started = d.get("started") or iso(datetime.now(timezone.utc))
+        self.books = {vid: Ledger(b) for vid, b in d.get("books", {}).items()}
         self.curve = d.get("curve", {})
-        base = base_params()
-        for v in VARIANTS:
-            self.books.setdefault(v["id"], Ledger.fresh(params_for(v, base)))
-            self.curve.setdefault(v["id"], [])
+        self.joined = d.get("joined", {})          # when each strategy got its $500 here
+        self.retired = d.get("retired", {})        # id -> final report card
+        self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
+        self.reload(datetime.now(timezone.utc), {})
+
+    def reload(self, now, prices):
+        """Follow lab/strategies.json: fresh books for new strategies, final scores for retired ones."""
+        want = V.active(self.spath)
+        if not want:
+            return                                  # missing or half-written file: never retire everything
+        base, ids = base_params(), {s["id"] for s in want}
+        for s in want:
+            if s["id"] not in self.books:
+                self.books[s["id"]] = Ledger.fresh(V.params_for(s, base))
+                self.curve[s["id"]] = []
+                self.joined[s["id"]] = iso(now)
+                self.retired.pop(s["id"], None)
+        for vid in [v for v in self.books if v not in ids]:
+            known = self.strategies + V.load(self.spath).get("strategies", [])
+            old = next((s for s in known if s["id"] == vid), {"id": vid, "name": vid})
+            card = self._card(old, prices, now)
+            card["retired_at"] = iso(now)
+            self.retired[vid] = {**card, "open": []}
+            self.books.pop(vid)
+            self.curve.pop(vid, None)
+        self.strategies = want
 
     # ---------- files
     def save(self, new_trades):
         write_atomic(self.dir / "books.json", json.dumps(
-            {"started": self.started, "books": {k: b.to_dict() for k, b in self.books.items()}, "curve": self.curve}))
+            {"started": self.started, "books": {k: b.to_dict() for k, b in self.books.items()},
+             "curve": self.curve, "joined": self.joined, "retired": self.retired, "strategies": self.strategies}))
         if new_trades:
-            path, rows = self.dir / "trades.csv", []
-            fields = ["strategy", "ts", "symbol", "side", "price", "qty", "dollars", "stop", "pnl", "pnl_pct",
-                      "reason", "held_hours", "mfe", "mae", "score"]
-            if path.exists():
-                with path.open() as f:
-                    rows = list(csv.DictReader(f))
-            rows += [{k: (t.get(k) if k != "score" else (t.get("score"))) for k in fields} for t in new_trades]
-            tmp = path.with_suffix(".csv.tmp")
-            with tmp.open("w", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
-                w.writeheader()
-                w.writerows(rows)
-            os.replace(tmp, path)
+            path = self.dir / "trades.csv"
+            new = not path.exists()
+            with path.open("a", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+                if new:
+                    w.writeheader()
+                w.writerows(new_trades)
 
     def all_trades(self):
         try:
@@ -98,21 +120,28 @@ class Lab:
                 r[k] = float(r[k]) if r.get(k) not in ("", None) else None
         return rows
 
+    def _card(self, s, prices, now, trades=None):
+        vid, led = s["id"], self.books[s["id"]]
+        trades = self.all_trades() if trades is None else trades
+        mine = [t for t in trades if t["strategy"] == vid and t["ts"] >= self.joined.get(vid, "")]
+        since = parse(self.joined.get(vid, self.started))
+        days = max((now - since).total_seconds() / 86400, 1 / 1440)
+        pts = [e for _, e in self.curve.get(vid, [])] + [led.equity(prices)]
+        st = stats([{"side": t["side"], "pnl": t["pnl"] or 0} for t in mine], pts, base_params()["start_cash"], days)
+        return {"id": vid, "name": s.get("name", vid), "check_every": s.get("check_every"), "about": s.get("about", ""),
+                "family": s.get("family"), "origin": s.get("origin", "claude"), "added": s.get("added"),
+                "joined": self.joined.get(vid), "days": round(days, 2), **st,
+                "open": [{"symbol": sym, "entry": p["entry"], "stop": p["stop"], "qty": p["qty"], "cost": p["cost"],
+                          "opened": p["opened"], "trailing": p["trailing"],
+                          "pnl_pct": (prices.get(sym, p["entry"]) * p["qty"]) / p["cost"] - 1}
+                         for sym, p in led.positions.items()]}
+
     def summary(self, prices, now):
-        base, trades = base_params(), self.all_trades()
+        trades = self.all_trades()
         days = max((now - parse(self.started)).total_seconds() / 86400, 1 / 1440)
-        out = []
-        for v in VARIANTS:
-            vid, led = v["id"], self.books[v["id"]]
-            mine = [t for t in trades if t["strategy"] == vid]
-            pts = [e for _, e in self.curve[vid]] + [led.equity(prices)]
-            st = stats([{"side": t["side"], "pnl": t["pnl"] or 0} for t in mine], pts, base["start_cash"], days)
-            out.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v["about"], **st,
-                        "open": [{"symbol": s, "entry": p["entry"], "stop": p["stop"],
-                                  "pnl_pct": (prices.get(s, p["entry"]) * p["qty"]) / p["cost"] - 1}
-                                 for s, p in led.positions.items()]})
-        out.sort(key=lambda r: -r["value"])
-        return {"started": self.started, "updated": iso(now), "days": round(days, 2), "results": out}
+        out = sorted((self._card(s, prices, now, trades) for s in self.strategies), key=lambda r: -r["value"])
+        return {"started": self.started, "updated": iso(now), "days": round(days, 2), "results": out,
+                "retired": sorted(self.retired.values(), key=lambda r: r.get("retired_at", ""), reverse=True)}
 
     # ---------- trading
     def stop_check(self, data, now):
@@ -121,8 +150,8 @@ class Lab:
         if not syms:
             return []
         quotes, base, done = data.latest_quotes(syms), base_params(), []
-        for v in VARIANTS:
-            led, p = self.books[v["id"]], params_for(v, base)
+        for v in self.strategies:
+            led, p = self.books[v["id"]], V.params_for(v, base)
             for s, pos in list(led.positions.items()):
                 q = quotes.get(s) or {}
                 if q.get("ap") and q.get("bp") and (q["ap"] + q["bp"]) / 2 <= pos["stop"]:
@@ -132,53 +161,64 @@ class Lab:
 
     def minute(self, data, now, cache):
         """now: the start of the current minute (UTC). Returns (trades, prices)."""
+        self.reload(now, cache.get("prices", {}))
         syms = sorted(set(universe()) | {s for b in self.books.values() for s in b.positions})
         if not cache.get("b15_at") or now - cache["b15_at"] >= timedelta(minutes=15) or now.minute % 15 == 0:
             cache["b15"] = data.bars(syms, "15Min", now - timedelta(days=2), now)
-            cache["b1h"] = data.bars(syms, "1Hour", now - timedelta(days=4), now)
+            cache["b1h"] = data.bars(syms, "1Hour", now - timedelta(days=10), now)
             cache["b15_at"] = now
         b1 = data.bars(syms, "1Min", now - timedelta(minutes=40), now)
         quotes = data.latest_quotes(syms)
+        base = base_params()
         market = {}
         for s in syms:
             q = quotes.get(s) or {}
             done15 = list(cache["b15"].get(s) or [])
-            later = [b for b in (b1.get(s) or []) if not done15 or b["t"] >= iso(parse(done15[-1]["t"]) + timedelta(minutes=15))]
+            cut = iso(parse(done15[-1]["t"]) + timedelta(minutes=15)) if done15 else ""
+            later = [b for b in (b1.get(s) or []) if b["t"] >= cut]
             fin, forming, frac = split_forming(aggregate(later, 15), 15, now)
             done15 += fin
             closes1h = [b["c"] for b in cache["b1h"].get(s) or []]
-            market[s] = {"bid": q.get("bp"), "ask": q.get("ap"), "atr": atr(done15[-15:], base_params()["atr_period"]),
-                         "trend": (closes1h[-1] > ema(closes1h, 50)) if len(closes1h) >= 50 else None,
-                         "base": (b1.get(s) or [])[-40:], "_done": done15, "_forming": forming, "_frac": frac}
-        btc = market.get("BTC/USD", {}).get("_done") or []
-        btc_4h = btc[-1]["c"] / btc[-17]["c"] - 1 if len(btc) >= 17 else None
-        base, trades = base_params(), []
-        for v in VARIANTS:
+            market[s] = {"bid": q.get("bp"), "ask": q.get("ap"), "atr": atr(done15[-15:], base["atr_period"]),
+                         "trend": (closes1h[-1] > ema(closes1h[-96:], 50)) if len(closes1h) >= 50 else None,
+                         "base": (b1.get(s) or [])[-40:], "_done": done15, "_forming": forming, "_frac": frac,
+                         "_long": (closes1h[-1] > ema(closes1h, 200)) if len(closes1h) >= 200 else None}
+        btc = market.get("BTC/USD", {})
+        b15btc = btc.get("_done") or []
+        btc_4h = b15btc[-1]["c"] / b15btc[-17]["c"] - 1 if len(b15btc) >= 17 else None
+        trades = []
+        for v in self.strategies:
             look = now.minute % v["check_every"] == 0
             for m in market.values():
                 if v["check_every"] == 15 or m["_forming"] is None:
                     m["b15"], m["frac"] = m["_done"][-60:], 1.0
                 else:
                     m["b15"], m["frac"] = m["_done"][-59:] + [m["_forming"]], m["_frac"]
-            for t in step(self.books[v["id"]], v, params_for(v, base), now, market, btc_4h, look):
+            for t in step(self.books[v["id"]], v, V.params_for(v, base), now, market, btc_4h, look, btc.get("_long")):
                 trades.append({"strategy": v["id"], **t})
         prices = {s: (m["bid"] + m["ask"]) / 2 for s, m in market.items() if m["bid"] and m["ask"]}
+        cache["prices"] = prices
         if now.minute == 0:
-            for v in VARIANTS:
-                self.curve[v["id"]] = (self.curve[v["id"]] + [[iso(now), round(self.books[v["id"]].equity(prices), 4)]])[-CURVE_MAX:]
+            for v in self.strategies:
+                self.curve[v["id"]] = (self.curve.get(v["id"], []) + [[iso(now), round(self.books[v["id"]].equity(prices), 4)]])[-CURVE_MAX:]
         return trades, prices
 
 
 def main():
     data, lab, cache, last_minute, prices = AlpacaData(), Lab(), {}, None, {}
-    log("strategy lab started: " + ", ".join(v["id"] for v in VARIANTS))
+    watcher = Watcher()
+    log("strategy lab started: " + ", ".join(v["id"] for v in lab.strategies))
     while True:
         now = datetime.now(timezone.utc)
         minute = now.replace(second=0, microsecond=0)
         try:
             if minute != last_minute and now.second >= MINUTE_DELAY_S:
                 last_minute = minute
+                before = {s["id"] for s in lab.strategies}
                 trades, prices = lab.minute(data, minute, cache)
+                after = {s["id"] for s in lab.strategies}
+                if before != after:
+                    log(f"strategies changed: added {sorted(after - before)} retired {sorted(before - after)}")
                 lab.save(trades)
                 write_atomic(lab.dir / "summary.json", json.dumps(lab.summary(prices, now.replace(microsecond=0)), default=str))
                 for t in trades:
@@ -191,6 +231,9 @@ def main():
                         log(f"{t['strategy']} stop {t['symbol']} {t['pnl']:+.2f}")
         except Exception:
             log("error:\n" + traceback.format_exc())
+        if watcher.changed():
+            log("new code arrived; restarting to use it")
+            return 0
         time.sleep(LOOP_S)
 
 

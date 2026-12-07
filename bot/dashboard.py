@@ -23,6 +23,7 @@ from urllib.parse import parse_qs, urlparse
 from bot import run
 from bot.data import TF_MINUTES, AlpacaData
 from bot.ledger import Ledger
+from bot.selfupdate import Watcher
 
 PAGE = Path(__file__).resolve().parent.parent / "dashboard" / "index.html"
 SYMBOL_RE = re.compile(r"^[A-Z0-9]{1,12}/USD$")
@@ -72,7 +73,7 @@ def read_json(name, default):
 def read_csv(name):
     try:
         with (run.ROOT / name).open() as f:
-            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason") else v) for k, v in r.items()}
+            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy") else v) for k, v in r.items()}
                     for r in csv.DictReader(f)]
     except OSError:
         return []
@@ -84,11 +85,33 @@ def check_symbol(sym):
     return sym
 
 
-def lab_state():
-    """Strategy lab scoreboards: live (server file, or the copy saved to GitHub) and the past-price test."""
+def lab_state(prices=None):
+    """Strategy lab: live scoreboard, latest lab trades, what the lab added/retired, and the past-price test."""
+    prices = prices or {}
     live = read_json("lab/live/summary.json", None) or read_json("lab/live-summary.json", None)
     past = read_json("lab/backtest/results.json", None)
-    return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None}
+    strategies = read_json("lab/strategies.json", {}).get("strategies", [])
+    info = {x["id"]: {"name": x.get("name"), "reason": x.get("reason"), "origin": x.get("origin"), "status": x.get("status")}
+            for x in strategies}
+    if live:
+        live = json.loads(json.dumps(live))            # don't touch the cached copy
+        for r in live.get("results", []):              # live profit on open lab trades
+            for o in r.get("open", []):
+                px = prices.get(o["symbol"])
+                if px and o.get("cost"):
+                    o["pnl_pct"], o["price"] = px * o["qty"] / o["cost"] - 1, px
+        for r in live.get("retired", []):
+            r["reason"] = (info.get(r["id"]) or {}).get("reason")
+    trades = read_csv("lab/live/trades.csv") or read_csv("lab/live-trades.csv")
+    for t in trades:
+        t["strategy"] = str(t.get("strategy"))
+    return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
+            "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info}
+
+
+def lab_symbols():
+    live = read_json("lab/live/summary.json", None) or {}
+    return {o["symbol"] for r in live.get("results", []) for o in r.get("open", []) if SYMBOL_RE.match(o.get("symbol", ""))}
 
 
 def build_state(data, now, watch=None):
@@ -97,7 +120,7 @@ def build_state(data, now, watch=None):
     ledger = Ledger(led) if led else Ledger.fresh(p)
     universe = read_json("state/universe.json", {}).get("symbols", [])
     watch = check_symbol(watch) if watch else None
-    syms = sorted(set(ledger.positions) | {"BTC/USD"} | ({watch} if watch else set()))
+    syms = sorted(set(ledger.positions) | {"BTC/USD"} | ({watch} if watch else set()) | lab_symbols())
     quotes = cached("q:" + ",".join(syms), 5, lambda: data.latest_quotes(syms))
     prices = {s: (q["ap"] + q["bp"]) / 2 for s, q in quotes.items() if q.get("ap") and q.get("bp")}
 
@@ -127,7 +150,7 @@ def build_state(data, now, watch=None):
         "trades": trades[-200:], "equity_series": equity, "universe": universe,
         "market_view": run.market_view(now), "last_cycle": hb.get("last_cycle"),
         "cooldown": {s: t for s, t in ledger.cooldown.items() if datetime.fromisoformat(t) > now},
-        "lab": lab_state(),
+        "lab": lab_state(prices),
     }
 
 
@@ -194,7 +217,16 @@ def main():
     port = int(os.environ.get("DASH_PORT", "8080"))
     server = ThreadingHTTPServer(("0.0.0.0", port), make_handler(AlpacaData()))
     print(f"dashboard on port {port}", flush=True)
+    watcher = Watcher()
+
+    def watch():
+        while not watcher.changed():
+            time.sleep(30)
+        print("new code arrived; restarting to use it", flush=True)
+        server.shutdown()
+    threading.Thread(target=watch, daemon=True).start()
     server.serve_forever()
+    return 0
 
 
 if __name__ == "__main__":

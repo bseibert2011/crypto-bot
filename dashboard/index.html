@@ -58,6 +58,16 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 .mode.off{background:color-mix(in srgb,var(--down) 22%,transparent);color:var(--down)}
 .empty{color:var(--dim);font-size:14px;padding:10px 0}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+tr.sel td{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+tr.click{cursor:pointer}tr.click:hover td{background:#1c232c}
+@keyframes flash{from{background:color-mix(in srgb,var(--warn) 35%,transparent)}to{background:transparent}}
+tr.fresh td{animation:flash 6s ease-out}
+.tag.new{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.tag.auto{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.feed{max-height:420px;overflow:auto}
+.change{border-bottom:1px solid #1d232b;padding:7px 0;font-size:13px}
+.change b.add{color:var(--up)}.change b.ret{color:var(--down)}
+details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 .err{background:color-mix(in srgb,var(--down) 18%,var(--panel));border:1px solid var(--down);border-radius:8px;padding:8px 12px;margin-top:12px;font-size:14px}
 @media(max-width:900px){.grid,.row2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.main{grid-column:1/-1}#price{height:340px}}
 </style>
@@ -84,7 +94,7 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
       <div class="chips"><select id="pick" aria-label="Any coin"></select><span id="tfs" class="chips"></span></div>
     </div>
     <div id="price"></div>
-    <div class="legend"><span><i style="color:var(--accent)"></i>Entry</span><span><i style="color:var(--down)"></i>Stop (sells if price falls here)</span><span>▲ buy &nbsp;▼ sell</span><span id="lastPx" style="font-weight:600"></span></div>
+    <div class="legend"><span><i style="color:var(--accent)"></i>Entry</span><span><i style="color:var(--down)"></i>Stop (sells if price falls here)</span><span>▲ buy &nbsp;▼ sell &nbsp;<span style="color:var(--warn)">▲ lab buy</span></span><span id="lastPx" style="font-weight:600"></span></div>
   </section>
   <aside class="card"><h2>Open trades <span class="muted" id="posCount"></span></h2><div id="positions"></div></aside>
 </div>
@@ -96,9 +106,16 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 </div>
 
 <section class="card" style="margin-top:16px"><h2>Strategy lab <span class="muted" id="labNote"></span></h2>
-  <div class="sub" style="margin-bottom:8px">Each strategy trades its own $500 of play money under the same house rules and fees. The contest bot only switches strategy with Brandon's OK.</div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live return</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past test</th><th>Past trades</th><th>Past won</th><th>Past worst drop</th></tr></thead><tbody id="lab"></tbody></table></div>
+  <div class="sub" style="margin-bottom:8px">Every strategy trades its own $500 of play money under the contest bot's house rules and fees. Each day the lab tests 30 new ideas on 90 days of past prices, adds winners and retires losers on its own. The contest bot only switches strategy with Brandon's OK. <b>Click a strategy</b> to see its trades on the chart.</div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live return</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 days</th><th>Past trades</th><th>Past won</th><th>Past worst drop</th></tr></thead><tbody id="lab"></tbody></table></div>
+  <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
 </section>
+
+<div class="row2" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
+  <section class="card"><h2>Lab trades, live <span class="muted" id="feedNote"></span></h2>
+    <div class="feed scroll"><table><thead><tr><th>Time</th><th>Strategy</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount / profit</th><th>Why</th></tr></thead><tbody id="labFeed"></tbody></table></div></section>
+  <section class="card"><h2>What the lab changed</h2><div class="feed" id="changes"></div></section>
+</div>
 
 <section class="card" style="margin-top:16px"><h2>Trade history</h2>
   <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th></tr></thead><tbody id="trades"></tbody></table></div>
@@ -108,7 +125,7 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 <script>
 {
 const $ = id => document.getElementById(id);
-const S = {sym: null, tf: "5Min", state: null, bars: [], userPicked: false, last: null};
+const S = {sym: null, tf: "5Min", state: null, bars: [], userPicked: false, last: null, lab: null, seen: null};
 const STEP = {"1Min": 60, "5Min": 300, "15Min": 900, "1Hour": 3600};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const usd = (v, d = 2) => v == null ? "—" : (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -202,34 +219,72 @@ function renderView(s) {
     `Each trade has a stop that trails up as it gains. Stops new buys if trading money falls to ${usd(s.floor, 0)} or the day is down ${Math.round(s.daily_halt_pct * 100)}%.`;
 }
 
+function labName(lab, id) { return id + ". " + (((lab.info || {})[id] || {}).name || ""); }
+
 function renderLab(s) {
   const lab = s.lab || {}, live = lab.live, past = lab.past, body = $("lab"); body.replaceChildren();
   const pastBy = Object.fromEntries(((past && past.results) || []).map(r => [r.id, r]));
   const liveRows = (live && live.results) || [];
-  const rows = liveRows.length ? liveRows : ((past && past.results) || []);
+  const rows = liveRows.length ? liveRows : ((past && past.results) || []).filter(r => r.status !== "new idea (not added)");
   const notes = [];
-  if (live) notes.push("· live for " + (live.days < 1 ? Math.round(live.days * 24) + " h" : live.days.toFixed(1) + " days"));
-  if (past) notes.push("· past test: " + past.days + " days, " + past.coins + " coins");
+  if (live) notes.push("· " + liveRows.length + " running, live for " + (live.days < 1 ? Math.round(live.days * 24) + " h" : live.days.toFixed(1) + " days"));
+  if (past) notes.push("· last past test " + when(past.to) + (past.tested_new ? ", " + past.tested_new + " new ideas tried" : ""));
   $("labNote").textContent = notes.join(" ");
-  if (!rows.length) { body.append(el("tr", {}, [el("td", {colSpan: 12, className: "empty", textContent: "The lab hasn't reported yet. It starts once the server is updated."})])); return; }
+  if (!rows.length) body.append(el("tr", {}, [el("td", {colSpan: 12, className: "empty", textContent: "The lab hasn't reported yet."})]));
+  const pct1 = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
   rows.forEach((r, i) => {
     const L = liveRows.length ? r : null, P = pastBy[r.id];
-    const pct1 = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
     const cells = [String(i + 1), r.id + ". " + r.name, r.check_every + " min",
       L ? usd(L.value) : "—", L ? pct1(L.return_pct) : "—", L ? String(L.closed) : "—", L && L.win_rate != null ? L.win_rate + "%" : "—",
       L && L.open && L.open.length ? L.open.map(o => short(o.symbol) + " " + pct(o.pnl_pct)).join(", ") : "—",
-      P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "—"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
-      P ? P.max_drawdown_pct.toFixed(1) + "%" : (L ? L.max_drawdown_pct.toFixed(1) + "%" : "—")];
-    const tr = el("tr", {title: r.about}, cells.map(v => el("td", {textContent: v})));
+      P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "next test"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
+      P ? P.max_drawdown_pct.toFixed(1) + "%" : "—"];
+    const tr = el("tr", {title: r.about || "", className: "click" + (S.lab === r.id ? " sel" : "")}, cells.map(v => el("td", {textContent: v})));
     if (L) tr.children[4].className = cls(L.return_pct);
     if (P) tr.children[8].className = cls(P.return_pct);
-    if (r.id === "A") tr.children[1].append(el("span", {className: "tag", textContent: "contest bot"}));
+    const nameCell = tr.children[1];
+    if (r.id === "A") nameCell.append(el("span", {className: "tag", textContent: "contest bot"}));
+    if (r.origin === "search") nameCell.append(el("span", {className: "tag auto", textContent: "found by lab"}));
+    if (r.joined && Date.now() - new Date(r.joined) < 48 * 3600e3 && live && live.days > 2) nameCell.append(el("span", {className: "tag new", textContent: "new"}));
+    tr.onclick = () => { S.lab = S.lab === r.id ? null : r.id; renderLab(S.state); drawMarkers(S.state); drawLines(S.state);
+      const o = (r.open || [])[0], t = (lab.trades || []).filter(t => t.strategy === r.id).at(-1);
+      if (S.lab && (o || t)) choose((o || t).symbol, true); };
     body.append(tr);
   });
+
+  const ret = (live && live.retired) || [];
+  $("retiredSum").textContent = "Retired strategies (" + ret.length + ")";
+  $("retired").replaceChildren(...ret.map(r => el("tr", {title: r.about || ""}, [r.id + ". " + r.name, r.retired_at ? when(r.retired_at) : "",
+    pct1(r.return_pct), String(r.closed), r.reason || ""].map(v => el("td", {textContent: v})))));
+
+  // live trade feed
+  const feed = $("labFeed"), all = (lab.trades || []).slice().reverse();
+  const shown = (S.lab ? all.filter(t => t.strategy === S.lab) : all).slice(0, 120);
+  $("feedNote").textContent = S.lab ? "· only " + labName(lab, S.lab) + " (click it again for all)" : "· all strategies";
+  const key = t => t.strategy + t.ts + t.symbol + t.side;
+  const firstLoad = S.seen === null; S.seen = S.seen || new Set();
+  feed.replaceChildren();
+  if (!shown.length) feed.append(el("tr", {}, [el("td", {colSpan: 7, className: "empty", textContent: "No lab trades yet. They show up here the moment they happen."})]));
+  for (const t of shown) {
+    const sell = t.side === "sell", k = key(t);
+    const nm = labName(lab, t.strategy);
+    const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), sell ? "Sell" : "Buy", px(t.price),
+      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "signal"].map(v => el("td", {textContent: v})));
+    if (sell) tr.children[5].className = cls(t.pnl);
+    tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };
+    feed.append(tr);
+  }
+  all.forEach(t => S.seen.add(key(t)));
+
+  $("changes").replaceChildren(...(lab.changes || []).slice().reverse().map(c => el("div", {className: "change"}, [
+    el("b", {className: c.action === "added" ? "add" : "ret", textContent: c.action === "added" ? "Added " : "Retired "}),
+    el("span", {textContent: c.id + ". " + c.name}), el("div", {className: "muted", textContent: c.at + " · " + c.reason + " (" + c.by + ")"})])));
+  if (!(lab.changes || []).length) $("changes").append(el("div", {className: "empty", textContent: "Nothing yet."}));
 }
 
 function renderChips(s) {
-  const syms = [...new Set([...s.positions.map(p => p.symbol), ...s.trades.slice().reverse().map(t => t.symbol), "BTC/USD", "ETH/USD", "SOL/USD"])].slice(0, 8);
+  const labSyms = S.lab ? ((s.lab || {}).trades || []).filter(t => t.strategy === S.lab).slice().reverse().map(t => t.symbol) : [];
+  const syms = [...new Set([...s.positions.map(p => p.symbol), ...labSyms.slice(0, 4), ...s.trades.slice().reverse().map(t => t.symbol), "BTC/USD", "ETH/USD", "SOL/USD"])].slice(0, 9);
   if (!S.sym || (!S.userPicked && s.positions.length && !s.positions.some(p => p.symbol === S.sym))) S.sym = s.positions[0]?.symbol || "BTC/USD";
   const chips = $("chips"); chips.replaceChildren(...syms.map(x => { const b = el("button", {textContent: short(x), className: x === S.sym ? "on" : ""}); b.onclick = () => choose(x, true); return b; }));
   const pick = $("pick");
@@ -242,6 +297,12 @@ function renderChips(s) {
 function drawLines(s) {
   if (!candles) return;
   lines.forEach(l => candles.removePriceLine(l)); lines = [];
+  const labRow = S.lab && (((s.lab || {}).live || {}).results || []).find(r => r.id === S.lab);
+  const lp = labRow && (labRow.open || []).find(o => o.symbol === S.sym);
+  if (lp) {
+    lines.push(candles.createPriceLine({price: lp.entry, color: css("--warn"), lineWidth: 1, lineStyle: 2, title: "lab " + S.lab + " entry"}));
+    lines.push(candles.createPriceLine({price: lp.stop, color: css("--warn"), lineWidth: 1, lineStyle: 3, title: "lab " + S.lab + " stop"}));
+  }
   const p = s.positions.find(p => p.symbol === S.sym);
   if (p) {
     lines.push(candles.createPriceLine({price: p.entry, color: css("--accent"), lineWidth: 1, lineStyle: 2, title: "entry"}));
@@ -274,10 +335,12 @@ async function fastPrice() {
 function drawMarkers(s) {
   if (!candles || !S.bars.length) return;
   const step = STEP[S.tf], first = S.bars[0].time;
-  const m = s.trades.filter(t => t.symbol === S.sym).map(t => {
+  const labT = S.lab ? ((s.lab || {}).trades || []).filter(t => t.strategy === S.lab && t.symbol === S.sym).map(t => ({...t, _lab: true})) : [];
+  const m = s.trades.filter(t => t.symbol === S.sym).concat(labT).map(t => {
     const ts = tz(Math.floor(Date.parse(t.ts) / 1000 / step) * step), sell = t.side === "sell";
     return {time: ts, position: sell ? "aboveBar" : "belowBar", shape: sell ? "arrowDown" : "arrowUp",
-      color: sell ? (t.pnl >= 0 ? css("--up") : css("--down")) : css("--accent"), text: sell ? "Sell " + signed(t.pnl) : "Buy " + usd(t.dollars, 0)};
+      color: sell ? (t.pnl >= 0 ? css("--up") : css("--down")) : (t._lab ? css("--warn") : css("--accent")),
+      text: (t._lab ? "Lab " + t.strategy + " " : "") + (sell ? "Sell " + signed(t.pnl) : "Buy " + usd(t.dollars, 0))};
   }).filter(x => x.time >= first).sort((a, b) => a.time - b.time);
   candles.setMarkers(m);
 }
@@ -292,7 +355,7 @@ async function loadBars() {
     const d = decimals(S.bars.at(-1)?.close);
     candles.applyOptions({priceFormat: {type: "price", precision: d, minMove: 10 ** -d}});
     candles.setData(S.bars);
-    if (S.state) { drawMarkers(S.state); drawLines(S.state); }
+    if (S.state) { drawMarkers(S.state); drawLines(S.state); drawLines(S.state); }
     if (S.last) tick(S.last);
   } catch (e) { showError("Couldn't load prices for " + short(sym) + ": " + e.message); }
 }

@@ -1,0 +1,211 @@
+"""The lab's daily job (GitHub workflow "lab daily"): invent new strategies, test them, keep the good ones.
+
+    python -m bot.lab.manage
+
+1. Makes 30 new random strategies (different entry ideas, settings, timing and exits).
+2. Replays the last 90 days of real prices through them and through every active strategy.
+3. Adds the ones that clearly made money to the live lab (and, if none did, the single most promising one, so new
+   ideas keep rotating in).
+4. Retires live strategies that are clearly losing, using their live results (lab/live-summary.json) and the
+   past-price test. Strategy A (the contest bot's rules) is the yardstick and is never retired.
+5. Writes lab/strategies.json (the live lab picks it up within 15 minutes), lab/changes.json (what changed and
+   why) and lab/backtest/ (today's test).
+
+It never changes the contest bot. Brandon approved the lab running itself, 2026-12-07.
+"""
+import json
+import random
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from bot.data import AlpacaData
+from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
+from bot.lab.engine import iso
+from bot.lab.variants import YARDSTICK
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+DAYS = 90
+NEW_PER_DAY = 30
+MAX_ACTIVE = 18
+RETIRED_KEPT = 150
+
+# a strategy is added straight away if its 90-day test shows all of these
+PROMOTE = {"closed": 30, "profit_factor": 1.2, "max_drawdown_pct": -30.0}
+# otherwise the best new idea still gets a live trial if it beat strategy A by this many points
+EXPLORE_BEAT_A = 5.0
+EXPLORE_MIN_PF = 0.85
+# live retirement
+RETIRE_MIN_DAYS = 7
+RETIRE_MIN_TRADES = 8
+RETIRE_BEHIND_A = 3.0
+RETIRE_BIG_LOSS = -40.0
+
+
+def random_strategy(r, sid, today):
+    fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross"], [0.45, 0.25, 0.15, 0.15])[0]
+    every = r.choice([5, 15])
+    s, words = {}, []
+    btc_up = r.random() < 0.4
+    if fam == "breakout":
+        s["breakout_lookback"] = r.randint(8, 48)
+        s["vol_mult"] = round(r.uniform(1.5, 4.0), 1)
+        if r.random() < 0.25:
+            s["use_trend"] = False
+        if r.random() < 0.25:
+            s["use_btc_filter"] = False
+        title = f"Breakout {s['breakout_lookback']}-candle high, {s['vol_mult']}x volume"
+        words.append(f"Buys a break above the {s['breakout_lookback']}-candle high on {s['vol_mult']}x normal volume"
+                     + ("" if s.get("use_trend") is False else ", hourly trend up"))
+    elif fam == "vol_spike":
+        s["spike_pct"] = round(r.uniform(0.02, 0.06), 3)
+        s["spike_vol"] = round(r.uniform(2.0, 5.0), 1)
+        title = f"Volume spike +{s['spike_pct'] * 100:.1f}% on {s['spike_vol']}x volume"
+        words.append(f"Buys a 15-minute candle up {s['spike_pct'] * 100:.1f}%+ on {s['spike_vol']}x volume")
+    elif fam == "rsi_dip":
+        s["rsi_max"] = r.randint(20, 35)
+        title = f"Buy the dip, RSI under {s['rsi_max']}"
+        words.append(f"Hourly trend up, buys when the 15-minute RSI is under {s['rsi_max']} and turning up")
+    else:
+        title = "Moving-average cross"
+        words.append("Buys when the 9 average crosses above the 21 on 15-minute candles, hourly trend up")
+    if btc_up:
+        s["btc_daily"] = True
+        title += ", Bitcoin-up only"
+        words.append("only while Bitcoin is above its 200-hour average")
+    s["stop_atr"] = round(r.uniform(1.5, 4.0), 1)
+    s["stop_max"] = round(r.uniform(0.08, 0.20), 2)
+    s["trail_start_r"] = round(r.uniform(0.5, 3.0), 1)
+    k = round(r.uniform(2.0, 6.0), 1)
+    s["trail_atr"] = [[0.0, k], [0.10, round(k + 1, 1)], [0.25, round(k + 2, 1)]]
+    s["time_stop_hours"] = r.choice([6, 8, 12, 24, 48, 72])
+    s["time_stop_min_gain"] = round(r.uniform(0.0, 0.04), 3)
+    words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), trails from {s['trail_start_r']}x risk at "
+                 f"{k} ATR, gives up after {s['time_stop_hours']}h under +{s['time_stop_min_gain'] * 100:.1f}%")
+    return {"id": sid, "name": f"{title} · {every}m", "family": fam, "check_every": every, "set": s,
+            "about": "; ".join(words) + ".", "origin": "search", "added": today, "status": "candidate"}
+
+
+def make_candidates(today, taken, n=NEW_PER_DAY):
+    r = random.Random(f"lab-{today}")
+    out, i = [], 1
+    while len(out) < n:
+        sid = f"S{today[5:7]}{today[8:10]}{i:02d}"
+        i += 1
+        if sid not in taken:
+            out.append(random_strategy(r, sid, today))
+    return out
+
+
+def _passes(r):
+    return (r["closed"] >= PROMOTE["closed"] and (r.get("profit_factor") or 0) >= PROMOTE["profit_factor"]
+            and r["return_pct"] > 0 and (r.get("first_half_pct") or 0) > 0 and (r.get("second_half_pct") or 0) > 0
+            and r["max_drawdown_pct"] > PROMOTE["max_drawdown_pct"])
+
+
+def decide(doc, past, live, today):
+    """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None.
+    Returns (new doc, list of changes)."""
+    strategies = [dict(s) for s in doc.get("strategies", []) if s.get("status") != "candidate"]
+    act = [s for s in strategies if s.get("status", "active") == "active"]
+    live_by = {r["id"]: r for r in (live or {}).get("results", [])}
+    changes, now = [], datetime.fromisoformat(today)
+    a_past = past.get(YARDSTICK, {}).get("return_pct")
+    a_live = live_by.get(YARDSTICK, {}).get("return_pct")
+
+    def retire(s, why):
+        s["status"], s["retired_at"], s["reason"] = "retired", today, why
+        changes.append({"at": today, "action": "retired", "id": s["id"], "name": s["name"], "reason": why, "by": "daily lab job"})
+
+    # retire clear losers
+    for s in act:
+        if s["id"] == YARDSTICK:
+            continue
+        L, P = live_by.get(s["id"]), past.get(s["id"])
+        age = (now - datetime.fromisoformat(s.get("added", today))).days
+        if L and L["return_pct"] <= RETIRE_BIG_LOSS:
+            retire(s, f"lost {L['return_pct']:.0f}% live")
+        elif (L and age >= RETIRE_MIN_DAYS and L["closed"] >= RETIRE_MIN_TRADES and a_live is not None
+              and L["return_pct"] < a_live - RETIRE_BEHIND_A and (P is None or (P.get("profit_factor") or 0) < 1)):
+            tail = "and losing in the 90-day test" if P else "and no past test"
+            retire(s, f"live {L['return_pct']:+.1f}% vs contest rules {a_live:+.1f}% over {L['closed']} trades, {tail}")
+
+    # add new winners
+    act = [s for s in strategies if s.get("status", "active") == "active"]
+    cands = sorted((c for c in doc.get("_candidates", []) if c["id"] in past), key=lambda c: -past[c["id"]]["return_pct"])
+    strong = [c for c in cands if _passes(past[c["id"]])][:3]
+    picks = [(c, "made money in both halves of the 90-day test") for c in strong]
+    if not picks and cands and a_past is not None:
+        best = past[cands[0]["id"]]
+        if best["closed"] >= 20 and best["return_pct"] >= a_past + EXPLORE_BEAT_A and (best.get("profit_factor") or 0) >= EXPLORE_MIN_PF:
+            picks = [(cands[0], f"best new idea today: beat the contest rules by {best['return_pct'] - a_past:.1f} points "
+                                f"in the 90-day test; live trial")]
+    for c, why in picks:
+        if len([s for s in strategies if s.get("status", "active") == "active"]) >= MAX_ACTIVE:
+            worst = sorted((s for s in strategies if s.get("status", "active") == "active" and s["id"] != YARDSTICK
+                            and (now - datetime.fromisoformat(s.get("added", today))).days >= 3),
+                           key=lambda s: live_by.get(s["id"], {}).get("return_pct", past.get(s["id"], {}).get("return_pct", 0)))
+            if not worst:
+                break
+            retire(worst[0], "made room for a stronger new strategy")
+        r = past[c["id"]]
+        c = {**c, "status": "active", "past_test": {k: r.get(k) for k in ("return_pct", "closed", "win_rate", "profit_factor", "max_drawdown_pct")}}
+        strategies.append(c)
+        changes.append({"at": today, "action": "added", "id": c["id"], "name": c["name"],
+                        "reason": f"{why} ({r['return_pct']:+.1f}%, {r['closed']} trades, profit factor {r.get('profit_factor')})",
+                        "by": "daily lab job"})
+
+    retired = [s for s in strategies if s.get("status") == "retired"]
+    keep = [s for s in strategies if s.get("status") != "retired"] + retired[-RETIRED_KEPT:]
+    new = {k: v for k, v in doc.items() if k not in ("strategies", "_candidates")}
+    new["strategies"] = keep
+    return new, changes
+
+
+def main():
+    lab = ROOT / "lab"
+    doc = json.loads((lab / "strategies.json").read_text())
+    today = datetime.now(timezone.utc).date().isoformat()
+    taken = {s["id"] for s in doc["strategies"]}
+    cands = make_candidates(today, taken)
+    act = [s for s in doc["strategies"] if s.get("status", "active") == "active"]
+    base_p = json.loads((ROOT / "config" / "params.json").read_text())
+    symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
+    end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+    end -= timedelta(minutes=end.minute % 5)
+    print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
+    bars5 = fetch_history(AlpacaData(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
+    past = {r["id"]: r for r in out["results"]}
+    try:
+        live = json.loads((lab / "live-summary.json").read_text())
+    except (OSError, ValueError):
+        live = None
+    new_doc, changes = decide({**doc, "_candidates": cands}, past, live, today)
+
+    # report: active strategies plus the 10 best new ideas; trades only for active ones
+    active_ids = {s["id"] for s in new_doc["strategies"] if s.get("status", "active") == "active"}
+    cand_ids = {c["id"] for c in cands}
+    for r in out["results"]:
+        r["status"] = "active" if r["id"] in active_ids else "new idea (not added)" if r["id"] in cand_ids else "retired"
+    top_new = [r for r in out["results"] if r["status"] == "new idea (not added)"][:10]
+    out["results"] = [r for r in out["results"] if r["status"] != "new idea (not added)"] + top_new
+    out["results"].sort(key=lambda r: -r["value"])
+    out["trades"] = {k: v for k, v in out["trades"].items() if k in active_ids}
+    out["tested_new"] = len(cands)
+    write_report(out, lab / "backtest")
+
+    (lab / "strategies.json").write_text(json.dumps(new_doc, indent=1))
+    try:
+        log = json.loads((lab / "changes.json").read_text())
+    except (OSError, ValueError):
+        log = []
+    (lab / "changes.json").write_text(json.dumps((log + changes)[-500:], indent=1))
+    print(f"done: {len(changes)} changes", flush=True)
+    for c in changes:
+        print(f"  {c['action']} {c['id']} {c['name']}: {c['reason']}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

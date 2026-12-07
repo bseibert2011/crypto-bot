@@ -19,10 +19,10 @@ from pathlib import Path
 from bot.data import AlpacaData
 from bot.indicators import atr
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
-from bot.lab.variants import VARIANTS, params_for
+from bot.lab.variants import active, params_for
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-WARMUP_DAYS = 3
+WARMUP_DAYS = 9          # enough history for the 200-hour Bitcoin average before trading starts
 STEP = timedelta(minutes=5)
 
 
@@ -68,6 +68,7 @@ class Coin:
         self.c1h = [b["c"] for b in h]
         self.t1h = [parse(b["t"]) for b in h]
         self.ema1h = _ema_series(self.c1h, 50)
+        self.ema200 = _ema_series(self.c1h, 200)
         self.i5 = self.k15 = self.k1h = 0
         self.atr_k, self.atr_v = -1, None
 
@@ -96,6 +97,11 @@ class Coin:
             return None
         return self.c1h[self.k1h - 1] > self.ema1h[self.k1h - 1]
 
+    def long_trend(self):
+        if self.k1h < 200:
+            return None
+        return self.c1h[self.k1h - 1] > self.ema200[self.k1h - 1]
+
     def window(self, now):
         """Recent 15-min candles; adds the forming one if `now` is mid-candle. Returns (candles, frac)."""
         done = self.b15[max(0, self.k15 - 60):self.k15]
@@ -114,7 +120,8 @@ class Coin:
         return done + [part], (now - bucket) / timedelta(minutes=15)
 
 
-def run_backtest(bars5, base_p, variants=VARIANTS, warmup_days=WARMUP_DAYS, progress=None):
+def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None):
+    variants = active() if variants is None else variants
     coins = {s: Coin(b) for s, b in bars5.items() if b}
     if not coins:
         raise ValueError("no price history")
@@ -138,6 +145,7 @@ def run_backtest(bars5, base_p, variants=VARIANTS, warmup_days=WARMUP_DAYS, prog
             btc_4h = None
             if btc and btc.k15 >= 17:
                 btc_4h = btc.b15[btc.k15 - 1]["c"] / btc.b15[btc.k15 - 17]["c"] - 1
+            btc_trend = btc.long_trend() if btc else None
             market = {}
             for s, c in coins.items():
                 px = c.last_close()
@@ -154,7 +162,7 @@ def run_backtest(bars5, base_p, variants=VARIANTS, warmup_days=WARMUP_DAYS, prog
                         if s not in win_cache:
                             win_cache[s] = m["_c"].window(now) if not on15 else (m["_c"].b15[max(0, m["_c"].k15 - 60):m["_c"].k15], 1.0)
                         m["b15"], m["frac"] = win_cache[s]
-                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look)
+                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look, btc_trend)
                 if on15 and now.minute == 0:
                     prices = {s: m["bid"] for s, m in market.items()}
                     curve[vid].append(books[vid].equity(prices))
@@ -173,7 +181,7 @@ def run_backtest(bars5, base_p, variants=VARIANTS, warmup_days=WARMUP_DAYS, prog
             mid = c[len(c) // 2]
             st["first_half_pct"] = round((mid / base_p["start_cash"] - 1) * 100, 2)
             st["second_half_pct"] = round((c[-1] / mid - 1) * 100, 2)
-        results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v["about"], **st})
+        results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
             "results": results, "trades": trades}
@@ -192,13 +200,15 @@ def write_report(out, folder):
         "# Strategy lab: past-price test", "",
         f"Replayed {out['days']} days of real Alpaca prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
         "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
-        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Status |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
+    if out.get("tested_new"):
+        lines.insert(3, f"Also tested {out['tested_new']} brand-new strategy ideas today; the 10 best are listed as \"new idea\".\n")
     for i, r in enumerate(out["results"], 1):
         lines.append(f"| {i} | {r['id']}. {r['name']} | {r['check_every']} min | ${r['value']:.2f} | {r['return_pct']:+.1f}% | "
                      f"{r['closed']} | {fmt(r['trades_per_day'])} | {fmt(r['win_rate'], '%')} | {fmt(r['profit_factor'])} | "
-                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} |")
+                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} | {r.get('status', 'active')} |")
     lines += ["", "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     (folder / "README.md").write_text("\n".join(lines))

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from bot.lab import backtest, engine, signals
-from bot.lab.variants import VARIANTS, params_for
+from bot.lab.variants import EXTRA_SETTINGS, VARIANTS, params_for
 from bot.strategy import entry_signal
 from tests.test_core import P
 
@@ -27,7 +27,7 @@ def walk(n, seed, start=1.0, pump_every=None):
 
 @pytest.fixture(scope="module")
 def market():
-    n = 288 * 9
+    n = 288 * 16
     return {"BTC/USD": walk(n, 1, 60000), "DOGE/USD": walk(n, 2, pump_every=150),
             "PEPE/USD": walk(n, 3, 1e-5, pump_every=230), "SOL/USD": walk(n, 4, 150)}
 
@@ -73,7 +73,7 @@ def test_backtest_runs_all_past_data_strategies(market):
 
 
 def test_backtest_never_sees_the_future(market):
-    cut = {s: b[:288 * 6] for s, b in market.items()}
+    cut = {s: b[:288 * 12] for s, b in market.items()}
     a = backtest.run_backtest(cut, P)["trades"]
     b = backtest.run_backtest(market, P)["trades"]
     end = cut["BTC/USD"][-1]["t"].replace("Z", "+00:00")
@@ -93,7 +93,7 @@ def test_every_variant_has_known_family_and_valid_settings():
     for v in VARIANTS:
         assert v["family"] in signals.FAMILIES and v["check_every"] in (1, 5, 15)
         p = params_for(v, P)
-        assert set(v["set"]) <= set(P) | {"use_trend", "use_btc_filter", "rsi_max", "spike_pct", "spike_vol"}
+        assert set(v["set"]) <= set(P) | EXTRA_SETTINGS
         assert p["start_cash"] == 500
 
 
@@ -162,3 +162,117 @@ def test_live_lab_minute_loop(tmp_path, monkeypatch):
     assert len(s["results"]) == len(VARIANTS) and json.dumps(s, allow_nan=False)
     again = live.Lab(tmp_path)                                # restarts pick up the books
     assert again.books["C"].to_dict() == lab.books["C"].to_dict()
+
+
+# ---------- Bitcoin trend filter
+def test_btc_daily_filter_blocks_buys_unless_bitcoin_is_up():
+    from tests.test_core import bar, flat
+    b15 = flat(30) + [bar(30, 1.0, 1.06, 1.0, 1.05, v=300)]
+    m = {"b15": b15, "frac": 1.0, "trend": True, "btc_4h": 0.0}
+    p = {**P, "btc_daily": True}
+    assert signals.breakout({**m, "btc_trend": True}, p) is not None
+    assert signals.breakout({**m, "btc_trend": False}, p) is None
+    assert signals.breakout({**m, "btc_trend": None}, p) is None
+    assert signals.breakout({**m, "btc_trend": False}, P) is not None      # off by default
+
+
+# ---------- daily lab job
+from bot.lab import manage
+
+
+def test_new_ideas_are_varied_valid_and_repeatable():
+    a = manage.make_candidates("2026-12-08", set())
+    b = manage.make_candidates("2026-12-08", set())
+    assert a == b and len(a) == manage.NEW_PER_DAY and len({c["id"] for c in a}) == len(a)
+    assert {c["family"] for c in a} == set(signals.FAMILIES)
+    for c in a:
+        assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
+    assert manage.make_candidates("2026-12-09", set())[0]["set"] != a[0]["set"]
+
+
+def _doc(*extra):
+    base = [{"id": "A", "name": "Current bot", "status": "active", "added": "2026-12-01", "family": "breakout", "check_every": 15, "set": {}},
+            {"id": "B", "name": "b", "status": "active", "added": "2026-12-01", "family": "breakout", "check_every": 5, "set": {}}]
+    return {"strategies": base + list(extra)}
+
+
+def _res(ret, closed=40, pf=1.5, h1=1.0, h2=1.0, dd=-10.0):
+    return {"return_pct": ret, "closed": closed, "profit_factor": pf, "first_half_pct": h1, "second_half_pct": h2, "max_drawdown_pct": dd}
+
+
+def test_clear_winner_is_added_and_logged():
+    c = {"id": "S120801", "name": "new", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
+    past = {"A": _res(-30, pf=0.6), "B": _res(-20, pf=0.7), "S120801": _res(12)}
+    doc, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-08")
+    new = [s for s in doc["strategies"] if s["id"] == "S120801"][0]
+    assert new["status"] == "active" and ch[0]["action"] == "added" and "_candidates" not in doc
+
+
+def test_one_half_wonder_is_not_added_but_best_idea_gets_a_trial():
+    c = {"id": "S120801", "name": "lucky", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
+    past = {"A": _res(-30, pf=0.6), "S120801": _res(5, h1=20, h2=-12, pf=1.3)}
+    doc, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-08")
+    assert [x["reason"] for x in ch][0].startswith("best new idea")         # beat A by 35 points: live trial
+    past["S120801"] = _res(-28, pf=0.7)                                        # only 2 points better: no trial
+    doc, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-08")
+    assert ch == [] and all(s["id"] != "S120801" for s in doc["strategies"])
+
+
+def test_live_loser_is_retired_but_contest_rules_never_are():
+    live = {"results": [{"id": "A", "return_pct": -20.0, "closed": 30}, {"id": "B", "return_pct": -10.0, "closed": 12}]}
+    past = {"A": _res(-30, pf=0.5), "B": _res(-25, pf=0.7)}
+    doc, ch = manage.decide(_doc(), past, live, "2026-12-08")
+    assert ch == []                                              # B is beating A live: stays
+    live["results"][1]["return_pct"] = -26.0
+    doc, ch = manage.decide(_doc(), past, live, "2026-12-08")
+    st = {s["id"]: s["status"] for s in doc["strategies"]}
+    assert st == {"A": "active", "B": "retired"} and "contest rules" in ch[0]["reason"]
+    live["results"][0]["return_pct"] = -60.0                      # even a huge loss never retires A
+    doc, ch = manage.decide(_doc(), past, live, "2026-12-08")
+    assert {s["id"]: s["status"] for s in doc["strategies"]}["A"] == "active"
+
+
+def test_too_new_to_judge_is_kept():
+    live = {"results": [{"id": "A", "return_pct": 0.0, "closed": 30}, {"id": "B", "return_pct": -10.0, "closed": 12}]}
+    doc = _doc(); doc["strategies"][1]["added"] = "2026-12-06"
+    _, ch = manage.decide(doc, {"A": _res(0), "B": _res(-20, pf=0.5)}, live, "2026-12-08")
+    assert ch == []
+
+
+def test_lab_never_grows_past_its_limit():
+    many = [{"id": f"X{i}", "name": f"x{i}", "status": "active", "added": "2026-12-01", "family": "breakout", "check_every": 15, "set": {}}
+            for i in range(manage.MAX_ACTIVE - 2)]
+    cands = [{"id": f"S12080{i}", "name": "c", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}} for i in range(3)]
+    past = {"A": _res(-30, pf=0.6), **{c["id"]: _res(10 + i) for i, c in enumerate(cands)}}
+    doc, ch = manage.decide({**_doc(*many), "_candidates": cands}, past, None, "2026-12-08")
+    assert len([s for s in doc["strategies"] if s["status"] == "active"]) == manage.MAX_ACTIVE
+    assert sum(c["action"] == "added" for c in ch) == 3 and sum(c["action"] == "retired" for c in ch) == 3
+
+
+def test_new_ideas_run_through_the_past_test(market):
+    cands = manage.make_candidates("2026-12-08", set(), n=6)
+    out = backtest.run_backtest(market, P, variants=cands)
+    assert {r["id"] for r in out["results"]} == {c["id"] for c in cands}
+
+
+# ---------- live lab follows the strategy file
+def test_live_lab_adds_and_retires_from_the_file(tmp_path, monkeypatch):
+    from bot.lab import live
+    sp = tmp_path / "strategies.json"
+    two = {"strategies": [{"id": "A", "name": "Current bot", "family": "breakout", "check_every": 15, "set": {}, "status": "active"},
+                          {"id": "Z", "name": "zed", "family": "vol_spike", "check_every": 5, "set": {}, "status": "active"}]}
+    sp.write_text(json.dumps(two))
+    lab = live.Lab(tmp_path / "live", sp)
+    assert set(lab.books) == {"A", "Z"}
+    two["strategies"][1]["status"] = "retired"
+    sp.write_text(json.dumps(two))
+    lab.reload(T0, {})
+    assert set(lab.books) == {"A"} and lab.retired["Z"]["name"] == "zed" and lab.retired["Z"]["value"] == 500
+    sp.write_text("{half written")
+    lab.reload(T0, {})
+    assert set(lab.books) == {"A"}                               # a bad file never retires everything
+    lab.save([])
+    again = live.Lab(tmp_path / "live", sp)
+    assert "Z" in again.retired and set(again.books) == {"A"}
+    s = again.summary({}, T0 + timedelta(hours=1))
+    assert [r["id"] for r in s["results"]] == ["A"] and s["retired"][0]["id"] == "Z"

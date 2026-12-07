@@ -3,12 +3,15 @@ or None.
 
 snapshot keys: b15 (recent 15-min candles, oldest first; the last one may still be forming),
 frac (how much of that last candle has happened, 1.0 = finished), trend (hourly close above its 50-hour
-average; None = not enough history), btc_4h (Bitcoin's change over 4 hours, or None).
+average; None = not enough history), btc_4h (Bitcoin's change over 4 hours, or None), btc_trend (Bitcoin's
+hourly close above its 200-hour average; None = not enough history).
 """
 from bot.indicators import ema
 
 
 def _btc_ok(m, p):
+    if p.get("btc_daily") and m.get("btc_trend") is not True:      # Bitcoin above its 200-hour average
+        return False
     if not p.get("use_btc_filter", True):
         return True
     return m["btc_4h"] is None or m["btc_4h"] >= p["btc_4h_min_change"]

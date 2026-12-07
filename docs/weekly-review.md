@@ -14,9 +14,9 @@
      add a dated line to docs/changelog.md explaining why in plain English, commit to main.
    - Bigger change: put it on a branch review/YYYY-MM-DD with a pull request into main for Brandon to approve.
    - Never change start_cash, vault_share, floor, fee or slippage. Never touch code or workflows. Never edit the ledger.
-5. Strategy lab (docs/lab.md): read lab/backtest/README.md and lab/live-summary.json. Report the top 3 and how
+5. Strategy lab (docs/lab.md): read lab/backtest/README.md, lab/live-summary.json and lab/changes.json (the daily
+   lab job adds and retires strategies on its own). Report the top 3 and how
    strategy A (the contest bot's rules) ranks. If a strategy meets every condition in docs/lab.md "How a strategy
    earns a switch", open a pull request on branch review/YYYY-MM-DD-lab that changes config/params.json (and, if
    needed, the entry rule) to that strategy, with the numbers in plain English. Never switch without Brandon's yes.
-   You may add or retire lab strategies in bot/lab/variants.py (keep A and at most 14 in total); note it in docs/changelog.md.
 6. Finish with a 3-line summary for Brandon's phone: value and change this week, the main lesson, what changed (or PR link).

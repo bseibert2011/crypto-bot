@@ -1,24 +1,22 @@
-name: lab backtest
+name: lab daily
+# Invents and tests new strategies on 90 days of past prices, adds winners to the live lab, retires losers.
+# See bot/lab/manage.py and docs/lab.md. Never touches the contest bot.
 on:
   workflow_dispatch:
-    inputs:
-      days:
-        description: "Days of past prices to replay"
-        default: "90"
   push:
     branches: [main]
     paths: ["bot/lab/**", "config/params.json"]
   schedule:
-    - cron: "17 9 * * 0"      # Sundays, before the weekly review
+    - cron: "17 10 * * *"      # every day, about 5 AM Eastern
 permissions:
   contents: write
 concurrency:
-  group: lab-backtest
+  group: lab-daily
   cancel-in-progress: false
 jobs:
-  backtest:
+  lab:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,14 +26,14 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m bot.lab.backtest --days "${{ github.event.inputs.days || '90' }}"
+      - run: python -m bot.lab.manage
       - name: Save results
         run: |
           git config user.name "crypto-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add lab/backtest
+          git add lab/backtest lab/strategies.json lab/changes.json
           git diff --cached --quiet && exit 0
-          git commit -qm "lab backtest $(date -u +%Y-%m-%d)"
+          git commit -qm "lab daily $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do
             git pull --rebase -q && git push -q && exit 0
             sleep $((i * 5))

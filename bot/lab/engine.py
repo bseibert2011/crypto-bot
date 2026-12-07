@@ -47,7 +47,7 @@ def split_forming(agg, minutes, now):
     return clean[:-1], clean[-1], min(frac, 1.0)
 
 
-def step(ledger, variant, p, now, market, btc_4h, look):
+def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None):
     """market: {symbol: {"b15", "frac", "trend", "atr", "base": new fine candles, "bid", "ask"}}.
     look: True if this strategy may look for new buys now. Returns the trades made."""
     trades = []
@@ -68,7 +68,7 @@ def step(ledger, variant, p, now, market, btc_4h, look):
         for sym, m in market.items():
             if sym in ledger.positions or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
                 continue
-            score = fn({**m, "btc_4h": btc_4h}, p)
+            score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend}, p)
             if score is not None:
                 picks.append((score, sym))
         for score, sym in sorted(picks, reverse=True):

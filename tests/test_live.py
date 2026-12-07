@@ -96,3 +96,15 @@ def test_books_save_even_without_lab_folder(tmp_path, monkeypatch):
     live.save("test")                        # push fails (no remote) but the commit must happen
     log = subprocess.run(["git", "-C", str(tmp_path), "log", "--stat", "--format=%s"], capture_output=True, text=True).stdout
     assert "data/trades.csv" in log
+
+
+def test_watcher_notices_new_code(tmp_path):
+    import os
+    from bot.selfupdate import Watcher
+    f = tmp_path / "a.py"
+    f.write_text("x = 1\n")
+    w = Watcher(tmp_path)
+    assert not w.changed()
+    f.write_text("x = 22\n")
+    os.utime(f, ns=(1, 1))
+    assert w.changed()
