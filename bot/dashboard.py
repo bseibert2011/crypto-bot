@@ -140,6 +140,16 @@ def with_exit_checks(trades, rows):
     return trades
 
 
+def hours_state(past):
+    """Per strategy: results in each part of the day (learn days / unseen check days), plus the hours tests."""
+    s = read_json("lab/backtest/sessions.json", None)
+    if not s:
+        return None
+    from bot.lab.sessions import SESSIONS
+    return {"cut": s.get("cut"), "names": [[k, n] for k, n, _, _ in SESSIONS], "by": s.get("by_strategy", {}),
+            "tests": (past or {}).get("hour_tests", [])}
+
+
 def lab_state(prices=None):
     """Strategy lab: live scoreboard, latest lab trades, what the lab added/retired, and the past-price test."""
     prices = prices or {}
@@ -165,7 +175,7 @@ def lab_state(prices=None):
     trades = with_entry_checks(trades, read_csv("lab/live/entry_check.csv") or read_csv("lab/live-entry-check.csv"))
     return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
             "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info,
-            "early": early_signs(), "top": top_traders()}
+            "early": early_signs(), "top": top_traders(), "hours": hours_state(past)}
 
 
 def lab_symbols():

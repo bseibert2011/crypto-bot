@@ -21,7 +21,7 @@ from pathlib import Path
 
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
-from bot.lab import moves
+from bot.lab import moves, sessions
 from bot.lab.engine import aggregate, iso
 from bot.lab.variants import YARDSTICK, params_for
 
@@ -47,6 +47,12 @@ RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its mone
 
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
+    if r.random() < 0.15:                      # only trade some hours of the day
+        hours = sorted(r.sample([k for k, *_ in sessions.SESSIONS], r.randint(1, 3)),
+                       key=[k for k, *_ in sessions.SESSIONS].index)
+        s["set"]["hours"] = hours
+        s["name"] += " · " + ", ".join(sessions.NAMES[h].split(" (")[0] for h in hours) + " only"
+        s["about"] += f" Only opens trades in {sessions.describe(hours)}."
     if r.random() < 0.35:                      # bet on the price falling (a short, as a futures position)
         s["set"]["side"] = "short"
         for k in ("entry_order", "limit_offset", "limit_wait_min"):    # shorts use market orders
@@ -275,6 +281,27 @@ def from_study(res, today, taken, known, top=3, side="long"):
     return out
 
 
+def learned_hours(active, past, reports, today, taken, top=5):
+    """Versions of the best strategies that only trade the sessions that made money on the learn days."""
+    ranked = sorted((s for s in active if past.get(s["id"], {}).get("closed", 0) >= sessions.MIN_TRADES
+                     and s["id"] in reports and not (s.get("set") or {}).get("hours")),
+                    key=lambda s: -past[s["id"]]["return_pct"])
+    out, taken = [], set(taken)
+    for s in ranked[:top]:
+        hours = sessions.pick_hours(reports[s["id"]])
+        if not hours:
+            continue
+        sid = _new_id("H", today, taken)
+        taken.add(sid)
+        out.append({"id": sid, "name": f"{s['name']} · {', '.join(sessions.NAMES[h].split(' (')[0] for h in hours)} only",
+                    "family": s["family"], "check_every": s["check_every"], "set": {**s.get("set", {}), "hours": hours},
+                    "origin": "learned", "parent": s["id"], "added": today, "status": "candidate",
+                    "about": f"Same as {s['id']}, but only opens trades in {sessions.describe(hours)}: the sessions where it "
+                             "made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version "
+                             "on the last 30 days, which that choice never saw."})
+    return out
+
+
 def _passes(r):
     return (r["closed"] >= PROMOTE["closed"] and (r.get("profit_factor") or 0) >= PROMOTE["profit_factor"]
             and r["return_pct"] > 0 and (r.get("first_half_pct") or 0) > 0 and (r.get("second_half_pct") or 0) > 0
@@ -379,8 +406,11 @@ def main():
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
     out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
     past = {r["id"]: r for r in out["results"]}
+    cut = datetime.fromisoformat(out["from"].replace("Z", "+00:00")) + timedelta(days=DAYS * 2 / 3)
+    reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}
     used = taken | {c["id"] for c in cands}
     learned = [x for x in learned_exits(act, past, base_p, today, used) + learned_entries(act, past, base_p, today, used)
+               + learned_hours(act, past, reports, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
@@ -388,6 +418,16 @@ def main():
         out["results"] += extra["results"]
         out["trades"].update(extra["trades"])
         past.update({r["id"]: r for r in extra["results"]})
+        hour_tests = []
+        for x in [x for x in learned if x["id"].startswith("H")]:     # the honest check for trading hours
+            mine = sessions.check_pnl(out["trades"].get(x["id"], []), cut)
+            parent = sessions.check_pnl(out["trades"].get(x["parent"], []), cut)
+            kept = mine > parent
+            hour_tests.append({"id": x["id"], "parent": x["parent"], "hours": x["set"]["hours"], "check_pnl": mine,
+                               "parent_check_pnl": parent, "kept": kept})
+            if not kept:
+                learned.remove(x)
+        out["hour_tests"] = hour_tests
         cands += learned
     try:
         live = json.loads((lab / "live-summary.json").read_text())
@@ -403,6 +443,8 @@ def main():
     top_new = [r for r in out["results"] if r["status"] == "new idea (not added)"][:10]
     out["results"] = [r for r in out["results"] if r["status"] != "new idea (not added)"] + top_new
     out["results"].sort(key=lambda r: -r["value"])
+    out["sessions"] = {k: sessions.report(v, cut) for k, v in out["trades"].items() if k in active_ids}
+    out["sessions_cut"] = cut.isoformat()
     out["trades"] = {k: v for k, v in out["trades"].items() if k in active_ids}
     out["tested_new"] = len(cands)
     write_report(out, lab / "backtest")

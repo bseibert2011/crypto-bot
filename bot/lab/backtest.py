@@ -216,8 +216,10 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
 
 def write_report(out, folder):
     folder.mkdir(parents=True, exist_ok=True)
-    slim = {k: v for k, v in out.items() if k != "trades"}
+    slim = {k: v for k, v in out.items() if k not in ("trades", "sessions")}
     (folder / "results.json").write_text(json.dumps(slim, indent=1))
+    if out.get("sessions"):
+        (folder / "sessions.json").write_text(json.dumps({"cut": out.get("sessions_cut"), "by_strategy": out["sessions"]}))
     rows = []
     for vid, ts in out["trades"].items():
         rows += [{"strategy": vid, **{k: t.get(k) for k in ("ts", "symbol", "side", "price", "dollars", "pnl", "reason", "held_hours", "mfe", "mae")}} for t in ts]
@@ -244,6 +246,15 @@ def write_report(out, folder):
               "it fell first without that run-up (a cheaper price came soon after).", "",
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
+    if out.get("hour_tests"):
+        from bot.lab.sessions import describe
+        lines += ["## Trading-hours tests", "",
+                  "Hours picked on the first 60 days; kept only if they beat trading all day on the last 30 (unseen).", "",
+                  "| Version | Of | Hours | Last 30 days: this / all day | Kept |", "|---|---|---|---|---|"]
+        for h in out["hour_tests"]:
+            lines.append(f"| {h['id']} | {h['parent']} | {describe(h['hours'])} | ${h['check_pnl']:+.2f} / ${h['parent_check_pnl']:+.2f} | "
+                         f"{'yes' if h['kept'] else 'no'} |")
+        lines.append("")
     (folder / "README.md").write_text("\n".join(lines))
 
 

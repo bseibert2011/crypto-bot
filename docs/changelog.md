@@ -56,3 +56,5 @@
   Added shorts SA-SR (incl. random control and follow top traders' shorts), longs at futures fees PF1-PF3, a daily
   study of what comes before drops, and 35% shorts among the daily job's new ideas. Lab limit 60. Contest bot unchanged.
 - 2026-12-08: fixed: the drops study described its signs in upside-down price terms; now real prices.
+- 2026-12-08: trading hours in the lab (bot/lab/sessions.py): per-session results per strategy, learned-hours
+  versions kept only if they beat all-day trading on the unseen last 30 days; shown on the dashboard. Contest bot unchanged.

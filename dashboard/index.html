@@ -108,6 +108,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 <section class="card" style="margin-top:16px"><h2>Strategy lab <span class="muted" id="labNote"></span></h2>
   <div class="sub" style="margin-bottom:8px">Every strategy trades its own $500 of play money under the contest bot's house rules and fees. Each day the lab tests 30 new ideas on 90 days of past prices, adds winners and retires losers on its own. The contest bot only switches strategy with Brandon's OK. <b>Click a strategy</b> to see its trades on the chart.</div>
   <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 d</th><th>Past trades</th><th>Past won</th><th title="Worst drop in the 90-day test">Past drop</th><th title="90-day test: share of buys with good timing / share of sales where the price kept rising">Good buys / sold early</th></tr></thead><tbody id="lab"></tbody></table></div>
+  <div id="labHours" style="margin-top:12px"></div>
   <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
 </section>
 
@@ -287,6 +288,19 @@ function renderLab(s) {
       if (S.lab && (o || t)) choose((o || t).symbol, true); };
     body.append(tr);
   });
+
+  // best hours for the selected strategy (from the 90-day test)
+  const H = lab.hours, hb = $("labHours"); hb.replaceChildren();
+  const hs = H && S.lab && H.by[S.lab];
+  if (hs) {
+    const fmt = c => c.n ? c.n + (c.n === 1 ? " trade · " : " trades · ") + (c.win_pct != null ? c.win_pct + "% won · " : "") + signed(c.pnl) : "—";
+    hb.append(el("div", {className: "sub", textContent: "Best hours for " + labName(lab, S.lab) + " (90-day test, by when trades were opened). Learn = first 60 days; check = last 30, used to test any hours choice."}));
+    const t = el("table", {}, [el("thead", {}, [el("tr", {}, ["Session", "Learn days", "Check days"].map(x => el("th", {textContent: x})))]),
+      el("tbody", {}, H.names.map(([k, n]) => { const c = hs[k] || {learn: {n: 0}, check: {n: 0}};
+        const tr = el("tr", {}, [n, fmt(c.learn), fmt(c.check)].map(x => el("td", {textContent: x})));
+        if (c.learn.n) tr.children[1].className = cls(c.learn.pnl); if (c.check.n) tr.children[2].className = cls(c.check.pnl); return tr; }))]);
+    hb.append(el("div", {className: "scroll"}, [t]));
+  } else if (S.lab && H) hb.append(el("div", {className: "sub", textContent: "No 90-day hours breakdown for this strategy (live-only strategies have none)."}));
 
   const ret = (live && live.retired) || [];
   $("retiredSum").textContent = "Retired strategies (" + ret.length + ")";

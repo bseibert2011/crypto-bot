@@ -70,6 +70,16 @@ came before a 4%+ jump within the hour. Signs are found on the first 60 days and
 the dashboard, and up to 3 a day become "early signs" strategies (family early_signs, measured by the same code) that
 compete like any new idea.
 
+## Trading hours ("best hours")
+
+From a TikTok bot's "best hours" tab (2026-12-08), done honestly (`bot/lab/sessions.py`). Five sessions (UTC; Eastern
+is UTC-5): Asia 0-7, London 7-13, US morning 13-17, US afternoon 17-21, US evening 21-24. A strategy can set "hours"
+(session keys) and then only opens trades in them; exits run any time. Each day the job breaks every active strategy's
+90-day trades down by session (dashboard: click a strategy), and for its 5 best strategies with 40+ trades picks the
+sessions that made money on the first 60 days. The hours version is tested, and kept only if it made more than the
+all-day version on the last 30 days, which the choice never saw (`lab/backtest/README.md`, "Trading-hours tests").
+15% of new random ideas also try random hours.
+
 ## Short selling (betting on falls)
 
 Brandon (2026-12-08): we're not tied to Alpaca; if shorting makes money, we short. The legal US route is perpetual

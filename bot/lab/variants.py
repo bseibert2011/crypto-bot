@@ -20,7 +20,7 @@ YARDSTICK = "A"
 EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_pct", "spike_vol", "mom_bars", "mom_pct",
                   "mom_vol", "drop_bars", "drop_pct", "bounce_vol", "rand_pct", "rand_seed",
                   "entry_order", "limit_offset", "limit_wait_min", "maker_fee", "conds",
-                  "sm_window", "sm_traders", "sm_usd", "side",
+                  "sm_window", "sm_traders", "sm_usd", "side", "hours",
                   "funding_per_hour"}
 
 

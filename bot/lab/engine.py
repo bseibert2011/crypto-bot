@@ -6,6 +6,7 @@ strategies are the ones listed in variants.py.
 from datetime import datetime, timedelta, timezone
 
 from bot.ledger import manage_position
+from bot.lab.sessions import hours_ok
 from bot.lab.shorts import LabLedger, flip_bars, mirror, short_stop
 from bot.lab.signals import FAMILIES
 from bot.strategy import initial_stop
@@ -104,6 +105,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
     if limit:
         trades += _fill_limits(ledger, pending, p, now, market)
 
+    if look and not hours_ok(now, p.get("hours")):     # outside this strategy's trading hours: no new trades
+        look = False
     if look:
         fn = FAMILIES[variant["family"]]
         picks = []
