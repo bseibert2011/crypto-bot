@@ -280,7 +280,7 @@ class Timeline:
         return out
 
 
-def build(symbols, market, src=None, days=99, now=None, log=print):
+def build(symbols, market, src=None, days=99, now=None, log=print, stock_period="6mo"):
     """History for the daily job: funding (Hyperliquid), Fear & Greed, 400 days of daily candles (Coinbase)."""
     src = src or Sources()
     now = now or datetime.now(timezone.utc)
@@ -291,8 +291,8 @@ def build(symbols, market, src=None, days=99, now=None, log=print):
         except Exception as e:              # noqa: BLE001
             log(f"context: funding for {s} failed: {e}")
     fng = src.fear_greed()
-    daily = market.bars(symbols, "1Day", now - timedelta(days=400), now)
-    stocks = src.stocks()
+    daily = market.bars(symbols, "1Day", now - timedelta(days=days + 310), now)
+    stocks = src.stocks(stock_period)
     log(f"context: funding for {sum(1 for v in funding.values() if v)} coins, {len(fng)} Fear & Greed days, "
         f"daily candles for {sum(1 for v in daily.values() if v)} coins, "
         f"stock market: {', '.join(f'{k} {len(v)}h' for k, v in stocks.items()) or 'none'}")

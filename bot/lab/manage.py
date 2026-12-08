@@ -300,7 +300,72 @@ def learned_exits(active, past, base_p, today, taken, top=3):
     return out
 
 
-def menu_exits(active, past, today, taken, top=4):
+SWEEP_KEYS = {"breakout": ["breakout_lookback", "vol_mult"], "vol_spike": ["spike_pct", "spike_vol"],
+              "momentum": ["mom_bars", "mom_pct", "mom_vol"], "drop_bounce": ["drop_bars", "drop_pct", "bounce_vol"],
+              "rsi_dip": ["rsi_max"], "strength": ["rank_min"], "crowded_fade": ["fund_max"], "fear_buy": ["fng_max"],
+              "stocks_follow": ["ndx_min", "spx_min"]}
+SWEEP_PARENTS = 3
+ROBUST_SHARE = 0.6           # a setting only counts if at least 60% of its neighbors also make money
+SWEEP_BEAT_PARENT = 3.0      # and a changed version must beat its parent by 3+ points to be worth a slot
+
+
+def sweep_neighbors(active, past, base_p, today, taken, top=SWEEP_PARENTS):
+    """Brandon (2026-12-08): are we throwing away winners because of their settings? For the best strategies, try
+    each entry setting a bit lower and higher (x0.75, x1.33), the stop tighter and wider (x0.75, x1.5) and the time
+    limit halved and doubled. A neighbor only gets a chance to join if most of the parent's neighbors make money too:
+    a setting that only works on its own is usually luck."""
+    ranked = [s for s in active if s["id"] not in ("A", "Y", "Z") and (past.get(s["id"]) or {}).get("closed", 0) >= 30
+              and (past[s["id"]].get("profit_factor") or 0) >= 1.1 and past[s["id"]]["return_pct"] > 0]
+    ranked.sort(key=lambda s: -past[s["id"]]["return_pct"])
+    out, taken = [], set(taken)
+    for s in ranked[:top]:
+        p = params_for(s, base_p)
+        tweaks = []
+        for k in SWEEP_KEYS.get(s["family"], []):
+            v = p.get(k)
+            if isinstance(v, (int, float)) and v:
+                for f in (0.75, 1.33):
+                    nv = max(1, round(v * f)) if isinstance(v, int) else round(v * f, 6)
+                    if k == "rank_min":
+                        nv = min(0.97, nv)
+                    if nv != v:
+                        tweaks.append((k, nv, f"{k} {v:g} -> {nv:g}"))
+        for k, fs in (("stop_atr", (0.75, 1.5)), ("time_stop_hours", (0.5, 2.0))):
+            v = p.get(k)
+            if v:
+                for f in fs:
+                    nv = max(1, int(round(v * f))) if k == "time_stop_hours" else round(v * f, 2)
+                    extra = {"stop_max": round(min(0.3, p["stop_max"] * f), 3)} if k == "stop_atr" and f > 1 else {}
+                    tweaks.append((k, nv, f"{'stop' if k == 'stop_atr' else 'time limit'} x{f:g}", extra))
+        for t in tweaks:
+            k, nv, what = t[:3]
+            extra = t[3] if len(t) > 3 else {}
+            sid = _new_id("N", today, taken)
+            taken.add(sid)
+            out.append({"id": sid, "name": f"{s['name'].split(' · sweep:')[0]} · sweep: {what}", "family": s["family"],
+                        "check_every": s["check_every"], "set": {**s.get("set", {}), k: nv, **extra},
+                        "origin": "sweep", "parent": s["id"], "added": today, "status": "candidate",
+                        "about": f"Settings sweep of {s['id']}: the same strategy with {what}."})
+    return out
+
+
+def sweep_report(sweeps, past):
+    """Per swept parent: how its neighbors did, and whether the neighborhood is robust."""
+    out = []
+    for parent, kids in sweeps.items():
+        rows = [past[k["id"]] for k in kids if k["id"] in past]
+        if not rows:
+            continue
+        good = sum(1 for r in rows if r["return_pct"] > 0 and (r.get("profit_factor") or 0) > 1)
+        out.append({"parent": parent, "parent_return": past.get(parent, {}).get("return_pct"),
+                    "robust": good / len(rows) >= ROBUST_SHARE, "share_good": round(good / len(rows) * 100),
+                    "neighbors": [{"id": k["id"], "change": k["name"].split(" · sweep: ")[-1],
+                                   "return_pct": past[k["id"]]["return_pct"], "profit_factor": past[k["id"]].get("profit_factor"),
+                                   "closed": past[k["id"]].get("closed")} for k in kids if k["id"] in past]})
+    return out
+
+
+def menu_exits(active, past, today, taken, top=4, base_p=None):
     """Learn exits from the exit menu (bot/lab/exitlab.py): when the exit that did best on a strategy's own entries over
     the learn days also beats the strategy's own exits on the unseen check days (and makes money there), try a
     version that sells that way. Judged like every new idea before it joins."""
@@ -319,7 +384,7 @@ def menu_exits(active, past, today, taken, top=4):
             continue
         cands.append((m["check"] - own["check"], s, b, m, own))
     for gain, s, b, m, own in sorted(cands, key=lambda x: -x[0])[:top]:
-        new = {**s.get("set", {}), **exitlab.settings_for(b)}
+        new = {**s.get("set", {}), **exitlab.settings_for(b, params_for(s, base_p) if base_p else None)}
         for k in ("trail_atr",):
             new.pop(k, None)
         if new == s.get("set", {}):
@@ -529,9 +594,10 @@ def main():
     reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}
     used = taken | {c["id"] for c in cands}
     learned = [x for x in learned_exits(act, past, base_p, today, used) + learned_entries(act, past, base_p, today, used)
-               + menu_exits(act, past, today, used)
+               + menu_exits(act, past, today, used, base_p=base_p)
                + learned_hours(act, past, reports, today, used)
                + learned_moods(act, past, out["trades"], cut, today, used)
+               + sweep_neighbors(act, past, base_p, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
@@ -557,6 +623,15 @@ def main():
             if not kept:
                 learned.remove(x)
         out["hour_tests"] = hour_tests
+        kids = {}
+        for x in learned:
+            if x.get("origin") == "sweep":
+                kids.setdefault(x["parent"], []).append(x)
+        out["sweeps"] = sweep_report(kids, past)
+        shaky = {s["parent"] for s in out["sweeps"] if not s["robust"]}
+        learned = [x for x in learned if x.get("origin") != "sweep" or (
+            x["parent"] not in shaky and x["id"] in past
+            and past[x["id"]]["return_pct"] >= past.get(x["parent"], {}).get("return_pct", 0) + SWEEP_BEAT_PARENT)]
         cands += learned
     try:
         live = json.loads((lab / "live-summary.json").read_text())

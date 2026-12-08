@@ -74,3 +74,6 @@
 - 2026-12-08: entries and exits judged separately (bot/lab/exitlab.py): entry quality vs random entries, and a menu
   of 9 exits replayed on every entry's real price path, learn 60 / check 30 days. The daily job now also tries
   "best exit" versions (X ids) when an exit wins on unseen days too. Contest bot unchanged.
+- 2026-12-08: exit menu now also tries stops 1.5x and 2x as wide; daily settings sweep of the 3 best strategies
+  (neighbors must mostly win too); the 2-year check (bot/lab/longcheck.py, weekly) and it's now required before any
+  contest switch. Contest bot unchanged.

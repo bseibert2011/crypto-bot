@@ -174,6 +174,18 @@ Every number uses finished days only, so the past test never peeks ahead. How it
 Claude can also add or retire strategies by hand (edit `lab/strategies.json`, note it in `lab/changes.json` with
 "by": "Claude"), and add new entry ideas in `bot/lab/signals.py`.
 
+## Settings sweep (Brandon, 2026-12-08: "are we throwing away winners because of their settings?")
+Every day the daily job takes the 3 best strategies (30+ trades, profit factor 1.1+) and tests each with one
+setting changed at a time: every entry trigger x0.75 and x1.33, the stop x0.75 and x1.5, the time limit halved
+and doubled. A strategy's neighborhood is **robust** when 60%+ of the changed versions still make money. Only then
+may a changed version join, and only if it beats its parent by 3+ points. Ids N..., tag "settings sweep".
+Random new ideas (40 a day, random settings) and the exit menu with stop widths (1x, 1.5x, 2x) cover the rest.
+
+## The 2-year check
+bot/lab/longcheck.py, weekly on GitHub (Sundays) and on demand: the contest rules, the random controls and the 12
+best strategies of the daily job, replayed on 2 years of 15-minute prices with market context. Four 6-month periods;
+"holds up" = profit in 3 of 4, profit factor 1.1+, 50+ trades. Results: lab/longcheck/README.md.
+
 ## When a strategy is good enough for the contest bot
 
 (Also required: stress test 80%+ chance of profit, bad case no worse than -15%.)
@@ -181,6 +193,8 @@ Claude can also add or retire strategies by hand (edit `lab/strategies.json`, no
 All of these, then Claude proposes it to Brandon with the numbers (a pull request), and only switches on his yes:
 - Beats strategy A in the 90-day test **in both halves**, profit factor 1.3+, 30+ trades.
 - Beats strategy A live over 2+ weeks and 15+ closed live trades, with a worst drop no more than 1.5x A's.
+- **Holds up in the 2-year check** (lab/longcheck/README.md): made money in 3 of the 4 six-month periods, profit
+  factor 1.1+, 50+ trades. 90 days can be one kind of market; Grok's 3-year tests show most short-term winners fade.
 
 ## Honest limits
 

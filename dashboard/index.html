@@ -286,6 +286,7 @@ function renderLab(s) {
     nameCell.style.minWidth = "15em";
     if (r.id === "A") nameCell.append(el("span", {className: "tag", textContent: "contest bot"}));
     if (r.origin === "search") nameCell.append(el("span", {className: "tag auto", textContent: "found by lab"}));
+    if (r.origin === "sweep") nameCell.append(el("span", {className: "tag auto", textContent: "settings sweep"}));
     if (r.origin === "grok") nameCell.append(el("span", {className: "tag", textContent: "idea from Grok"}));
     if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned"}));
     if (r.side === "short") nameCell.append(el("span", {className: "tag new", textContent: "short"}));

@@ -71,8 +71,8 @@ def _ema_series(closes, period):
 
 class Coin:
     """Pointers into one coin's history so each step only looks at what was known then."""
-    def __init__(self, b5):
-        self.b5 = b5
+    def __init__(self, b5, step=STEP):
+        self.b5, self.step = b5, step
         self.t5 = [parse(b["t"]) for b in b5]
         self.b15 = [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(b5, 15)]
         self.t15 = [parse(b["t"]) for b in self.b15]
@@ -87,8 +87,8 @@ class Coin:
     def advance(self, now):
         """Move pointers so everything up to `now` (a 5-minute close) is known. Returns the new 5-min candle or None."""
         new = None
-        while self.i5 < len(self.b5) and self.t5[self.i5] + STEP <= now:
-            new = self.b5[self.i5] if self.t5[self.i5] + STEP == now else new
+        while self.i5 < len(self.b5) and self.t5[self.i5] + self.step <= now:
+            new = self.b5[self.i5] if self.t5[self.i5] + self.step == now else new
             self.i5 += 1
         while self.k15 < len(self.b15) and self.t15[self.k15] + timedelta(minutes=15) <= now:
             self.k15 += 1
@@ -144,13 +144,14 @@ class Coin:
         return done + [part], (now - bucket) / timedelta(minutes=15)
 
 
-def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None):
+def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None, candle=STEP):
+    """candle: candle size of bars5 (5 minutes normally; the 2-year check uses 15-minute candles)."""
     variants = active() if variants is None else variants
-    coins = {s: Coin(b) for s, b in bars5.items() if b}
+    coins = {s: Coin(b, candle) for s, b in bars5.items() if b}
     if not coins:
         raise ValueError("no price history")
     first = min(c.t5[0] for c in coins.values())
-    last = max(c.t5[-1] for c in coins.values()) + STEP
+    last = max(c.t5[-1] for c in coins.values()) + candle
     first = first.replace(minute=first.minute - first.minute % 15, second=0, microsecond=0) + timedelta(minutes=15)
     trade_from = first + timedelta(days=warmup_days)
     tested = [v for v in variants if v["check_every"] in (5, 15)]
@@ -192,7 +193,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                 if on15 and now.minute == 0:
                     prices = {s: m["bid"] for s, m in market.items()}
                     curve[vid].append(books[vid].equity(prices))
-        now += STEP
+        now += candle
         steps += 1
         if progress and steps % 2000 == 0:
             progress(now)
@@ -231,6 +232,14 @@ def _stress_cell(s):
     return f"{s['chance_profit_pct']}% ({s['bad_case_pct']:+.0f}%)" if s else "—"
 
 
+def _best_at(e, k):
+    """Check-day result of the exit that did best on the learn days among those with stop width k."""
+    names = [n for n, r in exitlab.MENU if r.get("stop_x", 1.0) == k and e["menu"].get(n, {}).get("learn") is not None]
+    if not names:
+        return None
+    return e["menu"][max(names, key=lambda n: e["menu"][n]["learn"])]["check"]
+
+
 def entry_exit_section(results, top=20):
     """Entries and exits judged separately (bot/lab/exitlab.py)."""
     rows = [r for r in results if (r.get("entry_exit") or {}).get("entries", 0) >= 20]
@@ -246,8 +255,10 @@ def entry_exit_section(results, top=20):
            "Exit menu: every entry replayed with each exit on the prices that followed (same stop, fees, slippage): "
            "targets at 1-3x the risk, or holding 1-24 h. Average result per trade on the learn days (first 60) and the "
            "unseen check days (last 30). An exit only counts if it also wins on the check days.", "",
-           "| Strategy | Entries | Went up 1R first | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) |",
-           "|---|---|---|---|---|---|---|"]
+           "Stop widths: the best exit with the strategy's own stop, 1.5x and 2x as wide, each picked on the learn days and "
+           "shown on the check days (Grok's lab says stops are too tight; this checks it on our data).", "",
+           "| Strategy | Entries | Went up 1R first | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) | Stop x1 / x1.5 / x2 (check) |",
+           "|---|---|---|---|---|---|---|---|"]
     rows.sort(key=lambda r: -(r["entry_exit"].get("up_first_pct") or 0))
     for r in rows[:top] + [r for r in rows[top:] if r["id"] in ("A", "Y", "Z")]:
         e = r["entry_exit"]
@@ -255,7 +266,7 @@ def entry_exit_section(results, top=20):
         m = e["menu"].get(b, {}) if b else {}
         out.append(f"| {r['id']}. {r['name'][:60]} | {e['entries']} | {e.get('up_first_pct')}% | "
                    f"{pc(e['actual']['learn'])} / {pc(e['actual']['check'])} | {b or '—'} | {pc(m.get('learn'))} / {pc(m.get('check'))} | "
-                   f"{pc(e['menu']['hold 4h']['check'])} |")
+                   f"{pc(e['menu']['hold 4h']['check'])} | {' / '.join(pc(_best_at(e, k)) for k in (1.0, 1.5, 2.0))} |")
     return out + [""]
 
 
@@ -294,6 +305,17 @@ def write_report(out, folder):
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     lines += entry_exit_section(out["results"])
+    if out.get("sweeps"):
+        lines += ["## Settings sweep", "",
+                  "The best strategies, each with one setting changed at a time (entry trigger lower/higher, stop tighter/wider, "
+                  "time limit halved/doubled). Robust = at least 60% of the changed versions still make money; only then may a "
+                  "changed version join the lab. A setting that only works on its own is usually luck.", "",
+                  "| Strategy | Its return | Changed versions making money | Robust | Best change |", "|---|---|---|---|---|"]
+        for sw in out["sweeps"]:
+            best = max(sw["neighbors"], key=lambda n: n["return_pct"])
+            lines.append(f"| {sw['parent']} | {sw['parent_return']:+.1f}% | {sw['share_good']}% of {len(sw['neighbors'])} | "
+                         f"{'yes' if sw['robust'] else 'no'} | {best['change']}: {best['return_pct']:+.1f}% |")
+        lines.append("")
     if out.get("hour_tests"):
         from bot.lab.sessions import describe
         lines += ["## Trading-hours and market-mood tests", "",

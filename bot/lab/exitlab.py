@@ -8,6 +8,8 @@ path that actually followed, with the same stop and costs:
   target xR        sell at entry + x times the risk (risk = entry to stop), else stop, else after 48 hours
   hold xh          keep the stop, sell after x hours whatever the price
   target 2R, 12h   both
+Each of those with the strategy's own stop and with the stop 1.5x and 2x as far away ("stop x1.5"); R is always the
+distance to the stop actually used.
 
 Entry quality, without any exit rule: how often the price went 1R up before 1R down (within 24 hours), compared with
 the random-entry controls (Y, Z) which have no edge by design.
@@ -20,11 +22,13 @@ from datetime import timedelta
 from bot.lab.engine import parse
 
 WINDOW = timedelta(hours=48)
-MENU = [
+BASE_MENU = [
     ("target 1R", {"tp": 1.0}), ("target 1.5R", {"tp": 1.5}), ("target 2R", {"tp": 2.0}), ("target 3R", {"tp": 3.0}),
     ("hold 1h", {"hold": 1}), ("hold 4h", {"hold": 4}), ("hold 12h", {"hold": 12}), ("hold 24h", {"hold": 24}),
     ("target 2R, 12h", {"tp": 2.0, "hold": 12}),
 ]
+STOP_WIDTHS = [1.0, 1.5, 2.0]   # Grok's sweep (2026-12-08) says stops are too tight; we check on our own data
+MENU = [(n if k == 1.0 else f"{n}, stop x{k:g}", {**r, "stop_x": k}) for k in STOP_WIDTHS for n, r in BASE_MENU]
 MIN_RISK = 0.005
 
 
@@ -38,7 +42,9 @@ def _norm(side, entry, stop, bars):
 
 def replay(entry, stop, path, t0, rule, cost):
     """Net return (fraction) of one exit rule on one long-view path of (start, o, h, l, c) 5-minute candles."""
-    risk = max((entry - stop) / entry, MIN_RISK) if entry else MIN_RISK
+    risk = (max((entry - stop) / entry, MIN_RISK) if entry else MIN_RISK) * rule.get("stop_x", 1.0)
+    if risk >= 0.9:
+        risk = 0.9
     stop = entry * (1 - risk)
     tp = entry * (1 + rule["tp"] * risk) if rule.get("tp") else None
     until = t0 + timedelta(hours=rule["hold"]) if rule.get("hold") else t0 + WINDOW
@@ -109,10 +115,14 @@ def summarize(judged, actual, cut):
     return out
 
 
-def settings_for(name):
-    """The lab settings that make a strategy sell by this menu exit."""
+def settings_for(name, p=None):
+    """The lab settings that make a strategy sell by this menu exit (p: the strategy's full settings, for stop widths)."""
     rule = dict(MENU)[name]
     s = {"trail_start_r": 99, "time_stop_min_gain": 1.0, "time_stop_hours": rule.get("hold", 48)}
     if rule.get("tp"):
         s["take_profit_r"] = rule["tp"]
+    k = rule.get("stop_x", 1.0)
+    if k != 1.0 and p:
+        s["stop_atr"] = round(p["stop_atr"] * k, 2)
+        s["stop_max"] = round(min(0.3, p["stop_max"] * k), 3)
     return s

@@ -68,3 +68,35 @@ def test_a_hair_of_difference_is_still_the_same_strategy():
     b = {"family": "early_signs", "check_every": 5, "set": {"conds": [["mom_4h", 0.01158301158301156, 1e18]]}}
     c = {"family": "early_signs", "check_every": 5, "set": {"conds": [["mom_4h", 0.0125, 1e18]]}}
     assert manage.fingerprint(a) == manage.fingerprint(b) != manage.fingerprint(c)
+
+
+def test_wider_stop_survives_a_shakeout_that_stops_the_normal_one():
+    path = [b(0, 100, 100, 94, 96), b(1, 96, 111, 96, 110)]     # dips 6% (past a 5% stop) then runs
+    j = exitlab.judge(buy(), path, 0.0)
+    assert j["target 1R"] == pytest.approx(-0.05)
+    assert j["target 1R, stop x1.5"] == pytest.approx(0.075)    # risk 7.5%, target +7.5%
+
+
+def test_stop_width_turns_into_lab_settings():
+    s = exitlab.settings_for("target 2R, stop x2", {"stop_atr": 2.0, "stop_max": 0.08})
+    assert s["stop_atr"] == 4.0 and s["stop_max"] == 0.16 and s["take_profit_r"] == 2.0
+    assert "stop_atr" not in exitlab.settings_for("target 2R", {"stop_atr": 2.0, "stop_max": 0.08})
+
+
+def test_sweep_tries_neighbors_of_the_best_strategies_only():
+    from tests.test_core import P
+    s = {"id": "Q", "name": "Q", "family": "momentum", "check_every": 15, "set": {"mom_bars": 4, "mom_pct": 0.03, "mom_vol": 2.0}}
+    weak = {"id": "W", "name": "W", "family": "momentum", "check_every": 15, "set": {}}
+    past = {"Q": {"closed": 40, "profit_factor": 1.5, "return_pct": 12.0}, "W": {"closed": 40, "profit_factor": 0.8, "return_pct": -5.0}}
+    kids = manage.sweep_neighbors([s, weak], past, P, "2026-12-08", set())
+    assert kids and all(k["parent"] == "Q" and k["origin"] == "sweep" for k in kids)
+    changed = [{k2: v for k2, v in k["set"].items() if s["set"].get(k2) != v} for k in kids]
+    assert {"mom_bars": 3} in changed and {"mom_pct": 0.0399} in changed and all(len(c) <= 2 for c in changed)
+
+
+def test_sweep_report_calls_a_lone_lucky_setting_not_robust():
+    kids = [{"id": f"N{i}", "name": f"Q · sweep: x{i}"} for i in range(5)]
+    past = {"Q": {"return_pct": 10.0}, **{f"N{i}": {"return_pct": r, "profit_factor": pf, "closed": 30}
+                                          for i, (r, pf) in enumerate([(20, 1.5), (-3, 0.9), (-5, 0.8), (-1, 0.95), (2, 1.05)])}}
+    rep = manage.sweep_report({"Q": kids}, past)
+    assert rep[0]["robust"] is False and rep[0]["share_good"] == 40
