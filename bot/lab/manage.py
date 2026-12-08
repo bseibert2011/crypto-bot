@@ -654,6 +654,8 @@ def main():
     write_report(out, lab / "backtest")
 
     (lab / "strategies.json").write_text(json.dumps(new_doc, indent=1))
+    from bot.lab.merge import diff               # for the save step: re-applied on top of the newest files
+    (lab / "backtest" / "pending.json").write_text(json.dumps(diff(doc["strategies"], new_doc["strategies"], changes), indent=1))
     try:
         log = json.loads((lab / "changes.json").read_text())
     except (OSError, ValueError):

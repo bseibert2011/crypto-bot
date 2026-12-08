@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot.data import market_data
-from bot.lab.backtest import fetch_history, run_backtest
+from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest
 from bot.lab.engine import iso, parse
 from bot.lab.variants import load
 
@@ -40,55 +40,47 @@ def pick(doc, results, top):
     return [act[i] for i in ids]
 
 
-def periods(trades, start, end, n=PERIODS):
-    """Per period: closed trades, money made, profit factor (trades counted by when they were opened)."""
-    span = (end - start) / n
-    out = [{"from": iso(start + span * k), "to": iso(start + span * (k + 1)), "n": 0, "won": 0.0, "lost": 0.0}
-           for k in range(n)]
-    for t in trades:
-        if t.get("side") not in ("sell", "cover") or t.get("pnl") is None:
-            continue
-        opened = parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0))
-        k = min(n - 1, max(0, int((opened - start) / span)))
-        c = out[k]
-        c["n"] += 1
-        if t["pnl"] >= 0:
-            c["won"] += t["pnl"]
-        else:
-            c["lost"] -= t["pnl"]
-    for c in out:
-        c["pnl"] = round(c["won"] - c["lost"], 2)
-        c["pf"] = round(c["won"] / c["lost"], 2) if c["lost"] else None
-        del c["won"], c["lost"]
-    return out
+def slice_bars(bars, start, end):
+    """Candles from start (incl.) to end (excl.)."""
+    a, z = iso(start), iso(end)
+    return {s: [x for x in v if a <= x["t"] < z] for s, v in bars.items()}
 
 
-def verdict(r, per):
-    good = sum(1 for c in per if c["pnl"] > 0)
-    holds = good >= PERIODS - 1 and (r.get("profit_factor") or 0) >= 1.1 and r.get("closed", 0) >= 50
-    return {"periods_profitable": good, "holds_up": holds}
+def pooled(rows):
+    """Profit factor and trade count over all periods together."""
+    won = sum(t["pnl"] for r in rows for t in r if t.get("side") in ("sell", "cover") and (t.get("pnl") or 0) > 0)
+    lost = -sum(t["pnl"] for r in rows for t in r if t.get("side") in ("sell", "cover") and (t.get("pnl") or 0) < 0)
+    n = sum(1 for r in rows for t in r if t.get("side") in ("sell", "cover") and t.get("pnl") is not None)
+    return (round(won / lost, 2) if lost else None), n
+
+
+def verdict(per, pf, closed):
+    good = sum(1 for c in per if c["return_pct"] > 0)
+    return {"periods_profitable": good, "holds_up": good >= PERIODS - 1 and (pf or 0) >= 1.1 and closed >= 50}
 
 
 def write(out, folder):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(out, indent=1, default=str))
+    rows = out["results"]
     lines = ["# The 2-year check", "",
              f"{out['days']} days of 15-minute Coinbase prices ({out['from'][:10]} to {out['to'][:10]}), {out['coins']} coins, "
-             "same engine, fees and slippage as the daily 90-day test. Split into four 6-month periods. A strategy holds up "
-             "only if it made money in 3 of the 4, with a profit factor of 1.1+ overall and 50+ trades. Nothing goes to "
-             "the contest bot without passing this.", "",
-             "| Strategy | 90-day test | 2 years | Trades | Profit factor | " + " | ".join(f"Period {k + 1}" for k in range(PERIODS))
-             + " | Holds up |", "|---" * (6 + PERIODS) + "|"]
-    for r in out["results"]:
-        per = " | ".join(f"${c['pnl']:+.0f} ({c['n']})" for c in r["periods"])
+             "same engine, fees and slippage as the daily 90-day test, split into four 6-month periods. Each period starts "
+             "fresh with $500 (otherwise the house rules end a strategy for good after one bad stretch). A strategy holds "
+             "up only if it made money in 3 of the 4 periods, with a profit factor of 1.1+ over all of them and 50+ trades. "
+             "Nothing goes to the contest bot without passing this.", "",
+             "| Strategy | 90-day test | Average per 6 months | Trades | Profit factor | "
+             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (6 + PERIODS) + "|"]
+    for r in rows:
         r90 = "—" if r.get("return_90d") is None else f"{r['return_90d']:+.1f}%"
-        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | "
-                     f"{r['return_pct']:+.1f}% | {r['closed']} | {r.get('profit_factor')} | {per} | "
-                     f"{'**yes**' if r['holds_up'] else 'no'} |")
-    lines += ["", "Periods: " + ", ".join(f"{k + 1} = {c['from'][:10]} to {c['to'][:10]}" for k, c in
-                                       enumerate(out["results"][0]["periods"])) if out["results"] else "",
-              "", "Each period shows money made on $500 of play money and (closed trades). Today's coin list is used for "
-              "the whole 2 years, so coins that died earlier are missing, which flatters buying strategies.", ""]
+        per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']})" for c in r["periods"])
+        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {r['closed']} | "
+                     f"{r.get('profit_factor')} | {per} | {'**yes**' if r['holds_up'] else 'no'} |")
+    if rows:
+        lines += ["", "Periods: " + ", ".join(f"{k + 1} = {c['from'][:10]} to {c['to'][:10]}"
+                                            for k, c in enumerate(rows[0]["periods"]))]
+    lines += ["", "Each period: return on $500 and (closed trades). Today's coin list is used for the whole 2 years, so "
+              "coins that died earlier are missing, which flatters buying strategies.", ""]
     (folder / "README.md").write_text("\n".join(lines))
 
 
@@ -117,22 +109,34 @@ def main():
         timeline = context.build(symbols, md, days=a.days + 9, log=lambda m: print(m, flush=True), stock_period="2y")
     except Exception as e:            # noqa: BLE001 - strategies that need context just won't trade
         print(f"market context failed: {e}", flush=True)
-    res = run_backtest(bars, base_p, variants=variants, timeline=timeline, candle=timedelta(minutes=15),
-                       progress=lambda t: print("  at", iso(t), flush=True))
-    start, stop = parse(res["from"]), parse(res["to"])
+    # Each 6-month period starts fresh with $500: over 2 years the house rules (half of every profit to the vault,
+    # stop below the floor) would otherwise end a strategy for good after one bad stretch, hiding later markets.
+    first = min(parse(v[0]["t"]) for v in bars.values() if v) + timedelta(days=WARMUP_DAYS)
+    span = (end - first) / PERIODS
+    per_res = []
+    for k in range(PERIODS):
+        p0, p1 = first + span * k, first + span * (k + 1)
+        print(f"period {k + 1}: {iso(p0)[:10]} to {iso(p1)[:10]}", flush=True)
+        per_res.append(run_backtest(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, variants=variants,
+                                    timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS,
+                                    progress=lambda t: print("  at", iso(t), flush=True)))
     rows = []
-    for r in res["results"]:
-        per = periods(res["trades"][r["id"]], start, stop)
-        rows.append({"id": r["id"], "name": r["name"], "return_90d": ret90.get(r["id"]), "return_pct": r["return_pct"],
-                     "closed": r["closed"], "profit_factor": r.get("profit_factor"), "win_rate": r.get("win_rate"),
-                     "max_drawdown_pct": r.get("max_drawdown_pct"), "periods": per, **verdict(r, per),
-                     "entry_exit": r.get("entry_exit")})
-    rows.sort(key=lambda r: (not r["holds_up"], -r["return_pct"]))
-    out = {"at": iso(datetime.now(timezone.utc)), "from": res["from"], "to": res["to"], "days": res["days"],
-           "coins": res["coins"], "results": rows}
+    for v in variants:
+        rs = [{r["id"]: r for r in pr["results"]}.get(v["id"]) for pr in per_res]
+        if not all(rs):
+            continue
+        per = [{"from": pr["from"], "to": pr["to"], "return_pct": r["return_pct"], "n": r["closed"],
+                "pf": r.get("profit_factor"), "max_drawdown_pct": r.get("max_drawdown_pct")} for pr, r in zip(per_res, rs)]
+        pf, n = pooled([pr["trades"][v["id"]] for pr in per_res])
+        rows.append({"id": v["id"], "name": v["name"], "return_90d": ret90.get(v["id"]),
+                     "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
+                     "closed": n, "profit_factor": pf, "periods": per, **verdict(per, pf, n)})
+    rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
+    out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
+           "coins": per_res[-1]["coins"], "results": rows}
     write(out, lab / "longcheck")
     for r in rows:
-        print(f"  {r['id']}: {r['return_pct']:+.1f}% over 2 years, {r['closed']} trades, PF {r['profit_factor']}, "
+        print(f"  {r['id']}: {r['avg_period_return_pct']:+.1f}% per 6 months, {r['closed']} trades, PF {r['profit_factor']}, "
               f"profitable in {r['periods_profitable']}/{PERIODS} periods -> {'HOLDS UP' if r['holds_up'] else 'no'}", flush=True)
     return 0
 

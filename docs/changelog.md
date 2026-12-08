@@ -79,3 +79,6 @@
   contest switch. Contest bot unchanged.
 - 2026-12-08: the idea panel (docs/panel.md): separate agents (idea hunter, root-cause analyst, process auditor,
   skeptic, data builder) meet every morning, log ideas in lab/panel/ideas.json and build the best 1-3.
+- 2026-12-08: 2-year check fixed: each 6-month period now starts fresh with $500 (the vault/floor rules ended
+  strategies for good after one bad stretch, hiding later markets). Daily job's save step re-applies its decisions
+  on top of the newest files (bot/lab/merge.py), so changes by other jobs no longer make it lose a day's results.
