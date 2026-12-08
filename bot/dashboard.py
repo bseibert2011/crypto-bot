@@ -102,7 +102,10 @@ def early_signs():
     if not res or res.get("error"):
         return None
     from bot.lab.moves import describe
-    return {"learn_until": res["learn_until"], "jump_pct": res["jump_pct_check"], "drop_pct": res["drop_pct_check"],
+    down = read_json("lab/moves/drops/results.json", None) or {}
+    return {"signs_down": [{"text": describe(c["conds"]), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
+                            "jump_pct": c["drop_pct_check"], "drop_pct": c["jump_pct_check"], "n": c["n_check"]}
+                           for c in down.get("confirmed", [])[:6]],"learn_until": res["learn_until"], "jump_pct": res["jump_pct_check"], "drop_pct": res["drop_pct_check"],
             "move_pct": res["move_pct"], "within_min": res["within_min"],
             "signs": [{"text": describe(c["conds"]), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
                        "jump_pct": c["jump_pct_check"], "drop_pct": c["drop_pct_check"], "n": c["n_check"]}
@@ -151,7 +154,8 @@ def lab_state(prices=None):
             for o in r.get("open", []):
                 px = prices.get(o["symbol"])
                 if px and o.get("cost"):
-                    o["pnl_pct"], o["price"] = px * o["qty"] / o["cost"] - 1, px
+                    value = max(o["qty"] * (2 * o["entry"] - px), 0) if o.get("side") == "short" else px * o["qty"]
+                    o["pnl_pct"], o["price"] = value / o["cost"] - 1, px
         for r in live.get("retired", []):
             r["reason"] = (info.get(r["id"]) or {}).get("reason")
     trades = read_csv("lab/live/trades.csv") or read_csv("lab/live-trades.csv")

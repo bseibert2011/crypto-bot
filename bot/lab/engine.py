@@ -5,7 +5,8 @@ strategies are the ones listed in variants.py.
 """
 from datetime import datetime, timedelta, timezone
 
-from bot.ledger import Ledger, manage_position
+from bot.ledger import manage_position
+from bot.lab.shorts import LabLedger, flip_bars, mirror, short_stop
 from bot.lab.signals import FAMILIES
 from bot.strategy import initial_stop
 
@@ -77,7 +78,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
     look: True if this strategy may look for new buys now. pending: this strategy's waiting limit buys (dict, kept
     between calls) when it buys with limit orders ("entry_order": "limit"). Returns the trades made."""
     trades = []
-    limit = p.get("entry_order") == "limit"
+    short = p.get("side") == "short"
+    limit = p.get("entry_order") == "limit" and not short      # shorts use market orders
     pending = {} if pending is None else pending
     prices = {s: (m["bid"] + m["ask"]) / 2 for s, m in market.items() if m.get("bid") and m.get("ask")}
 
@@ -85,7 +87,16 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         m = market.get(sym)
         if not m or not m.get("base"):
             continue
-        ex = manage_position(ledger.positions[sym], m["base"], m["atr"], now, p)
+        pos = ledger.positions[sym]
+        if pos.get("side") == "short":          # run the exit logic on upside-down prices
+            inv, mid = pos["inv"], prices.get(sym) or m["base"][-1]["c"]
+            ex = manage_position(inv, flip_bars(m["base"]), (m["atr"] / mid ** 2) if m.get("atr") and mid else None, now, p)
+            pos["stop"], pos["trailing"] = 1 / inv["stop"], inv["trailing"]
+            if ex:
+                price = m["ask"] if ex["reason"] == "time" and m.get("ask") else 1 / ex["price"]
+                trades.append(ledger.sell(sym, price, ex["reason"], now, p))
+            continue
+        ex = manage_position(pos, m["base"], m["atr"], now, p)
         if ex:
             price = m["bid"] if ex["reason"] == "time" and m.get("bid") else ex["price"]
             trades.append(ledger.sell(sym, price, ex["reason"], now, p))
@@ -99,7 +110,11 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         for sym, m in market.items():
             if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
                 continue
-            score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now}, p)
+            if short:
+                mm, b4, bt = mirror(m, btc_4h, btc_trend)
+                score = fn({**mm, "btc_4h": b4, "btc_trend": bt, "symbol": sym, "now": now}, p)
+            else:
+                score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now}, p)
             if score is not None:
                 picks.append((score, sym))
         for score, sym in sorted(picks, reverse=True):
@@ -110,6 +125,14 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             if dollars < 10:
                 break
             m = market[sym]
+            if short:
+                if not m.get("bid"):
+                    continue
+                stop = short_stop(m["bid"] * (1 - p["slippage"]), m["atr"], p)
+                trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, p, info={"score": round(score, 4)}))
+                last = m["base"][-1]["t"] if m.get("base") else None
+                ledger.positions[sym]["last_bar"] = ledger.positions[sym]["inv"]["last_bar"] = last
+                continue
             if limit:                         # post a buy at (or below) the bid and wait for the price to come to it
                 px = m["bid"] or m["ask"]
                 last = m["base"][-1]["t"] if m.get("base") else iso(now)
@@ -127,7 +150,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
 
 def stats(trades, equity_points, start_cash, days):
     """Plain-English report card for one strategy."""
-    sells = [t for t in trades if t["side"] == "sell"]
+    sells = [t for t in trades if t["side"] in ("sell", "cover")]
     wins = [t["pnl"] for t in sells if t["pnl"] > 0]
     losses = [t["pnl"] for t in sells if t["pnl"] <= 0]
     peak, dd = start_cash, 0.0
@@ -148,4 +171,4 @@ def stats(trades, equity_points, start_cash, days):
 
 
 def fresh_book(p):
-    return Ledger.fresh(p)
+    return LabLedger.fresh(p)

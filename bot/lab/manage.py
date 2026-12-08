@@ -28,7 +28,7 @@ from bot.lab.variants import YARDSTICK, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
 NEW_PER_DAY = 40
-MAX_ACTIVE = 50          # Brandon wants lots of data: many strategies trading side by side
+MAX_ACTIVE = 60          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
@@ -46,6 +46,18 @@ RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its mone
 
 
 def random_strategy(r, sid, today):
+    s = _random_strategy(r, sid, today)
+    if r.random() < 0.35:                      # bet on the price falling (a short, as a futures position)
+        s["set"]["side"] = "short"
+        for k in ("entry_order", "limit_offset", "limit_wait_min"):    # shorts use market orders
+            s["set"].pop(k, None)
+        s["name"] = "Short: " + s["name"].replace(", limit buys", "")
+        s["about"] = ("Bets on the price falling (a short): the same idea upside down, so a breakout is a break "
+                      "below the low and a dip is a spike. " + s["about"])
+    return s
+
+
+def _random_strategy(r, sid, today):
     fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce"],
                     [0.30, 0.18, 0.12, 0.10, 0.18, 0.12])[0]
     every = r.choice([5, 15])
@@ -232,24 +244,28 @@ def learned_exits(active, past, base_p, today, taken, top=3):
     return out
 
 
-def from_study(res, today, taken, known, top=3):
-    """Turn the study's confirmed early signs into new strategies to test."""
-    r = random.Random(f"early-{today}")
+def from_study(res, today, taken, known, top=3, side="long"):
+    """Turn the study's confirmed early signs into new strategies to test (for shorts: signs before drops)."""
+    r = random.Random(f"early-{side}-{today}")
     out, taken = [], set(taken)
     for c in res.get("confirmed", []):
         if len(out) == top:
             break
         s = {"conds": c["conds"]}
-        if r.random() < 0.5:
+        if side == "short":
+            s["side"] = "short"
+        elif r.random() < 0.5:
             s.update(entry_order="limit", limit_wait_min=r.choice([15, 30, 60]))
         if r.random() < 0.5:
             s.update(trail_start_r=1.0, trail_atr=[[0.0, 2.5], [0.10, 3.0], [0.25, 3.5]], time_stop_hours=6)
         every = r.choice([5, 15])
-        cand = {"id": _new_id("M", today, taken), "family": "early_signs", "check_every": every, "set": s,
-                "name": f"Early signs: {moves.describe(c['conds'])}"[:90] + f" · {every}m",
-                "about": f"From the big-move study: when {moves.describe(c['conds'])}, a 4%+ jump within the hour was "
+        word = "drop" if side == "short" else "jump"
+        cand = {"id": _new_id("D" if side == "short" else "M", today, taken), "family": "early_signs", "check_every": every, "set": s,
+                "name": ("Short: early signs of a drop: " if side == "short" else "Early signs: ") + f"{moves.describe(c['conds'])}"[:80] + f" · {every}m",
+                "about": ("Short (bets on a fall), upside-down prices: " if side == "short" else "") +
+                         f"From the big-move study: when {moves.describe(c['conds'])}, a 4%+ {word} within the hour was "
                          f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
-                         f"30 unseen check days (jump {c['jump_pct_check']}% vs drop {c['drop_pct_check']}%)."
+                         f"30 unseen check days."
                          + (" Buys with a limit order." if s.get("entry_order") else ""),
                 "origin": "study", "added": today, "status": "candidate"}
         if fingerprint(cand) in known:
@@ -351,6 +367,11 @@ def main():
         res = moves.study(b15)
         moves.write_report(res, lab / "moves")
         study_cands = from_study(res, today, taken | {c["id"] for c in cands}, known)
+        from bot.lab.shorts import flip_bars                  # the same study upside down: what comes before drops
+        res_down = moves.study({s: flip_bars(v) for s, v in b15.items()})
+        moves.write_report(res_down, lab / "moves" / "drops", title="What comes before big drops",
+                           move_word=("drop", "jump"))
+        study_cands += from_study(res_down, today, taken | {c["id"] for c in cands + study_cands}, known, side="short")
         cands += study_cands
         print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job

@@ -158,5 +158,13 @@
   "name": "Buy the dip, RSI under 23, any trend \u00b7 15m",
   "reason": "one of today's best new ideas: beat the contest rules by 17.8 points in the 90-day test; live trial (-6.3%, 65 trades, profit factor 0.93)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "SA-SR, PF1-PF3",
+  "name": "8 short strategies (incl. random control, follow top traders' shorts) + 3 longs at futures fees",
+  "reason": "Brandon: not tied to Alpaca; short if it makes money. Top traders made their money shorting the crash. Futures fees are ~1/5 of Alpaca's, and costs sink most strategies",
+  "by": "Claude"
  }
 ]

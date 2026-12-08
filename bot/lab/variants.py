@@ -20,7 +20,8 @@ YARDSTICK = "A"
 EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_pct", "spike_vol", "mom_bars", "mom_pct",
                   "mom_vol", "drop_bars", "drop_pct", "bounce_vol", "rand_pct", "rand_seed",
                   "entry_order", "limit_offset", "limit_wait_min", "maker_fee", "conds",
-                  "sm_window", "sm_traders", "sm_usd"}
+                  "sm_window", "sm_traders", "sm_usd", "side",
+                  "funding_per_hour"}
 
 
 def load(path=PATH):
@@ -41,6 +42,10 @@ def params_for(variant, base, house=None):
     if variant.get("id") != YARDSTICK:
         p.update(load().get("house", {}) if house is None else house)
     p.update(variant.get("set", {}))
+    if p.get("side") == "short":                 # shorts trade as perpetual futures: futures fee and funding
+        from bot.lab.shorts import FUNDING_PER_HOUR, PERP_FEE
+        p["fee"] = variant.get("set", {}).get("fee", PERP_FEE)
+        p.setdefault("funding_per_hour", FUNDING_PER_HOUR)
     return p
 
 

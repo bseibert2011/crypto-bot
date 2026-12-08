@@ -52,3 +52,6 @@
 - 2026-12-08: top-trader tracking on Hyperliquid (bot/smartmoney.py, bot/lab/smart.py): up to 40 consistent winners
   picked daily, their trades on our coins recorded live and studied (their timing, exits, hold times, them vs our bot).
   Lab strategies SM1-SM4 follow them (live only). Lab limit raised to 50 strategies. Contest bot unchanged.
+- 2026-12-08: lab can short (1x futures model: 0.05% fees, funding, upside-down signals and exits; bot/lab/shorts.py).
+  Added shorts SA-SR (incl. random control and follow top traders' shorts), longs at futures fees PF1-PF3, a daily
+  study of what comes before drops, and 35% shorts among the daily job's new ideas. Lab limit 60. Contest bot unchanged.

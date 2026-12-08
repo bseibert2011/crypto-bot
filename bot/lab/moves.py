@@ -160,13 +160,16 @@ def describe(conds):
     return " and ".join(parts)
 
 
-def write_report(res, folder):
+def write_report(res, folder, title="What comes before big moves", move_word=("jump", "drop")):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(res, indent=1))
     if res.get("error"):
-        (folder / "README.md").write_text(f"# What comes before big moves\n\nNot enough history yet ({res['samples']} samples).\n")
+        (folder / "README.md").write_text(f"# {title}\n\nNot enough history yet ({res['samples']} samples).\n")
         return
-    lines = ["# What comes before big moves", "",
+    up, down = move_word
+    if move_word != ("jump", "drop"):
+        title += " (measured on upside-down prices: a 'jump' below means a drop)"
+    lines = ["# " + title, "",
              f"Every 15-minute close of every coin over the last 90 days ({res['samples']:,} moments). A jump = trading "
              f"{res['move_pct']:.0f}%+ higher within {res['within_min']} minutes; a drop = {res['move_pct']:.0f}%+ lower. "
              f"Normally a jump follows {res['jump_pct_check']}% of the time and a drop {res['drop_pct_check']}% (last 30 days).", "",

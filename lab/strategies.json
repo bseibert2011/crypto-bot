@@ -1384,6 +1384,246 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "SA",
+   "name": "Short: contest rules upside down",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short"
+   },
+   "about": "Bets on a fall when a coin breaks below its 20-candle low on 2x volume, with the hourly trend down and Bitcoin not rising. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SB",
+   "name": "Short: breakdowns, any trend, every 5 min",
+   "family": "breakout",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "use_trend": false,
+    "breakout_lookback": 12,
+    "vol_mult": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall on any break below the 12-candle low on 1.5x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SC",
+   "name": "Short: volume dump",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "spike_pct": 0.02,
+    "spike_vol": 3.0,
+    "use_btc_filter": false,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a further fall after a 15-minute candle drops 2%+ on 3x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SD",
+   "name": "Short: falling momentum",
+   "family": "momentum",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "mom_bars": 3,
+    "mom_pct": 0.02,
+    "mom_vol": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall when a coin is down 2%+ over the last 3 candles and still falling, on heavy volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SE",
+   "name": "Short: fade a spike",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "drop_bars": 4,
+    "drop_pct": 0.06,
+    "bounce_vol": 1.5,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      2.5
+     ],
+     [
+      0.1,
+      3.0
+     ],
+     [
+      0.25,
+      3.5
+     ]
+    ],
+    "time_stop_hours": 8
+   },
+   "about": "After a 6%+ spike within an hour, bets on the first down candle (the mirror of buying a bounce). Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SF",
+   "name": "Short when top traders short",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "side": "short",
+    "sm_traders": 1,
+    "sm_window": 30,
+    "sm_usd": 25000,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall within a minute of a tracked Hyperliquid top trader opening a $25k+ short. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SG",
+   "name": "Short: 2+ top traders short within an hour",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "side": "short",
+    "sm_traders": 2,
+    "sm_window": 60,
+    "sm_usd": 25000,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall only when two or more top traders opened shorts on the coin within an hour. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SR",
+   "name": "Short: random entries (control)",
+   "family": "random",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "rand_pct": 0.01,
+    "rand_seed": 3,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Shorts at random: the luck yardstick for every short strategy. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "PF1",
+   "name": "Volume spike (5x), futures fees",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 1.6,
+    "stop_max": 0.1,
+    "trail_start_r": 2.2,
+    "trail_atr": [
+     [
+      0.0,
+      3.9
+     ],
+     [
+      0.1,
+      4.9
+     ],
+     [
+      0.25,
+      5.9
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.034,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005
+   },
+   "about": "Same as S120708 but traded as a futures long at 0.05% fees instead of Alpaca's 0.25%: how much do cheaper fees help?",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "PF2",
+   "name": "Momentum (+4.8%/6 candles), futures fees",
+   "family": "momentum",
+   "check_every": 15,
+   "set": {
+    "mom_bars": 6,
+    "mom_pct": 0.048,
+    "mom_vol": 1.5,
+    "stop_atr": 2.3,
+    "stop_max": 0.15,
+    "trail_start_r": 2.2,
+    "trail_atr": [
+     [
+      0.0,
+      2.8
+     ],
+     [
+      0.1,
+      3.8
+     ],
+     [
+      0.25,
+      4.8
+     ]
+    ],
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.32,
+    "max_positions": 3,
+    "fee": 0.0005
+   },
+   "about": "Same as S120728 but at futures fees (0.05%).",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "PF3",
+   "name": "Contest rules, futures fees",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "fee": 0.0005
+   },
+   "about": "The contest bot's rules at futures fees (0.05%) instead of Alpaca's 0.25%.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
   }
  ]
 }

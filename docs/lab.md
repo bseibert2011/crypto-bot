@@ -70,6 +70,18 @@ came before a 4%+ jump within the hour. Signs are found on the first 60 days and
 the dashboard, and up to 3 a day become "early signs" strategies (family early_signs, measured by the same code) that
 compete like any new idea.
 
+## Short selling (betting on falls)
+
+Brandon (2026-12-08): we're not tied to Alpaca; if shorting makes money, we short. The legal US route is perpetual
+futures (Coinbase US perps, Kraken), so lab shorts are modelled as 1x (no leverage) futures positions: 0.05% fees each
+way (more than Coinbase's advertised 0.02%), the usual slippage, an hourly funding cost, and a short can lose at most
+its stake (`bot/lab/shorts.py`, lab only). A strategy sets "side": "short". Every entry idea and the exit logic run
+unchanged on upside-down prices (1/price), so a short breakout is a break below the low and its trailing stop follows
+the price down. SA-SR are hand-made shorts (incl. SR, the random short control, and SF/SG, which short when top
+traders short); the daily job makes 35% of its new ideas shorts and also studies what comes before big drops
+(`lab/moves/drops/`). PF1-PF3 are longs at futures fees (0.05%) to measure how much cheaper fees alone help.
+Caveat for real money: at launch Coinbase US perps covered only BTC and ETH; the lab trades all 32 coins.
+
 ## Learning from top traders (Hyperliquid)
 
 Brandon (2026-12-08): not to copy top traders blindly, but to learn from their timing to train our bot.

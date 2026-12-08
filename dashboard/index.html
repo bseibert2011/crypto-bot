@@ -119,7 +119,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 
 <section class="card" style="margin-top:16px"><h2>What comes before big moves <span class="muted" id="earlyNote"></span></h2>
   <div class="sub" id="earlySub" style="margin-bottom:8px"></div>
-  <div class="scroll"><table><thead><tr><th>When...</th><th title="How many times likelier a 4%+ jump within the hour was than normal: on the learn days / on the 30 unseen check days">Jump likelier (learn / check)</th><th>Jump vs drop (check days)</th><th>Times seen</th></tr></thead><tbody id="early"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>When...</th><th title="How many times likelier the move (a 4%+ jump, or a drop for rows marked BEFORE A DROP) was than normal: learn days / 30 unseen check days">Move likelier (learn / check)</th><th>Jump vs drop (check days)</th><th>Times seen</th></tr></thead><tbody id="early"></tbody></table></div>
 </section>
 
 <div class="row2" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
@@ -267,7 +267,7 @@ function renderLab(s) {
     const L = liveRows.length ? r : null, P = pastBy[r.id];
     const cells = [String(i + 1), r.id + ". " + r.name, r.check_every + " min",
       L ? usd(L.value) : "—", L ? pct1(L.return_pct) : "—", L ? String(L.closed) : "—", L && L.win_rate != null ? L.win_rate + "%" : "—",
-      L && ((L.open || []).length || (L.waiting || []).length) ? (L.open || []).map(o => short(o.symbol) + " " + pct(o.pnl_pct))
+      L && ((L.open || []).length || (L.waiting || []).length) ? (L.open || []).map(o => (o.side === "short" ? "short " : "") + short(o.symbol) + " " + pct(o.pnl_pct))
         .concat((L.waiting || []).map(w => short(w.symbol) + " waiting @ " + px(w.limit))).join(", ") : "—",
       P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "next test"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
       P ? P.max_drawdown_pct.toFixed(1) + "%" : "—", (P && P.entries && P.entries.judged ? Math.round(P.entries.good_pct) + "%" : "—") + " / " + (P && P.exits && P.exits.judged ? Math.round(P.exits.too_early_pct) + "%" : "—")];
@@ -279,7 +279,8 @@ function renderLab(s) {
     nameCell.style.minWidth = "15em";
     if (r.id === "A") nameCell.append(el("span", {className: "tag", textContent: "contest bot"}));
     if (r.origin === "search") nameCell.append(el("span", {className: "tag auto", textContent: "found by lab"}));
-    if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned exits"}));
+    if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned"}));
+    if (r.side === "short") nameCell.append(el("span", {className: "tag new", textContent: "short"}));
     if (r.joined && Date.now() - new Date(r.joined) < 48 * 3600e3 && live && live.days > 2) nameCell.append(el("span", {className: "tag new", textContent: "new"}));
     tr.onclick = () => { S.lab = S.lab === r.id ? null : r.id; renderLab(S.state); drawMarkers(S.state); drawLines(S.state);
       const o = (r.open || [])[0], t = (lab.trades || []).filter(t => t.strategy === r.id).at(-1);
@@ -301,9 +302,9 @@ function renderLab(s) {
   feed.replaceChildren();
   if (!shown.length) feed.append(el("tr", {}, [el("td", {colSpan: 7, className: "empty", textContent: "No lab trades yet. They show up here the moment they happen."})]));
   for (const t of shown) {
-    const sell = t.side === "sell", k = key(t);
+    const sell = t.side === "sell" || t.side === "cover", k = key(t);
     const nm = labName(lab, t.strategy);
-    const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), sell ? "Sell" : "Buy", px(t.price),
+    const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), {sell: "Sell", cover: "Buy back (short)", short: "Short", buy: "Buy"}[t.side] || t.side, px(t.price),
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
     if (sell) tr.children[5].className = cls(t.pnl);
     tr.children[6].append(el("div", {className: sell ? afterCls(t) : timingCls(t), style: "font-size:12px", textContent: sell ? afterText(t) : timingText(t)}));
@@ -338,7 +339,8 @@ function renderLab(s) {
   $("earlySub").textContent = E ? "Every 15-minute moment of every coin over 90 days. Normally a " + E.move_pct + "%+ jump follows within " + E.within_min +
     " min " + E.jump_pct + "% of the time (a drop " + E.drop_pct + "%). Signs are found on the days before " + E.learn_until.slice(0, 10) +
     " and only listed if they still worked on the 30 days after. Each confirmed sign becomes a strategy for the lab to test." : "";
-  $("early").replaceChildren(...(E && E.signs.length ? E.signs.map(x => el("tr", {}, [x.text, x.lift_learn + "x / " + x.lift_check + "x",
+  const rowsE = E ? E.signs.concat((E.signs_down || []).map(x => ({...x, text: "BEFORE A DROP: " + x.text}))) : [];
+  $("early").replaceChildren(...(E && rowsE.length ? rowsE.map(x => el("tr", {}, [x.text, x.lift_learn + "x / " + x.lift_check + "x",
     x.jump_pct + "% vs " + x.drop_pct + "%", String(x.n)].map((v, i) => { const td = el("td", {textContent: v}); if (!i) { td.style.whiteSpace = "normal"; td.style.minWidth = "20em"; } return td; })))
     : [el("tr", {}, [el("td", {colSpan: 4, className: "empty", textContent: E ? "No sign has held up on unseen days yet." : "The first study runs with the next daily lab job."})])]));
 
@@ -403,10 +405,12 @@ function drawMarkers(s) {
   const step = STEP[S.tf], first = S.bars[0].time;
   const labT = S.lab ? ((s.lab || {}).trades || []).filter(t => t.strategy === S.lab && t.symbol === S.sym).map(t => ({...t, _lab: true})) : [];
   const m = s.trades.filter(t => t.symbol === S.sym).concat(labT).map(t => {
-    const ts = tz(Math.floor(Date.parse(t.ts) / 1000 / step) * step), sell = t.side === "sell";
-    return {time: ts, position: sell ? "aboveBar" : "belowBar", shape: sell ? "arrowDown" : "arrowUp",
-      color: sell ? (t.pnl >= 0 ? css("--up") : css("--down")) : (t._lab ? css("--warn") : css("--accent")),
-      text: (t._lab ? "Lab " + t.strategy + " " : "") + (sell ? "Sell " + signed(t.pnl) : "Buy " + usd(t.dollars, 0))};
+    const ts = tz(Math.floor(Date.parse(t.ts) / 1000 / step) * step);
+    const down = t.side === "sell" || t.side === "short", closing = t.side === "sell" || t.side === "cover";
+    const label = {sell: "Sell " + signed(t.pnl), cover: "Buy back " + signed(t.pnl), short: "Short " + usd(t.dollars, 0), buy: "Buy " + usd(t.dollars, 0)}[t.side];
+    return {time: ts, position: down ? "aboveBar" : "belowBar", shape: down ? "arrowDown" : "arrowUp",
+      color: closing ? (t.pnl >= 0 ? css("--up") : css("--down")) : (t._lab ? css("--warn") : css("--accent")),
+      text: (t._lab ? "Lab " + t.strategy + " " : "") + label};
   }).filter(x => x.time >= first).sort((a, b) => a.time - b.time);
   candles.setMarkers(m);
 }

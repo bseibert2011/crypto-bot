@@ -27,7 +27,7 @@ from bot.smartmoney import Collector
 from bot.indicators import atr, ema
 from bot.lab import variants as V
 from bot.lab.engine import aggregate, iso, parse, split_forming, stats, step
-from bot.ledger import Ledger
+from bot.lab.shorts import LabLedger as Ledger
 from bot.selfupdate import Watcher
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -158,9 +158,10 @@ class Lab:
         return {"id": vid, "name": s.get("name", vid), "check_every": s.get("check_every"), "about": s.get("about", ""),
                 "family": s.get("family"), "origin": s.get("origin", "claude"), "added": s.get("added"),
                 "joined": self.joined.get(vid), "days": round(days, 2), **st,
+                "side": (s.get("set") or {}).get("side", "long"),
                 "open": [{"symbol": sym, "entry": p["entry"], "stop": p["stop"], "qty": p["qty"], "cost": p["cost"],
-                          "opened": p["opened"], "trailing": p["trailing"],
-                          "pnl_pct": (prices.get(sym, p["entry"]) * p["qty"]) / p["cost"] - 1}
+                          "opened": p["opened"], "trailing": p["trailing"], "side": p.get("side", "long"),
+                          "pnl_pct": led.open_pnl_pct(sym, prices.get(sym, p["entry"]))}
                          for sym, p in led.positions.items()],
                 "waiting": [{"symbol": sym, "limit": o["limit"], "expires": o["expires"]}
                             for sym, o in self.pending.get(vid, {}).items()]}
@@ -183,7 +184,14 @@ class Lab:
             led, p = self.books[v["id"]], V.params_for(v, base)
             for s, pos in list(led.positions.items()):
                 q = quotes.get(s) or {}
-                if q.get("ap") and q.get("bp") and (q["ap"] + q["bp"]) / 2 <= pos["stop"]:
+                if not (q.get("ap") and q.get("bp")):
+                    continue
+                mid = (q["ap"] + q["bp"]) / 2
+                if pos.get("side") == "short":       # a short is stopped when the price rises to its stop
+                    if mid >= pos["stop"]:
+                        t = led.sell(s, q["ap"], "trail" if pos["trailing"] else "stop", now, p)
+                        done.append({"strategy": v["id"], **t})
+                elif mid <= pos["stop"]:
                     t = led.sell(s, q["bp"], "trail" if pos["trailing"] else "stop", now, p)
                     done.append({"strategy": v["id"], **t})
         return done
