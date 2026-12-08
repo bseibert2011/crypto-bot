@@ -1,0 +1,148 @@
+{
+ "_note": "The idea panel's log (docs/panel.md). Failed ideas stay so nobody retests them by accident.",
+ "ideas": [
+  {
+   "id": "P12080101",
+   "idea": "Crypto follows the stock market (Nasdaq up -> coins catch up)",
+   "why": "stocks lead crypto during US hours",
+   "data": "Yahoo hourly stocks",
+   "status": "failed",
+   "rule": "SK1/SK2: buy coins lagging a rising Nasdaq/S&P while the market is open",
+   "result": "-25% in 90 days, profit factor 0.08: coins that lag rising stocks keep falling",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080102",
+   "idea": "Coins falling while stocks rise keep falling (short)",
+   "why": "crypto-specific selling despite a calm stock market",
+   "data": "Yahoo hourly stocks + 15m candles",
+   "status": "testing",
+   "rule": "D120801/D120802/X120801: short when S&P rose last hour and the coin fell 1.1%+ in 4h",
+   "result": "+23.5% (PF 1.71) in 90 days; X120801 with a 2R target +39.8%; awaiting 2-year check",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080103",
+   "idea": "Buy extreme fear (Fear & Greed under 20)",
+   "why": "crowds panic-sell",
+   "data": "alternative.me",
+   "status": "failed",
+   "rule": "FG1",
+   "result": "-28.9% in 90 days",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080104",
+   "idea": "Bet against crowded funding",
+   "why": "crowded side gets squeezed",
+   "data": "Hyperliquid funding",
+   "status": "failed",
+   "rule": "CF1 (long into crowded shorts), CF2 (short crowded longs)",
+   "result": "-42% / -9% in 90 days; Grok: funding extremes weak, shorting positive funding loses",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080105",
+   "idea": "Buy the strongest coins of the week",
+   "why": "momentum persists",
+   "data": "daily candles",
+   "status": "failed",
+   "rule": "ST1",
+   "result": "-37% in 90 days",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080106",
+   "idea": "Daily trend breakouts (new 20-day high above 50-day average)",
+   "why": "trend following",
+   "data": "daily candles",
+   "status": "failed",
+   "rule": "TD1",
+   "result": "-20% in 90 days (down market)",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080107",
+   "idea": "Short daily downtrends (new 20-day low)",
+   "why": "trend following, falling markets",
+   "data": "daily candles",
+   "status": "testing",
+   "rule": "TD2",
+   "result": "+19% in 90 days; awaiting 2-year check",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080108",
+   "idea": "Short the contest setup only in a down market",
+   "why": "breakdowns follow through when Bitcoin is weak",
+   "data": "BTC vs 50-day average",
+   "status": "testing",
+   "rule": "MD2",
+   "result": "+28% in 90 days, all in the second half (one sell-off)",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080109",
+   "idea": "Bounce after an 8% drop with a fixed 2.5R target",
+   "why": "forced sellers overshoot; Grok's only 3-year survivor",
+   "data": "15m candles",
+   "status": "testing",
+   "rule": "G1/G2 (Grok's exit), Grok: multi-day move, wider stops",
+   "result": "+16% (futures fees) in 90 days",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080110",
+   "idea": "US stock-market hours carry the big moves",
+   "why": "US money arrives",
+   "data": "hour of day",
+   "status": "testing",
+   "rule": "early-sign study",
+   "result": "confirmed in our 90 days; Grok's 3-year session test found nothing",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080111",
+   "idea": "Fixed targets vs trailing stops",
+   "why": "depends on the trade type",
+   "data": "exit menu",
+   "status": "testing",
+   "rule": "exit menu (bot/lab/exitlab.py)",
+   "result": "bounce/short-S&P entries: fixed targets better; down-market short: own trailing exit fine",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080112",
+   "idea": "Skip dips right after options fear spikes (Grok)",
+   "why": "forced sellers keep selling while fear rises",
+   "data": "Deribit options (Grok collects)",
+   "status": "parked",
+   "rule": "Grok's panel, in-sample",
+   "result": "Grok's domain; watch its forward results",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "P12080113",
+   "idea": "Order flow, liquidations, OKX retail positioning (Grok)",
+   "why": "forced liquidations",
+   "data": "Grok's edge lab",
+   "status": "parked",
+   "rule": "Grok's edge lab",
+   "result": "Grok's domain; use its results, don't duplicate",
+   "added": "2026-12-08",
+   "updated": "2026-12-08"
+  }
+ ]
+}

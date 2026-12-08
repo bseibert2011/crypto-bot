@@ -77,3 +77,5 @@
 - 2026-12-08: exit menu now also tries stops 1.5x and 2x as wide; daily settings sweep of the 3 best strategies
   (neighbors must mostly win too); the 2-year check (bot/lab/longcheck.py, weekly) and it's now required before any
   contest switch. Contest bot unchanged.
+- 2026-12-08: the idea panel (docs/panel.md): separate agents (idea hunter, root-cause analyst, process auditor,
+  skeptic, data builder) meet every morning, log ideas in lab/panel/ideas.json and build the best 1-3.
