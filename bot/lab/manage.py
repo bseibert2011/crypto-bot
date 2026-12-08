@@ -288,6 +288,43 @@ def learned_exits(active, past, base_p, today, taken, top=3):
     return out
 
 
+def menu_exits(active, past, today, taken, top=4):
+    """Learn exits from the exit menu (bot/lab/exitlab.py): when the exit that did best on a strategy's own entries over
+    the learn days also beats the strategy's own exits on the unseen check days (and makes money there), try a
+    version that sells that way. Judged like every new idea before it joins."""
+    from bot.lab import exitlab
+    out, taken = [], set(taken)
+    cands = []
+    for s in active:
+        e = (past.get(s["id"]) or {}).get("entry_exit") or {}
+        b = e.get("best_learn")
+        if not b or e.get("check_n", 0) < 15 or e.get("learn_n", 0) < 25 or s["id"] in ("A", "Y", "Z"):
+            continue
+        m, own = e["menu"][b], e["actual"]
+        if m["check"] is None or m["check"] <= 0.05 or own["check"] is None or m["check"] <= own["check"] + 0.1:
+            continue
+        if own["learn"] is not None and m["learn"] <= own["learn"]:
+            continue
+        cands.append((m["check"] - own["check"], s, b, m, own))
+    for gain, s, b, m, own in sorted(cands, key=lambda x: -x[0])[:top]:
+        new = {**s.get("set", {}), **exitlab.settings_for(b)}
+        for k in ("trail_atr",):
+            new.pop(k, None)
+        if new == s.get("set", {}):
+            continue
+        sid = _new_id("X", today, taken)
+        taken.add(sid)
+        name = s["name"].split(" · exit: ")[0]
+        for suf in EXIT_SUFFIXES:
+            name = name.replace(suf, "")
+        out.append({"id": sid, "name": f"{name} · exit: {b}", "family": s["family"], "check_every": s["check_every"],
+                    "set": new, "origin": "learned", "parent": s["id"], "added": today, "status": "candidate",
+                    "about": f"Same entries as {s['id']}, but sells by '{b}'. Replayed on {s['id']}'s own entries, that exit "
+                             f"averaged {m['learn']:+.2f}% per trade on the learn days and {m['check']:+.2f}% on the unseen "
+                             f"check days, vs {own['check']:+.2f}% with its own exits."})
+    return out
+
+
 def from_study(res, today, taken, known, top=3, side="long"):
     """Turn the study's confirmed early signs into new strategies to test (for shorts: signs before drops)."""
     r = random.Random(f"early-{side}-{today}")
@@ -480,6 +517,7 @@ def main():
     reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}
     used = taken | {c["id"] for c in cands}
     learned = [x for x in learned_exits(act, past, base_p, today, used) + learned_entries(act, past, base_p, today, used)
+               + menu_exits(act, past, today, used)
                + learned_hours(act, past, reports, today, used)
                + learned_moods(act, past, out["trades"], cut, today, used)
                if fingerprint(x) not in known]

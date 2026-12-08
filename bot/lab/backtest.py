@@ -20,6 +20,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
+from bot.lab import exitlab
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.variants import active, params_for
@@ -27,6 +28,8 @@ from bot.lab.variants import active, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 WARMUP_DAYS = 9          # enough history for the 200-hour Bitcoin average before trading starts
 STEP = timedelta(minutes=5)
+
+CHECK_DAYS = 30                 # the last 30 days are kept for checking what was learned
 
 
 def fetch_history(data, symbols, start, end, timeframe="5Min", batch=6):
@@ -195,6 +198,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             progress(now)
 
     days = max((last - trade_from).total_seconds() / 86400, 1e-9)
+    cut = last - timedelta(days=CHECK_DAYS)          # entries/exits: learn before, check after (same as the daily job)
     results = []
     for v in tested:
         vid = v["id"]
@@ -211,6 +215,12 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         st["entries"] = entrycheck.summarize([
             entrycheck.judge(t, coins[t["symbol"]].around(parse(t["ts"]), entrycheck.BEFORE, entrycheck.AFTER), last)
             for t in trades[vid] if t["side"] == "buy" and t["symbol"] in coins])
+        cost = pars[vid]["fee"] + pars[vid]["slippage"]
+        judged_e = [exitlab.judge(t, coins[t["symbol"]].around(parse(t["ts"]), timedelta(0), exitlab.WINDOW), cost)
+                    for t in trades[vid] if t["side"] in ("buy", "short") and t["symbol"] in coins]
+        actual = [(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)), t["pnl_pct"])
+                  for t in trades[vid] if t["side"] in ("sell", "cover") and t.get("pnl_pct") is not None]
+        st["entry_exit"] = exitlab.summarize(judged_e, actual, cut)
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
@@ -219,6 +229,34 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
 
 def _stress_cell(s):
     return f"{s['chance_profit_pct']}% ({s['bad_case_pct']:+.0f}%)" if s else "—"
+
+
+def entry_exit_section(results, top=20):
+    """Entries and exits judged separately (bot/lab/exitlab.py)."""
+    rows = [r for r in results if (r.get("entry_exit") or {}).get("entries", 0) >= 20]
+    if not rows:
+        return []
+    ctrl = [r["entry_exit"]["up_first_pct"] for r in rows if r["id"] in ("Y", "Z") and r["entry_exit"].get("up_first_pct") is not None]
+    base = round(sum(ctrl) / len(ctrl), 1) if ctrl else None
+    pc = lambda v: "—" if v is None else f"{v:+.2f}%"
+    out = ["## Entries and exits, judged separately", "",
+           "Entry quality: how often the price went one risk unit up before one down (24 h) after the entry, whatever the "
+           "exit did" + (f". Random entries (Y, Z) manage {base}%: an entry needs clearly more to have an edge." if base else "."),
+           "",
+           "Exit menu: every entry replayed with each exit on the prices that followed (same stop, fees, slippage): "
+           "targets at 1-3x the risk, or holding 1-24 h. Average result per trade on the learn days (first 60) and the "
+           "unseen check days (last 30). An exit only counts if it also wins on the check days.", "",
+           "| Strategy | Entries | Went up 1R first | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) |",
+           "|---|---|---|---|---|---|---|"]
+    rows.sort(key=lambda r: -(r["entry_exit"].get("up_first_pct") or 0))
+    for r in rows[:top] + [r for r in rows[top:] if r["id"] in ("A", "Y", "Z")]:
+        e = r["entry_exit"]
+        b = e.get("best_learn")
+        m = e["menu"].get(b, {}) if b else {}
+        out.append(f"| {r['id']}. {r['name'][:60]} | {e['entries']} | {e.get('up_first_pct')}% | "
+                   f"{pc(e['actual']['learn'])} / {pc(e['actual']['check'])} | {b or '—'} | {pc(m.get('learn'))} / {pc(m.get('check'))} | "
+                   f"{pc(e['menu']['hold 4h']['check'])} |")
+    return out + [""]
 
 
 def write_report(out, folder):
@@ -255,6 +293,7 @@ def write_report(out, folder):
               "chance it ends in profit, and in brackets the bad case (worst 5% of outcomes).", "",
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
+    lines += entry_exit_section(out["results"])
     if out.get("hour_tests"):
         from bot.lab.sessions import describe
         lines += ["## Trading-hours and market-mood tests", "",

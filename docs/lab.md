@@ -50,6 +50,17 @@ The lab now runs up to 40 strategies, including fast and loose ones that look fo
 important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
 good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
 
+## Entries and exits judged separately (Brandon, 2026-12-08: "the most important part is when to enter and exit")
+A strategy's result mixes its entries and its exits, so a good entry with a bad exit looks like a bad strategy.
+bot/lab/exitlab.py splits them. For every entry in the 90-day test it:
+- measures **entry quality** without any exit rule: did the price go one risk unit up before one down (24 h)?
+  Compared with the random-entry controls Y and Z, which have no edge by design.
+- replays a **menu of exits** on the exact prices that followed, same stop and costs: targets at 1, 1.5, 2 and 3x
+  the risk, holding 1, 4, 12 or 24 hours, and a 2x target with a 12-hour limit.
+Everything is split into learn days (first 60) and unseen check days (last 30). When the exit that did best on the
+learn days also beats the strategy's own exits on the check days, the daily job tries a version that sells that way
+(ids X..., "· exit: target 2R"), judged like any new idea. The table is in lab/backtest/README.md.
+
 ## Learning when to buy
 
 Every buy (contest bot, live lab, past-price test) gets a timing check over the 4 hours after it

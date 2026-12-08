@@ -71,3 +71,6 @@
 - 2026-12-08: the lab tracks the stock market (S&P 500, Nasdaq, Dow, small caps, VIX, dollar, 10-year yield,
   Coinbase/MicroStrategy/IBIT stocks; docs/lab.md). The big-move study tests them as early signs; new family
   stocks_follow and strategies SK1-SK3; dashboard Market context card shows them. Lab cap 90. Contest bot unchanged.
+- 2026-12-08: entries and exits judged separately (bot/lab/exitlab.py): entry quality vs random entries, and a menu
+  of 9 exits replayed on every entry's real price path, learn 60 / check 30 days. The daily job now also tries
+  "best exit" versions (X ids) when an exit wins on unseen days too. Contest bot unchanged.
