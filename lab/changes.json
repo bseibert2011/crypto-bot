@@ -166,5 +166,13 @@
   "name": "8 short strategies (incl. random control, follow top traders' shorts) + 3 longs at futures fees",
   "reason": "Brandon: not tied to Alpaca; short if it makes money. Top traders made their money shorting the crash. Futures fees are ~1/5 of Alpaca's, and costs sink most strategies",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "S120820",
+  "name": "Short: Momentum +2.9% in 5 candles \u00b7 15m",
+  "reason": "one of today's best new ideas: beat the contest rules by 35.8 points in the 90-day test; live trial (+11.7%, 46 trades, profit factor 1.22)",
+  "by": "daily lab job"
  }
 ]

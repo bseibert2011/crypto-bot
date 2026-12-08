@@ -1,23 +1,23 @@
 # Top traders (Hyperliquid)
 
-Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 9,446 of their trades on our coins in the last 90 days.
+Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 9,784 of their trades on our coins in the last 90 days.
 
 What the price did on Coinbase after their trades, starting 2 minutes later (we can't copy instantly). A copy only pays if the move beats about 0.7% in costs.
 
 | After... | Times | 1 hour | 4 hours | 24 hours |
 |---|---|---|---|---|
-| they bought (opened a long) | 381 | +0.10% (51.2% up) | -0.16% (51.6% up) | -0.80% (44.8% up) |
-| they bought $250k or more | 134 | +0.22% (55.2% up) | +0.35% (59.8% up) | -0.75% (45.4% up) |
-| they sold (opened a short) | 2916 | -0.06% (47.6% up) | -0.13% (47.5% up) | -1.08% (41.6% up) |
-| any moment (normal) | 19008 | +0.00% (48.0% up) | -0.04% (47.5% up) | -0.28% (45.4% up) |
+| they bought (opened a long) | 382 | +0.10% (51.3% up) | -0.16% (51.5% up) | -0.82% (44.8% up) |
+| they bought $250k or more | 135 | +0.22% (55.6% up) | +0.35% (59.8% up) | -0.79% (45.5% up) |
+| they sold (opened a short) | 2924 | -0.05% (47.7% up) | -0.13% (47.4% up) | -1.07% (41.7% up) |
+| any moment (normal) | 19008 | -0.02% (49.0% up) | -0.05% (46.8% up) | -0.28% (45.2% up) |
 
 ## How they time it
 
-- **Their buys (372):** 21.8% good timing (rose first), 2.4% late (chased a run-up, then dipped), 19.6% could have waited. Typical run-up in the hour before their buy: 0.61%. (Risk unit taken as 5%.)
+- **Their buys (373):** 21.7% good timing (rose first), 2.4% late (chased a run-up, then dipped), 19.6% could have waited. Typical run-up in the hour before their buy: 0.61%. (Risk unit taken as 5%.)
 - **Their exits (284):** 13.0% too early (price kept rising), 38.7% good (price fell), 48.2% about right; when early, it rose another 8.46% on average.
-- **How long they hold:** median 5.18 hours over 310 round trips; 45.2% closed higher than they bought; median move -0.13%.
+- **How long they hold:** median 5.13 hours over 317 round trips; 45.7% closed higher than they bought; median move -0.12%.
 - **Them vs our contest bot:** on 0.0% of our 1 buys, a top trader had bought the same coin in the 24 h before, a median of None minutes ahead. On 0 of our 0 sells, one of them had already got out.
-- **Them vs our lab:** on 16.0% of our 25 buys, a top trader had bought the same coin in the 24 h before, a median of 42.4 minutes ahead, and we paid +0.50% vs their price. On 0 of our 0 sells, one of them had already got out.
+- **Them vs our lab:** on 13.8% of our 29 buys, a top trader had bought the same coin in the 24 h before, a median of 42.4 minutes ahead, and we paid +0.50% vs their price. On 0 of our 0 sells, one of them had already got out.
 
 **Read with care:** these traders were picked *because* they did well recently, so their recent trades are bound to look good. This is a rough guide; the live lab's follow-the-top-traders strategies (SM1-SM4) are the real test, going forward.
 
