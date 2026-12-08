@@ -343,6 +343,11 @@ function renderLab(s) {
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow", target: "hit target"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
     if (sell) tr.children[5].className = cls(t.pnl);
     tr.children[6].append(el("div", {className: sell ? afterCls(t) : timingCls(t), style: "font-size:12px", textContent: sell ? afterText(t) : timingText(t)}));
+    if (sell && t.mfe != null && t.mfe !== "") {
+      const best = +t.mfe, low = +t.mae, kept = t.side === "cover" ? (+t.entry / +t.price - 1) : (+t.price / +t.entry - 1);
+      tr.children[6].append(el("div", {className: "muted", style: "font-size:12px",
+        textContent: "best while held " + pct(best) + ", worst " + pct(low) + ", sold at " + pct(kept) + (best > 0 && kept < best / 2 ? " (gave back most)" : "")}));
+    }
     tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };
     feed.append(tr);
   }

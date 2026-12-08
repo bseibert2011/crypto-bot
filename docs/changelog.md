@@ -85,3 +85,6 @@
 - 2026-12-08: the lab costs every strategy (except A) as a Coinbase US perpetual-style futures trade and trades only
   coins with a Coinbase perp contract (bot/lab/venue.py); the lab also watches those coins. Brandon: real money would
   use Coinbase, not Alpaca; shorting stays on the table. Coinbase US spot (0.9% per market order) isn't viable.
+- 2026-12-08: every sale reviewed against the best and worst price while held (bot/lab/review.py): kept vs best,
+  sold too late (gave back over half of a 1R+ gain), losers that were up first, winners that dipped first, hours to
+  the best price. In lab/backtest/README.md and on each lab sale on the dashboard.

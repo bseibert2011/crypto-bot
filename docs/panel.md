@@ -33,6 +33,8 @@ can't be fitted after the fact), builds it, and logs it.
 9. What would Brandon ask next that we haven't asked? Ask it, answer it, act on it.
 10. What do Grok's flaws, odd results and losing patterns (and our own) suggest? Could the opposite be an edge?
 11. Does it still hold over 2 years (lab/longcheck), or only in the last 90 days?
+12. Are we buying too early or too late, selling too early or too late? (entry check, after-exit watch, every-sale
+    review: best/worst price while held). Which data would tell us more about when to enter and exit?
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

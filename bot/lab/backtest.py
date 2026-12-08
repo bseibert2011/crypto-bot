@@ -20,7 +20,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
-from bot.lab import exitlab, venue
+from bot.lab import exitlab, review, venue
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.variants import active, params_for
@@ -222,6 +222,11 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         actual = [(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)), t["pnl_pct"])
                   for t in trades[vid] if t["side"] in ("sell", "cover") and t.get("pnl_pct") is not None]
         st["entry_exit"] = exitlab.summarize(judged_e, actual, cut)
+        sells = [t for t in trades[vid] if t["side"] in ("sell", "cover") and t["symbol"] in coins]
+        st["review"] = review.summarize([review.one(t) for t in sells], [
+            review.hours_to_peak(t, coins[t["symbol"]].around(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)),
+                                                              timedelta(0), timedelta(hours=float(t.get("held_hours") or 0))))
+            for t in sells])
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
@@ -230,6 +235,28 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
 
 def _stress_cell(s):
     return f"{s['chance_profit_pct']}% ({s['bad_case_pct']:+.0f}%)" if s else "—"
+
+
+def review_section(results, top=20):
+    rows = [r for r in results if (r.get("review") or {}).get("reviewed", 0) >= 15]
+    if not rows:
+        return []
+    pc = lambda v: "—" if v is None else f"{v}%"
+    out = ["## Every sale reviewed: best and worst price while holding", "",
+           "Best while held = the average best price reached while the trade was open; kept = the move captured at the "
+           "exit (before costs). Sold too late = it was up one risk unit or more but gave back more than half of that. "
+           "Loser was up = a losing trade had been up one risk unit. Winner dipped = a winning trade first fell 0.75 risk "
+           "units (stop nearly hit: bought early or stop too tight). Selling too early, buying too late or too early: see "
+           "the columns of the main table.", "",
+           "| Strategy | Trades | Best while held | Kept | Kept of best | Sold too late | Loser was up first | Winner dipped first | Hours to best (median) |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    rows.sort(key=lambda r: -r["value"])
+    for r in rows[:top] + [r for r in rows[top:] if r["id"] in ("A", "Y", "Z")]:
+        v = r["review"]
+        out.append(f"| {r['id']}. {r['name'][:60]} | {v['reviewed']} | {v['avg_peak_pct']:+.2f}% | {v['avg_kept_pct']:+.2f}% | "
+                   f"{pc(v['kept_of_peak_pct'])} | {pc(v['sold_too_late_pct'])} | {pc(v['loser_was_up_pct'])} | "
+                   f"{pc(v['winner_dipped_pct'])} | {'—' if v['median_hours_to_peak'] is None else v['median_hours_to_peak']} |")
+    return out + [""]
 
 
 def _best_at(e, k):
@@ -305,6 +332,7 @@ def write_report(out, folder):
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     lines += entry_exit_section(out["results"])
+    lines += review_section(out["results"])
     if out.get("sweeps"):
         lines += ["## Settings sweep", "",
                   "The best strategies, each with one setting changed at a time (entry trigger lower/higher, stop tighter/wider, "
