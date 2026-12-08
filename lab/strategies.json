@@ -2084,6 +2084,53 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "SK1",
+   "name": "Follow stocks: Nasdaq up, coin lagging",
+   "family": "stocks_follow",
+   "check_every": 5,
+   "set": {
+    "ndx_min": 0.008,
+    "spx_min": 0.002,
+    "need_lag": true
+   },
+   "about": "While the stock market is open: the Nasdaq is up 0.8%+ today, the S&P 500 rose 0.2%+ in the last hour, and the coin turns up but has lagged the stocks. Tests whether crypto catches up to stocks.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SK2",
+   "name": "Follow stocks, futures fees",
+   "family": "stocks_follow",
+   "check_every": 5,
+   "set": {
+    "ndx_min": 0.008,
+    "spx_min": 0.002,
+    "need_lag": true,
+    "fee": 0.0005
+   },
+   "about": "SK1 at futures fees (0.05%) instead of Alpaca's 0.25%.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SK3",
+   "name": "Short: stocks falling, coin turning down",
+   "family": "stocks_follow",
+   "check_every": 5,
+   "set": {
+    "side": "short",
+    "ndx_min": 0.008,
+    "spx_min": 0.002,
+    "need_lag": true
+   },
+   "about": "SK1 upside down: the Nasdaq is down 0.8%+ today and the S&P 500 fell in the last hour; shorts a coin that turns down but hasn't fallen as much yet.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
   }
  ]
 }

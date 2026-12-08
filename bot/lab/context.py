@@ -13,10 +13,17 @@ For every coin and moment, ctx() gives (None where unknown):
   dhigh20     yesterday's close vs the highest high of the 20 days before (>= 0: a new 20-day high)
   dlow20      yesterday's close vs the lowest low of the 20 days before (<= 0: a new 20-day low)
   vol_d       the coin's daily swings over the last 3 days vs the last 30 (above 1: unusually wild)
+  Stock market (Brandon, 2026-12-08: do stocks and crypto move together, and does one lead?), from finished hourly
+  bars of the regular US session (9:30-16:00 ET), each vs the previous session's close:
+  spx_day     S&P 500 (SPY) today        ndx_day  Nasdaq 100 (QQQ)     dow_day  Dow (DIA)    small_day  Russell 2000 (IWM)
+  vix_day     VIX, Wall Street's fear gauge   dxy_day  US dollar index   tnx_day  10-year Treasury yield
+  coin_day, mstr_day, ibit_day   Coinbase, MicroStrategy and the iShares Bitcoin ETF
+  spx_1h      S&P 500 over the last finished hour (only while the stock market is open; else unknown)
+  Outside market hours the "_day" numbers keep the last session's change (what a trader would know).
 Daily numbers use finished days only (UTC), so nothing peeks ahead.
 
 Sources (all free, no login): Hyperliquid (funding, open interest, premium), alternative.me (Fear & Greed),
-Coinbase (daily candles). Hyperliquid is only read, never traded on.
+Coinbase (daily candles), Yahoo Finance (hourly stock bars). Hyperliquid is only read, never traded on.
 """
 import bisect
 import json
@@ -25,12 +32,21 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from zoneinfo import ZoneInfo
+
 import requests
 
 from bot import smartmoney as sm
 
+ET = ZoneInfo("America/New_York")
+
 FNG_URL = "https://api.alternative.me/fng/"
-KEYS = ["funding", "premium", "oi_chg", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "dlow20", "vol_d"]
+STOCKS = {"spx": "SPY", "ndx": "QQQ", "dow": "DIA", "small": "IWM", "vix": "^VIX", "dxy": "DX-Y.NYB", "tnx": "^TNX",
+          "coin": "COIN", "mstr": "MSTR", "ibit": "IBIT"}
+STOCK_KEYS = [k + "_day" for k in STOCKS] + ["spx_1h"]
+YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
+KEYS = ["funding", "premium", "oi_chg", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "dlow20",
+        "vol_d"] + STOCK_KEYS
 REGIME_BAND = 0.03          # Bitcoin within 3% of its 50-day average = choppy
 
 
@@ -109,6 +125,26 @@ class Sources:
             return {}
         return out
 
+    def stocks(self, period="6mo"):
+        """{key: [(bar start, open, close)]} hourly, regular US session, from Yahoo Finance. Missing keys on failure."""
+        out = {}
+        for k, ticker in STOCKS.items():
+            for attempt in range(3):
+                try:
+                    r = self.s.get(YAHOO_URL.format(ticker), params={"interval": "1h", "range": period},
+                                   headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+                    if r.status_code == 200:
+                        res = r.json()["chart"]["result"][0]
+                        q = res["indicators"]["quote"][0]
+                        out[k] = [(datetime.fromtimestamp(t, timezone.utc), o, c)
+                                  for t, o, c in zip(res.get("timestamp") or [], q.get("open") or [], q.get("close") or [])
+                                  if c is not None]
+                        break
+                except (requests.RequestException, ValueError, KeyError, TypeError, IndexError):
+                    pass
+                time.sleep(2 * (attempt + 1))
+        return out
+
     def fear_greed(self):
         """[(date "YYYY-MM-DD", value)] oldest first."""
         for attempt in range(3):
@@ -124,10 +160,46 @@ class Sources:
         return []
 
 
+class Stocks:
+    """Hourly stock bars -> each finished bar's change vs the previous session's close."""
+
+    def __init__(self, bars):
+        self.d = {}
+        for k, rows in (bars or {}).items():
+            rows = sorted(r for r in rows if r[2] is not None)
+            if not rows:
+                continue
+            ends, ref, close, opn = [], [], [], []
+            prev_close, day, last = None, None, None
+            for t, o, c in rows:
+                d = t.astimezone(ET).date()
+                if d != day:
+                    prev_close, day = last, d
+                last = c
+                ends.append(t + timedelta(hours=1))      # a bar is known once its hour is over
+                ref.append(prev_close)
+                close.append(c)
+                opn.append(o)
+            self.d[k] = (ends, ref, close, opn)
+
+    def at(self, now):
+        out = dict.fromkeys(STOCK_KEYS)
+        for k, (ends, ref, close, opn) in self.d.items():
+            i = bisect.bisect_right(ends, now) - 1
+            if i < 0 or now - ends[i] > timedelta(days=4):
+                continue
+            if ref[i]:
+                out[k + "_day"] = close[i] / ref[i] - 1
+            if k == "spx" and now - ends[i] <= timedelta(minutes=75) and opn[i]:
+                out["spx_1h"] = close[i] / opn[i] - 1
+        return out
+
+
 class Timeline:
     """Answers ctx(symbol, moment) from stored history. Build once, ask many times."""
 
-    def __init__(self, funding=None, fng=None, daily=None, oi=None):
+    def __init__(self, funding=None, fng=None, daily=None, oi=None, stocks=None):
+        self.stocks = Stocks(stocks)
         self.funding = {s: v for s, v in (funding or {}).items() if v}
         self.ft = {s: [r[0] for r in v] for s, v in self.funding.items()}
         self.fng = fng or []
@@ -204,6 +276,7 @@ class Timeline:
             out["rank7"] = self.rank.get((s, day))
         _, b = self._day("BTC/USD", now)
         out["btc_regime"] = b.get("ma50")
+        out.update(self.stocks.at(now))
         return out
 
 
@@ -219,9 +292,11 @@ def build(symbols, market, src=None, days=99, now=None, log=print):
             log(f"context: funding for {s} failed: {e}")
     fng = src.fear_greed()
     daily = market.bars(symbols, "1Day", now - timedelta(days=400), now)
+    stocks = src.stocks()
     log(f"context: funding for {sum(1 for v in funding.values() if v)} coins, {len(fng)} Fear & Greed days, "
-        f"daily candles for {sum(1 for v in daily.values() if v)} coins")
-    return Timeline(funding, fng, daily)
+        f"daily candles for {sum(1 for v in daily.values() if v)} coins, "
+        f"stock market: {', '.join(f'{k} {len(v)}h' for k, v in stocks.items()) or 'none'}")
+    return Timeline(funding, fng, daily, stocks=stocks)
 
 
 def snapshot(tl, symbols, now, live=None):
@@ -232,7 +307,10 @@ def snapshot(tl, symbols, now, live=None):
             if s in rows:
                 rows[s].update(funding_now=v.get("funding"), premium_now=v.get("premium"), oi_usd=v.get("oi_usd"))
     btc = rows.get("BTC/USD", {}).get("btc_regime")
+    st = tl.stocks.at(now)
+    ends = (tl.stocks.d.get("spx") or ([],))[0]
     return {"at": now.isoformat(), "regime": regime(btc), "btc_regime": btc,
+            "stocks": {**st, "open": bool(st.get("spx_1h") is not None), "as_of": ends[-1].isoformat() if ends else None},
             "fng": next((r["fng"] for r in rows.values() if r.get("fng") is not None), None), "coins": rows}
 
 
@@ -245,7 +323,7 @@ class Collector:
         self.symbols_fn, self.market, self.src, self.log = symbols_fn, market, src or Sources(), log
         self.lock = threading.Lock()
         self.tl, self.live, self.oi = None, {}, {}
-        self._hist = {"funding": {}, "fng": [], "daily": {}, "at": None}
+        self._hist = {"funding": {}, "fng": [], "daily": {}, "stocks": {}, "at": None}
 
     def refresh_hourly(self, now):
         syms = self.symbols_fn()
@@ -257,6 +335,7 @@ class Collector:
             h["funding"][s] = (have + new)[-200:]
         h["fng"] = self.src.fear_greed() or h["fng"]
         h["daily"] = self.market.bars(syms, "1Day", now - timedelta(days=400), now) or h["daily"]
+        h["stocks"] = {**h["stocks"], **self.src.stocks("1mo")}
         h["at"] = now
 
     def refresh_live(self, now):
@@ -268,7 +347,7 @@ class Collector:
 
     def rebuild(self, now):
         h = self._hist
-        tl = Timeline(h["funding"], h["fng"], h["daily"], self.oi)
+        tl = Timeline(h["funding"], h["fng"], h["daily"], self.oi, h["stocks"])
         with self.lock:
             self.tl = tl
         snap = snapshot(tl, self.symbols_fn(), now, self.live)

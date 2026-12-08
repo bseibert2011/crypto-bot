@@ -28,7 +28,7 @@ from bot.lab.variants import YARDSTICK, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
 NEW_PER_DAY = 40
-MAX_ACTIVE = 80          # Brandon wants lots of data: many strategies trading side by side
+MAX_ACTIVE = 90          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
@@ -70,8 +70,8 @@ def random_strategy(r, sid, today):
 
 def _random_strategy(r, sid, today):
     fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce",
-                     "trend_daily", "strength", "crowded_fade", "fear_buy"],
-                    [0.18, 0.12, 0.08, 0.07, 0.12, 0.08, 0.12, 0.10, 0.07, 0.06])[0]
+                     "trend_daily", "strength", "crowded_fade", "fear_buy", "stocks_follow"],
+                    [0.16, 0.11, 0.08, 0.07, 0.11, 0.08, 0.10, 0.09, 0.07, 0.07, 0.06])[0]
     every = r.choice([5, 15])
     s, words = {}, []
     btc_up = r.random() < 0.4
@@ -118,6 +118,14 @@ def _random_strategy(r, sid, today):
         s["fng_max"] = r.randint(10, 35)
         title = f"Buy extreme fear (Fear & Greed under {s['fng_max']})"
         words.append(f"Buys when the Fear & Greed index is {s['fng_max']} or lower and the price turns up")
+    elif fam == "stocks_follow":
+        s["ndx_min"] = round(r.uniform(0.003, 0.015), 4)
+        s["spx_min"] = round(r.uniform(0.0, 0.004), 4)
+        s["need_lag"] = r.random() < 0.7
+        title = f"Follow stocks: Nasdaq +{s['ndx_min'] * 100:.1f}% today"
+        words.append(f"While the stock market is open: buys when the Nasdaq is up {s['ndx_min'] * 100:.1f}%+ today, the S&P 500 "
+                     f"rose {s['spx_min'] * 100:.1f}%+ in the last hour and the coin turns up"
+                     + (" but has lagged the stocks" if s["need_lag"] else ""))
     elif fam == "momentum":
         s["mom_bars"] = r.randint(1, 6)
         s["mom_pct"] = round(r.uniform(0.01, 0.05), 3)

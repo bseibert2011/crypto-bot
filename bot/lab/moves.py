@@ -42,8 +42,22 @@ PLAIN = {
     "ma50": ("coin vs its 50-day average", "%"),
     "dhigh20": ("yesterday's close vs the 20-day high", "%"),
     "vol_d": ("daily swings, last 3 days vs last 30", "x"),
+    # stock market (vs the previous session's close; last session's number outside market hours)
+    "spx_day": ("S&P 500 today", "%"),
+    "ndx_day": ("Nasdaq 100 today", "%"),
+    "dow_day": ("Dow today", "%"),
+    "small_day": ("small-cap stocks (Russell 2000) today", "%"),
+    "spx_1h": ("S&P 500 over the last hour (market open)", "%"),
+    "vix_day": ("VIX fear gauge today", "%"),
+    "dxy_day": ("US dollar today", "%"),
+    "tnx_day": ("10-year Treasury yield today", "%"),
+    "coin_day": ("Coinbase stock today", "%"),
+    "mstr_day": ("MicroStrategy stock today", "%"),
+    "ibit_day": ("Bitcoin ETF (IBIT) today", "%"),
 }
-CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"]
+STOCK_FEATURES = ["spx_day", "ndx_day", "dow_day", "small_day", "spx_1h", "vix_day", "dxy_day", "tnx_day", "coin_day",
+                  "mstr_day", "ibit_day"]
+CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"] + STOCK_FEATURES
 
 
 def _tr(b, prev_c):
@@ -162,7 +176,7 @@ def study(b15_by_coin, learn_share=2 / 3, timeline=None):
             "singles": singles[:30], "combos": combos[:30]}
 
 
-FLIPPED = {"mom_1h", "mom_4h", "btc_4h", "from_high", "ret7", "ret30", "btc_regime", "ma50", "dhigh20"}
+FLIPPED = {"mom_1h", "mom_4h", "btc_4h", "from_high", "ret7", "ret30", "btc_regime", "ma50", "dhigh20", *STOCK_FEATURES}
 NEGATED = {"funding", "premium"}
 
 

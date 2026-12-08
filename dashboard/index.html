@@ -113,7 +113,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 </section>
 
 <section class="card" style="margin-top:16px"><h2>Market context <span class="muted" id="ctxNote"></span></h2>
-  <div class="sub" style="margin-bottom:8px">The "why" behind moves: how crowded the bets are (funding, from Hyperliquid's futures market), how much leveraged money is in (open interest), the market's mood (Fear &amp; Greed, Bitcoin vs its 50-day average) and which coins are strongest. Every lab strategy can use these, and the daily study tests which ones actually predict moves.</div>
+  <div class="sub" style="margin-bottom:8px">The "why" behind moves: how crowded the bets are (funding, from Hyperliquid's futures market), how much leveraged money is in (open interest), the market's mood (Fear &amp; Greed, Bitcoin vs its 50-day average) which coins are strongest, and the stock market (S&amp;P 500, Nasdaq, Dow, VIX, dollar, rates, crypto stocks; vs the previous close). Every lab strategy can use these, and the daily study tests which ones actually predict moves.</div>
   <div class="kpis" id="ctxKpis" style="grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin:0 0 10px"></div>
   <div class="feed scroll"><table><thead><tr><th>Coin</th><th title="Per hour. Positive = longs pay shorts (longs crowded); negative = shorts crowded">Funding now</th><th title="Leveraged money in this coin on Hyperliquid">Open interest</th><th>OI change 1 h</th><th>7 days</th><th>Rank (1 = strongest)</th><th>vs 50-day avg</th><th>New 20-day high/low</th></tr></thead><tbody id="ctxTable"></tbody></table></div>
 </section>
@@ -359,7 +359,11 @@ function renderLab(s) {
     const crowdedL = rows.filter(([, r]) => (r.funding_now ?? r.funding) > 0.00002).length, crowdedS = rows.filter(([, r]) => (r.funding_now ?? r.funding) < -0.00002).length;
     $("ctxKpis").replaceChildren(kp("Market mood", moodName + " (BTC " + pc(C.btc_regime) + " vs 50-day)", C.regime === "up" ? "up" : C.regime === "down" ? "down" : ""),
       kp("Fear & Greed", fname, f != null && f <= 25 ? "down" : f != null && f >= 75 ? "up" : ""),
-      kp("Crowded longs / shorts", crowdedL + " / " + crowdedS + " coins"));
+      kp("Crowded longs / shorts", crowdedL + " / " + crowdedS + " coins"),
+      ...(C.stocks ? [kp("Stocks " + (C.stocks.open ? "(open)" : "(last session)"),
+        "S&P " + pc(C.stocks.spx_day) + " · Nasdaq " + pc(C.stocks.ndx_day) + " · Dow " + pc(C.stocks.dow_day), cls(C.stocks.ndx_day)),
+        kp("Fear gauge, dollar, rates", "VIX " + pc(C.stocks.vix_day) + " · $ " + pc(C.stocks.dxy_day) + " · 10y " + pc(C.stocks.tnx_day)),
+        kp("Crypto stocks", "COIN " + pc(C.stocks.coin_day) + " · MSTR " + pc(C.stocks.mstr_day) + " · IBIT " + pc(C.stocks.ibit_day), cls(C.stocks.ibit_day))] : []));
     rows.sort((a, b) => (b[1].rank7 ?? -1) - (a[1].rank7 ?? -1));
     $("ctxTable").replaceChildren(...rows.map(([s, r]) => { const fu = r.funding_now ?? r.funding;
       const tr = el("tr", {className: "click"}, [short(s), bp(fu), r.oi_usd ? usd(r.oi_usd, 0) : "—", pc(r.oi_chg), pc(r.ret7),

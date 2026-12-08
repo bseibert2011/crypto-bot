@@ -22,7 +22,7 @@ EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_
                   "entry_order", "limit_offset", "limit_wait_min", "maker_fee", "conds",
                   "sm_window", "sm_traders", "sm_usd", "side", "hours", "regime",
                   "need_btc_up", "rank_min", "need_turn", "fund_max", "fng_max",
-                  "funding_per_hour", "take_profit_r"}
+                  "funding_per_hour", "take_profit_r", "ndx_min", "spx_min", "need_lag"}
 
 
 def load(path=PATH):

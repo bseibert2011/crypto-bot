@@ -214,5 +214,13 @@
   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits",
   "reason": "made money in both halves of the 90-day test (+13.7%, 45 trades, profit factor 1.45)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "SK1-SK3",
+  "name": "Follow the stock market: buy (or short) coins that lag a strong (or weak) Nasdaq/S&P while the stock market is open",
+  "reason": "Brandon: compare crypto with stocks (Dow, S&P...) to find links. The lab now tracks the stock market and the daily study tests it as an early sign",
+  "by": "Claude"
  }
 ]

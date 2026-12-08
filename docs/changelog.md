@@ -68,3 +68,6 @@
   borrowed ideas, tagged "idea from Grok" (G1-G4): the 8% drop bounce with a fixed 2.5x-risk target (Grok's only
   3-year-robust result) at futures and Alpaca fees, and Grok's fixed-target exit on MD2 and PF1. New lab setting
   take_profit_r. Lab cap 80. Contest bot unchanged.
+- 2026-12-08: the lab tracks the stock market (S&P 500, Nasdaq, Dow, small caps, VIX, dollar, 10-year yield,
+  Coinbase/MicroStrategy/IBIT stocks; docs/lab.md). The big-move study tests them as early signs; new family
+  stocks_follow and strategies SK1-SK3; dashboard Market context card shows them. Lab cap 90. Contest bot unchanged.

@@ -109,3 +109,52 @@ def test_early_signs_use_context_and_treat_missing_numbers_as_no_signal():
     assert signals.early_signs({"b15": b, "frac": 1.0}, p) is None                       # no funding known
     assert signals.early_signs({"b15": b, "frac": 1.0, "ctx": {"funding": -0.001}}, p) is not None
     assert signals.early_signs({"b15": b, "frac": 1.0, "ctx": {"funding": 0.001}}, p) is None
+
+
+# ---------- stock market
+def hours(day, closes, open_px=None):
+    """Hourly bars of one regular session (9:30 ET = 14:30 UTC in winter)."""
+    start = datetime(2026, 12, day, 14, 30, tzinfo=timezone.utc)
+    return [(start + timedelta(hours=i), open_px or c, c) for i, c in enumerate(closes)]
+
+
+def test_stock_numbers_are_vs_previous_close_and_never_peek():
+    spy = hours(7, [100, 101, 102]) + hours(8, [103, 104], open_px=103.5)
+    tl = context.Timeline(stocks={"spx": spy})
+    d8_first_end = datetime(2026, 12, 8, 15, 30, tzinfo=timezone.utc)
+    before = tl.ctx("BTC/USD", d8_first_end - timedelta(minutes=1))     # Dec 8's first hour not finished yet
+    assert before["spx_day"] is None                                      # Dec 7's last bar, but no session before it to compare
+    after = tl.ctx("BTC/USD", d8_first_end + timedelta(minutes=5))
+    assert after["spx_day"] == 103 / 102 - 1                             # vs the previous session's close
+    assert after["spx_1h"] == 103 / 103.5 - 1                            # market open: last hour known
+    late = tl.ctx("BTC/USD", d8_first_end + timedelta(hours=5))
+    assert late["spx_1h"] is None and late["spx_day"] == 104 / 102 - 1   # closed: keeps the session's change
+
+
+def test_stocks_follow_buys_a_lagging_coin_when_stocks_rise():
+    rising = {"b15": up_bars() * 3, "ctx": {"ndx_day": 0.012, "spx_1h": 0.02}}
+    assert signals.stocks_follow(rising, {}) is not None
+    assert signals.stocks_follow({**rising, "ctx": {"ndx_day": 0.012, "spx_1h": None}}, {}) is None   # market closed
+    assert signals.stocks_follow({**rising, "ctx": {"ndx_day": -0.01, "spx_1h": 0.003}}, {}) is None
+    f = flip_ctx({"ndx_day": -0.02, "spx_1h": -0.005})
+    assert f["ndx_day"] > 0 and f["spx_1h"] > 0                           # as a short: falling stocks look like rising
+
+
+def test_yahoo_parse(monkeypatch):
+    class R:
+        status_code = 200
+        def json(self):
+            return {"chart": {"result": [{"timestamp": [1765204200, 1765207800],
+                                          "indicators": {"quote": [{"open": [1.0, 2.0], "close": [1.5, None]}]}}]}}
+    class S:
+        def get(self, *a, **k):
+            return R()
+    src = context.Sources(hl=object(), session=S())
+    out = src.stocks()
+    assert set(out) == set(context.STOCKS) and out["spx"] == [(datetime.fromtimestamp(1765204200, timezone.utc), 1.0, 1.5)]
+
+
+def test_snapshot_reports_the_stock_market():
+    tl = context.Timeline(stocks={"spx": hours(8, [100, 101]), "ndx": hours(8, [50, 51])})
+    snap = context.snapshot(tl, ["BTC/USD"], datetime(2026, 12, 8, 16, 0, tzinfo=timezone.utc))
+    assert snap["stocks"]["open"] is True and "spx_day" in snap["stocks"]

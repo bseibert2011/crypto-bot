@@ -215,7 +215,24 @@ def fear_buy(m, p):
     return 100 - c["fng"]
 
 
+def stocks_follow(m, p):
+    """Follow the stock market: the Nasdaq is up at least ndx_min today, the S&P 500 rose at least spx_min in the last
+    hour (so the stock market is open), and the coin is turning up but has moved less than the stocks (catch-up).
+    As a short: stocks falling and the coin turning down."""
+    c = _ctx(m)
+    nd, s1 = c.get("ndx_day"), c.get("spx_1h")
+    if nd is None or s1 is None or nd < p.get("ndx_min", 0.008) or s1 < p.get("spx_min", 0.002):
+        return None
+    b = m["b15"]
+    if not _turning_up(m) or len(b) < 5 or not b[-5]["c"]:
+        return None
+    coin_1h = b[-1]["c"] / b[-5]["c"] - 1
+    if p.get("need_lag", True) and coin_1h > s1:
+        return None
+    return nd + s1
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
-            "crowded_fade": crowded_fade, "fear_buy": fear_buy}
+            "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow}

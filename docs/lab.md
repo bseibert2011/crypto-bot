@@ -142,6 +142,13 @@ Every number uses finished days only, so the past test never peeks ahead. How it
 - Any strategy can be limited to a **market mood** (`regime`), and the daily job learns each strategy's good moods
   the same honest way as trading hours: learn on the first 60 days, keep only if it also helped on the last 30.
 - The dashboard's **Market context** card shows it all live (updated every 5 minutes by the lab service).
+- **Stock market** (Brandon, 2026-12-08: "compare crypto with stocks, maybe we find correlations"): hourly bars of the
+  S&P 500 (SPY), Nasdaq 100 (QQQ), Dow (DIA), small caps (IWM), the VIX fear gauge, the US dollar, the 10-year
+  Treasury yield, and the crypto stocks Coinbase, MicroStrategy and the Bitcoin ETF IBIT (Yahoo Finance, free).
+  Each is measured vs the previous session's close, using finished hours only; outside market hours the last
+  session's number stands. Moving *together* isn't enough to make money: the study looks for stocks moving *first*
+  (the open, Mondays after a crypto weekend, fear spikes, crypto stocks leading coins). Family **stocks_follow**
+  buys coins that lag a rising stock market while it's open (short mirror: falling stocks). Strategies SK1-SK3.
 
 ## Rules the daily job follows
 
