@@ -1,0 +1,2859 @@
+{
+ "at": "2026-12-08T18:06:50Z",
+ "from": "2024-12-08T17:15:00Z",
+ "to": "2026-12-08T17:00:00Z",
+ "days": 730.0,
+ "coins": 32,
+ "results": [
+  {
+   "id": "G3",
+   "name": "Grok exit on our best short: down market, 2.5x target",
+   "return_90d": 18.69,
+   "return_pct": 9.69,
+   "closed": 318,
+   "profit_factor": 1.05,
+   "win_rate": 39.6,
+   "max_drawdown_pct": -25.05,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 73,
+     "pnl": 38.11,
+     "pf": 1.12
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 78,
+     "pnl": -80.02,
+     "pf": 0.64
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 89,
+     "pnl": 75.88,
+     "pf": 1.5
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 78,
+     "pnl": 10.69,
+     "pf": 1.1
+    }
+   ],
+   "periods_profitable": 3,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 320,
+    "learn_n": 279,
+    "check_n": 41,
+    "up_first_pct": 53.6,
+    "actual": {
+     "learn": 0.18,
+     "check": 1.044
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.111,
+      "check": 0.274,
+      "all": -0.062
+     },
+     "target 1.5R": {
+      "learn": -0.316,
+      "check": 0.91,
+      "all": -0.159
+     },
+     "target 2R": {
+      "learn": -0.205,
+      "check": 1.434,
+      "all": 0.005
+     },
+     "target 3R": {
+      "learn": -0.182,
+      "check": 1.2,
+      "all": -0.005
+     },
+     "hold 1h": {
+      "learn": -0.409,
+      "check": -0.14,
+      "all": -0.375
+     },
+     "hold 4h": {
+      "learn": -0.173,
+      "check": -0.642,
+      "all": -0.233
+     },
+     "hold 12h": {
+      "learn": -0.364,
+      "check": -0.665,
+      "all": -0.402
+     },
+     "hold 24h": {
+      "learn": -0.526,
+      "check": 0.256,
+      "all": -0.426
+     },
+     "target 2R, 12h": {
+      "learn": -0.307,
+      "check": 0.183,
+      "all": -0.245
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.235,
+      "check": 1.012,
+      "all": -0.075
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.068,
+      "check": 1.424,
+      "all": 0.123
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.092,
+      "check": 1.295,
+      "all": 0.086
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.214,
+      "check": 1.207,
+      "all": -0.032
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.415,
+      "check": -0.199,
+      "all": -0.388
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.21,
+      "check": -0.723,
+      "all": -0.276
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.307,
+      "check": -0.763,
+      "all": -0.365
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.351,
+      "check": 0.323,
+      "all": -0.264
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.202,
+      "check": -0.378,
+      "all": -0.224
+     },
+     "target 1R, stop x2": {
+      "learn": -0.144,
+      "check": 1.276,
+      "all": 0.038
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.203,
+      "check": 0.935,
+      "all": -0.057
+     },
+     "target 2R, stop x2": {
+      "learn": -0.357,
+      "check": 0.565,
+      "all": -0.239
+     },
+     "target 3R, stop x2": {
+      "learn": -0.344,
+      "check": 0.668,
+      "all": -0.215
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.42,
+      "check": -0.246,
+      "all": -0.398
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.232,
+      "check": -0.844,
+      "all": -0.311
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.373,
+      "check": -1.027,
+      "all": -0.457
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.463,
+      "check": 0.072,
+      "all": -0.394
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.379,
+      "check": -0.86,
+      "all": -0.44
+     }
+    },
+    "best_learn": "target 1.5R, stop x1.5"
+   }
+  },
+  {
+   "id": "X120801",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R",
+   "return_90d": 39.82,
+   "return_pct": 9.03,
+   "closed": 385,
+   "profit_factor": 1.05,
+   "win_rate": 44.4,
+   "max_drawdown_pct": -21.55,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 175,
+     "pnl": 46.93,
+     "pf": 1.08
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 142,
+     "pnl": -24.5,
+     "pf": 0.88
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 68,
+     "pnl": 22.71,
+     "pf": 1.46
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 2,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 385,
+    "learn_n": 385,
+    "check_n": 0,
+    "up_first_pct": 50.7,
+    "actual": {
+     "learn": 0.131,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.077,
+      "check": null,
+      "all": -0.077
+     },
+     "target 1.5R": {
+      "learn": 0.139,
+      "check": null,
+      "all": 0.139
+     },
+     "target 2R": {
+      "learn": 0.298,
+      "check": null,
+      "all": 0.298
+     },
+     "target 3R": {
+      "learn": 0.356,
+      "check": null,
+      "all": 0.356
+     },
+     "hold 1h": {
+      "learn": -0.195,
+      "check": null,
+      "all": -0.195
+     },
+     "hold 4h": {
+      "learn": -0.051,
+      "check": null,
+      "all": -0.051
+     },
+     "hold 12h": {
+      "learn": -0.351,
+      "check": null,
+      "all": -0.351
+     },
+     "hold 24h": {
+      "learn": -0.345,
+      "check": null,
+      "all": -0.345
+     },
+     "target 2R, 12h": {
+      "learn": -0.142,
+      "check": null,
+      "all": -0.142
+     },
+     "target 1R, stop x1.5": {
+      "learn": 0.318,
+      "check": null,
+      "all": 0.318
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": 0.382,
+      "check": null,
+      "all": 0.382
+     },
+     "target 2R, stop x1.5": {
+      "learn": 0.532,
+      "check": null,
+      "all": 0.532
+     },
+     "target 3R, stop x1.5": {
+      "learn": 0.576,
+      "check": null,
+      "all": 0.576
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.191,
+      "check": null,
+      "all": -0.191
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.026,
+      "check": null,
+      "all": -0.026
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.326,
+      "check": null,
+      "all": -0.326
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.323,
+      "check": null,
+      "all": -0.323
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.242,
+      "check": null,
+      "all": -0.242
+     },
+     "target 1R, stop x2": {
+      "learn": 0.259,
+      "check": null,
+      "all": 0.259
+     },
+     "target 1.5R, stop x2": {
+      "learn": 0.328,
+      "check": null,
+      "all": 0.328
+     },
+     "target 2R, stop x2": {
+      "learn": 0.316,
+      "check": null,
+      "all": 0.316
+     },
+     "target 3R, stop x2": {
+      "learn": 0.062,
+      "check": null,
+      "all": 0.062
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.191,
+      "check": null,
+      "all": -0.191
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.031,
+      "check": null,
+      "all": -0.031
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.351,
+      "check": null,
+      "all": -0.351
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.438,
+      "check": null,
+      "all": -0.438
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.323,
+      "check": null,
+      "all": -0.323
+     }
+    },
+    "best_learn": "target 3R, stop x1.5"
+   }
+  },
+  {
+   "id": "T120801",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits",
+   "return_90d": 13.74,
+   "return_pct": -2.78,
+   "closed": 277,
+   "profit_factor": 0.98,
+   "win_rate": 35.4,
+   "max_drawdown_pct": -25.4,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 87,
+     "pnl": 33.04,
+     "pf": 1.12
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 74,
+     "pnl": -72.05,
+     "pf": 0.63
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 47,
+     "pnl": -20.7,
+     "pf": 0.74
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 69,
+     "pnl": 45.81,
+     "pf": 1.49
+    }
+   ],
+   "periods_profitable": 2,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 277,
+    "learn_n": 277,
+    "check_n": 0,
+    "up_first_pct": 46.5,
+    "actual": {
+     "learn": 0.07,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.716,
+      "check": null,
+      "all": -0.716
+     },
+     "target 1.5R": {
+      "learn": -0.548,
+      "check": null,
+      "all": -0.548
+     },
+     "target 2R": {
+      "learn": -0.213,
+      "check": null,
+      "all": -0.213
+     },
+     "target 3R": {
+      "learn": -0.202,
+      "check": null,
+      "all": -0.202
+     },
+     "hold 1h": {
+      "learn": -0.21,
+      "check": null,
+      "all": -0.21
+     },
+     "hold 4h": {
+      "learn": -0.237,
+      "check": null,
+      "all": -0.237
+     },
+     "hold 12h": {
+      "learn": -0.164,
+      "check": null,
+      "all": -0.164
+     },
+     "hold 24h": {
+      "learn": -0.262,
+      "check": null,
+      "all": -0.262
+     },
+     "target 2R, 12h": {
+      "learn": -0.137,
+      "check": null,
+      "all": -0.137
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.549,
+      "check": null,
+      "all": -0.549
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.262,
+      "check": null,
+      "all": -0.262
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.388,
+      "check": null,
+      "all": -0.388
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.347,
+      "check": null,
+      "all": -0.347
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.153,
+      "check": null,
+      "all": -0.153
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.098,
+      "check": null,
+      "all": -0.098
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.098,
+      "check": null,
+      "all": -0.098
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.408,
+      "check": null,
+      "all": -0.408
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.042,
+      "check": null,
+      "all": -0.042
+     },
+     "target 1R, stop x2": {
+      "learn": -0.342,
+      "check": null,
+      "all": -0.342
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.423,
+      "check": null,
+      "all": -0.423
+     },
+     "target 2R, stop x2": {
+      "learn": -0.404,
+      "check": null,
+      "all": -0.404
+     },
+     "target 3R, stop x2": {
+      "learn": -0.176,
+      "check": null,
+      "all": -0.176
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.17,
+      "check": null,
+      "all": -0.17
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.119,
+      "check": null,
+      "all": -0.119
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.039,
+      "check": null,
+      "all": -0.039
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.358,
+      "check": null,
+      "all": -0.358
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.037,
+      "check": null,
+      "all": -0.037
+     }
+    },
+    "best_learn": "target 2R, 12h, stop x2"
+   }
+  },
+  {
+   "id": "R120803",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only",
+   "return_90d": 21.97,
+   "return_pct": -9.68,
+   "closed": 238,
+   "profit_factor": 0.92,
+   "win_rate": 31.9,
+   "max_drawdown_pct": -30.18,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 77,
+     "pnl": -109.55,
+     "pf": 0.65
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 51,
+     "pnl": 8.88,
+     "pf": 1.07
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 44,
+     "pnl": -19.11,
+     "pf": 0.78
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 66,
+     "pnl": 71.35,
+     "pf": 1.83
+    }
+   ],
+   "periods_profitable": 2,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 238,
+    "learn_n": 238,
+    "check_n": 0,
+    "up_first_pct": 50.5,
+    "actual": {
+     "learn": 0.126,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.308,
+      "check": null,
+      "all": -0.308
+     },
+     "target 1.5R": {
+      "learn": -0.065,
+      "check": null,
+      "all": -0.065
+     },
+     "target 2R": {
+      "learn": 0.039,
+      "check": null,
+      "all": 0.039
+     },
+     "target 3R": {
+      "learn": -0.03,
+      "check": null,
+      "all": -0.03
+     },
+     "hold 1h": {
+      "learn": -0.303,
+      "check": null,
+      "all": -0.303
+     },
+     "hold 4h": {
+      "learn": -0.137,
+      "check": null,
+      "all": -0.137
+     },
+     "hold 12h": {
+      "learn": -0.134,
+      "check": null,
+      "all": -0.134
+     },
+     "hold 24h": {
+      "learn": -0.287,
+      "check": null,
+      "all": -0.287
+     },
+     "target 2R, 12h": {
+      "learn": 0.004,
+      "check": null,
+      "all": 0.004
+     },
+     "target 1R, stop x1.5": {
+      "learn": 0.091,
+      "check": null,
+      "all": 0.091
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": 0.144,
+      "check": null,
+      "all": 0.144
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.049,
+      "check": null,
+      "all": -0.049
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.192,
+      "check": null,
+      "all": -0.192
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.272,
+      "check": null,
+      "all": -0.272
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.042,
+      "check": null,
+      "all": -0.042
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.094,
+      "check": null,
+      "all": -0.094
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.392,
+      "check": null,
+      "all": -0.392
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.0,
+      "check": null,
+      "all": -0.0
+     },
+     "target 1R, stop x2": {
+      "learn": 0.319,
+      "check": null,
+      "all": 0.319
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.063,
+      "check": null,
+      "all": -0.063
+     },
+     "target 2R, stop x2": {
+      "learn": -0.097,
+      "check": null,
+      "all": -0.097
+     },
+     "target 3R, stop x2": {
+      "learn": -0.047,
+      "check": null,
+      "all": -0.047
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.286,
+      "check": null,
+      "all": -0.286
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.056,
+      "check": null,
+      "all": -0.056
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.103,
+      "check": null,
+      "all": -0.103
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.448,
+      "check": null,
+      "all": -0.448
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.077,
+      "check": null,
+      "all": -0.077
+     }
+    },
+    "best_learn": "target 1R, stop x2"
+   }
+  },
+  {
+   "id": "D120801",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+   "return_90d": 23.51,
+   "return_pct": -16.46,
+   "closed": 606,
+   "profit_factor": 0.89,
+   "win_rate": 44.4,
+   "max_drawdown_pct": -31.59,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 238,
+     "pnl": -9.96,
+     "pf": 0.98
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 184,
+     "pnl": -41.47,
+     "pf": 0.76
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 184,
+     "pnl": -30.89,
+     "pf": 0.67
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 606,
+    "learn_n": 606,
+    "check_n": 0,
+    "up_first_pct": 49.7,
+    "actual": {
+     "learn": -0.196,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.229,
+      "check": null,
+      "all": -0.229
+     },
+     "target 1.5R": {
+      "learn": -0.001,
+      "check": null,
+      "all": -0.001
+     },
+     "target 2R": {
+      "learn": 0.135,
+      "check": null,
+      "all": 0.135
+     },
+     "target 3R": {
+      "learn": 0.179,
+      "check": null,
+      "all": 0.179
+     },
+     "hold 1h": {
+      "learn": -0.283,
+      "check": null,
+      "all": -0.283
+     },
+     "hold 4h": {
+      "learn": -0.219,
+      "check": null,
+      "all": -0.219
+     },
+     "hold 12h": {
+      "learn": -0.403,
+      "check": null,
+      "all": -0.403
+     },
+     "hold 24h": {
+      "learn": -0.356,
+      "check": null,
+      "all": -0.356
+     },
+     "target 2R, 12h": {
+      "learn": -0.224,
+      "check": null,
+      "all": -0.224
+     },
+     "target 1R, stop x1.5": {
+      "learn": 0.088,
+      "check": null,
+      "all": 0.088
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": 0.192,
+      "check": null,
+      "all": 0.192
+     },
+     "target 2R, stop x1.5": {
+      "learn": 0.301,
+      "check": null,
+      "all": 0.301
+     },
+     "target 3R, stop x1.5": {
+      "learn": 0.339,
+      "check": null,
+      "all": 0.339
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.281,
+      "check": null,
+      "all": -0.281
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.184,
+      "check": null,
+      "all": -0.184
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.355,
+      "check": null,
+      "all": -0.355
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.298,
+      "check": null,
+      "all": -0.298
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.249,
+      "check": null,
+      "all": -0.249
+     },
+     "target 1R, stop x2": {
+      "learn": 0.155,
+      "check": null,
+      "all": 0.155
+     },
+     "target 1.5R, stop x2": {
+      "learn": 0.232,
+      "check": null,
+      "all": 0.232
+     },
+     "target 2R, stop x2": {
+      "learn": 0.194,
+      "check": null,
+      "all": 0.194
+     },
+     "target 3R, stop x2": {
+      "learn": 0.098,
+      "check": null,
+      "all": 0.098
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.281,
+      "check": null,
+      "all": -0.281
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.181,
+      "check": null,
+      "all": -0.181
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.388,
+      "check": null,
+      "all": -0.388
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.357,
+      "check": null,
+      "all": -0.357
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.37,
+      "check": null,
+      "all": -0.37
+     }
+    },
+    "best_learn": "target 3R, stop x1.5"
+   }
+  },
+  {
+   "id": "G4",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target",
+   "return_90d": 11.31,
+   "return_pct": -23.38,
+   "closed": 266,
+   "profit_factor": 0.83,
+   "win_rate": 26.7,
+   "max_drawdown_pct": -25.75,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 107,
+     "pnl": -64.52,
+     "pf": 0.84
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 101,
+     "pnl": -14.7,
+     "pf": 0.93
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 58,
+     "pnl": -37.7,
+     "pf": 0.51
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 266,
+    "learn_n": 266,
+    "check_n": 0,
+    "up_first_pct": 46.5,
+    "actual": {
+     "learn": -0.584,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.532,
+      "check": null,
+      "all": -0.532
+     },
+     "target 1.5R": {
+      "learn": -0.491,
+      "check": null,
+      "all": -0.491
+     },
+     "target 2R": {
+      "learn": -0.535,
+      "check": null,
+      "all": -0.535
+     },
+     "target 3R": {
+      "learn": -0.791,
+      "check": null,
+      "all": -0.791
+     },
+     "hold 1h": {
+      "learn": -0.618,
+      "check": null,
+      "all": -0.618
+     },
+     "hold 4h": {
+      "learn": -0.738,
+      "check": null,
+      "all": -0.738
+     },
+     "hold 12h": {
+      "learn": -0.813,
+      "check": null,
+      "all": -0.813
+     },
+     "hold 24h": {
+      "learn": -1.013,
+      "check": null,
+      "all": -1.013
+     },
+     "target 2R, 12h": {
+      "learn": -0.582,
+      "check": null,
+      "all": -0.582
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.442,
+      "check": null,
+      "all": -0.442
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.477,
+      "check": null,
+      "all": -0.477
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.744,
+      "check": null,
+      "all": -0.744
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.811,
+      "check": null,
+      "all": -0.811
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.569,
+      "check": null,
+      "all": -0.569
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.493,
+      "check": null,
+      "all": -0.493
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.749,
+      "check": null,
+      "all": -0.749
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -1.037,
+      "check": null,
+      "all": -1.037
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.515,
+      "check": null,
+      "all": -0.515
+     },
+     "target 1R, stop x2": {
+      "learn": -0.581,
+      "check": null,
+      "all": -0.581
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.906,
+      "check": null,
+      "all": -0.906
+     },
+     "target 2R, stop x2": {
+      "learn": -0.922,
+      "check": null,
+      "all": -0.922
+     },
+     "target 3R, stop x2": {
+      "learn": -0.829,
+      "check": null,
+      "all": -0.829
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.596,
+      "check": null,
+      "all": -0.596
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.486,
+      "check": null,
+      "all": -0.486
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.806,
+      "check": null,
+      "all": -0.806
+     },
+     "hold 24h, stop x2": {
+      "learn": -1.185,
+      "check": null,
+      "all": -1.185
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.597,
+      "check": null,
+      "all": -0.597
+     }
+    },
+    "best_learn": "target 1R, stop x1.5"
+   }
+  },
+  {
+   "id": "R120801",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only",
+   "return_90d": 16.63,
+   "return_pct": -24.92,
+   "closed": 349,
+   "profit_factor": 0.8,
+   "win_rate": 39.3,
+   "max_drawdown_pct": -32.08,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 111,
+     "pnl": -54.56,
+     "pf": 0.81
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 93,
+     "pnl": -53.27,
+     "pf": 0.68
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 60,
+     "pnl": -27.9,
+     "pf": 0.61
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 85,
+     "pnl": 11.15,
+     "pf": 1.14
+    }
+   ],
+   "periods_profitable": 1,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 349,
+    "learn_n": 349,
+    "check_n": 0,
+    "up_first_pct": 48.3,
+    "actual": {
+     "learn": -0.3,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.494,
+      "check": null,
+      "all": -0.494
+     },
+     "target 1.5R": {
+      "learn": -0.439,
+      "check": null,
+      "all": -0.439
+     },
+     "target 2R": {
+      "learn": -0.188,
+      "check": null,
+      "all": -0.188
+     },
+     "target 3R": {
+      "learn": -0.257,
+      "check": null,
+      "all": -0.257
+     },
+     "hold 1h": {
+      "learn": -0.258,
+      "check": null,
+      "all": -0.258
+     },
+     "hold 4h": {
+      "learn": -0.18,
+      "check": null,
+      "all": -0.18
+     },
+     "hold 12h": {
+      "learn": -0.265,
+      "check": null,
+      "all": -0.265
+     },
+     "hold 24h": {
+      "learn": -0.397,
+      "check": null,
+      "all": -0.397
+     },
+     "target 2R, 12h": {
+      "learn": -0.237,
+      "check": null,
+      "all": -0.237
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.42,
+      "check": null,
+      "all": -0.42
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.247,
+      "check": null,
+      "all": -0.247
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.387,
+      "check": null,
+      "all": -0.387
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.382,
+      "check": null,
+      "all": -0.382
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.225,
+      "check": null,
+      "all": -0.225
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.098,
+      "check": null,
+      "all": -0.098
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.244,
+      "check": null,
+      "all": -0.244
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.503,
+      "check": null,
+      "all": -0.503
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.198,
+      "check": null,
+      "all": -0.198
+     },
+     "target 1R, stop x2": {
+      "learn": -0.372,
+      "check": null,
+      "all": -0.372
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.571,
+      "check": null,
+      "all": -0.571
+     },
+     "target 2R, stop x2": {
+      "learn": -0.562,
+      "check": null,
+      "all": -0.562
+     },
+     "target 3R, stop x2": {
+      "learn": -0.483,
+      "check": null,
+      "all": -0.483
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.241,
+      "check": null,
+      "all": -0.241
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.125,
+      "check": null,
+      "all": -0.125
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.232,
+      "check": null,
+      "all": -0.232
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.529,
+      "check": null,
+      "all": -0.529
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.19,
+      "check": null,
+      "all": -0.19
+     }
+    },
+    "best_learn": "hold 4h, stop x1.5"
+   }
+  },
+  {
+   "id": "A",
+   "name": "Current bot",
+   "return_90d": -23.58,
+   "return_pct": -25.85,
+   "closed": 101,
+   "profit_factor": 0.65,
+   "win_rate": 37.6,
+   "max_drawdown_pct": -31.97,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 101,
+     "pnl": -129.23,
+     "pf": 0.65
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 101,
+    "learn_n": 101,
+    "check_n": 0,
+    "up_first_pct": 49.4,
+    "actual": {
+     "learn": -0.772,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.802,
+      "check": null,
+      "all": -0.802
+     },
+     "target 1.5R": {
+      "learn": -0.989,
+      "check": null,
+      "all": -0.989
+     },
+     "target 2R": {
+      "learn": -0.838,
+      "check": null,
+      "all": -0.838
+     },
+     "target 3R": {
+      "learn": -1.234,
+      "check": null,
+      "all": -1.234
+     },
+     "hold 1h": {
+      "learn": -0.824,
+      "check": null,
+      "all": -0.824
+     },
+     "hold 4h": {
+      "learn": -0.598,
+      "check": null,
+      "all": -0.598
+     },
+     "hold 12h": {
+      "learn": -0.715,
+      "check": null,
+      "all": -0.715
+     },
+     "hold 24h": {
+      "learn": -0.907,
+      "check": null,
+      "all": -0.907
+     },
+     "target 2R, 12h": {
+      "learn": -0.631,
+      "check": null,
+      "all": -0.631
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.871,
+      "check": null,
+      "all": -0.871
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.756,
+      "check": null,
+      "all": -0.756
+     },
+     "target 2R, stop x1.5": {
+      "learn": -1.366,
+      "check": null,
+      "all": -1.366
+     },
+     "target 3R, stop x1.5": {
+      "learn": -1.287,
+      "check": null,
+      "all": -1.287
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.811,
+      "check": null,
+      "all": -0.811
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.58,
+      "check": null,
+      "all": -0.58
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -1.003,
+      "check": null,
+      "all": -1.003
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -1.078,
+      "check": null,
+      "all": -1.078
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -1.0,
+      "check": null,
+      "all": -1.0
+     },
+     "target 1R, stop x2": {
+      "learn": -0.853,
+      "check": null,
+      "all": -0.853
+     },
+     "target 1.5R, stop x2": {
+      "learn": -1.538,
+      "check": null,
+      "all": -1.538
+     },
+     "target 2R, stop x2": {
+      "learn": -1.46,
+      "check": null,
+      "all": -1.46
+     },
+     "target 3R, stop x2": {
+      "learn": -1.194,
+      "check": null,
+      "all": -1.194
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.811,
+      "check": null,
+      "all": -0.811
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.56,
+      "check": null,
+      "all": -0.56
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.945,
+      "check": null,
+      "all": -0.945
+     },
+     "hold 24h, stop x2": {
+      "learn": -1.111,
+      "check": null,
+      "all": -1.111
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.953,
+      "check": null,
+      "all": -0.953
+     }
+    },
+    "best_learn": "hold 4h, stop x2"
+   }
+  },
+  {
+   "id": "PF1",
+   "name": "Volume spike (5x), futures fees",
+   "return_90d": 10.4,
+   "return_pct": -28.28,
+   "closed": 375,
+   "profit_factor": 0.79,
+   "win_rate": 38.4,
+   "max_drawdown_pct": -30.04,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 150,
+     "pnl": -38.5,
+     "pf": 0.89
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 157,
+     "pnl": -67.24,
+     "pf": 0.71
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 68,
+     "pnl": -35.66,
+     "pf": 0.44
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 375,
+    "learn_n": 375,
+    "check_n": 0,
+    "up_first_pct": 47.1,
+    "actual": {
+     "learn": -0.509,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.586,
+      "check": null,
+      "all": -0.586
+     },
+     "target 1.5R": {
+      "learn": -0.566,
+      "check": null,
+      "all": -0.566
+     },
+     "target 2R": {
+      "learn": -0.493,
+      "check": null,
+      "all": -0.493
+     },
+     "target 3R": {
+      "learn": -0.587,
+      "check": null,
+      "all": -0.587
+     },
+     "hold 1h": {
+      "learn": -0.389,
+      "check": null,
+      "all": -0.389
+     },
+     "hold 4h": {
+      "learn": -0.365,
+      "check": null,
+      "all": -0.365
+     },
+     "hold 12h": {
+      "learn": -0.449,
+      "check": null,
+      "all": -0.449
+     },
+     "hold 24h": {
+      "learn": -0.438,
+      "check": null,
+      "all": -0.438
+     },
+     "target 2R, 12h": {
+      "learn": -0.531,
+      "check": null,
+      "all": -0.531
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.449,
+      "check": null,
+      "all": -0.449
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.486,
+      "check": null,
+      "all": -0.486
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.604,
+      "check": null,
+      "all": -0.604
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.387,
+      "check": null,
+      "all": -0.387
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.368,
+      "check": null,
+      "all": -0.368
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.264,
+      "check": null,
+      "all": -0.264
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.322,
+      "check": null,
+      "all": -0.322
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.342,
+      "check": null,
+      "all": -0.342
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.359,
+      "check": null,
+      "all": -0.359
+     },
+     "target 1R, stop x2": {
+      "learn": -0.529,
+      "check": null,
+      "all": -0.529
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.738,
+      "check": null,
+      "all": -0.738
+     },
+     "target 2R, stop x2": {
+      "learn": -0.692,
+      "check": null,
+      "all": -0.692
+     },
+     "target 3R, stop x2": {
+      "learn": -0.519,
+      "check": null,
+      "all": -0.519
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.338,
+      "check": null,
+      "all": -0.338
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.231,
+      "check": null,
+      "all": -0.231
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.331,
+      "check": null,
+      "all": -0.331
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.435,
+      "check": null,
+      "all": -0.435
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.356,
+      "check": null,
+      "all": -0.356
+     }
+    },
+    "best_learn": "hold 4h, stop x2"
+   }
+  },
+  {
+   "id": "G1",
+   "name": "Grok: bounce after an 8% drop, 2.5x target, futures fees",
+   "return_90d": 14.53,
+   "return_pct": -29.12,
+   "closed": 151,
+   "profit_factor": 0.78,
+   "win_rate": 27.2,
+   "max_drawdown_pct": -33.58,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 93,
+     "pnl": -105.58,
+     "pf": 0.79
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 58,
+     "pnl": -40.01,
+     "pf": 0.73
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 151,
+    "learn_n": 151,
+    "check_n": 0,
+    "up_first_pct": 47.5,
+    "actual": {
+     "learn": -0.867,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.478,
+      "check": null,
+      "all": -0.478
+     },
+     "target 1.5R": {
+      "learn": -0.37,
+      "check": null,
+      "all": -0.37
+     },
+     "target 2R": {
+      "learn": -0.305,
+      "check": null,
+      "all": -0.305
+     },
+     "target 3R": {
+      "learn": -0.673,
+      "check": null,
+      "all": -0.673
+     },
+     "hold 1h": {
+      "learn": -0.673,
+      "check": null,
+      "all": -0.673
+     },
+     "hold 4h": {
+      "learn": -0.563,
+      "check": null,
+      "all": -0.563
+     },
+     "hold 12h": {
+      "learn": -0.55,
+      "check": null,
+      "all": -0.55
+     },
+     "hold 24h": {
+      "learn": 0.065,
+      "check": null,
+      "all": 0.065
+     },
+     "target 2R, 12h": {
+      "learn": -0.468,
+      "check": null,
+      "all": -0.468
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.472,
+      "check": null,
+      "all": -0.472
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.613,
+      "check": null,
+      "all": -0.613
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.805,
+      "check": null,
+      "all": -0.805
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.73,
+      "check": null,
+      "all": -0.73
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.612,
+      "check": null,
+      "all": -0.612
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.359,
+      "check": null,
+      "all": -0.359
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.622,
+      "check": null,
+      "all": -0.622
+     },
+     "hold 24h, stop x1.5": {
+      "learn": 0.506,
+      "check": null,
+      "all": 0.506
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.484,
+      "check": null,
+      "all": -0.484
+     },
+     "target 1R, stop x2": {
+      "learn": -0.244,
+      "check": null,
+      "all": -0.244
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.602,
+      "check": null,
+      "all": -0.602
+     },
+     "target 2R, stop x2": {
+      "learn": -0.645,
+      "check": null,
+      "all": -0.645
+     },
+     "target 3R, stop x2": {
+      "learn": -0.479,
+      "check": null,
+      "all": -0.479
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.62,
+      "check": null,
+      "all": -0.62
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.536,
+      "check": null,
+      "all": -0.536
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.584,
+      "check": null,
+      "all": -0.584
+     },
+     "hold 24h, stop x2": {
+      "learn": 0.287,
+      "check": null,
+      "all": 0.287
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.525,
+      "check": null,
+      "all": -0.525
+     }
+    },
+    "best_learn": "hold 24h, stop x1.5"
+   }
+  },
+  {
+   "id": "D120802",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+   "return_90d": 13.56,
+   "return_pct": -32.17,
+   "closed": 539,
+   "profit_factor": 0.75,
+   "win_rate": 46.4,
+   "max_drawdown_pct": -39.11,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 273,
+     "pnl": -118.98,
+     "pf": 0.75
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 213,
+     "pnl": -36.74,
+     "pf": 0.74
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 53,
+     "pnl": -5.1,
+     "pf": 0.76
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 539,
+    "learn_n": 539,
+    "check_n": 0,
+    "up_first_pct": 51.7,
+    "actual": {
+     "learn": -0.287,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.065,
+      "check": null,
+      "all": -0.065
+     },
+     "target 1.5R": {
+      "learn": -0.112,
+      "check": null,
+      "all": -0.112
+     },
+     "target 2R": {
+      "learn": -0.046,
+      "check": null,
+      "all": -0.046
+     },
+     "target 3R": {
+      "learn": -0.069,
+      "check": null,
+      "all": -0.069
+     },
+     "hold 1h": {
+      "learn": -0.33,
+      "check": null,
+      "all": -0.33
+     },
+     "hold 4h": {
+      "learn": -0.334,
+      "check": null,
+      "all": -0.334
+     },
+     "hold 12h": {
+      "learn": -0.448,
+      "check": null,
+      "all": -0.448
+     },
+     "hold 24h": {
+      "learn": -0.327,
+      "check": null,
+      "all": -0.327
+     },
+     "target 2R, 12h": {
+      "learn": -0.295,
+      "check": null,
+      "all": -0.295
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.105,
+      "check": null,
+      "all": -0.105
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": 0.03,
+      "check": null,
+      "all": 0.03
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.043,
+      "check": null,
+      "all": -0.043
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.023,
+      "check": null,
+      "all": -0.023
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.331,
+      "check": null,
+      "all": -0.331
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.335,
+      "check": null,
+      "all": -0.335
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.511,
+      "check": null,
+      "all": -0.511
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.401,
+      "check": null,
+      "all": -0.401
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.485,
+      "check": null,
+      "all": -0.485
+     },
+     "target 1R, stop x2": {
+      "learn": 0.036,
+      "check": null,
+      "all": 0.036
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.015,
+      "check": null,
+      "all": -0.015
+     },
+     "target 2R, stop x2": {
+      "learn": -0.002,
+      "check": null,
+      "all": -0.002
+     },
+     "target 3R, stop x2": {
+      "learn": -0.013,
+      "check": null,
+      "all": -0.013
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.325,
+      "check": null,
+      "all": -0.325
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.339,
+      "check": null,
+      "all": -0.339
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.504,
+      "check": null,
+      "all": -0.504
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.41,
+      "check": null,
+      "all": -0.41
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.514,
+      "check": null,
+      "all": -0.514
+     }
+    },
+    "best_learn": "target 1R, stop x2"
+   }
+  },
+  {
+   "id": "MD2",
+   "name": "Short: contest rules upside down, down market only",
+   "return_90d": 29.92,
+   "return_pct": -34.23,
+   "closed": 365,
+   "profit_factor": 0.73,
+   "win_rate": 40.0,
+   "max_drawdown_pct": -37.97,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 98,
+     "pnl": -66.75,
+     "pf": 0.79
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 139,
+     "pnl": -114.57,
+     "pf": 0.51
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 128,
+     "pnl": 10.17,
+     "pf": 1.12
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 1,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 365,
+    "learn_n": 365,
+    "check_n": 0,
+    "up_first_pct": 53.2,
+    "actual": {
+     "learn": -0.386,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.095,
+      "check": null,
+      "all": -0.095
+     },
+     "target 1.5R": {
+      "learn": -0.28,
+      "check": null,
+      "all": -0.28
+     },
+     "target 2R": {
+      "learn": -0.304,
+      "check": null,
+      "all": -0.304
+     },
+     "target 3R": {
+      "learn": -0.111,
+      "check": null,
+      "all": -0.111
+     },
+     "hold 1h": {
+      "learn": -0.384,
+      "check": null,
+      "all": -0.384
+     },
+     "hold 4h": {
+      "learn": -0.226,
+      "check": null,
+      "all": -0.226
+     },
+     "hold 12h": {
+      "learn": -0.334,
+      "check": null,
+      "all": -0.334
+     },
+     "hold 24h": {
+      "learn": -0.42,
+      "check": null,
+      "all": -0.42
+     },
+     "target 2R, 12h": {
+      "learn": -0.35,
+      "check": null,
+      "all": -0.35
+     },
+     "target 1R, stop x1.5": {
+      "learn": -0.205,
+      "check": null,
+      "all": -0.205
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -0.166,
+      "check": null,
+      "all": -0.166
+     },
+     "target 2R, stop x1.5": {
+      "learn": -0.118,
+      "check": null,
+      "all": -0.118
+     },
+     "target 3R, stop x1.5": {
+      "learn": -0.097,
+      "check": null,
+      "all": -0.097
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.387,
+      "check": null,
+      "all": -0.387
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.239,
+      "check": null,
+      "all": -0.239
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -0.312,
+      "check": null,
+      "all": -0.312
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -0.322,
+      "check": null,
+      "all": -0.322
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -0.257,
+      "check": null,
+      "all": -0.257
+     },
+     "target 1R, stop x2": {
+      "learn": -0.293,
+      "check": null,
+      "all": -0.293
+     },
+     "target 1.5R, stop x2": {
+      "learn": -0.18,
+      "check": null,
+      "all": -0.18
+     },
+     "target 2R, stop x2": {
+      "learn": -0.167,
+      "check": null,
+      "all": -0.167
+     },
+     "target 3R, stop x2": {
+      "learn": -0.166,
+      "check": null,
+      "all": -0.166
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.392,
+      "check": null,
+      "all": -0.392
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.218,
+      "check": null,
+      "all": -0.218
+     },
+     "hold 12h, stop x2": {
+      "learn": -0.363,
+      "check": null,
+      "all": -0.363
+     },
+     "hold 24h, stop x2": {
+      "learn": -0.376,
+      "check": null,
+      "all": -0.376
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -0.351,
+      "check": null,
+      "all": -0.351
+     }
+    },
+    "best_learn": "target 1R"
+   }
+  },
+  {
+   "id": "TD2",
+   "name": "Short: daily downtrend, new 20-day low",
+   "return_90d": 21.37,
+   "return_pct": -44.07,
+   "closed": 156,
+   "profit_factor": 0.63,
+   "win_rate": 30.8,
+   "max_drawdown_pct": -48.52,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 60,
+     "pnl": -118.2,
+     "pf": 0.7
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 83,
+     "pnl": -103.75,
+     "pf": 0.45
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 13,
+     "pnl": 1.61,
+     "pf": 1.15
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 1,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 156,
+    "learn_n": 156,
+    "check_n": 0,
+    "up_first_pct": 41.6,
+    "actual": {
+     "learn": -1.635,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.889,
+      "check": null,
+      "all": -0.889
+     },
+     "target 1.5R": {
+      "learn": -1.359,
+      "check": null,
+      "all": -1.359
+     },
+     "target 2R": {
+      "learn": -1.552,
+      "check": null,
+      "all": -1.552
+     },
+     "target 3R": {
+      "learn": -1.408,
+      "check": null,
+      "all": -1.408
+     },
+     "hold 1h": {
+      "learn": -0.729,
+      "check": null,
+      "all": -0.729
+     },
+     "hold 4h": {
+      "learn": -0.995,
+      "check": null,
+      "all": -0.995
+     },
+     "hold 12h": {
+      "learn": -1.087,
+      "check": null,
+      "all": -1.087
+     },
+     "hold 24h": {
+      "learn": -1.11,
+      "check": null,
+      "all": -1.11
+     },
+     "target 2R, 12h": {
+      "learn": -1.044,
+      "check": null,
+      "all": -1.044
+     },
+     "target 1R, stop x1.5": {
+      "learn": -1.668,
+      "check": null,
+      "all": -1.668
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -1.856,
+      "check": null,
+      "all": -1.856
+     },
+     "target 2R, stop x1.5": {
+      "learn": -1.693,
+      "check": null,
+      "all": -1.693
+     },
+     "target 3R, stop x1.5": {
+      "learn": -1.937,
+      "check": null,
+      "all": -1.937
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.748,
+      "check": null,
+      "all": -0.748
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -1.005,
+      "check": null,
+      "all": -1.005
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -1.087,
+      "check": null,
+      "all": -1.087
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -1.046,
+      "check": null,
+      "all": -1.046
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -1.06,
+      "check": null,
+      "all": -1.06
+     },
+     "target 1R, stop x2": {
+      "learn": -1.829,
+      "check": null,
+      "all": -1.829
+     },
+     "target 1.5R, stop x2": {
+      "learn": -1.659,
+      "check": null,
+      "all": -1.659
+     },
+     "target 2R, stop x2": {
+      "learn": -1.837,
+      "check": null,
+      "all": -1.837
+     },
+     "target 3R, stop x2": {
+      "learn": -1.826,
+      "check": null,
+      "all": -1.826
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.755,
+      "check": null,
+      "all": -0.755
+     },
+     "hold 4h, stop x2": {
+      "learn": -1.038,
+      "check": null,
+      "all": -1.038
+     },
+     "hold 12h, stop x2": {
+      "learn": -1.118,
+      "check": null,
+      "all": -1.118
+     },
+     "hold 24h, stop x2": {
+      "learn": -1.005,
+      "check": null,
+      "all": -1.005
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -1.118,
+      "check": null,
+      "all": -1.118
+     }
+    },
+    "best_learn": "hold 1h"
+   }
+  },
+  {
+   "id": "Y",
+   "name": "Random entries (control)",
+   "return_90d": -47.48,
+   "return_pct": -52.0,
+   "closed": 256,
+   "profit_factor": 0.52,
+   "win_rate": 35.9,
+   "max_drawdown_pct": -52.32,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 256,
+     "pnl": -260.02,
+     "pf": 0.52
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 256,
+    "learn_n": 256,
+    "check_n": 0,
+    "up_first_pct": 42.2,
+    "actual": {
+     "learn": -1.167,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -1.275,
+      "check": null,
+      "all": -1.275
+     },
+     "target 1.5R": {
+      "learn": -1.436,
+      "check": null,
+      "all": -1.436
+     },
+     "target 2R": {
+      "learn": -1.357,
+      "check": null,
+      "all": -1.357
+     },
+     "target 3R": {
+      "learn": -1.317,
+      "check": null,
+      "all": -1.317
+     },
+     "hold 1h": {
+      "learn": -0.869,
+      "check": null,
+      "all": -0.869
+     },
+     "hold 4h": {
+      "learn": -1.077,
+      "check": null,
+      "all": -1.077
+     },
+     "hold 12h": {
+      "learn": -1.107,
+      "check": null,
+      "all": -1.107
+     },
+     "hold 24h": {
+      "learn": -1.338,
+      "check": null,
+      "all": -1.338
+     },
+     "target 2R, 12h": {
+      "learn": -1.094,
+      "check": null,
+      "all": -1.094
+     },
+     "target 1R, stop x1.5": {
+      "learn": -1.641,
+      "check": null,
+      "all": -1.641
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -1.329,
+      "check": null,
+      "all": -1.329
+     },
+     "target 2R, stop x1.5": {
+      "learn": -1.629,
+      "check": null,
+      "all": -1.629
+     },
+     "target 3R, stop x1.5": {
+      "learn": -1.695,
+      "check": null,
+      "all": -1.695
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.876,
+      "check": null,
+      "all": -0.876
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -1.149,
+      "check": null,
+      "all": -1.149
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -1.344,
+      "check": null,
+      "all": -1.344
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -1.639,
+      "check": null,
+      "all": -1.639
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -1.372,
+      "check": null,
+      "all": -1.372
+     },
+     "target 1R, stop x2": {
+      "learn": -1.64,
+      "check": null,
+      "all": -1.64
+     },
+     "target 1.5R, stop x2": {
+      "learn": -1.817,
+      "check": null,
+      "all": -1.817
+     },
+     "target 2R, stop x2": {
+      "learn": -1.764,
+      "check": null,
+      "all": -1.764
+     },
+     "target 3R, stop x2": {
+      "learn": -1.856,
+      "check": null,
+      "all": -1.856
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.881,
+      "check": null,
+      "all": -0.881
+     },
+     "hold 4h, stop x2": {
+      "learn": -1.116,
+      "check": null,
+      "all": -1.116
+     },
+     "hold 12h, stop x2": {
+      "learn": -1.24,
+      "check": null,
+      "all": -1.24
+     },
+     "hold 24h, stop x2": {
+      "learn": -1.637,
+      "check": null,
+      "all": -1.637
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -1.221,
+      "check": null,
+      "all": -1.221
+     }
+    },
+    "best_learn": "hold 1h"
+   }
+  },
+  {
+   "id": "Z",
+   "name": "Random entries, quick exits (control)",
+   "return_90d": -57.11,
+   "return_pct": -58.67,
+   "closed": 444,
+   "profit_factor": 0.42,
+   "win_rate": 29.3,
+   "max_drawdown_pct": -59.27,
+   "periods": [
+    {
+     "from": "2024-12-08T17:15:00Z",
+     "to": "2025-06-09T05:11:15Z",
+     "n": 444,
+     "pnl": -293.33,
+     "pf": 0.42
+    },
+    {
+     "from": "2025-06-09T05:11:15Z",
+     "to": "2025-12-08T17:07:30Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2025-12-08T17:07:30Z",
+     "to": "2026-06-09T05:03:45Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    },
+    {
+     "from": "2026-06-09T05:03:45Z",
+     "to": "2026-12-08T17:00:00Z",
+     "n": 0,
+     "pnl": 0.0,
+     "pf": null
+    }
+   ],
+   "periods_profitable": 0,
+   "holds_up": false,
+   "entry_exit": {
+    "entries": 444,
+    "learn_n": 444,
+    "check_n": 0,
+    "up_first_pct": 42.4,
+    "actual": {
+     "learn": -0.772,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -1.249,
+      "check": null,
+      "all": -1.249
+     },
+     "target 1.5R": {
+      "learn": -1.238,
+      "check": null,
+      "all": -1.238
+     },
+     "target 2R": {
+      "learn": -1.106,
+      "check": null,
+      "all": -1.106
+     },
+     "target 3R": {
+      "learn": -1.048,
+      "check": null,
+      "all": -1.048
+     },
+     "hold 1h": {
+      "learn": -0.748,
+      "check": null,
+      "all": -0.748
+     },
+     "hold 4h": {
+      "learn": -0.928,
+      "check": null,
+      "all": -0.928
+     },
+     "hold 12h": {
+      "learn": -1.113,
+      "check": null,
+      "all": -1.113
+     },
+     "hold 24h": {
+      "learn": -1.143,
+      "check": null,
+      "all": -1.143
+     },
+     "target 2R, 12h": {
+      "learn": -1.057,
+      "check": null,
+      "all": -1.057
+     },
+     "target 1R, stop x1.5": {
+      "learn": -1.504,
+      "check": null,
+      "all": -1.504
+     },
+     "target 1.5R, stop x1.5": {
+      "learn": -1.435,
+      "check": null,
+      "all": -1.435
+     },
+     "target 2R, stop x1.5": {
+      "learn": -1.353,
+      "check": null,
+      "all": -1.353
+     },
+     "target 3R, stop x1.5": {
+      "learn": -1.299,
+      "check": null,
+      "all": -1.299
+     },
+     "hold 1h, stop x1.5": {
+      "learn": -0.761,
+      "check": null,
+      "all": -0.761
+     },
+     "hold 4h, stop x1.5": {
+      "learn": -0.974,
+      "check": null,
+      "all": -0.974
+     },
+     "hold 12h, stop x1.5": {
+      "learn": -1.268,
+      "check": null,
+      "all": -1.268
+     },
+     "hold 24h, stop x1.5": {
+      "learn": -1.356,
+      "check": null,
+      "all": -1.356
+     },
+     "target 2R, 12h, stop x1.5": {
+      "learn": -1.218,
+      "check": null,
+      "all": -1.218
+     },
+     "target 1R, stop x2": {
+      "learn": -1.66,
+      "check": null,
+      "all": -1.66
+     },
+     "target 1.5R, stop x2": {
+      "learn": -1.607,
+      "check": null,
+      "all": -1.607
+     },
+     "target 2R, stop x2": {
+      "learn": -1.564,
+      "check": null,
+      "all": -1.564
+     },
+     "target 3R, stop x2": {
+      "learn": -1.559,
+      "check": null,
+      "all": -1.559
+     },
+     "hold 1h, stop x2": {
+      "learn": -0.752,
+      "check": null,
+      "all": -0.752
+     },
+     "hold 4h, stop x2": {
+      "learn": -0.967,
+      "check": null,
+      "all": -0.967
+     },
+     "hold 12h, stop x2": {
+      "learn": -1.258,
+      "check": null,
+      "all": -1.258
+     },
+     "hold 24h, stop x2": {
+      "learn": -1.481,
+      "check": null,
+      "all": -1.481
+     },
+     "target 2R, 12h, stop x2": {
+      "learn": -1.252,
+      "check": null,
+      "all": -1.252
+     }
+    },
+    "best_learn": "hold 1h"
+   }
+  }
+ ]
+}
