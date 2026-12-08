@@ -75,4 +75,15 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
 - Grok's live tape (now 1,021 closed trades over about 18 hours): still losing overall (-1.3% per trade); no
   drop-bounce trades closed yet.
 
+
+## Cross-check 2026-12-08 afternoon (our new tools vs Grok's sweep)
+- **Both labs agree: entries matter more than exits.** Grok: the entry explains 54-79% of results, random entries lose
+  with all 448 exits. Ours: the contest bot's entries go up first 49% of the time, random 46-50%; no exit on our menu
+  rescues random entries (best -0.9% per trade on unseen days).
+- **Stops: partly agree.** Grok: stops too tight. Ours: 1.5x-2x wider stops help a little on good entries (S&P short:
+  +4.1% -> +4.5% per trade on unseen days), not on random ones. Wider stops are tried daily now; no blanket change.
+- **Drop bounce: labs disagree.** Grok's 3-year test passes it at Coinbase futures costs; our 2-year check fails G1
+  (-11% per 6 months). Different stops/exits and coin lists; worth a closer look by the panel.
+- Our only 2-year survivor so far: X120804 (short coins falling while stocks rise, sell at 3x the risk).
+
 Last checked: grok-lab-feed manifest updated_at 2026-12-08T15:19:30Z (read by hand, 2026-12-08 10:30 ET).
