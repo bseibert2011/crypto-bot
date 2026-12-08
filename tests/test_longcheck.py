@@ -41,3 +41,19 @@ def test_report_is_written(tmp_path):
                         "profit_factor": 1.2, "periods": per, "holds_up": True}]}
     longcheck.write(out, tmp_path)
     assert "**yes**" in (tmp_path / "README.md").read_text()
+
+
+def test_parallel_run_gives_the_same_results_as_one_run():
+    from bot.lab.backtest import run_parallel
+    bars = []
+    px = 100.0
+    for i in range(24 * 4 * 12):
+        o, px = px, px * (1.002 if i % 40 < 30 else 0.995)
+        bars.append({"t": (T0 + timedelta(minutes=15 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": o, "h": max(o, px) * 1.001,
+                     "l": min(o, px) * 0.999, "c": px, "v": 100.0 * (3 if i % 40 == 29 else 1)})
+    vs = [{"id": f"Y{i}", "name": "random", "family": "random", "check_every": 15, "set": {"rand_pct": 0.05, "rand_seed": i}}
+          for i in range(6)]
+    one = run_backtest({"BTC/USD": bars}, P, variants=vs, candle=timedelta(minutes=15))
+    par = run_parallel({"BTC/USD": bars}, P, vs, workers=3, candle=timedelta(minutes=15))
+    key = lambda o: sorted((r["id"], r["value"], r["closed"]) for r in o["results"])
+    assert key(one) == key(par) and set(par["trades"]) == {v["id"] for v in vs}

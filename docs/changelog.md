@@ -93,3 +93,4 @@
   map tries one market condition at a time per strategy, learned on 60 days, kept only if it wins on the unseen 30
   (W ids); a second big-move study looks at 10%+ swings within a day (lab/moves/big, big-drops; B/K ids with wide
   stops and 3x targets). Exit tests run faster.
+- 2026-12-08: the lab's tests run on all 4 processors of GitHub's computers at once (same results, about 3-4x faster).

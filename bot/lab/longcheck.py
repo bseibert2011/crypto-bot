@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot.data import market_data
-from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest
+from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
 from bot.lab.variants import load
 
@@ -119,7 +119,7 @@ def main():
     for k in range(PERIODS):
         p0, p1 = first + span * k, first + span * (k + 1)
         print(f"period {k + 1}: {iso(p0)[:10]} to {iso(p1)[:10]}", flush=True)
-        per_res.append(run_backtest(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, variants=variants,
+        per_res.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, variants,
                                     timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS,
                                     progress=lambda t: print("  at", iso(t), flush=True)))
     rows = []

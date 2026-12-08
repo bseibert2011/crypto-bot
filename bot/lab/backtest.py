@@ -234,6 +234,38 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             "results": results, "trades": trades}
 
 
+_SHARED = {}
+
+
+def _shard(i, n):
+    sh = _SHARED
+    part = sh["variants"][i::n]
+    if not part:
+        return None
+    return run_backtest(sh["bars5"], sh["base_p"], variants=part, timeline=sh["timeline"], candle=sh["candle"],
+                        warmup_days=sh["warmup_days"], progress=sh["progress"] if i == 0 else None)
+
+
+def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=STEP, warmup_days=WARMUP_DAYS, progress=None):
+    """run_backtest split across the computer's processors (GitHub's runners have 4). Every strategy is tested on its
+    own book, so splitting them changes nothing in the results, only the time."""
+    import multiprocessing as mp
+    import os
+    workers = workers or min(4, os.cpu_count() or 1)
+    if workers <= 1 or len(variants) < 2 * workers:
+        return run_backtest(bars5, base_p, variants=variants, timeline=timeline, candle=candle, warmup_days=warmup_days,
+                            progress=progress)
+    _SHARED.update(bars5=bars5, base_p=base_p, variants=variants, timeline=timeline, candle=candle,
+                   warmup_days=warmup_days, progress=progress)
+    with mp.get_context("fork").Pool(workers) as pool:
+        parts = [r for r in pool.starmap(_shard, [(i, workers) for i in range(workers)]) if r]
+    _SHARED.clear()
+    out = dict(parts[0])
+    out["results"] = sorted((r for pt in parts for r in pt["results"]), key=lambda r: -r["value"])
+    out["trades"] = {k: v for pt in parts for k, v in pt["trades"].items()}
+    return out
+
+
 def _stress_cell(s):
     return f"{s['chance_profit_pct']}% ({s['bad_case_pct']:+.0f}%)" if s else "—"
 

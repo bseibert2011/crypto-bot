@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bot.data import market_data
-from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
+from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, run_parallel, write_report
 from bot.lab import moves, sessions
 from bot.lab.engine import aggregate, iso
 from bot.lab.variants import YARDSTICK, params_for
@@ -705,7 +705,7 @@ def main():
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job
         print(f"big-move study failed: {e}", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
-    out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True),
+    out = run_parallel(bars5, base_p, act + cands, progress=lambda t: print("  at", iso(t), flush=True),
                        timeline=timeline)
     past = {r["id"]: r for r in out["results"]}
     cut = datetime.fromisoformat(out["from"].replace("Z", "+00:00")) + timedelta(days=DAYS * 2 / 3)
@@ -721,7 +721,7 @@ def main():
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
-        extra = run_backtest(bars5, base_p, variants=learned, timeline=timeline)
+        extra = run_parallel(bars5, base_p, learned, timeline=timeline)
         out["results"] += extra["results"]
         out["trades"].update(extra["trades"])
         past.update({r["id"]: r for r in extra["results"]})
