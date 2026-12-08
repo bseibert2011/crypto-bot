@@ -102,11 +102,12 @@ class Coin:
         j = bisect.bisect_left(self.t5, t0 + afterexit.WINDOW)
         return self.b5[i:j]
 
-    def around(self, t0, before, after):
-        """5-minute candles from `before` ahead of t0 to `after` past it (for judging buys)."""
+    def around(self, t0, before, after, times=False):
+        """5-minute candles from `before` ahead of t0 to `after` past it (for judging buys). times=True also returns
+        their start times (already parsed: much faster than parsing each candle again)."""
         i = bisect.bisect_left(self.t5, t0 - before)
         j = bisect.bisect_left(self.t5, t0 + after)
-        return self.b5[i:j]
+        return (self.b5[i:j], self.t5[i:j]) if times else self.b5[i:j]
 
     def last_close(self):
         return self.b5[self.i5 - 1]["c"] if self.i5 else None
@@ -217,15 +218,15 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             entrycheck.judge(t, coins[t["symbol"]].around(parse(t["ts"]), entrycheck.BEFORE, entrycheck.AFTER), last)
             for t in trades[vid] if t["side"] == "buy" and t["symbol"] in coins])
         pc = lambda sym, pv=pars[vid]: (lambda q: q["fee"] + q["slippage"])(venue.params(pv, sym))
-        judged_e = [exitlab.judge(t, coins[t["symbol"]].around(parse(t["ts"]), timedelta(0), exitlab.WINDOW), pc(t["symbol"]))
+        judged_e = [exitlab.judge(t, *coins[t["symbol"]].around(parse(t["ts"]), timedelta(0), exitlab.WINDOW, times=True), cost=pc(t["symbol"]))
                     for t in trades[vid] if t["side"] in ("buy", "short") and t["symbol"] in coins]
         actual = [(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)), t["pnl_pct"])
                   for t in trades[vid] if t["side"] in ("sell", "cover") and t.get("pnl_pct") is not None]
         st["entry_exit"] = exitlab.summarize(judged_e, actual, cut)
         sells = [t for t in trades[vid] if t["side"] in ("sell", "cover") and t["symbol"] in coins]
         st["review"] = review.summarize([review.one(t) for t in sells], [
-            review.hours_to_peak(t, coins[t["symbol"]].around(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)),
-                                                              timedelta(0), timedelta(hours=float(t.get("held_hours") or 0))))
+            review.hours_to_peak(t, *coins[t["symbol"]].around(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)),
+                                                               timedelta(0), timedelta(hours=float(t.get("held_hours") or 0)), times=True))
             for t in sells])
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
@@ -284,14 +285,19 @@ def entry_exit_section(results, top=20):
            "unseen check days (last 30). An exit only counts if it also wins on the check days.", "",
            "Stop widths: the best exit with the strategy's own stop, 1.5x and 2x as wide, each picked on the learn days and "
            "shown on the check days (Grok's lab says stops are too tight; this checks it on our data).", "",
-           "| Strategy | Entries | Went up 1R first | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) | Stop x1 / x1.5 / x2 (check) |",
-           "|---|---|---|---|---|---|---|---|"]
+           "Before fees: the average move in the trade's direction 24 h after the entry, with no stop and no costs "
+           "(learn / check days). Random entries show what no skill looks like; clearly below them means the strategy "
+           "picks the wrong side (the daily job then tries it flipped); near them means it only loses to costs.", "",
+           "| Strategy | Entries | Went up 1R first | Before fees, 24 h (learn / check) | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) | Stop x1 / x1.5 / x2 (check) |",
+           "|---|---|---|---|---|---|---|---|---|"]
     rows.sort(key=lambda r: -(r["entry_exit"].get("up_first_pct") or 0))
     for r in rows[:top] + [r for r in rows[top:] if r["id"] in ("A", "Y", "Z")]:
         e = r["entry_exit"]
         b = e.get("best_learn")
         m = e["menu"].get(b, {}) if b else {}
+        g = (e.get("gross") or {}).get("24h") or {}
         out.append(f"| {r['id']}. {r['name'][:60]} | {e['entries']} | {e.get('up_first_pct')}% | "
+                   f"{pc(g.get('learn'))} / {pc(g.get('check'))} | "
                    f"{pc(e['actual']['learn'])} / {pc(e['actual']['check'])} | {b or '—'} | {pc(m.get('learn'))} / {pc(m.get('check'))} | "
                    f"{pc(e['menu']['hold 4h']['check'])} | {' / '.join(pc(_best_at(e, k)) for k in (1.0, 1.5, 2.0))} |")
     return out + [""]

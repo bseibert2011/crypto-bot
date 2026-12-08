@@ -365,6 +365,108 @@ def sweep_report(sweeps, past):
     return out
 
 
+FLIP_MARGIN = 0.3            # % per trade worse than random entries, before costs, on learn AND check days
+
+
+def random_gross(past, h="24h"):
+    """Average move after entries of the random controls (Y, Z), before costs: what no skill looks like."""
+    vals = [((past.get(i) or {}).get("entry_exit") or {}).get("gross", {}).get(h, {}).get("all") for i in ("Y", "Z")]
+    vals = [v for v in vals if v is not None]
+    return sum(vals) / len(vals) if vals else 0.0
+
+
+def learned_flips(active, past, today, taken, top=3):
+    """Brandon (2026-12-08): reverse the losers. Only worth it when a strategy loses because it picks the wrong
+    direction, not because of costs (a reversed trade pays the same costs). So: before costs, its entries must move
+    against it clearly more than random entries do, on the learn days and the unseen check days. Then try the same
+    signals traded the other way (buy -> short, short -> buy)."""
+    base = random_gross(past)
+    out, taken = [], set(taken)
+    cands = []
+    for s in active:
+        e = (past.get(s["id"]) or {}).get("entry_exit") or {}
+        g = (e.get("gross") or {}).get("24h") or {}
+        if s["id"] in ("A", "Y", "Z") or s.get("set", {}).get("flip") or e.get("learn_n", 0) < 25 or e.get("check_n", 0) < 10:
+            continue
+        if g.get("learn") is None or g.get("check") is None:
+            continue
+        if g["learn"] < base - FLIP_MARGIN and g["check"] < base - FLIP_MARGIN and g["learn"] < 0 and g["check"] < 0:
+            cands.append((g["learn"] + g["check"], s, g))
+    for _, s, g in sorted(cands, key=lambda x: x[0])[:top]:
+        sid = _new_id("F", today, taken)
+        taken.add(sid)
+        side = "buys" if s.get("set", {}).get("side") == "short" else "shorts"
+        out.append({"id": sid, "name": f"{s['name']} · flipped", "family": s["family"], "check_every": s["check_every"],
+                    "set": {**s.get("set", {}), "flip": True}, "origin": "learned", "parent": s["id"], "added": today,
+                    "status": "candidate",
+                    "about": f"{s['id']} reversed: {side} at the exact moments {s['id']} signals the other way. Before costs, "
+                             f"{s['id']}'s entries moved {g['learn']:+.2f}% (learn days) and {g['check']:+.2f}% (unseen days) "
+                             f"in its direction after 24 h, vs {base:+.2f}% for random entries: it picks the wrong side."})
+    return out
+
+
+DEPLOY_MIN_SHARE = 0.35       # a deploy filter must keep at least 35% of the trades
+
+
+def entry_features(trades):
+    """Each closed trade with the measurements at its entry: [(entry time, pnl, features)]."""
+    last, out = {}, []
+    for t in trades:
+        if t.get("side") in ("buy", "short"):
+            last[t["symbol"]] = (t["ts"], t.get("f") or {})
+        elif t.get("side") in ("sell", "cover") and t.get("pnl") is not None and t["symbol"] in last:
+            ts, f = last.pop(t["symbol"])
+            out.append((datetime.fromisoformat(ts), t["pnl"], f))
+    return out
+
+
+def learned_deploy(active, past, trades, cut, today, taken, top=4):
+    """Brandon (2026-12-08): a strategy that only wins in some markets should only be switched on in those. For each
+    strategy with enough trades, try one condition at a time (each measurement above or below its middle value on the
+    learn days) and keep the one that improves the learn days most while keeping 35%+ of the trades. A version with
+    that condition joins only if it also beats the strategy on the unseen check days and makes money there."""
+    from bot.lab.engine import DEPLOY_KEYS
+    out, taken, cands = [], set(taken), []
+    for s in active:
+        if s["id"] in ("A", "Y", "Z") or s.get("set", {}).get("when"):
+            continue
+        rows = entry_features(trades.get(s["id"], []))
+        learn = [r for r in rows if r[0] < cut]
+        check = [r for r in rows if r[0] >= cut]
+        if len(learn) < 30 or len(check) < 10:
+            continue
+        best = None
+        for k in DEPLOY_KEYS:
+            vals = sorted(r[2][k] for r in learn if r[2].get(k) is not None)
+            if len(vals) < 20:
+                continue
+            mid = vals[len(vals) // 2]
+            for lo, hi in ((-1e18, mid), (mid, 1e18)):
+                keep = [r for r in learn if r[2].get(k) is not None and lo <= r[2][k] < hi]
+                if len(keep) < DEPLOY_MIN_SHARE * len(learn):
+                    continue
+                gain = sum(r[1] for r in keep) - sum(r[1] for r in learn)
+                if best is None or gain > best[0]:
+                    best = (gain, k, lo, hi)
+        if not best or best[0] <= 0:
+            continue
+        _, k, lo, hi = best
+        kept_check = sum(r[1] for r in check if r[2].get(k) is not None and lo <= r[2][k] < hi)
+        all_check = sum(r[1] for r in check)
+        if kept_check > all_check and kept_check > 0:
+            cands.append((kept_check - all_check, s, k, lo, hi, kept_check, all_check))
+    for _, s, k, lo, hi, kc, ac in sorted(cands, key=lambda x: -x[0])[:top]:
+        sid = _new_id("W", today, taken)
+        taken.add(sid)
+        cond = moves.describe([[k, lo, hi]])
+        out.append({"id": sid, "name": f"{s['name']} · only when {cond}"[:140], "family": s["family"],
+                    "check_every": s["check_every"], "set": {**s.get("set", {}), "when": [[k, lo, hi]]},
+                    "origin": "learned", "parent": s["id"], "added": today, "status": "candidate",
+                    "about": f"{s['id']}, switched on only when {cond}. Learned on the first 60 days; on the unseen last 30 "
+                             f"days its trades in that condition made ${kc:+.2f} vs ${ac:+.2f} for all its trades."})
+    return out
+
+
 def menu_exits(active, past, today, taken, top=4, base_p=None):
     """Learn exits from the exit menu (bot/lab/exitlab.py): when the exit that did best on a strategy's own entries over
     the learn days also beats the strategy's own exits on the unseen check days (and makes money there), try a
@@ -402,7 +504,7 @@ def menu_exits(active, past, today, taken, top=4, base_p=None):
     return out
 
 
-def from_study(res, today, taken, known, top=3, side="long"):
+def from_study(res, today, taken, known, top=3, side="long", big=False):
     """Turn the study's confirmed early signs into new strategies to test (for shorts: signs before drops)."""
     r = random.Random(f"early-{side}-{today}")
     out, taken = [], set(taken)
@@ -414,14 +516,18 @@ def from_study(res, today, taken, known, top=3, side="long"):
             s["side"] = "short"
         elif r.random() < 0.5:
             s.update(entry_order="limit", limit_wait_min=r.choice([15, 30, 60]))
-        if r.random() < 0.5:
+        if big:                       # built for the big swing: wide stop, sell at 3x the risk or after 4 days
+            s.update(stop_atr=3.5, stop_max=0.2, take_profit_r=3.0, trail_start_r=99, time_stop_hours=96, time_stop_min_gain=1.0)
+        elif r.random() < 0.5:
             s.update(trail_start_r=1.0, trail_atr=[[0.0, 2.5], [0.10, 3.0], [0.25, 3.5]], time_stop_hours=6)
         every = r.choice([5, 15])
         word = "drop" if side == "short" else "jump"
-        cand = {"id": _new_id("D" if side == "short" else "M", today, taken), "family": "early_signs", "check_every": every, "set": s,
-                "name": ("Short: early signs of a drop: " if side == "short" else "Early signs: ") + f"{moves.describe(c['conds'], side == 'short')}"[:80] + f" · {every}m",
+        cand = {"id": _new_id(("K" if big else "D") if side == "short" else ("B" if big else "M"), today, taken),
+                "family": "early_signs", "check_every": every, "set": s,
+                "name": ("Short: " if side == "short" else "") + ("big-swing signs: " if big else ("early signs of a drop: " if side == "short" else "Early signs: "))
+                        + f"{moves.describe(c['conds'], side == 'short')}"[:80] + f" · {every}m",
                 "about": ("Short (bets on a fall), upside-down prices: " if side == "short" else "") +
-                         f"From the big-move study: when {moves.describe(c['conds'], side == 'short')}, a 4%+ {word} within the hour was "
+                         f"From the big-move study: when {moves.describe(c['conds'], side == 'short')}, a {res['move_pct']:.0f}%+ {word} within {moves._within(res['within_min'])} was "
                          f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
                          f"30 unseen check days."
                          + (" Buys with a limit order." if s.get("entry_order") else ""),
@@ -585,6 +691,15 @@ def main():
         moves.write_report(res_down, lab / "moves" / "drops", title="What comes before big drops",
                            move_word=("drop", "jump"), flipped=True)
         study_cands += from_study(res_down, today, taken | {c["id"] for c in cands + study_cands}, known, side="short")
+        res_big = moves.study(b15, timeline=timeline, move=0.10, ahead=96, every=4)       # the big swings: 10%+ in a day
+        moves.write_report(res_big, lab / "moves" / "big", title="What comes before big swings (10%+ within a day)")
+        res_big_down = moves.study({s: flip_bars(v) for s, v in b15.items()}, timeline=moves.Flipped(timeline) if timeline else None,
+                                   move=0.10, ahead=96, every=4)
+        moves.write_report(res_big_down, lab / "moves" / "big-drops", title="What comes before big falls (10%+ within a day)",
+                           move_word=("drop", "jump"), flipped=True)
+        big = from_study(res_big, today, taken | {c["id"] for c in cands + study_cands}, known, top=2, big=True)
+        big += from_study(res_big_down, today, taken | {c["id"] for c in cands + study_cands + big}, known, top=2, side="short", big=True)
+        study_cands += big
         cands += study_cands
         print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job
@@ -601,6 +716,8 @@ def main():
                + learned_hours(act, past, reports, today, used)
                + learned_moods(act, past, out["trades"], cut, today, used)
                + sweep_neighbors(act, past, base_p, today, used)
+               + learned_flips(act, past, today, used)
+               + learned_deploy(act, past, out["trades"], cut, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)

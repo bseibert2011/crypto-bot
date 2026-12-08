@@ -22,6 +22,7 @@ from datetime import timedelta
 from bot.lab.engine import parse
 
 WINDOW = timedelta(hours=48)
+FIVE = timedelta(minutes=5)
 BASE_MENU = [
     ("target 1R", {"tp": 1.0}), ("target 1.5R", {"tp": 1.5}), ("target 2R", {"tp": 2.0}), ("target 3R", {"tp": 3.0}),
     ("hold 1h", {"hold": 1}), ("hold 4h", {"hold": 4}), ("hold 12h", {"hold": 12}), ("hold 24h", {"hold": 24}),
@@ -32,12 +33,13 @@ MENU = [(n if k == 1.0 else f"{n}, stop x{k:g}", {**r, "stop_x": k}) for k in ST
 MIN_RISK = 0.005
 
 
-def _norm(side, entry, stop, bars):
+def _norm(side, entry, stop, bars, times=None):
     """Long-view prices: shorts upside down (a fall becomes a rise)."""
+    ts = times if times is not None else [parse(b["t"]) for b in bars]
     if side != "short":
-        return entry, stop, [(parse(b["t"]), b["o"], b["h"], b["l"], b["c"]) for b in bars]
+        return entry, stop, [(t, b["o"], b["h"], b["l"], b["c"]) for t, b in zip(ts, bars)]
     inv = lambda x: 1 / x if x else 0.0
-    return inv(entry), inv(stop), [(parse(b["t"]), inv(b["o"]), inv(b["l"]), inv(b["h"]), inv(b["c"])) for b in bars]
+    return inv(entry), inv(stop), [(t, inv(b["o"]), inv(b["l"]), inv(b["h"]), inv(b["c"])) for t, b in zip(ts, bars)]
 
 
 def replay(entry, stop, path, t0, rule, cost):
@@ -56,7 +58,7 @@ def replay(entry, stop, path, t0, rule, cost):
         if tp and h > tp:
             px = max(tp, o)
             break
-        if t + timedelta(minutes=5) >= until:
+        if t + FIVE >= until:
             px = c
             break
     if px is None:
@@ -80,13 +82,22 @@ def up_first(entry, stop, path, t0):
     return None
 
 
-def judge(trade, bars, cost):
-    """One entry: {"t0", "up_first", rule: net return}. bars: 5-minute candles from the entry on."""
+def judge(trade, bars, times=None, cost=0.0):
+    """One entry: {"t0", "up_first", rule: net return}. bars: 5-minute candles from the entry on (times: their
+    start times, if already parsed)."""
     t0 = parse(trade["ts"])
-    entry, stop, path = _norm(trade["side"], float(trade["price"]), float(trade.get("stop") or 0), bars)
+    entry, stop, path = _norm(trade["side"], float(trade["price"]), float(trade.get("stop") or 0), bars, times)
     if not stop or not entry or stop >= entry:
         stop = entry * (1 - 0.05)
     out = {"t0": t0, "up_first": up_first(entry, stop, path, t0)}
+    for h in (4, 24):                       # before costs, no stop: did the price move our way? (direction skill)
+        until = t0 + timedelta(hours=h)
+        last = None
+        for t, o, hi, lo, c in path:
+            if t + FIVE > until:
+                break
+            last = c
+        out[f"move_{h}h"] = (last / entry - 1) if last and entry else None
     for name, rule in MENU:
         out[name] = replay(entry, stop, path, t0, rule, cost)
     return out
@@ -110,6 +121,8 @@ def summarize(judged, actual, cut):
            "actual": {"learn": _avg([r for t, r in actual if t < cut]), "check": _avg([r for t, r in actual if t >= cut])},
            "menu": {name: {"learn": _avg([j[name] for j in learn]), "check": _avg([j[name] for j in check]),
                            "all": _avg([j[name] for j in judged])} for name, _ in MENU}}
+    out["gross"] = {f"{h}h": {"learn": _avg([j.get(f"move_{h}h") for j in learn]), "check": _avg([j.get(f"move_{h}h") for j in check]),
+                              "all": _avg([j.get(f"move_{h}h") for j in judged])} for h in (4, 24)}
     best = max((n for n, _ in MENU if out["menu"][n]["learn"] is not None), key=lambda n: out["menu"][n]["learn"], default=None)
     out["best_learn"] = best
     return out

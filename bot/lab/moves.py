@@ -95,20 +95,20 @@ def features(b15, frac=1.0, btc_4h=None, ctx=None):
     }
 
 
-def samples(b15_by_coin, timeline=None):
-    """One row per 15-minute close per coin: (time, features, jumped, dropped)."""
+def samples(b15_by_coin, timeline=None, move=MOVE, ahead=AHEAD, every=1):
+    """One row per 15-minute close per coin (or every n-th): (time, features, jumped, dropped)."""
     btc = {b["t"]: b["c"] for b in b15_by_coin.get("BTC/USD", [])}
     out = []
     for sym, b in b15_by_coin.items():
-        for i in range(57, len(b) - AHEAD):
+        for i in range(57, len(b) - ahead, every):
             w = b[i - 56:i + 1]
             t = b[i]["t"]
             past = (w[-17]["t"] if len(w) >= 17 else None)
             b4 = btc[t] / btc[past] - 1 if t in btc and past in btc and btc[past] else None
             ctx = timeline.ctx(sym, datetime.fromisoformat(t.replace("Z", "+00:00")) + timedelta(minutes=15)) if timeline else None
             f = features(w, 1.0, b4, ctx)
-            c, nxt = b[i]["c"], b[i + 1:i + 1 + AHEAD]
-            out.append((t, f, max(x["h"] for x in nxt) >= c * (1 + MOVE), min(x["l"] for x in nxt) <= c * (1 - MOVE)))
+            c, nxt = b[i]["c"], b[i + 1:i + 1 + ahead]
+            out.append((t, f, max(x["h"] for x in nxt) >= c * (1 + move), min(x["l"] for x in nxt) <= c * (1 - move)))
     out.sort(key=lambda r: r[0])
     return out
 
@@ -132,8 +132,8 @@ def _cell(conds, learn, check, base):
             "up_vs_down_check": round(jc / dc, 2) if dc else (99.0 if jc else None)}
 
 
-def study(b15_by_coin, learn_share=2 / 3, timeline=None):
-    rows = samples(b15_by_coin, timeline)
+def study(b15_by_coin, learn_share=2 / 3, timeline=None, move=MOVE, ahead=AHEAD, every=1):
+    rows = samples(b15_by_coin, timeline, move, ahead, every)
     if len(rows) < 1000:
         return {"error": "not enough history", "samples": len(rows)}
     cut = rows[int(len(rows) * learn_share)][0]
@@ -169,7 +169,7 @@ def study(b15_by_coin, learn_share=2 / 3, timeline=None):
     rank = lambda c: -min(c["jump_lift_learn"] or 0, c["jump_lift_check"] or 0) * min(c["up_vs_down_check"] or 0, 2)
     singles.sort(key=rank)
     combos.sort(key=rank)
-    return {"move_pct": MOVE * 100, "within_min": AHEAD * 15, "samples": len(rows), "learn_until": cut,
+    return {"move_pct": move * 100, "within_min": ahead * 15, "samples": len(rows), "learn_until": cut,
             "jump_pct_learn": round(jl * 100, 2), "drop_pct_learn": round(dl * 100, 2),
             "jump_pct_check": round(jc * 100, 2), "drop_pct_check": round(dc * 100, 2),
             "confirmed": [c for c in combos + singles if holds(c)][:12],
@@ -216,6 +216,10 @@ def describe(conds, flipped=False):
     return " and ".join(parts)
 
 
+def _within(minutes):
+    return f"{minutes} minutes" if minutes < 120 else f"{minutes // 60} hours"
+
+
 def write_report(res, folder, title="What comes before big moves", move_word=("jump", "drop"), flipped=False):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(res, indent=1))
@@ -226,7 +230,7 @@ def write_report(res, folder, title="What comes before big moves", move_word=("j
     d = lambda conds: describe(conds, flipped)
     lines = ["# " + title, "",
              f"Every 15-minute close of every coin over the last 90 days ({res['samples']:,} moments). A {up} = trading "
-             f"{res['move_pct']:.0f}%+ {'lower' if flipped else 'higher'} within {res['within_min']} minutes; the opposite = {res['move_pct']:.0f}%+ {'higher' if flipped else 'lower'}. "
+             f"{res['move_pct']:.0f}%+ {'lower' if flipped else 'higher'} within {_within(res['within_min'])}; the opposite = {res['move_pct']:.0f}%+ {'higher' if flipped else 'lower'}. "
              f"Normally a {up} follows {res['jump_pct_check']}% of the time and a {down} {res['drop_pct_check']}% (last 30 days).", "",
              f"Signs were found on the days before {res['learn_until'][:10]} and checked on the 30 days after, which the search "
              f"never saw. Only signs that still worked there, and made a {up} likelier than a {down}, are listed as confirmed.", "",

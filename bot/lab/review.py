@@ -47,19 +47,20 @@ def one(sell):
             "win": pnl > 0}
 
 
-def hours_to_peak(sell, bars):
+def hours_to_peak(sell, bars, times=None):
     """Hours from the entry to the best price while held, from the candles between entry and exit."""
     try:
         t1 = parse(sell["ts"])
         t0 = t1 - timedelta(hours=float(sell.get("held_hours") or 0))
     except (KeyError, ValueError, TypeError):
         return None
-    inside = [b for b in bars if t0 <= parse(b["t"]) < t1]
+    ts = times if times is not None else [parse(b["t"]) for b in bars]
+    inside = [(t, b) for t, b in zip(ts, bars) if t0 <= t < t1]
     if not inside:
         return None
     short = sell.get("side") == "cover"
-    best = min(inside, key=lambda b: b["l"]) if short else max(inside, key=lambda b: b["h"])
-    return round((parse(best["t"]) - t0).total_seconds() / 3600, 1)
+    best = min(inside, key=lambda x: x[1]["l"]) if short else max(inside, key=lambda x: x[1]["h"])
+    return round((best[0] - t0).total_seconds() / 3600, 1)
 
 
 def _med(xs):

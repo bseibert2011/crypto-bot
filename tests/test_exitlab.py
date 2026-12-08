@@ -17,7 +17,7 @@ def buy(side="buy", price=100.0, stop=95.0):
 
 def test_each_exit_is_replayed_on_the_same_path():
     path = [b(0, 100, 106, 99, 105), b(1, 105, 111, 104, 110), b(2, 110, 110, 90, 91)]   # +1R, +2R, then a crash
-    j = exitlab.judge(buy(), path, 0.0)
+    j = exitlab.judge(buy(), path, cost=0.0)
     assert j["target 1R"] == pytest.approx(0.05)
     assert j["target 2R"] == pytest.approx(0.10)
     assert j["target 3R"] == pytest.approx(-0.05)           # never got there, stopped out in the crash
@@ -26,18 +26,18 @@ def test_each_exit_is_replayed_on_the_same_path():
 
 def test_hold_sells_after_the_time_and_costs_count_twice():
     path = [b(i, 100, 101, 99.5, 100 + i * 0.1) for i in range(30)]   # 2.5 hours, drifting up
-    j = exitlab.judge(buy(), path, 0.001)
+    j = exitlab.judge(buy(), path, cost=0.001)
     assert j["hold 1h"] == pytest.approx((100 + 11 * 0.1) / 100 - 1 - 0.002)
 
 
 def test_shorts_are_judged_upside_down():
     path = [b(0, 100, 100.5, 94, 95), b(1, 95, 95.5, 89, 90)]
-    j = exitlab.judge(buy("short", 100.0, 105.0), path, 0.0)
+    j = exitlab.judge(buy("short", 100.0, 105.0), path, cost=0.0)
     assert j["up_first"] is True and j["target 1R"] > 0.04
 
 
 def test_stop_comes_before_the_target_in_one_candle():
-    j = exitlab.judge(buy(), [b(0, 100, 120, 90, 100)], 0.0)
+    j = exitlab.judge(buy(), [b(0, 100, 120, 90, 100)], cost=0.0)
     assert j["target 1R"] == pytest.approx(-0.05)
 
 
@@ -72,7 +72,7 @@ def test_a_hair_of_difference_is_still_the_same_strategy():
 
 def test_wider_stop_survives_a_shakeout_that_stops_the_normal_one():
     path = [b(0, 100, 100, 94, 96), b(1, 96, 111, 96, 110)]     # dips 6% (past a 5% stop) then runs
-    j = exitlab.judge(buy(), path, 0.0)
+    j = exitlab.judge(buy(), path, cost=0.0)
     assert j["target 1R"] == pytest.approx(-0.05)
     assert j["target 1R, stop x1.5"] == pytest.approx(0.075)    # risk 7.5%, target +7.5%
 

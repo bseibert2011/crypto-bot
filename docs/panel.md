@@ -35,6 +35,12 @@ can't be fitted after the fact), builds it, and logs it.
 11. Does it still hold over 2 years (lab/longcheck), or only in the last 90 days?
 12. Are we buying too early or too late, selling too early or too late? (entry check, after-exit watch, every-sale
     review: best/worst price while held). Which data would tell us more about when to enter and exit?
+13. Why does each losing strategy lose: costs or the wrong direction (before-fees move vs random)? Could one fixed
+    change (entry earlier/later, exit, stop, flipped, slower charts, longer holds) make it win on all its trades,
+    not just in hindsight?
+14. In which markets does each strategy win or lose, and can the bot learn when to switch it on (deploy map)?
+15. Are we aiming at moves big enough that fees don't matter (10%+ swings, multi-day holds)? Profit per trade after
+    fees matters more than win rate.
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

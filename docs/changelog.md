@@ -88,3 +88,8 @@
 - 2026-12-08: every sale reviewed against the best and worst price while held (bot/lab/review.py): kept vs best,
   sold too late (gave back over half of a 1R+ gain), losers that were up first, winners that dipped first, hours to
   the best price. In lab/backtest/README.md and on each lab sale on the dashboard.
+- 2026-12-08: Brandon's "why do we lose / can losers be fixed" questions: the daily report shows each strategy's move
+  before fees vs random entries; strategies that clearly pick the wrong side get a flipped version (F ids); a deploy
+  map tries one market condition at a time per strategy, learned on 60 days, kept only if it wins on the unseen 30
+  (W ids); a second big-move study looks at 10%+ swings within a day (lab/moves/big, big-drops; B/K ids with wide
+  stops and 3x targets). Exit tests run faster.
