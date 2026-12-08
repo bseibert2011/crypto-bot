@@ -1,3 +1,3 @@
 strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours_to_high,watched_hours,done
-,2026-12-08T08:00:00+00:00,PEPE/USD,time,3.6463500000000002e-06,4.0,watching,2.57,0.0,0.65,1.0,7.0,False
-,2026-12-08T14:47:12+00:00,TRUMP/USD,stop,0.7420572,4.0,watching,0.0,0.0,0.0,0.0,0.21,False
+,2026-12-08T08:00:00+00:00,PEPE/USD,time,3.6463500000000002e-06,4.0,watching,2.57,0.0,0.92,1.0,7.25,False
+,2026-12-08T14:47:12+00:00,TRUMP/USD,stop,0.7420572,4.0,watching,0.52,-0.45,-0.12,0.21,0.46,False
