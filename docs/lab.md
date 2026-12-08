@@ -124,6 +124,25 @@ orders are cancelled. The catch: limit buys miss many of the moves that run stra
 the contest rules, the three closest-to-profitable ideas and the random control, each running beside its twin.
 Exits stay market orders (stops have to be sure to fill).
 
+## Market context (Brandon, 2026-12-08: "track everything that could give us an edge")
+Price charts alone miss the *why*. The lab now also tracks, for every coin and moment (bot/lab/context.py):
+- **Funding** (Hyperliquid futures): who is paying to hold their bet. Big positive = longs crowded, big negative =
+  shorts crowded. Crowds tend to get squeezed.
+- **Open interest**: how much leveraged money is in the coin, and how fast it's changing (live only, no history).
+- **Fear & Greed** (alternative.me): the market's daily mood, 0 = extreme fear, 100 = extreme greed.
+- **Daily trend**: the coin vs its 50-day average, new 20-day highs/lows, 7- and 30-day change, its rank among our
+  coins (1 = strongest), and how wild its daily swings are vs normal.
+- **Market mood**: Bitcoin vs its 50-day average: up (more than 3% above), down (more than 3% below) or choppy.
+
+Every number uses finished days only, so the past test never peeks ahead. How it's used:
+- The **big-move study** now checks these numbers too, so it can find "funding was very negative before the jump".
+- New strategy families: **trend_daily** (new 20-day high above the 50-day average, held for days), **strength**
+  (buy the strongest coins of the week), **crowded_fade** (bet against a crowded side when price turns), **fear_buy**
+  (buy extreme fear when price turns). Each has a short mirror (crowded longs, extreme greed, weakest coins, new lows).
+- Any strategy can be limited to a **market mood** (`regime`), and the daily job learns each strategy's good moods
+  the same honest way as trading hours: learn on the first 60 days, keep only if it also helped on the last 30.
+- The dashboard's **Market context** card shows it all live (updated every 5 minutes by the lab service).
+
 ## Rules the daily job follows
 
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**

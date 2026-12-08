@@ -141,7 +141,7 @@ class Coin:
         return done + [part], (now - bucket) / timedelta(minutes=15)
 
 
-def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None):
+def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None):
     variants = active() if variants is None else variants
     coins = {s: Coin(b) for s, b in bars5.items() if b}
     if not coins:
@@ -174,7 +174,8 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                 if px is None:
                     continue
                 market[s] = {"bid": px, "ask": px, "atr": c.atr15(base_p), "trend": c.trend(),
-                             "base": [new[s]] if new[s] else [], "b15": None, "frac": 1.0, "_c": c}
+                             "base": [new[s]] if new[s] else [], "b15": None, "frac": 1.0, "_c": c,
+                             "ctx": timeline.ctx(s, now) if timeline else None}
             win_cache = {}
             for v in tested:
                 vid, p = v["id"], pars[v["id"]]
@@ -256,11 +257,12 @@ def write_report(out, folder):
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     if out.get("hour_tests"):
         from bot.lab.sessions import describe
-        lines += ["## Trading-hours tests", "",
+        lines += ["## Trading-hours and market-mood tests", "",
                   "Hours picked on the first 60 days; kept only if they beat trading all day on the last 30 (unseen).", "",
                   "| Version | Of | Hours | Last 30 days: this / all day | Kept |", "|---|---|---|---|---|"]
         for h in out["hour_tests"]:
-            lines.append(f"| {h['id']} | {h['parent']} | {describe(h['hours'])} | ${h['check_pnl']:+.2f} / ${h['parent_check_pnl']:+.2f} | "
+            what = describe(h["hours"]) if h.get("hours") else ("market: " + " or ".join(h.get("moods") or []))
+            lines.append(f"| {h['id']} | {h['parent']} | {what} | ${h['check_pnl']:+.2f} / ${h['parent_check_pnl']:+.2f} | "
                          f"{'yes' if h['kept'] else 'no'} |")
         lines.append("")
     (folder / "README.md").write_text("\n".join(lines))

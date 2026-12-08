@@ -81,3 +81,41 @@ def check_pnl(trades, cut, hours=None):
 
 def describe(hours):
     return ", ".join(NAMES[h] for h in hours)
+
+
+# ---------- market mood (Bitcoin up / down / choppy), the same honest way as trading hours
+MOODS = ["up", "down", "chop"]
+MOOD_NAMES = {"up": "up market", "down": "down market", "chop": "choppy market"}
+
+
+def _with_entry_mood(trades):
+    """Each closed trade with the market mood when it was opened (taken from its buy or short)."""
+    last, out = {}, []
+    for t in sorted(trades, key=lambda t: str(t["ts"])):
+        if t.get("side") in ("buy", "short"):
+            last[t["symbol"]] = t.get("regime")
+        elif t.get("side") in ("sell", "cover") and t.get("pnl") is not None:
+            out.append((t, last.get(t["symbol"])))
+    return out
+
+
+def mood_report(trades, cut):
+    out = {k: {"learn": {"n": 0, "pnl": 0.0}, "check": {"n": 0, "pnl": 0.0}} for k in MOODS}
+    for t, mood in _with_entry_mood(trades):
+        if mood not in out:
+            continue
+        c = out[mood]["learn" if _entry_time(t) < cut else "check"]
+        c["n"] += 1
+        c["pnl"] = round(c["pnl"] + t["pnl"], 2)
+    return out
+
+
+def pick_moods(rep):
+    good = [k for k in MOODS if rep[k]["learn"]["n"] >= MIN_SESSION_TRADES and rep[k]["learn"]["pnl"] > 0]
+    bad = [k for k in MOODS if rep[k]["learn"]["pnl"] < 0]
+    return good if good and bad else None
+
+
+def mood_check_pnl(trades, cut, moods=None):
+    return round(sum(t["pnl"] for t, m in _with_entry_mood(trades)
+                     if _entry_time(t) >= cut and (not moods or m in moods)), 2)

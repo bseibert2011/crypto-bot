@@ -1668,6 +1668,205 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "TD1",
+   "name": "Daily trend: new 20-day high",
+   "family": "trend_daily",
+   "check_every": 15,
+   "set": {
+    "stop_atr": 6.0,
+    "stop_max": 0.2,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      8.0
+     ],
+     [
+      0.1,
+      10.0
+     ],
+     [
+      0.25,
+      12.0
+     ]
+    ],
+    "time_stop_hours": 336,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys a coin that closed at a new 20-day high above its 50-day average, Bitcoin not in a downtrend; very wide stops, holds up to 2 weeks. The classic trend-following edge, slow and cheap on fees.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "TD2",
+   "name": "Short: daily downtrend, new 20-day low",
+   "family": "trend_daily",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "stop_atr": 6.0,
+    "stop_max": 0.2,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      8.0
+     ],
+     [
+      0.1,
+      10.0
+     ],
+     [
+      0.25,
+      12.0
+     ]
+    ],
+    "time_stop_hours": 336,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall when a coin closes at a new 20-day low below its 50-day average, Bitcoin not in an uptrend; holds up to 2 weeks.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "ST1",
+   "name": "Strongest coins (top 15% by 7 days)",
+   "family": "strength",
+   "check_every": 15,
+   "set": {
+    "rank_min": 0.85,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys the coins that rose most over the last week among ours (momentum across coins); holds up to a week.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "ST2",
+   "name": "Short: weakest coins (bottom 15% by 7 days)",
+   "family": "strength",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "rank_min": 0.85,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on further falls in the coins that fell most over the last week; holds up to a week.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "CF1",
+   "name": "Short squeeze: crowded shorts",
+   "family": "crowded_fade",
+   "check_every": 15,
+   "set": {
+    "fund_max": -2e-05,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys when shorts are paying longs heavily (funding -0.2 bp an hour or lower on Hyperliquid) and the price turns up: crowded shorts often get squeezed.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "CF2",
+   "name": "Short: crowded longs",
+   "family": "crowded_fade",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "fund_max": -2e-05,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall when longs are paying shorts heavily (funding +0.2 bp an hour or higher) and the price turns down: crowded longs often get flushed.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "FG1",
+   "name": "Buy extreme fear (Fear & Greed under 20)",
+   "family": "fear_buy",
+   "check_every": 15,
+   "set": {
+    "fng_max": 20,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys when the market's Fear & Greed index is 20 or lower and the price turns up.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "FG2",
+   "name": "Short: extreme greed (Fear & Greed over 80)",
+   "family": "fear_buy",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "fng_max": 20,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Bets on a fall when Fear & Greed is 80 or higher and the price turns down.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "MD1",
+   "name": "Contest rules, up market only",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "regime": [
+     "up"
+    ]
+   },
+   "about": "The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "MD2",
+   "name": "Short: contest rules upside down, down market only",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ]
+   },
+   "about": "SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
   }
  ]
 }

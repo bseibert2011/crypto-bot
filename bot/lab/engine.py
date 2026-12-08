@@ -6,6 +6,7 @@ strategies are the ones listed in variants.py.
 from datetime import datetime, timedelta, timezone
 
 from bot.ledger import manage_position
+from bot.lab.context import regime as regime_of
 from bot.lab.sessions import hours_ok
 from bot.lab.shorts import LabLedger, flip_bars, mirror, short_stop
 from bot.lab.signals import FAMILIES
@@ -107,6 +108,9 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
 
     if look and not hours_ok(now, p.get("hours")):     # outside this strategy's trading hours: no new trades
         look = False
+    mood = regime_of(((market.get("BTC/USD") or {}).get("ctx") or {}).get("btc_regime"))
+    if look and p.get("regime") and mood not in p["regime"]:   # wrong market mood for this strategy
+        look = False
     if look:
         fn = FAMILIES[variant["family"]]
         picks = []
@@ -132,7 +136,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                 if not m.get("bid"):
                     continue
                 stop = short_stop(m["bid"] * (1 - p["slippage"]), m["atr"], p)
-                trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, p, info={"score": round(score, 4)}))
+                trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, p, info={"score": round(score, 4), "regime": mood}))
                 last = m["base"][-1]["t"] if m.get("base") else None
                 ledger.positions[sym]["last_bar"] = ledger.positions[sym]["inv"]["last_bar"] = last
                 continue
@@ -145,7 +149,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                                 "expires": iso(now + timedelta(minutes=p.get("limit_wait_min", 15)))}
                 continue
             stop = initial_stop(m["ask"] * (1 + p["slippage"]), m["atr"], p)
-            trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, p, info={"score": round(score, 4)}))
+            trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, p, info={"score": round(score, 4), "regime": mood}))
             ledger.positions[sym]["last_bar"] = m["base"][-1]["t"] if m.get("base") else None
     ledger.can_open(prices, now, p)         # keeps the day's starting balance current
     return trades

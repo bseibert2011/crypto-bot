@@ -60,3 +60,7 @@
   versions kept only if they beat all-day trading on the unseen last 30 days; shown on the dashboard. Contest bot unchanged.
 - 2026-12-08: stress test in the 90-day results (1,000 redraws of each strategy's trades; bot/lab/montecarlo.py),
   shown on the dashboard; top-trader tracking limited to our coins. Contest bot unchanged.
+- 2026-12-08: market context (docs/lab.md "Market context"): the lab now tracks funding, open interest, Fear & Greed,
+  daily trends, coin strength and market mood; the big-move study checks them; added 10 lab strategies using them
+  (TD1-2 daily trend, ST1-2 strongest coins, CF1-2 crowded bets, FG1-2 fear/greed, MD1-2 market mood). Lab cap
+  raised to 75. Dashboard: new Market context card. Contest bot unchanged.

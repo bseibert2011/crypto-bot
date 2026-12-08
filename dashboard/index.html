@@ -112,6 +112,12 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
   <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
 </section>
 
+<section class="card" style="margin-top:16px"><h2>Market context <span class="muted" id="ctxNote"></span></h2>
+  <div class="sub" style="margin-bottom:8px">The "why" behind moves: how crowded the bets are (funding, from Hyperliquid's futures market), how much leveraged money is in (open interest), the market's mood (Fear &amp; Greed, Bitcoin vs its 50-day average) and which coins are strongest. Every lab strategy can use these, and the daily study tests which ones actually predict moves.</div>
+  <div class="kpis" id="ctxKpis" style="grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin:0 0 10px"></div>
+  <div class="feed scroll"><table><thead><tr><th>Coin</th><th title="Per hour. Positive = longs pay shorts (longs crowded); negative = shorts crowded">Funding now</th><th title="Leveraged money in this coin on Hyperliquid">Open interest</th><th>OI change 1 h</th><th>7 days</th><th>Rank (1 = strongest)</th><th>vs 50-day avg</th><th>New 20-day high/low</th></tr></thead><tbody id="ctxTable"></tbody></table></div>
+</section>
+
 <section class="card" style="margin-top:16px"><h2>Top traders (Hyperliquid) <span class="muted" id="topNote"></span></h2>
   <div class="sub" style="margin-bottom:8px">Consistent winners from Hyperliquid's public leaderboard, an exchange where every trade is public. We don't copy them blindly: we learn when they get in and out, and the lab tests following them (SM1-SM4) against random buying.</div>
   <ul id="topLearn" style="margin:0 0 10px 18px;padding:0;font-size:14px;line-height:1.5"></ul>
@@ -339,6 +345,30 @@ function renderLab(s) {
     feed.append(tr);
   }
   all.forEach(t => S.seen.add(key(t)));
+
+  const C = lab.context;
+  $("ctxNote").textContent = C ? "· updated " + when(C.at) : "";
+  const kp = (label, val, cl) => el("div", {className: "kpi"}, [el("div", {className: "l", textContent: label}), el("div", {className: "v " + (cl || ""), textContent: val, style: "font-size:19px"})]);
+  const pc = v => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+  const bp = v => v == null ? "—" : (v >= 0 ? "+" : "") + (v * 1e4).toFixed(2) + " bp";
+  if (C) {
+    const moodName = {up: "Up market", down: "Down market", chop: "Choppy"}[C.regime] || "—";
+    const f = C.fng, fname = f == null ? "—" : f + (f <= 25 ? " (extreme fear)" : f < 45 ? " (fear)" : f <= 55 ? " (neutral)" : f < 75 ? " (greed)" : " (extreme greed)");
+    const rows = Object.entries(C.coins || {});
+    const crowdedL = rows.filter(([, r]) => (r.funding_now ?? r.funding) > 0.00002).length, crowdedS = rows.filter(([, r]) => (r.funding_now ?? r.funding) < -0.00002).length;
+    $("ctxKpis").replaceChildren(kp("Market mood", moodName + " (BTC " + pc(C.btc_regime) + " vs 50-day)", C.regime === "up" ? "up" : C.regime === "down" ? "down" : ""),
+      kp("Fear & Greed", fname, f != null && f <= 25 ? "down" : f != null && f >= 75 ? "up" : ""),
+      kp("Crowded longs / shorts", crowdedL + " / " + crowdedS + " coins"));
+    rows.sort((a, b) => (b[1].rank7 ?? -1) - (a[1].rank7 ?? -1));
+    $("ctxTable").replaceChildren(...rows.map(([s, r]) => { const fu = r.funding_now ?? r.funding;
+      const tr = el("tr", {className: "click"}, [short(s), bp(fu), r.oi_usd ? usd(r.oi_usd, 0) : "—", pc(r.oi_chg), pc(r.ret7),
+        r.rank7 == null ? "—" : (1 - r.rank7).toFixed(2) === "0.00" ? "1 (strongest)" : r.rank7.toFixed(2), pc(r.ma50),
+        r.dhigh20 != null && r.dhigh20 >= 0 ? "new high" : r.dlow20 != null && r.dlow20 <= 0 ? "new low" : ""].map(v => el("td", {textContent: v})));
+      tr.children[1].className = fu > 0.00002 ? "down" : fu < -0.00002 ? "up" : ""; tr.children[4].className = cls(r.ret7); tr.children[6].className = cls(r.ma50);
+      tr.onclick = () => choose(s, true); return tr; }));
+  } else {
+    $("ctxKpis").replaceChildren(); $("ctxTable").replaceChildren(el("tr", {}, [el("td", {colSpan: 8, className: "empty", textContent: "Starts with the next lab update."})]));
+  }
 
   const TT = lab.top;
   $("topNote").textContent = TT ? "· tracking " + TT.count + ", list refreshed " + when(TT.updated) : "";

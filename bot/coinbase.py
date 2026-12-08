@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 BASE = "https://api.exchange.coinbase.com"
-GRANULARITY = {"1Min": 60, "5Min": 300, "15Min": 900, "1Hour": 3600}
+GRANULARITY = {"1Min": 60, "5Min": 300, "15Min": 900, "1Hour": 3600, "1Day": 86400}
 MAX_CANDLES = 300                 # per request
 PACE_S = 0.13                     # at most ~7 requests a second from each process
 

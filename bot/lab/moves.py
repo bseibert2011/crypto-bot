@@ -11,7 +11,7 @@ the search never saw. A sign only counts if it still works on the check days. An
 The same features() function drives the "early_signs" strategies, so what the study measured is what they trade.
 """
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from bot.lab.signals import rsi
@@ -31,14 +31,26 @@ PLAIN = {
     "green_run": ("up candles in a row", ""),
     "btc_4h": ("Bitcoin's change over the last 4 hours", "%"),
     "hour": ("hour of the day (UTC)", "h"),
+    # market context (bot/lab/context.py)
+    "funding": ("funding rate per hour (+ = longs crowded)", "bp"),
+    "premium": ("futures price vs spot", "%"),
+    "fng": ("Fear & Greed index", ""),
+    "ret7": ("coin's change over 7 days", "%"),
+    "ret30": ("coin's change over 30 days", "%"),
+    "rank7": ("rank vs our other coins by 7-day change (1 = strongest)", "r"),
+    "btc_regime": ("Bitcoin vs its 50-day average", "%"),
+    "ma50": ("coin vs its 50-day average", "%"),
+    "dhigh20": ("yesterday's close vs the 20-day high", "%"),
+    "vol_d": ("daily swings, last 3 days vs last 30", "x"),
 }
+CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"]
 
 
 def _tr(b, prev_c):
     return max(b["h"] - b["l"], abs(b["h"] - prev_c), abs(b["l"] - prev_c))
 
 
-def features(b15, frac=1.0, btc_4h=None):
+def features(b15, frac=1.0, btc_4h=None, ctx=None):
     """Early signs from recent 15-minute candles (oldest first; the last may still be forming). None if too short."""
     if len(b15) < 57:
         return None
@@ -65,10 +77,11 @@ def features(b15, frac=1.0, btc_4h=None):
         "green_run": float(green),
         "btc_4h": btc_4h if btc_4h is not None else 0.0,
         "hour": float(int(last["t"][11:13])),
+        **{k: (ctx or {}).get(k) for k in CTX_FEATURES},
     }
 
 
-def samples(b15_by_coin):
+def samples(b15_by_coin, timeline=None):
     """One row per 15-minute close per coin: (time, features, jumped, dropped)."""
     btc = {b["t"]: b["c"] for b in b15_by_coin.get("BTC/USD", [])}
     out = []
@@ -78,7 +91,8 @@ def samples(b15_by_coin):
             t = b[i]["t"]
             past = (w[-17]["t"] if len(w) >= 17 else None)
             b4 = btc[t] / btc[past] - 1 if t in btc and past in btc and btc[past] else None
-            f = features(w, 1.0, b4)
+            ctx = timeline.ctx(sym, datetime.fromisoformat(t.replace("Z", "+00:00")) + timedelta(minutes=15)) if timeline else None
+            f = features(w, 1.0, b4, ctx)
             c, nxt = b[i]["c"], b[i + 1:i + 1 + AHEAD]
             out.append((t, f, max(x["h"] for x in nxt) >= c * (1 + MOVE), min(x["l"] for x in nxt) <= c * (1 - MOVE)))
     out.sort(key=lambda r: r[0])
@@ -91,7 +105,7 @@ def _rates(rows):
 
 
 def _match(f, conds):
-    return all(lo <= f[k] < hi for k, lo, hi in conds)
+    return all(f.get(k) is not None and lo <= f[k] < hi for k, lo, hi in conds)
 
 
 def _cell(conds, learn, check, base):
@@ -104,8 +118,8 @@ def _cell(conds, learn, check, base):
             "up_vs_down_check": round(jc / dc, 2) if dc else (99.0 if jc else None)}
 
 
-def study(b15_by_coin, learn_share=2 / 3):
-    rows = samples(b15_by_coin)
+def study(b15_by_coin, learn_share=2 / 3, timeline=None):
+    rows = samples(b15_by_coin, timeline)
     if len(rows) < 1000:
         return {"error": "not enough history", "samples": len(rows)}
     cut = rows[int(len(rows) * learn_share)][0]
@@ -116,7 +130,9 @@ def study(b15_by_coin, learn_share=2 / 3):
     base = {"jl": jl, "jc": jc}
     singles = []
     for k in PLAIN:
-        vals = sorted(r[1][k] for r in learn)
+        vals = sorted(r[1][k] for r in learn if r[1].get(k) is not None)
+        if len(vals) < MIN_LEARN:
+            continue
         edges = [vals[int(len(vals) * q)] for q in (0.2, 0.4, 0.6, 0.8)] if k != "hour" else [6, 12, 18]
         bounds = [-1e18] + sorted(set(edges)) + [1e18]
         for lo, hi in zip(bounds, bounds[1:]):
@@ -146,7 +162,8 @@ def study(b15_by_coin, learn_share=2 / 3):
             "singles": singles[:30], "combos": combos[:30]}
 
 
-FLIPPED = {"mom_1h", "mom_4h", "btc_4h", "from_high"}
+FLIPPED = {"mom_1h", "mom_4h", "btc_4h", "from_high", "ret7", "ret30", "btc_regime", "ma50", "dhigh20"}
+NEGATED = {"funding", "premium"}
 
 
 def _real(k, lo, hi):
@@ -154,8 +171,12 @@ def _real(k, lo, hi):
     inv = lambda v: v if abs(v) >= 1e17 else 1 / (1 + v) - 1
     if k in FLIPPED:                            # a +x% move upside down is a fall in real prices; order swaps
         return inv(hi) if hi < 1e17 else -1e18, inv(lo) if lo > -1e17 else 1e18
-    if k == "rsi":
+    if k in ("rsi", "fng"):
         return (100 - hi if hi < 1e17 else -1e18), (100 - lo if lo > -1e17 else 1e18)
+    if k == "rank7":
+        return (1 - hi if hi < 1e17 else -1e18), (1 - lo if lo > -1e17 else 1e18)
+    if k in NEGATED:
+        return (-hi if hi < 1e17 else -1e18), (-lo if lo > -1e17 else 1e18)
     return lo, hi
 
 
@@ -165,11 +186,13 @@ def describe(conds, flipped=False):
     for k, lo, hi in conds:
         if flipped:
             lo, hi = _real(k, lo, hi)
-            k_name = {"from_high": ("distance above the 5-hour low", "%"), "green_run": ("down candles in a row", "")}.get(k)
+            k_name = {"from_high": ("distance above the 5-hour low", "%"), "green_run": ("down candles in a row", ""),
+                      "dhigh20": ("yesterday's close vs the 20-day low", "%")}.get(k)
         else:
             k_name = None
         name, unit = k_name or PLAIN[k]
-        fmt = (lambda v: f"{v * 100:+.1f}%") if unit == "%" else (lambda v: f"{v:.2f}x") if unit == "x" else (lambda v: f"{v:.0f}")
+        fmt = (lambda v: f"{v * 100:+.1f}%") if unit == "%" else (lambda v: f"{v:.2f}x") if unit == "x" else \
+            (lambda v: f"{v * 1e4:+.2f} bp") if unit == "bp" else (lambda v: f"{v:.2f}") if unit == "r" else (lambda v: f"{v:.0f}")
         if lo <= -1e17:
             parts.append(f"{name} under {fmt(hi)}")
         elif hi >= 1e17:
@@ -204,3 +227,14 @@ def write_report(res, folder, title="What comes before big moves", move_word=("j
     for c in res["singles"]:
         lines.append(f"| {d(c['conds'])} | {c['jump_lift_learn']}x | {c['jump_lift_check']}x | {c['jump_pct_check']}% vs {c['drop_pct_check']}% |")
     (folder / "README.md").write_text("\n".join(lines) + "\n")
+
+
+class Flipped:
+    """A Timeline seen upside down, for the study of drops (matches what short strategies see)."""
+
+    def __init__(self, tl):
+        self.tl = tl
+
+    def ctx(self, s, now):
+        from bot.lab.shorts import flip_ctx
+        return flip_ctx(self.tl.ctx(s, now))

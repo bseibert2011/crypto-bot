@@ -28,7 +28,7 @@ from bot.lab.variants import YARDSTICK, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
 NEW_PER_DAY = 40
-MAX_ACTIVE = 60          # Brandon wants lots of data: many strategies trading side by side
+MAX_ACTIVE = 75          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
@@ -47,6 +47,11 @@ RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its mone
 
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
+    if r.random() < 0.2:                       # only trade in some market moods (Bitcoin up / down / choppy)
+        moods = sorted(r.sample(["up", "down", "chop"], r.randint(1, 2)), key=["up", "down", "chop"].index)
+        s["set"]["regime"] = moods
+        s["name"] += " · " + "/".join(moods) + " market"
+        s["about"] += f" Only opens trades when the market is {' or '.join(moods)} (Bitcoin vs its 50-day average)."
     if r.random() < 0.15:                      # only trade some hours of the day
         hours = sorted(r.sample([k for k, *_ in sessions.SESSIONS], r.randint(1, 3)),
                        key=[k for k, *_ in sessions.SESSIONS].index)
@@ -64,8 +69,9 @@ def random_strategy(r, sid, today):
 
 
 def _random_strategy(r, sid, today):
-    fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce"],
-                    [0.30, 0.18, 0.12, 0.10, 0.18, 0.12])[0]
+    fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce",
+                     "trend_daily", "strength", "crowded_fade", "fear_buy"],
+                    [0.18, 0.12, 0.08, 0.07, 0.12, 0.08, 0.12, 0.10, 0.07, 0.06])[0]
     every = r.choice([5, 15])
     s, words = {}, []
     btc_up = r.random() < 0.4
@@ -88,6 +94,30 @@ def _random_strategy(r, sid, today):
         s["rsi_max"] = r.randint(20, 35)
         title = f"Buy the dip, RSI under {s['rsi_max']}"
         words.append(f"Hourly trend up, buys when the 15-minute RSI is under {s['rsi_max']} and turning up")
+    elif fam == "trend_daily":
+        s["need_btc_up"] = r.random() < 0.7
+        s.update(stop_atr=round(r.uniform(4, 8), 1), stop_max=round(r.uniform(0.12, 0.25), 2), trail_start_r=round(r.uniform(1, 3), 1))
+        k = round(r.uniform(6, 12), 1)
+        s["trail_atr"] = [[0.0, k], [0.10, k + 2], [0.25, k + 4]]
+        s["time_stop_hours"] = r.choice([168, 240, 336])
+        title = "Daily trend: new 20-day high"
+        words.append("Buys a coin that closed at a new 20-day high above its 50-day average"
+                     + (", with Bitcoin not in a downtrend" if s["need_btc_up"] else "") + "; holds for days")
+    elif fam == "strength":
+        s["rank_min"] = round(r.uniform(0.7, 0.95), 2)
+        s["need_turn"] = r.random() < 0.5
+        s["time_stop_hours"] = r.choice([48, 96, 168])
+        title = f"Strongest coins (top {round((1 - s['rank_min']) * 100)}% by 7 days)"
+        words.append(f"Buys coins in the top {round((1 - s['rank_min']) * 100)}% of ours by 7-day change"
+                     + (", on an up candle" if s["need_turn"] else ""))
+    elif fam == "crowded_fade":
+        s["fund_max"] = -round(r.uniform(0.000005, 0.00005), 6)
+        title = f"Short squeeze: funding under {s['fund_max'] * 1e4:.2f} bp/h"
+        words.append(f"Buys when shorts are crowded (funding {s['fund_max'] * 1e4:.2f} bp an hour or lower) and the price turns up")
+    elif fam == "fear_buy":
+        s["fng_max"] = r.randint(10, 35)
+        title = f"Buy extreme fear (Fear & Greed under {s['fng_max']})"
+        words.append(f"Buys when the Fear & Greed index is {s['fng_max']} or lower and the price turns up")
     elif fam == "momentum":
         s["mom_bars"] = r.randint(1, 6)
         s["mom_pct"] = round(r.uniform(0.01, 0.05), 3)
@@ -302,6 +332,28 @@ def learned_hours(active, past, reports, today, taken, top=5):
     return out
 
 
+def learned_moods(active, past, trades, cut, today, taken, top=5):
+    """Versions of the best strategies that only trade in the market moods (up / down / choppy) where they made
+    money on the learn days. Checked on the unseen days like trading hours."""
+    ranked = sorted((s for s in active if past.get(s["id"], {}).get("closed", 0) >= sessions.MIN_TRADES
+                     and s["id"] in trades and not (s.get("set") or {}).get("regime")),
+                    key=lambda s: -past[s["id"]]["return_pct"])
+    out, taken = [], set(taken)
+    for s in ranked[:top]:
+        moods = sessions.pick_moods(sessions.mood_report(trades[s["id"]], cut))
+        if not moods:
+            continue
+        sid = _new_id("R", today, taken)
+        taken.add(sid)
+        out.append({"id": sid, "name": f"{s['name']} · {'/'.join(moods)} market only", "family": s["family"],
+                    "check_every": s["check_every"], "set": {**s.get("set", {}), "regime": moods}, "origin": "learned",
+                    "parent": s["id"], "added": today, "status": "candidate",
+                    "about": f"Same as {s['id']}, but only opens trades in a {' or '.join(sessions.MOOD_NAMES[m] for m in moods)} "
+                             "(Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. "
+                             "Kept only if it also beat the all-moods version on the last 30 days."})
+    return out
+
+
 def _passes(r):
     return (r["closed"] >= PROMOTE["closed"] and (r.get("profit_factor") or 0) >= PROMOTE["profit_factor"]
             and r["return_pct"] > 0 and (r.get("first_half_pct") or 0) > 0 and (r.get("second_half_pct") or 0) > 0
@@ -383,7 +435,16 @@ def main():
     symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
-    bars5 = fetch_history(market_data(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    md = market_data()
+    bars5 = fetch_history(md, symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    timeline = None
+    try:                              # market context: funding, Fear & Greed, daily candles (bot/lab/context.py)
+        from bot.lab import context
+        timeline = context.build(symbols, md, log=lambda m: print(m, flush=True))
+        (lab / "context").mkdir(exist_ok=True)
+        (lab / "context" / "latest.json").write_text(json.dumps(context.snapshot(timeline, symbols, end), default=str, indent=1))
+    except Exception as e:            # noqa: BLE001 - the lab runs without it
+        print(f"market context failed: {e}", flush=True)
     try:                              # top traders on Hyperliquid: who to follow, and what their trades did
         from bot.lab import smart
         smart.run(lab, bars5, log=lambda m: print(m, flush=True))
@@ -391,11 +452,11 @@ def main():
         print(f"top-trader study failed: {e}", flush=True)
     try:                              # what shows up before big moves; confirmed signs become new strategies
         b15 = {s: [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(v, 15)][:-1] for s, v in bars5.items()}
-        res = moves.study(b15)
+        res = moves.study(b15, timeline=timeline)
         moves.write_report(res, lab / "moves")
         study_cands = from_study(res, today, taken | {c["id"] for c in cands}, known)
         from bot.lab.shorts import flip_bars                  # the same study upside down: what comes before drops
-        res_down = moves.study({s: flip_bars(v) for s, v in b15.items()})
+        res_down = moves.study({s: flip_bars(v) for s, v in b15.items()}, timeline=moves.Flipped(timeline) if timeline else None)
         moves.write_report(res_down, lab / "moves" / "drops", title="What comes before big drops",
                            move_word=("drop", "jump"), flipped=True)
         study_cands += from_study(res_down, today, taken | {c["id"] for c in cands + study_cands}, known, side="short")
@@ -404,17 +465,19 @@ def main():
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job
         print(f"big-move study failed: {e}", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
-    out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
+    out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True),
+                       timeline=timeline)
     past = {r["id"]: r for r in out["results"]}
     cut = datetime.fromisoformat(out["from"].replace("Z", "+00:00")) + timedelta(days=DAYS * 2 / 3)
     reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}
     used = taken | {c["id"] for c in cands}
     learned = [x for x in learned_exits(act, past, base_p, today, used) + learned_entries(act, past, base_p, today, used)
                + learned_hours(act, past, reports, today, used)
+               + learned_moods(act, past, out["trades"], cut, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
-        extra = run_backtest(bars5, base_p, variants=learned)
+        extra = run_backtest(bars5, base_p, variants=learned, timeline=timeline)
         out["results"] += extra["results"]
         out["trades"].update(extra["trades"])
         past.update({r["id"]: r for r in extra["results"]})
@@ -425,6 +488,14 @@ def main():
             kept = mine > parent
             hour_tests.append({"id": x["id"], "parent": x["parent"], "hours": x["set"]["hours"], "check_pnl": mine,
                                "parent_check_pnl": parent, "kept": kept})
+            if not kept:
+                learned.remove(x)
+        for x in [x for x in learned if x["id"].startswith("R")]:     # same check for market moods
+            mine = sessions.mood_check_pnl(out["trades"].get(x["id"], []), cut)
+            parent = sessions.mood_check_pnl(out["trades"].get(x["parent"], []), cut)
+            kept = mine > parent
+            hour_tests.append({"id": x["id"], "parent": x["parent"], "hours": [], "moods": x["set"]["regime"],
+                               "check_pnl": mine, "parent_check_pnl": parent, "kept": kept})
             if not kept:
                 learned.remove(x)
         out["hour_tests"] = hour_tests

@@ -174,5 +174,13 @@
   "name": "Short: Momentum +2.9% in 5 candles \u00b7 15m",
   "reason": "one of today's best new ideas: beat the contest rules by 35.8 points in the 90-day test; live trial (+11.7%, 46 trades, profit factor 1.22)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "TD1-MD2",
+  "name": "10 strategies on market context: daily trend, strongest/weakest coins, crowded trades, fear/greed, market mood",
+  "reason": "Brandon: track everything that could give an edge. These use funding, Fear & Greed, daily trends and market mood",
+  "by": "Claude"
  }
 ]

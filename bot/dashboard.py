@@ -180,7 +180,8 @@ def lab_state(prices=None):
     trades = with_entry_checks(trades, read_csv("lab/live/entry_check.csv") or read_csv("lab/live-entry-check.csv"))
     return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
             "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info,
-            "early": early_signs(), "top": top_traders(), "hours": hours_state(past)}
+            "early": early_signs(), "top": top_traders(), "hours": hours_state(past),
+            "context": read_json("lab/live/context.json", None) or read_json("lab/context/latest.json", None)}
 
 
 def lab_symbols():

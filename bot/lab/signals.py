@@ -167,6 +167,55 @@ def smart_money(m, p):
     return None
 
 
+def _ctx(m):
+    return m.get("ctx") or {}
+
+
+def _turning_up(m):
+    b = m["b15"]
+    return len(b) >= 2 and b[-1]["c"] > b[-1]["o"] and b[-1]["c"] > b[-2]["c"]
+
+
+def trend_daily(m, p):
+    """Daily trend-following: the coin closed yesterday at a new 20-day high and sits above its 50-day average
+    (and, by default, Bitcoin isn't in a downtrend). Meant for long holds: give it wide exits."""
+    c = _ctx(m)
+    if c.get("dhigh20") is None or c.get("ma50") is None or c["dhigh20"] < 0 or c["ma50"] <= 0:
+        return None
+    if p.get("need_btc_up", True) and (c.get("btc_regime") is None or c["btc_regime"] < -0.03):
+        return None
+    return 1 + (c.get("ret30") or 0)
+
+
+def strength(m, p):
+    """Buy the strongest coins: top of our coins by 7-day change (rank7 >= rank_min), still up on the week."""
+    c = _ctx(m)
+    if c.get("rank7") is None or c["rank7"] < p.get("rank_min", 0.85) or (c.get("ret7") or 0) <= 0:
+        return None
+    if p.get("need_turn", False) and not _turning_up(m):
+        return None
+    return c["rank7"] + (c.get("ret7") or 0)
+
+
+def crowded_fade(m, p):
+    """Bet against a crowded trade: shorts are paying longs heavily (funding at or below fund_max, negative) and the
+    price is turning up: a short squeeze setup. (As a short: longs crowded and the price turning down.)"""
+    c = _ctx(m)
+    f = c.get("funding")
+    if f is None or f > p.get("fund_max", -0.00002) or not _turning_up(m):
+        return None
+    return -f * 1e4
+
+
+def fear_buy(m, p):
+    """Buy extreme fear: Fear & Greed at or below fng_max and the price turning up. (As a short: extreme greed.)"""
+    c = _ctx(m)
+    if c.get("fng") is None or c["fng"] > p.get("fng_max", 20) or not _turning_up(m):
+        return None
+    return 100 - c["fng"]
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
-            "smart_money": smart_money}
+            "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
+            "crowded_fade": crowded_fade, "fear_buy": fear_buy}

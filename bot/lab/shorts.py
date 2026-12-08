@@ -32,6 +32,20 @@ def flip_events(ev):
     return [{**e, "action": swap.get(e["action"], e["action"])} for e in ev or []]
 
 
+def flip_ctx(c):
+    """Market context seen upside down: crowded longs look like crowded shorts, greed like fear, strongest like
+    weakest, a new 20-day low like a new 20-day high."""
+    if not c:
+        return c
+    inv = lambda v: None if v is None else 1 / (1 + v) - 1
+    neg = lambda v: None if v is None else -v
+    return {**c, "funding": neg(c.get("funding")), "premium": neg(c.get("premium")),
+            "fng": None if c.get("fng") is None else 100 - c["fng"],
+            "ret7": inv(c.get("ret7")), "ret30": inv(c.get("ret30")), "ma50": inv(c.get("ma50")),
+            "btc_regime": inv(c.get("btc_regime")), "rank7": None if c.get("rank7") is None else 1 - c["rank7"],
+            "dhigh20": inv(c.get("dlow20")), "dlow20": inv(c.get("dhigh20"))}
+
+
 def mirror(m, btc_4h, btc_trend):
     """The market snapshot as a long-only signal sees it when looking for shorts."""
     out = dict(m)
@@ -39,6 +53,7 @@ def mirror(m, btc_4h, btc_trend):
     out["base"] = flip_bars(m.get("base"))
     out["trend"] = None if m.get("trend") is None else not m["trend"]
     out["smart"] = flip_events(m.get("smart"))
+    out["ctx"] = flip_ctx(m.get("ctx"))
     if m.get("bid") and m.get("ask"):
         out["bid"], out["ask"] = 1 / m["ask"], 1 / m["bid"]
     return out, (None if btc_4h is None else 1 / (1 + btc_4h) - 1), (None if btc_trend is None else not btc_trend)

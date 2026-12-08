@@ -79,6 +79,7 @@ class Lab:
         self.pending = d.get("pending", {})        # id -> waiting limit buys
         self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
         self.smart = None                           # top-trader collector (set by main on the server)
+        self.context = None                         # market context collector (set by main on the server)
         self.reload(datetime.now(timezone.utc), {})
 
     def _archive(self, old):
@@ -226,8 +227,10 @@ class Lab:
         for e in smart:
             if e["ts"] >= cut:
                 by_sym.setdefault(e["symbol"], []).append(e)
+        tl = self.context.timeline() if self.context else None
         for s, m in market.items():
             m["smart"] = by_sym.get(s, [])
+            m["ctx"] = tl.ctx(s, now) if tl else None
         btc = market.get("BTC/USD", {})
         b15btc = btc.get("_done") or []
         btc_4h = b15btc[-1]["c"] / b15btc[-17]["c"] - 1 if len(b15btc) >= 17 else None
@@ -259,6 +262,11 @@ class Lab:
 
 def main():
     data, lab, cache, last_minute, prices = market_data(), Lab(), {}, None, {}
+    try:                                          # market context: funding, open interest, Fear & Greed, daily
+        from bot.lab.context import Collector as ContextCollector
+        lab.context = ContextCollector(lab.dir, universe, data, log=log).start()
+    except Exception:                             # noqa: BLE001 - the lab runs without it
+        log("context collector failed to start:\n" + traceback.format_exc())
     try:                                          # top traders' trades, collected in the background
         lab.smart = Collector(lab.dir, ROOT / "lab" / "smart" / "traders.json", log=log).start()
     except Exception:                             # noqa: BLE001 - the lab runs without it
