@@ -140,10 +140,10 @@ def early_signs(m, p):
     """Buys when every early sign in p["conds"] ([[sign, low, high], ...]) is present. The signs come from the
     lab's big-move study (bot/lab/moves.py), measured by the same code."""
     from bot.lab.moves import features
-    f = features(m["b15"], m["frac"], m.get("btc_4h"))
+    f = features(m["b15"], m["frac"], m.get("btc_4h"), m.get("ctx"))
     if f is None or not p.get("conds"):
         return None
-    if all(lo <= f[k] < hi for k, lo, hi in p["conds"]):
+    if all(f.get(k) is not None and lo <= f[k] < hi for k, lo, hi in p["conds"]):   # unknown number = no signal
         return 1 + f["vol_ratio"]
     return None
 

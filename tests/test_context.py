@@ -100,3 +100,12 @@ def test_learned_moods_judged_on_later_days():
     assert sessions.pick_moods(rep) == ["up"]
     assert sessions.mood_check_pnl(trades, cut, ["up"]) == 3.0
     assert sessions.mood_check_pnl(trades, cut) == -1.0
+
+
+def test_early_signs_use_context_and_treat_missing_numbers_as_no_signal():
+    from tests.test_moves import coin
+    b = coin(2)[144:231]
+    p = {"conds": [["funding", -1.0, 0.0]]}
+    assert signals.early_signs({"b15": b, "frac": 1.0}, p) is None                       # no funding known
+    assert signals.early_signs({"b15": b, "frac": 1.0, "ctx": {"funding": -0.001}}, p) is not None
+    assert signals.early_signs({"b15": b, "frac": 1.0, "ctx": {"funding": 0.001}}, p) is None
