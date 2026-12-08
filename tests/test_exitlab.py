@@ -61,3 +61,10 @@ def test_daily_job_tries_an_exit_only_when_it_also_won_on_unseen_days():
     assert len(out) == 1 and out[0]["set"]["take_profit_r"] == 2.0 and out[0]["set"]["trail_start_r"] == 99
     menu["target 2R"]["check"] = 0.05                                   # didn't hold up on the check days
     assert manage.menu_exits([s], {"Q": {"entry_exit": ee}}, "2026-12-08", set()) == []
+
+
+def test_a_hair_of_difference_is_still_the_same_strategy():
+    a = {"family": "early_signs", "check_every": 5, "set": {"conds": [["mom_4h", 0.011583624246271018, 1e18]]}}
+    b = {"family": "early_signs", "check_every": 5, "set": {"conds": [["mom_4h", 0.01158301158301156, 1e18]]}}
+    c = {"family": "early_signs", "check_every": 5, "set": {"conds": [["mom_4h", 0.0125, 1e18]]}}
+    assert manage.fingerprint(a) == manage.fingerprint(b) != manage.fingerprint(c)

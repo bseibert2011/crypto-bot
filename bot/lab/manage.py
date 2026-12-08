@@ -175,9 +175,21 @@ def _random_strategy(r, sid, today):
             "about": "; ".join(words) + ".", "origin": "search", "added": today, "status": "candidate"}
 
 
+def _rounded(v):
+    if isinstance(v, float):
+        return float(f"{v:.3g}")
+    if isinstance(v, (list, tuple)):
+        return [_rounded(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _rounded(x) for k, x in v.items()}
+    return v
+
+
 def fingerprint(s):
-    """Two strategies with the same entry idea, timing and settings are the same strategy, whatever their names."""
-    return json.dumps([s.get("family"), s.get("check_every"), s.get("set", {})], sort_keys=True)
+    """Two strategies with the same entry idea, timing and settings are the same strategy, whatever their names.
+    Numbers count to 3 significant digits: the big-move study's thresholds shift a hair when one more day of prices
+    comes in, and that's still the same strategy."""
+    return json.dumps([s.get("family"), s.get("check_every"), _rounded(s.get("set", {}))], sort_keys=True)
 
 
 def make_candidates(today, taken, n=NEW_PER_DAY, known=()):

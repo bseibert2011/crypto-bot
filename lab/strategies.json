@@ -2260,14 +2260,16 @@
    "about": "Short (bets on a fall), upside-down prices: From the big-move study: when S&P 500 over the last hour (market open) +0.1% or more and price change over the last 4 hours under -1.1%, a 4%+ drop within the hour was 10.41x as likely as normal on the learn days and 6.31x on the 30 unseen check days.",
    "origin": "study",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": 23.51,
     "closed": 111,
     "win_rate": 55.0,
     "profit_factor": 1.71,
     "max_drawdown_pct": -6.36
-   }
+   },
+   "retired_at": "2026-12-08",
+   "reason": "duplicate of D120801 (thresholds differed by a hair; duplicate check fixed)"
   },
   {
    "id": "D120804",
@@ -2308,14 +2310,16 @@
    "about": "Short (bets on a fall), upside-down prices: From the big-move study: when S&P 500 over the last hour (market open) +0.1% or more and price change over the last hour under -0.6%, a 4%+ drop within the hour was 5.97x as likely as normal on the learn days and 7.64x on the 30 unseen check days.",
    "origin": "study",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": 13.56,
     "closed": 121,
     "win_rate": 52.1,
     "profit_factor": 1.36,
     "max_drawdown_pct": -10.23
-   }
+   },
+   "retired_at": "2026-12-08",
+   "reason": "duplicate of D120802 (thresholds differed by a hair; duplicate check fixed)"
   },
   {
    "id": "S120721",
