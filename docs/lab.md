@@ -70,6 +70,14 @@ came before a 4%+ jump within the hour. Signs are found on the first 60 days and
 the dashboard, and up to 3 a day become "early signs" strategies (family early_signs, measured by the same code) that
 compete like any new idea.
 
+## Stress test (how lucky or risky was it?)
+
+From LuxAlgo's strategy tester (2026-12-08), `bot/lab/montecarlo.py`. Every strategy with 20+ trades in the 90-day test
+has its own trades redrawn at random 1,000 times and replayed on $500 with its bet size: chance of ending in profit,
+typical / bad-case (worst 5%) / good-case (best 5%) result, typical and bad-case worst drop, and losing streaks. Shown in
+`lab/backtest/README.md` and on the dashboard (click a strategy). It ignores the vault rule and the $100 floor, so real
+bad cases are a little milder.
+
 ## Trading hours ("best hours")
 
 From a TikTok bot's "best hours" tab (2026-12-08), done honestly (`bot/lab/sessions.py`). Five sessions (UTC; Eastern
@@ -130,6 +138,8 @@ Claude can also add or retire strategies by hand (edit `lab/strategies.json`, no
 "by": "Claude"), and add new entry ideas in `bot/lab/signals.py`.
 
 ## When a strategy is good enough for the contest bot
+
+(Also required: stress test 80%+ chance of profit, bad case no worse than -15%.)
 
 All of these, then Claude proposes it to Brandon with the numbers (a pull request), and only switches on his yes:
 - Beats strategy A in the 90-day test **in both halves**, profit factor 1.3+, 30+ trades.

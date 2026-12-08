@@ -121,6 +121,10 @@ def top_traders():
     names = {t["address"]: {"name": t.get("name") or (t["address"][:6] + "…" + t["address"][-4:]),
                             "roi_month": t["roi_month"], "pnl_month": t["pnl_month"]} for t in tr.get("traders", [])}
     ev = read_csv("lab/live/smart_events.csv") or read_csv("lab/smart/events.csv")
+    from bot.smartmoney import our_coins
+    coins = our_coins()
+    if coins:
+        ev = [e for e in ev if e.get("symbol") in coins]                  # older files may hold other coins
     recent = [{**e, "who": names.get(e["trader"], {"name": str(e["trader"])[:8]})} for e in ev[-60:]][::-1]
     out = {"updated": tr.get("updated"), "count": len(names), "recent": recent}
     if res and res.get("timing"):
@@ -147,6 +151,7 @@ def hours_state(past):
         return None
     from bot.lab.sessions import SESSIONS
     return {"cut": s.get("cut"), "names": [[k, n] for k, n, _, _ in SESSIONS], "by": s.get("by_strategy", {}),
+            "stress": {r["id"]: r.get("stress") for r in (past or {}).get("results", []) if r.get("stress")},
             "tests": (past or {}).get("hour_tests", [])}
 
 

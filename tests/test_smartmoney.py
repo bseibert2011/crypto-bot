@@ -174,3 +174,9 @@ def test_timing_holds_and_versus_us():
     v = smart.versus_us(ev, ours)
     assert v["our_buys"] == 2 and v["they_bought_first"] == 1 and v["median_minutes_ahead_on_buys"] == 45.0
     assert v["we_paid_more_pct_median"] == pytest.approx(0.59, abs=0.02) and v["they_sold_first"] == 1
+
+
+def test_only_our_coins_are_kept_when_asked():
+    f = [fill(1, "ENA", "Open Long", 0.1, 1e6, 1), fill(2, "BTC", "Open Long", 60000, 1, 2)]
+    assert [e["symbol"] for e in sm.events(f, "0xa", coins={"BTC/USD"})] == ["BTC/USD"]
+    assert len(sm.events(f, "0xa")) == 2

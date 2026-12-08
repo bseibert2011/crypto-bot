@@ -58,3 +58,5 @@
 - 2026-12-08: fixed: the drops study described its signs in upside-down price terms; now real prices.
 - 2026-12-08: trading hours in the lab (bot/lab/sessions.py): per-session results per strategy, learned-hours
   versions kept only if they beat all-day trading on the unseen last 30 days; shown on the dashboard. Contest bot unchanged.
+- 2026-12-08: stress test in the 90-day results (1,000 redraws of each strategy's trades; bot/lab/montecarlo.py),
+  shown on the dashboard; top-trader tracking limited to our coins. Contest bot unchanged.

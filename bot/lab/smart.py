@@ -78,10 +78,10 @@ def run(lab_dir, bars5, hl=None, days=90, now=None, log=print):
         "rules": {"min_account": sm.MIN_ACCOUNT, "min_month_volume": sm.MIN_MONTH_VLM, "max_turnover": sm.MAX_TURNOVER,
                   "month_roi": sm.ROI_RANGE, "profitable": "this week, this month and all-time"},
         "traders": [{k: r[k] for k in keep} for r in picked]}, indent=1))
-    events = []
+    events, coins = [], sm.our_coins()
     for r in picked:
         try:
-            events += sm.events(hl.fills(r["address"], now - timedelta(days=days), now), r["address"])
+            events += sm.events(hl.fills(r["address"], now - timedelta(days=days), now), r["address"], coins=coins)
         except Exception as e:                                  # noqa: BLE001
             log(f"top traders: fills for {r['address'][:8]} failed: {e}")
     events.sort(key=lambda e: e["ts"])

@@ -300,7 +300,20 @@ function renderLab(s) {
         const tr = el("tr", {}, [n, fmt(c.learn), fmt(c.check)].map(x => el("td", {textContent: x})));
         if (c.learn.n) tr.children[1].className = cls(c.learn.pnl); if (c.check.n) tr.children[2].className = cls(c.check.pnl); return tr; }))]);
     hb.append(el("div", {className: "scroll"}, [t]));
-  } else if (S.lab && H) hb.append(el("div", {className: "sub", textContent: "No 90-day hours breakdown for this strategy (live-only strategies have none)."}));
+  }
+  const st = H && S.lab && (H.stress || {})[S.lab];
+  if (st) {
+    const box = (label, val, cl) => el("div", {className: "kpi"}, [el("div", {className: "l", textContent: label}), el("div", {className: "v " + (cl || ""), textContent: val, style: "font-size:19px"})]);
+    hb.append(el("div", {className: "sub", style: "margin-top:12px", textContent: "Stress test: its " + st.trades + " trades from the 90-day test, redrawn at random " + st.sims.toLocaleString() + " times and replayed on $500. A real edge shows a high chance of profit and a bad case that isn't a disaster."}));
+    hb.append(el("div", {className: "kpis", style: "grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin:6px 0 0"}, [
+      box("Chance of profit", st.chance_profit_pct + "%", st.chance_profit_pct >= 70 ? "up" : st.chance_profit_pct < 50 ? "down" : ""),
+      box("Typical result", (st.median_pct >= 0 ? "+" : "") + st.median_pct + "%", cls(st.median_pct)),
+      box("Bad case (worst 5%)", (st.bad_case_pct >= 0 ? "+" : "") + st.bad_case_pct + "%", cls(st.bad_case_pct)),
+      box("Good case (best 5%)", (st.good_case_pct >= 0 ? "+" : "") + st.good_case_pct + "%", cls(st.good_case_pct)),
+      box("Worst drop: typical / bad", st.median_drawdown_pct + "% / " + st.bad_drawdown_pct + "%", "down"),
+      box("Losing streak: typical / bad", st.median_losing_streak + " / " + st.bad_losing_streak + " trades")]));
+  }
+  if (S.lab && H && !hs && !st) hb.append(el("div", {className: "sub", textContent: "No 90-day hours breakdown for this strategy (live-only strategies have none)."}));
 
   const ret = (live && live.retired) || [];
   $("retiredSum").textContent = "Retired strategies (" + ret.length + ")";
@@ -336,8 +349,9 @@ function renderLab(s) {
     if (x.judged) learn.push("Their exits: " + x.too_early_pct + "% too early (price kept rising), " + x.good_pct + "% good.");
     if (h.trades) learn.push("They hold a median " + h.median_hours + " h; " + h.won_share + "% of round trips closed higher.");
     if (TT.after_buys && TT.after_buys["4h"] && TT.normal) learn.push("4 h after their buys, the coin moved " + TT.after_buys["4h"].avg_pct + "% on average (normal: " + TT.normal["4h"].avg_pct + "%; costs ~0.7%).");
-    if (vc.our_buys) learn.push("Contest bot: on " + vc.they_bought_first_pct + "% of its buys a top trader got in first, a median " + vc.median_minutes_ahead_on_buys + " min earlier.");
-    if (vl.our_buys) learn.push("Lab: on " + vl.they_bought_first_pct + "% of its buys a top trader got in first, a median " + vl.median_minutes_ahead_on_buys + " min earlier.");
+    const ahead = (name, v) => v.our_buys && learn.push(name + ": on " + v.they_bought_first_pct + "% of its " + v.our_buys + " buys a top trader got in first" +
+      (v.median_minutes_ahead_on_buys != null ? ", a median " + v.median_minutes_ahead_on_buys + " min earlier." : "."));
+    ahead("Contest bot", vc); ahead("Lab", vl);
   }
   $("topLearn").replaceChildren(...(learn.length ? learn : [TT ? "Learning from their trades starts with the next daily lab job." : "Starts with the next daily lab job."]).map(t => el("li", {textContent: t})));
   const act = {"buy": "Bought (long)", "sell": "Sold (short)", "close long": "Closed long", "close short": "Closed short"};

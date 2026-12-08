@@ -138,12 +138,20 @@ class Hyperliquid:
         return out
 
 
-def events(fills, trader, merge_min=5):
+def our_coins():
+    """The coins Claude's bot trades (state/universe.json); None if unknown (then every coin is kept)."""
+    try:
+        return set(json.loads((Path(__file__).resolve().parent.parent / "state" / "universe.json").read_text())["symbols"])
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def events(fills, trader, merge_min=5, coins=None):
     """Group a wallet's fills on our coins into events: one per coin and direction within merge_min minutes."""
     out = []
     for f in sorted(fills, key=lambda f: f["time"]):
         sym = symbol_for(f.get("coin"))
-        if not sym:
+        if not sym or (coins is not None and sym not in coins):
             continue
         d = f.get("dir", "")
         action = "buy" if d in BULL else "sell" if d in BEAR else "close long" if d == "Close Long" else \
@@ -222,7 +230,7 @@ class Collector:
                 continue
             if fills:                                 # next time, start just after the newest fill we have
                 self.seen_to[addr] = datetime.fromtimestamp((fills[-1]["time"] + 1) / 1000, timezone.utc)
-            new += events(fills, addr)
+            new += events(fills, addr, coins=our_coins())
         with self.lock:
             have = {(r["trader"], r["symbol"], r["action"], r["ts"][:16]) for r in self.rows}
             add = [e for e in new if (e["trader"], e["symbol"], e["action"], e["ts"][:16]) not in have]
