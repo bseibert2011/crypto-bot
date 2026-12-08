@@ -188,11 +188,11 @@ def write_report(res, folder, title="What comes before big moves", move_word=("j
     up, down = move_word
     d = lambda conds: describe(conds, flipped)
     lines = ["# " + title, "",
-             f"Every 15-minute close of every coin over the last 90 days ({res['samples']:,} moments). A jump = trading "
+             f"Every 15-minute close of every coin over the last 90 days ({res['samples']:,} moments). A {up} = trading "
              f"{res['move_pct']:.0f}%+ {'lower' if flipped else 'higher'} within {res['within_min']} minutes; the opposite = {res['move_pct']:.0f}%+ {'higher' if flipped else 'lower'}. "
-             f"Normally a jump follows {res['jump_pct_check']}% of the time and a drop {res['drop_pct_check']}% (last 30 days).", "",
+             f"Normally a {up} follows {res['jump_pct_check']}% of the time and a {down} {res['drop_pct_check']}% (last 30 days).", "",
              f"Signs were found on the days before {res['learn_until'][:10]} and checked on the 30 days after, which the search "
-             "never saw. Only signs that still worked there, and made a jump likelier than a drop, are listed as confirmed.", "",
+             f"never saw. Only signs that still worked there, and made a {up} likelier than a {down}, are listed as confirmed.", "",
              "## Confirmed early signs", "",
              f"| When... | {up.title()} this much likelier (learn / check) | {up.title()} vs {down} (check) | Times seen (check) |", "|---|---|---|---|"]
     for c in res["confirmed"]:

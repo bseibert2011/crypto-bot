@@ -1,8 +1,8 @@
 # What comes before big drops
 
-Every 15-minute close of every coin over the last 90 days (302,176 moments). A jump = trading 4%+ lower within 60 minutes; the opposite = 4%+ higher. Normally a jump follows 1.28% of the time and a drop 0.72% (last 30 days).
+Every 15-minute close of every coin over the last 90 days (302,176 moments). A drop = trading 4%+ lower within 60 minutes; the opposite = 4%+ higher. Normally a drop follows 1.28% of the time and a jump 0.72% (last 30 days).
 
-Signs were found on the days before 2026-11-05 and checked on the 30 days after, which the search never saw. Only signs that still worked there, and made a jump likelier than a drop, are listed as confirmed.
+Signs were found on the days before 2026-11-05 and checked on the 30 days after, which the search never saw. Only signs that still worked there, and made a drop likelier than a jump, are listed as confirmed.
 
 ## Confirmed early signs
 
