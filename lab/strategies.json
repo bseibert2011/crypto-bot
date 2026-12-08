@@ -2401,6 +2401,119 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "N120804",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0
+   },
+   "origin": "sweep",
+   "parent": "X120804",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Settings sweep of X120804: the same strategy with time limit x2.",
+   "past_test": {
+    "return_pct": 45.65,
+    "closed": 59,
+    "win_rate": 52.5,
+    "profit_factor": 1.97,
+    "max_drawdown_pct": -11.84
+   }
+  },
+  {
+   "id": "N120816",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 2.0
+   },
+   "origin": "sweep",
+   "parent": "X120801",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Settings sweep of X120801: the same strategy with time limit x2.",
+   "past_test": {
+    "return_pct": 44.27,
+    "closed": 70,
+    "win_rate": 58.6,
+    "profit_factor": 1.9,
+    "max_drawdown_pct": -12.9
+   }
+  },
+  {
+   "id": "N120802",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.18
+   },
+   "origin": "sweep",
+   "parent": "X120804",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Settings sweep of X120804: the same strategy with stop x1.5.",
+   "past_test": {
+    "return_pct": 38.98,
+    "closed": 75,
+    "win_rate": 52.0,
+    "profit_factor": 1.79,
+    "max_drawdown_pct": -13.69
+   }
   }
  ]
 }

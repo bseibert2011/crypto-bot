@@ -1,111 +1,111 @@
 {
  "after_their_buys": {
   "1h": {
-   "n": 439,
-   "avg_pct": 0.157,
-   "up_share": 51.7,
-   "beat_costs_share": 23.9
+   "n": 452,
+   "avg_pct": 0.177,
+   "up_share": 52.4,
+   "beat_costs_share": 25.0
   },
   "4h": {
-   "n": 435,
-   "avg_pct": -0.047,
-   "up_share": 50.8,
-   "beat_costs_share": 30.6
+   "n": 448,
+   "avg_pct": 0.033,
+   "up_share": 52.0,
+   "beat_costs_share": 32.4
   },
   "24h": {
-   "n": 423,
-   "avg_pct": -0.153,
-   "up_share": 47.5,
-   "beat_costs_share": 37.4
+   "n": 435,
+   "avg_pct": -0.277,
+   "up_share": 46.2,
+   "beat_costs_share": 36.3
   }
  },
  "after_their_sells": {
   "1h": {
-   "n": 3040,
-   "avg_pct": -0.065,
-   "up_share": 47.0,
-   "beat_costs_share": 13.1
+   "n": 2924,
+   "avg_pct": -0.055,
+   "up_share": 47.6,
+   "beat_costs_share": 14.5
   },
   "4h": {
-   "n": 3033,
-   "avg_pct": -0.162,
-   "up_share": 46.5,
-   "beat_costs_share": 23.5
+   "n": 2914,
+   "avg_pct": -0.146,
+   "up_share": 47.1,
+   "beat_costs_share": 25.1
   },
   "24h": {
-   "n": 3008,
-   "avg_pct": -1.075,
-   "up_share": 39.0,
-   "beat_costs_share": 30.0
+   "n": 2824,
+   "avg_pct": -1.1,
+   "up_share": 39.2,
+   "beat_costs_share": 31.6
   }
  },
  "after_big_buys": {
   "1h": {
-   "n": 129,
-   "avg_pct": 0.134,
-   "up_share": 52.7,
-   "beat_costs_share": 22.5
+   "n": 140,
+   "avg_pct": 0.187,
+   "up_share": 54.3,
+   "beat_costs_share": 25.7
   },
   "4h": {
-   "n": 129,
-   "avg_pct": 0.028,
-   "up_share": 52.7,
-   "beat_costs_share": 29.5
+   "n": 140,
+   "avg_pct": 0.261,
+   "up_share": 56.4,
+   "beat_costs_share": 35.0
   },
   "24h": {
-   "n": 126,
-   "avg_pct": -0.655,
-   "up_share": 46.0,
-   "beat_costs_share": 35.7
+   "n": 137,
+   "avg_pct": -0.974,
+   "up_share": 42.3,
+   "beat_costs_share": 32.8
   }
  },
  "normal": {
   "1h": {
    "n": 19008,
-   "avg_pct": -0.054,
-   "up_share": 44.6,
-   "beat_costs_share": 14.1
+   "avg_pct": -0.037,
+   "up_share": 48.0,
+   "beat_costs_share": 15.8
   },
   "4h": {
    "n": 18976,
-   "avg_pct": -0.045,
-   "up_share": 47.8,
-   "beat_costs_share": 27.6
+   "avg_pct": -0.049,
+   "up_share": 46.7,
+   "beat_costs_share": 27.2
   },
   "24h": {
    "n": 18816,
-   "avg_pct": -0.303,
-   "up_share": 45.5,
-   "beat_costs_share": 37.5
+   "avg_pct": -0.31,
+   "up_share": 45.0,
+   "beat_costs_share": 36.8
   }
  },
  "cost_pct": 0.7,
  "lag_min": 2,
  "timing": {
   "their_buys": {
-   "judged": 435,
-   "good_pct": 22.1,
-   "late_pct": 2.8,
-   "wait_pct": 19.8,
-   "flat_pct": 55.4,
-   "median_run_up_pct": 0.75
+   "judged": 449,
+   "good_pct": 24.1,
+   "late_pct": 2.7,
+   "wait_pct": 19.4,
+   "flat_pct": 53.9,
+   "median_run_up_pct": 0.77
   },
   "their_exits": {
-   "judged": 317,
-   "too_early_pct": 18.3,
-   "good_pct": 26.5,
-   "about_right_pct": 55.2,
+   "judged": 372,
+   "too_early_pct": 15.6,
+   "good_pct": 36.6,
+   "about_right_pct": 47.8,
    "avg_missed_when_early_pct": 10.61
   }
  },
  "holds": {
-  "trades": 238,
+  "trades": 239,
   "median_hours": 2.28,
   "median_move_pct": -0.03,
-  "won_share": 47.9
+  "won_share": 47.7
  },
  "vs_contest_bot": {
-  "our_buys": 3,
+  "our_buys": 4,
   "they_bought_first": 0,
   "they_bought_first_pct": 0.0,
   "median_minutes_ahead_on_buys": null,
@@ -116,23 +116,23 @@
   "lookback_hours": 24
  },
  "vs_lab": {
-  "our_buys": 110,
-  "they_bought_first": 15,
-  "they_bought_first_pct": 13.6,
-  "median_minutes_ahead_on_buys": 4.9,
+  "our_buys": 124,
+  "they_bought_first": 17,
+  "they_bought_first_pct": 13.7,
+  "median_minutes_ahead_on_buys": 10.9,
   "we_paid_more_pct_median": 0.3,
-  "our_sells": 52,
+  "our_sells": 59,
   "they_sold_first": 4,
   "median_minutes_ahead_on_sells": 68.5,
   "lookback_hours": 24
  },
- "updated": "2026-12-08T17:10:36.386336+00:00",
+ "updated": "2026-12-08T18:34:03.456290+00:00",
  "traders": 40,
- "events": 6042,
+ "events": 6055,
  "events_on_our_coins_by_action": {
-  "buy": 440,
-  "sell": 3043,
-  "close long": 335,
-  "close short": 2224
+  "buy": 453,
+  "sell": 2924,
+  "close long": 387,
+  "close short": 2291
  }
 }
