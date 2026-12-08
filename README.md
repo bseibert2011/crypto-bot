@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 08, 11:15 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 08, 11:30 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$481.88** (-3.6% vs $500.00 start) |
+| **Total value** | **$481.53** (-3.7% vs $500.00 start) |
 | Vault (locked profit) | $0.00 |
-| Trading money | $481.88 (stops opening trades at $250.00) |
+| Trading money | $481.53 (stops opening trades at $250.00) |
 | Cash | $291.16 |
 | Closed trades | 2 (0 wins, 0% win rate), net -$12.76 |
 
@@ -14,7 +14,7 @@ _Paper money. Updated every 15 minutes. Last update: Dec 08, 11:15 AM ET_
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| BCH/USD | 188.388 | 183.7 | -2.5% | 180.853 | Dec 08 03:00 AM |
+| BCH/USD | 188.388 | 183.365 | -2.7% | 180.853 | Dec 08 03:00 AM |
 
 ## Last 15 closed trades
 
