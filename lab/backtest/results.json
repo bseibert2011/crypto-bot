@@ -1,9 +1,104 @@
 {
- "from": "2026-09-09T16:30:00Z",
- "to": "2026-12-08T16:25:00Z",
+ "from": "2026-09-09T17:00:00Z",
+ "to": "2026-12-08T16:55:00Z",
  "days": 90.0,
  "coins": 32,
  "results": [
+  {
+   "id": "X120804",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+   "check_every": 5,
+   "about": "Same entries as X120801, but sells by 'target 3R'. Replayed on X120801's own entries, that exit averaged +1.05% per trade on the learn days and +4.28% on the unseen check days, vs +2.63% with its own exits.",
+   "value": 733.4,
+   "return_pct": 46.68,
+   "closed": 79,
+   "wins": 41,
+   "win_rate": 51.9,
+   "avg_win": 11.79,
+   "avg_loss": -6.86,
+   "profit_factor": 1.85,
+   "max_drawdown_pct": -13.08,
+   "trades_per_day": 0.88,
+   "first_half_pct": 23.7,
+   "second_half_pct": 18.58,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 79,
+    "chance_profit_pct": 99.6,
+    "median_pct": 61.9,
+    "bad_case_pct": 17.6,
+    "good_case_pct": 125.2,
+    "median_drawdown_pct": -8.6,
+    "bad_drawdown_pct": -15.6,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 8
+   },
+   "entries": {
+    "judged": 0
+   },
+   "entry_exit": {
+    "entries": 81,
+    "learn_n": 58,
+    "check_n": 23,
+    "up_first_pct": 59.6,
+    "actual": {
+     "learn": 0.706,
+     "check": 3.944
+    },
+    "menu": {
+     "target 1R": {
+      "learn": 0.382,
+      "check": 1.186,
+      "all": 0.61
+     },
+     "target 1.5R": {
+      "learn": 0.697,
+      "check": 2.051,
+      "all": 1.082
+     },
+     "target 2R": {
+      "learn": 0.945,
+      "check": 2.889,
+      "all": 1.497
+     },
+     "target 3R": {
+      "learn": 0.936,
+      "check": 4.302,
+      "all": 1.891
+     },
+     "hold 1h": {
+      "learn": -0.32,
+      "check": -0.325,
+      "all": -0.321
+     },
+     "hold 4h": {
+      "learn": 0.317,
+      "check": 0.171,
+      "all": 0.276
+     },
+     "hold 12h": {
+      "learn": 0.214,
+      "check": 0.49,
+      "all": 0.292
+     },
+     "hold 24h": {
+      "learn": 0.495,
+      "check": 1.891,
+      "all": 0.891
+     },
+     "target 2R, 12h": {
+      "learn": 0.236,
+      "check": 0.329,
+      "all": 0.262
+     }
+    },
+    "best_learn": "target 2R"
+   },
+   "status": "active"
+  },
   {
    "id": "X120801",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R",
@@ -56,18 +151,18 @@
      },
      "target 1.5R": {
       "learn": 0.713,
-      "check": 1.993,
-      "all": 1.09
+      "check": 2.012,
+      "all": 1.095
      },
      "target 2R": {
       "learn": 0.988,
-      "check": 2.84,
-      "all": 1.532
+      "check": 2.86,
+      "all": 1.538
      },
      "target 3R": {
       "learn": 1.049,
-      "check": 4.257,
-      "all": 1.992
+      "check": 4.276,
+      "all": 1.998
      },
      "hold 1h": {
       "learn": -0.231,
@@ -86,8 +181,8 @@
      },
      "hold 24h": {
       "learn": 0.712,
-      "check": 2.499,
-      "all": 1.238
+      "check": 2.519,
+      "all": 1.244
      },
      "target 2R, 12h": {
       "learn": 0.26,
@@ -98,6 +193,101 @@
     "best_learn": "target 3R"
    },
    "status": "active"
+  },
+  {
+   "id": "H120801",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 US morning, US afternoon only",
+   "check_every": 5,
+   "about": "Same as X120801, but only opens trades in US morning (8 AM-12 PM ET), US afternoon (12-4 PM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
+   "value": 661.45,
+   "return_pct": 32.29,
+   "closed": 79,
+   "wins": 41,
+   "win_rate": 51.9,
+   "avg_win": 10.38,
+   "avg_loss": -6.95,
+   "profit_factor": 1.61,
+   "max_drawdown_pct": -12.34,
+   "trades_per_day": 0.88,
+   "first_half_pct": 16.31,
+   "second_half_pct": 13.74,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 79,
+    "chance_profit_pct": 98.7,
+    "median_pct": 43.4,
+    "bad_case_pct": 9.3,
+    "good_case_pct": 92.4,
+    "median_drawdown_pct": -9.2,
+    "bad_drawdown_pct": -17.0,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 9
+   },
+   "entries": {
+    "judged": 0
+   },
+   "entry_exit": {
+    "entries": 79,
+    "learn_n": 58,
+    "check_n": 21,
+    "up_first_pct": 57.4,
+    "actual": {
+     "learn": 0.86,
+     "check": 2.017
+    },
+    "menu": {
+     "target 1R": {
+      "learn": 0.429,
+      "check": 0.798,
+      "all": 0.527
+     },
+     "target 1.5R": {
+      "learn": 0.78,
+      "check": 1.411,
+      "all": 0.948
+     },
+     "target 2R": {
+      "learn": 1.064,
+      "check": 2.237,
+      "all": 1.375
+     },
+     "target 3R": {
+      "learn": 1.127,
+      "check": 3.557,
+      "all": 1.773
+     },
+     "hold 1h": {
+      "learn": -0.229,
+      "check": -0.401,
+      "all": -0.275
+     },
+     "hold 4h": {
+      "learn": 0.447,
+      "check": -0.478,
+      "all": 0.201
+     },
+     "hold 12h": {
+      "learn": 0.338,
+      "check": 0.147,
+      "all": 0.287
+     },
+     "hold 24h": {
+      "learn": 0.806,
+      "check": 1.776,
+      "all": 1.064
+     },
+     "target 2R, 12h": {
+      "learn": 0.36,
+      "check": 0.147,
+      "all": 0.303
+     }
+    },
+    "best_learn": "target 3R"
+   },
+   "status": "retired"
   },
   {
    "id": "MD2",
@@ -146,23 +336,23 @@
     "menu": {
      "target 1R": {
       "learn": 0.509,
-      "check": 1.137,
-      "all": 0.988
+      "check": 1.132,
+      "all": 0.984
      },
      "target 1.5R": {
       "learn": 0.376,
-      "check": 1.829,
-      "all": 1.484
+      "check": 1.834,
+      "all": 1.488
      },
      "target 2R": {
       "learn": 0.438,
-      "check": 2.13,
-      "all": 1.728
+      "check": 2.135,
+      "all": 1.732
      },
      "target 3R": {
       "learn": 0.823,
-      "check": 2.914,
-      "all": 2.417
+      "check": 2.919,
+      "all": 2.421
      },
      "hold 1h": {
       "learn": -0.386,
@@ -171,23 +361,23 @@
      },
      "hold 4h": {
       "learn": -0.659,
-      "check": 0.21,
-      "all": 0.004
+      "check": 0.203,
+      "all": -0.001
      },
      "hold 12h": {
       "learn": -0.111,
-      "check": 0.724,
-      "all": 0.526
+      "check": 0.718,
+      "all": 0.521
      },
      "hold 24h": {
       "learn": 1.828,
-      "check": 1.15,
-      "all": 1.311
+      "check": 1.145,
+      "all": 1.308
      },
      "target 2R, 12h": {
       "learn": -0.569,
-      "check": 1.009,
-      "all": 0.634
+      "check": 1.003,
+      "all": 0.63
      }
     },
     "best_learn": "hold 24h"
@@ -195,7 +385,7 @@
    "status": "active"
   },
   {
-   "id": "H120801",
+   "id": "H120802",
    "name": "Short: contest rules upside down, down market only \u00b7 London only",
    "check_every": 15,
    "about": "Same as MD2, but only opens trades in London (2-8 AM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
@@ -241,23 +431,23 @@
     "menu": {
      "target 1R": {
       "learn": 1.348,
-      "check": 0.87,
-      "all": 0.992
+      "check": 0.873,
+      "all": 0.994
      },
      "target 1.5R": {
       "learn": 1.46,
-      "check": 1.324,
-      "all": 1.359
+      "check": 1.342,
+      "all": 1.372
      },
      "target 2R": {
       "learn": 1.666,
-      "check": 1.865,
-      "all": 1.814
+      "check": 1.883,
+      "all": 1.828
      },
      "target 3R": {
       "learn": 1.762,
-      "check": 1.909,
-      "all": 1.872
+      "check": 1.927,
+      "all": 1.885
      },
      "hold 1h": {
       "learn": -0.492,
@@ -266,23 +456,23 @@
      },
      "hold 4h": {
       "learn": -0.272,
-      "check": -0.571,
-      "all": -0.495
+      "check": -0.581,
+      "all": -0.502
      },
      "hold 12h": {
       "learn": 0.591,
-      "check": 0.337,
-      "all": 0.402
+      "check": 0.34,
+      "all": 0.404
      },
      "hold 24h": {
       "learn": 1.69,
-      "check": 0.958,
-      "all": 1.144
+      "check": 0.961,
+      "all": 1.147
      },
      "target 2R, 12h": {
       "learn": -0.03,
-      "check": 0.812,
-      "all": 0.598
+      "check": 0.815,
+      "all": 0.6
      }
     },
     "best_learn": "target 3R"
@@ -341,18 +531,18 @@
      },
      "target 1.5R": {
       "learn": 0.3,
-      "check": 2.231,
-      "all": 0.909
+      "check": 2.245,
+      "all": 0.914
      },
      "target 2R": {
       "learn": 0.698,
-      "check": 2.863,
-      "all": 1.381
+      "check": 2.877,
+      "all": 1.385
      },
      "target 3R": {
       "learn": 0.687,
-      "check": 3.945,
-      "all": 1.714
+      "check": 3.959,
+      "all": 1.719
      },
      "hold 1h": {
       "learn": -0.196,
@@ -371,103 +561,8 @@
      },
      "hold 24h": {
       "learn": 0.396,
-      "check": 2.096,
-      "all": 0.932
-     },
-     "target 2R, 12h": {
-      "learn": 0.33,
-      "check": 0.675,
-      "all": 0.439
-     }
-    },
-    "best_learn": "target 2R"
-   },
-   "status": "active"
-  },
-  {
-   "id": "D120803",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
-   "check_every": 5,
-   "about": "Short (bets on a fall), upside-down prices: From the big-move study: when S&P 500 over the last hour (market open) +0.1% or more and price change over the last 4 hours under -1.1%, a 4%+ drop within the hour was 10.41x as likely as normal on the learn days and 6.31x on the 30 unseen check days.",
-   "value": 617.56,
-   "return_pct": 23.51,
-   "closed": 111,
-   "wins": 61,
-   "win_rate": 55.0,
-   "avg_win": 4.63,
-   "avg_loss": -3.29,
-   "profit_factor": 1.71,
-   "max_drawdown_pct": -6.36,
-   "trades_per_day": 1.23,
-   "first_half_pct": 9.26,
-   "second_half_pct": 13.05,
-   "exits": {
-    "judged": 0
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 111,
-    "chance_profit_pct": 97.7,
-    "median_pct": 26.9,
-    "bad_case_pct": 4.6,
-    "good_case_pct": 55.7,
-    "median_drawdown_pct": -6.2,
-    "bad_drawdown_pct": -11.5,
-    "median_losing_streak": 5,
-    "bad_losing_streak": 8
-   },
-   "entries": {
-    "judged": 0
-   },
-   "entry_exit": {
-    "entries": 111,
-    "learn_n": 76,
-    "check_n": 35,
-    "up_first_pct": 60.0,
-    "actual": {
-     "learn": 0.537,
-     "check": 0.629
-    },
-    "menu": {
-     "target 1R": {
-      "learn": 0.071,
-      "check": 1.344,
-      "all": 0.472
-     },
-     "target 1.5R": {
-      "learn": 0.3,
-      "check": 2.231,
-      "all": 0.909
-     },
-     "target 2R": {
-      "learn": 0.698,
-      "check": 2.863,
-      "all": 1.381
-     },
-     "target 3R": {
-      "learn": 0.687,
-      "check": 3.945,
-      "all": 1.714
-     },
-     "hold 1h": {
-      "learn": -0.196,
-      "check": -0.252,
-      "all": -0.214
-     },
-     "hold 4h": {
-      "learn": 0.413,
-      "check": 0.626,
-      "all": 0.48
-     },
-     "hold 12h": {
-      "learn": 0.211,
-      "check": 0.954,
-      "all": 0.445
-     },
-     "hold 24h": {
-      "learn": 0.396,
-      "check": 2.096,
-      "all": 0.932
+      "check": 2.11,
+      "all": 0.937
      },
      "target 2R, 12h": {
       "learn": 0.33,
@@ -679,7 +774,7 @@
    "status": "active"
   },
   {
-   "id": "H120802",
+   "id": "H120803",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 US morning, US afternoon only",
    "check_every": 5,
    "about": "Same as D120801, but only opens trades in US morning (8 AM-12 PM ET), US afternoon (12-4 PM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
@@ -774,6 +869,101 @@
    "status": "retired"
   },
   {
+   "id": "R120802",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 up/chop market only",
+   "check_every": 5,
+   "about": "Same as X120801, but only opens trades in a up market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "value": 600.55,
+   "return_pct": 20.11,
+   "closed": 49,
+   "wins": 26,
+   "win_rate": 53.1,
+   "avg_win": 10.26,
+   "avg_loss": -7.22,
+   "profit_factor": 1.61,
+   "max_drawdown_pct": -13.0,
+   "trades_per_day": 0.54,
+   "first_half_pct": 15.43,
+   "second_half_pct": 4.06,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 49,
+    "chance_profit_pct": 93.8,
+    "median_pct": 24.0,
+    "bad_case_pct": -1.3,
+    "good_case_pct": 54.1,
+    "median_drawdown_pct": -7.6,
+    "bad_drawdown_pct": -15.0,
+    "median_losing_streak": 4,
+    "bad_losing_streak": 8
+   },
+   "entries": {
+    "judged": 0
+   },
+   "entry_exit": {
+    "entries": 49,
+    "learn_n": 49,
+    "check_n": 0,
+    "up_first_pct": 55.9,
+    "actual": {
+     "learn": 1.144,
+     "check": null
+    },
+    "menu": {
+     "target 1R": {
+      "learn": 0.364,
+      "check": null,
+      "all": 0.364
+     },
+     "target 1.5R": {
+      "learn": 0.932,
+      "check": null,
+      "all": 0.932
+     },
+     "target 2R": {
+      "learn": 1.343,
+      "check": null,
+      "all": 1.343
+     },
+     "target 3R": {
+      "learn": 1.34,
+      "check": null,
+      "all": 1.34
+     },
+     "hold 1h": {
+      "learn": -0.302,
+      "check": null,
+      "all": -0.302
+     },
+     "hold 4h": {
+      "learn": 0.206,
+      "check": null,
+      "all": 0.206
+     },
+     "hold 12h": {
+      "learn": 0.065,
+      "check": null,
+      "all": 0.065
+     },
+     "hold 24h": {
+      "learn": 0.408,
+      "check": null,
+      "all": 0.408
+     },
+     "target 2R, 12h": {
+      "learn": 0.217,
+      "check": null,
+      "all": 0.217
+     }
+    },
+    "best_learn": "target 2R"
+   },
+   "status": "retired"
+  },
+  {
    "id": "G3",
    "name": "Grok exit on our best short: down market, 2.5x target",
    "check_every": 15,
@@ -820,23 +1010,23 @@
     "menu": {
      "target 1R": {
       "learn": 0.079,
-      "check": 0.163,
-      "all": 0.147
+      "check": 0.165,
+      "all": 0.149
      },
      "target 1.5R": {
       "learn": 0.48,
-      "check": 0.759,
-      "all": 0.706
+      "check": 0.776,
+      "all": 0.719
      },
      "target 2R": {
       "learn": 1.057,
-      "check": 1.269,
-      "all": 1.228
+      "check": 1.286,
+      "all": 1.242
      },
      "target 3R": {
       "learn": 1.602,
-      "check": 1.046,
-      "all": 1.153
+      "check": 1.063,
+      "all": 1.166
      },
      "hold 1h": {
       "learn": 0.287,
@@ -855,8 +1045,8 @@
      },
      "hold 24h": {
       "learn": 2.908,
-      "check": 0.252,
-      "all": 0.763
+      "check": 0.254,
+      "all": 0.764
      },
      "target 2R, 12h": {
       "learn": 0.169,
@@ -867,110 +1057,6 @@
     "best_learn": "hold 24h"
    },
    "status": "active"
-  },
-  {
-   "id": "H120803",
-   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 Asia, London, US morning, US afternoon only",
-   "check_every": 5,
-   "about": "Same as R120801, but only opens trades in Asia (7 PM-2 AM ET), London (2-8 AM ET), US morning (8 AM-12 PM ET), US afternoon (12-4 PM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
-   "value": 584.96,
-   "return_pct": 16.99,
-   "closed": 52,
-   "wins": 20,
-   "win_rate": 38.5,
-   "avg_win": 12.63,
-   "avg_loss": -5.24,
-   "profit_factor": 1.51,
-   "max_drawdown_pct": -8.64,
-   "trades_per_day": 0.58,
-   "first_half_pct": 13.0,
-   "second_half_pct": 3.53,
-   "exits": {
-    "judged": 52,
-    "too_early_pct": 46.2,
-    "good_pct": 32.7,
-    "about_right_pct": 21.2,
-    "avg_missed_when_early_pct": 9.66
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 52,
-    "chance_profit_pct": 85.1,
-    "median_pct": 17.4,
-    "bad_case_pct": -7.8,
-    "good_case_pct": 56.4,
-    "median_drawdown_pct": -9.2,
-    "bad_drawdown_pct": -17.6,
-    "median_losing_streak": 6,
-    "bad_losing_streak": 11
-   },
-   "entries": {
-    "judged": 52,
-    "good_pct": 53.8,
-    "late_pct": 25.0,
-    "wait_pct": 17.3,
-    "flat_pct": 3.8,
-    "median_run_up_pct": 4.44
-   },
-   "entry_exit": {
-    "entries": 52,
-    "learn_n": 52,
-    "check_n": 0,
-    "up_first_pct": 55.3,
-    "actual": {
-     "learn": 1.051,
-     "check": null
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -0.061,
-      "check": null,
-      "all": -0.061
-     },
-     "target 1.5R": {
-      "learn": -0.164,
-      "check": null,
-      "all": -0.164
-     },
-     "target 2R": {
-      "learn": 0.224,
-      "check": null,
-      "all": 0.224
-     },
-     "target 3R": {
-      "learn": 0.883,
-      "check": null,
-      "all": 0.883
-     },
-     "hold 1h": {
-      "learn": -0.321,
-      "check": null,
-      "all": -0.321
-     },
-     "hold 4h": {
-      "learn": 0.144,
-      "check": null,
-      "all": 0.144
-     },
-     "hold 12h": {
-      "learn": 0.584,
-      "check": null,
-      "all": 0.584
-     },
-     "hold 24h": {
-      "learn": 0.743,
-      "check": null,
-      "all": 0.743
-     },
-     "target 2R, 12h": {
-      "learn": 0.259,
-      "check": null,
-      "all": 0.259
-     }
-    },
-    "best_learn": "target 3R"
-   },
-   "status": "retired"
   },
   {
    "id": "R120801",
@@ -1331,23 +1417,23 @@
     "menu": {
      "target 1R": {
       "learn": 0.162,
-      "check": 1.133,
-      "all": 0.467
+      "check": 1.147,
+      "all": 0.472
      },
      "target 1.5R": {
       "learn": 0.173,
-      "check": 1.911,
-      "all": 0.718
+      "check": 1.938,
+      "all": 0.727
      },
      "target 2R": {
       "learn": 0.396,
-      "check": 2.275,
-      "all": 0.986
+      "check": 2.302,
+      "all": 0.994
      },
      "target 3R": {
       "learn": 0.396,
-      "check": 3.407,
-      "all": 1.342
+      "check": 3.434,
+      "all": 1.35
      },
      "hold 1h": {
       "learn": -0.315,
@@ -1366,103 +1452,8 @@
      },
      "hold 24h": {
       "learn": 0.02,
-      "check": 2.119,
-      "all": 0.679
-     },
-     "target 2R, 12h": {
-      "learn": 0.314,
-      "check": 0.354,
-      "all": 0.327
-     }
-    },
-    "best_learn": "target 2R"
-   },
-   "status": "active"
-  },
-  {
-   "id": "D120804",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
-   "check_every": 5,
-   "about": "Short (bets on a fall), upside-down prices: From the big-move study: when S&P 500 over the last hour (market open) +0.1% or more and price change over the last hour under -0.6%, a 4%+ drop within the hour was 5.97x as likely as normal on the learn days and 7.64x on the 30 unseen check days.",
-   "value": 567.82,
-   "return_pct": 13.56,
-   "closed": 121,
-   "wins": 63,
-   "win_rate": 52.1,
-   "avg_win": 4.03,
-   "avg_loss": -3.21,
-   "profit_factor": 1.36,
-   "max_drawdown_pct": -10.23,
-   "trades_per_day": 1.34,
-   "first_half_pct": 2.13,
-   "second_half_pct": 11.19,
-   "exits": {
-    "judged": 0
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 121,
-    "chance_profit_pct": 89.3,
-    "median_pct": 16.8,
-    "bad_case_pct": -4.2,
-    "good_case_pct": 44.0,
-    "median_drawdown_pct": -7.6,
-    "bad_drawdown_pct": -14.4,
-    "median_losing_streak": 6,
-    "bad_losing_streak": 9
-   },
-   "entries": {
-    "judged": 0
-   },
-   "entry_exit": {
-    "entries": 121,
-    "learn_n": 83,
-    "check_n": 38,
-    "up_first_pct": 59.5,
-    "actual": {
-     "learn": 0.315,
-     "check": 0.353
-    },
-    "menu": {
-     "target 1R": {
-      "learn": 0.162,
-      "check": 1.133,
-      "all": 0.467
-     },
-     "target 1.5R": {
-      "learn": 0.173,
-      "check": 1.911,
-      "all": 0.718
-     },
-     "target 2R": {
-      "learn": 0.396,
-      "check": 2.275,
-      "all": 0.986
-     },
-     "target 3R": {
-      "learn": 0.396,
-      "check": 3.407,
-      "all": 1.342
-     },
-     "hold 1h": {
-      "learn": -0.315,
-      "check": -0.63,
-      "all": -0.414
-     },
-     "hold 4h": {
-      "learn": 0.182,
-      "check": 0.737,
-      "all": 0.356
-     },
-     "hold 12h": {
-      "learn": 0.236,
-      "check": 0.781,
-      "all": 0.407
-     },
-     "hold 24h": {
-      "learn": 0.02,
-      "check": 2.119,
-      "all": 0.679
+      "check": 2.146,
+      "all": 0.688
      },
      "target 2R, 12h": {
       "learn": 0.314,
@@ -1596,11 +1587,11 @@
    "first_half_pct": 13.91,
    "second_half_pct": -3.09,
    "exits": {
-    "judged": 85,
-    "too_early_pct": 40.0,
-    "good_pct": 38.8,
-    "about_right_pct": 21.2,
-    "avg_missed_when_early_pct": 9.81
+    "judged": 86,
+    "too_early_pct": 40.7,
+    "good_pct": 38.4,
+    "about_right_pct": 20.9,
+    "avg_missed_when_early_pct": 9.69
    },
    "stress": {
     "sims": 1000,
@@ -1729,23 +1720,23 @@
     "menu": {
      "target 1R": {
       "learn": -1.035,
-      "check": 0.184,
-      "all": -0.62
+      "check": 0.216,
+      "all": -0.609
      },
      "target 1.5R": {
       "learn": -0.899,
-      "check": 0.688,
-      "all": -0.359
+      "check": 0.72,
+      "all": -0.348
      },
      "target 2R": {
       "learn": -0.403,
-      "check": 0.948,
-      "all": 0.057
+      "check": 0.98,
+      "all": 0.068
      },
      "target 3R": {
       "learn": 0.173,
-      "check": 2.385,
-      "all": 0.926
+      "check": 2.417,
+      "all": 0.937
      },
      "hold 1h": {
       "learn": -0.507,
@@ -1918,58 +1909,58 @@
    },
    "entry_exit": {
     "entries": 184,
-    "learn_n": 123,
-    "check_n": 61,
+    "learn_n": 124,
+    "check_n": 60,
     "up_first_pct": 57.9,
     "actual": {
-     "learn": -0.267,
-     "check": 1.255
+     "learn": -0.26,
+     "check": 1.267
     },
     "menu": {
      "target 1R": {
-      "learn": -0.115,
-      "check": 1.137,
-      "all": 0.3
+      "learn": -0.085,
+      "check": 1.092,
+      "all": 0.299
      },
      "target 1.5R": {
-      "learn": -0.142,
-      "check": 1.819,
-      "all": 0.508
+      "learn": -0.097,
+      "check": 1.764,
+      "all": 0.51
      },
      "target 2R": {
-      "learn": -0.147,
-      "check": 2.138,
-      "all": 0.61
+      "learn": -0.1,
+      "check": 2.084,
+      "all": 0.612
      },
      "target 3R": {
-      "learn": -0.244,
-      "check": 2.928,
-      "all": 0.808
+      "learn": -0.196,
+      "check": 2.888,
+      "all": 0.809
      },
      "hold 1h": {
-      "learn": -0.437,
-      "check": -0.07,
+      "learn": -0.439,
+      "check": -0.06,
       "all": -0.315
      },
      "hold 4h": {
-      "learn": -0.455,
-      "check": 0.166,
-      "all": -0.249
+      "learn": -0.464,
+      "check": 0.189,
+      "all": -0.251
      },
      "hold 12h": {
-      "learn": 0.046,
+      "learn": 0.05,
       "check": 0.861,
-      "all": 0.316
+      "all": 0.314
      },
      "hold 24h": {
-      "learn": -0.136,
-      "check": 1.218,
-      "all": 0.313
+      "learn": -0.131,
+      "check": 1.226,
+      "all": 0.312
      },
      "target 2R, 12h": {
-      "learn": -0.059,
-      "check": 1.146,
-      "all": 0.34
+      "learn": -0.055,
+      "check": 1.15,
+      "all": 0.338
      }
     },
     "best_learn": "hold 12h"
@@ -2191,14 +2182,14 @@
    "about": "SK1 upside down: the Nasdaq is down 0.8%+ today and the S&P 500 fell in the last hour; shorts a coin that turns down but hasn't fallen as much yet.",
    "value": 526.13,
    "return_pct": 5.23,
-   "closed": 39,
+   "closed": 41,
    "wins": 21,
-   "win_rate": 53.8,
+   "win_rate": 51.2,
    "avg_win": 7.17,
-   "avg_loss": -6.91,
+   "avg_loss": -6.25,
    "profit_factor": 1.21,
    "max_drawdown_pct": -11.82,
-   "trades_per_day": 0.43,
+   "trades_per_day": 0.46,
    "first_half_pct": -3.2,
    "second_half_pct": 8.71,
    "exits": {
@@ -2206,15 +2197,15 @@
    },
    "stress": {
     "sims": 1000,
-    "trades": 39,
-    "chance_profit_pct": 70.9,
-    "median_pct": 6.7,
-    "bad_case_pct": -11.9,
-    "good_case_pct": 29.8,
-    "median_drawdown_pct": -8.7,
-    "bad_drawdown_pct": -17.4,
+    "trades": 41,
+    "chance_profit_pct": 69.9,
+    "median_pct": 6.2,
+    "bad_case_pct": -12.3,
+    "good_case_pct": 31.0,
+    "median_drawdown_pct": -8.8,
+    "bad_drawdown_pct": -17.5,
     "median_losing_streak": 4,
-    "bad_losing_streak": 7
+    "bad_losing_streak": 8
    },
    "entries": {
     "judged": 0
@@ -2226,28 +2217,28 @@
     "up_first_pct": 58.6,
     "actual": {
      "learn": -0.86,
-     "check": 2.009
+     "check": 1.791
     },
     "menu": {
      "target 1R": {
       "learn": -1.12,
-      "check": 0.958,
-      "all": -0.107
+      "check": 0.983,
+      "all": -0.094
      },
      "target 1.5R": {
       "learn": -0.721,
-      "check": 1.055,
-      "all": 0.145
+      "check": 1.081,
+      "all": 0.158
      },
      "target 2R": {
       "learn": -1.246,
-      "check": 0.765,
-      "all": -0.265
+      "check": 0.791,
+      "all": -0.252
      },
      "target 3R": {
       "learn": -1.221,
-      "check": 2.112,
-      "all": 0.405
+      "check": 2.137,
+      "all": 0.417
      },
      "hold 1h": {
       "learn": -0.655,
@@ -2266,8 +2257,8 @@
      },
      "hold 24h": {
       "learn": -1.204,
-      "check": 3.305,
-      "all": 0.996
+      "check": 3.302,
+      "all": 0.994
      },
      "target 2R, 12h": {
       "learn": -0.472,
@@ -2278,6 +2269,101 @@
     "best_learn": "hold 4h"
    },
    "status": "active"
+  },
+  {
+   "id": "S120817",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m",
+   "check_every": 15,
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys when the 9 average crosses above the 21 on 15-minute candles; only while Bitcoin is above its 200-hour average; stop 3.1 ATR (max 20%), trails from 1.8x risk at 2.8 ATR, gives up after 12h under +0.4%.",
+   "value": 523.72,
+   "return_pct": 4.74,
+   "closed": 193,
+   "wins": 70,
+   "win_rate": 36.3,
+   "avg_win": 6.63,
+   "avg_loss": -3.61,
+   "profit_factor": 1.05,
+   "max_drawdown_pct": -12.13,
+   "trades_per_day": 2.14,
+   "first_half_pct": 5.5,
+   "second_half_pct": -0.72,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 193,
+    "chance_profit_pct": 59.0,
+    "median_pct": 5.4,
+    "bad_case_pct": -28.4,
+    "good_case_pct": 52.8,
+    "median_drawdown_pct": -19.5,
+    "bad_drawdown_pct": -36.2,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 15
+   },
+   "entries": {
+    "judged": 0
+   },
+   "entry_exit": {
+    "entries": 195,
+    "learn_n": 107,
+    "check_n": 88,
+    "up_first_pct": 52.3,
+    "actual": {
+     "learn": -0.026,
+     "check": 0.207
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.297,
+      "check": 0.119,
+      "all": -0.109
+     },
+     "target 1.5R": {
+      "learn": -0.161,
+      "check": 0.412,
+      "all": 0.098
+     },
+     "target 2R": {
+      "learn": 0.057,
+      "check": 0.661,
+      "all": 0.33
+     },
+     "target 3R": {
+      "learn": -0.182,
+      "check": 0.698,
+      "all": 0.215
+     },
+     "hold 1h": {
+      "learn": -0.35,
+      "check": -0.624,
+      "all": -0.474
+     },
+     "hold 4h": {
+      "learn": -0.329,
+      "check": -0.658,
+      "all": -0.478
+     },
+     "hold 12h": {
+      "learn": -0.375,
+      "check": -0.173,
+      "all": -0.284
+     },
+     "hold 24h": {
+      "learn": -0.473,
+      "check": 0.267,
+      "all": -0.139
+     },
+     "target 2R, 12h": {
+      "learn": -0.42,
+      "check": -0.027,
+      "all": -0.242
+     }
+    },
+    "best_learn": "target 2R"
+   },
+   "status": "new idea (not added)"
   },
   {
    "id": "S120819",
@@ -2371,6 +2457,101 @@
      }
     },
     "best_learn": "target 3R"
+   },
+   "status": "new idea (not added)"
+  },
+  {
+   "id": "D120806",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and Bitcoin's change over \u00b7 5m",
+   "check_every": 5,
+   "about": "Short (bets on a fall), upside-down prices: From the big-move study: when S&P 500 over the last hour (market open) +0.1% or more and Bitcoin's change over the last 4 hours under -0.4%, a 4%+ drop within the hour was 7.76x as likely as normal on the learn days and 4.75x on the 30 unseen check days.",
+   "value": 521.06,
+   "return_pct": 4.21,
+   "closed": 70,
+   "wins": 34,
+   "win_rate": 48.6,
+   "avg_win": 4.77,
+   "avg_loss": -3.92,
+   "profit_factor": 1.15,
+   "max_drawdown_pct": -12.52,
+   "trades_per_day": 0.78,
+   "first_half_pct": -0.69,
+   "second_half_pct": 4.93,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 70,
+    "chance_profit_pct": 70.0,
+    "median_pct": 5.6,
+    "bad_case_pct": -10.6,
+    "good_case_pct": 27.0,
+    "median_drawdown_pct": -8.3,
+    "bad_drawdown_pct": -16.6,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 9
+   },
+   "entries": {
+    "judged": 0
+   },
+   "entry_exit": {
+    "entries": 70,
+    "learn_n": 39,
+    "check_n": 31,
+    "up_first_pct": 51.0,
+    "actual": {
+     "learn": 0.045,
+     "check": 0.384
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.551,
+      "check": 0.998,
+      "all": 0.135
+     },
+     "target 1.5R": {
+      "learn": -0.412,
+      "check": 1.969,
+      "all": 0.643
+     },
+     "target 2R": {
+      "learn": -0.195,
+      "check": 3.022,
+      "all": 1.23
+     },
+     "target 3R": {
+      "learn": -0.087,
+      "check": 3.991,
+      "all": 1.719
+     },
+     "hold 1h": {
+      "learn": -0.503,
+      "check": -0.253,
+      "all": -0.392
+     },
+     "hold 4h": {
+      "learn": 0.096,
+      "check": 0.969,
+      "all": 0.482
+     },
+     "hold 12h": {
+      "learn": -0.436,
+      "check": 1.45,
+      "all": 0.399
+     },
+     "hold 24h": {
+      "learn": -0.765,
+      "check": 2.38,
+      "all": 0.628
+     },
+     "target 2R, 12h": {
+      "learn": -0.157,
+      "check": 0.317,
+      "all": 0.053
+     }
+    },
+    "best_learn": "hold 4h"
    },
    "status": "new idea (not added)"
   },
@@ -2675,11 +2856,11 @@
    "first_half_pct": 11.1,
    "second_half_pct": -6.88,
    "exits": {
-    "judged": 85,
-    "too_early_pct": 42.4,
-    "good_pct": 40.0,
-    "about_right_pct": 17.6,
-    "avg_missed_when_early_pct": 9.75
+    "judged": 86,
+    "too_early_pct": 43.0,
+    "good_pct": 39.5,
+    "about_right_pct": 17.4,
+    "avg_missed_when_early_pct": 9.64
    },
    "stress": {
     "sims": 1000,
@@ -2987,11 +3168,11 @@
    "first_half_pct": 7.9,
    "second_half_pct": -6.91,
    "exits": {
-    "judged": 85,
-    "too_early_pct": 40.0,
-    "good_pct": 38.8,
-    "about_right_pct": 21.2,
-    "avg_missed_when_early_pct": 9.81
+    "judged": 86,
+    "too_early_pct": 40.7,
+    "good_pct": 38.4,
+    "about_right_pct": 20.9,
+    "avg_missed_when_early_pct": 9.69
    },
    "stress": {
     "sims": 1000,
@@ -3120,23 +3301,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.029,
-      "check": 0.14,
-      "all": 0.032
+      "check": 0.144,
+      "all": 0.033
      },
      "target 1.5R": {
       "learn": 0.054,
-      "check": 0.24,
-      "all": 0.121
+      "check": 0.244,
+      "all": 0.123
      },
      "target 2R": {
       "learn": 0.262,
-      "check": 0.583,
-      "all": 0.377
+      "check": 0.593,
+      "all": 0.381
      },
      "target 3R": {
       "learn": -0.027,
-      "check": 0.431,
-      "all": 0.138
+      "check": 0.442,
+      "all": 0.142
      },
      "hold 1h": {
       "learn": -0.374,
@@ -3145,23 +3326,23 @@
      },
      "hold 4h": {
       "learn": -0.463,
-      "check": -0.337,
-      "all": -0.418
+      "check": -0.343,
+      "all": -0.42
      },
      "hold 12h": {
       "learn": 0.032,
-      "check": -0.052,
-      "all": 0.002
+      "check": -0.057,
+      "all": 0.0
      },
      "hold 24h": {
       "learn": -0.064,
-      "check": 0.489,
-      "all": 0.135
+      "check": 0.492,
+      "all": 0.136
      },
      "target 2R, 12h": {
       "learn": -0.099,
-      "check": 0.158,
-      "all": -0.006
+      "check": 0.153,
+      "all": -0.008
      }
     },
     "best_learn": "target 2R"
@@ -3215,23 +3396,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.061,
-      "check": -0.132,
-      "all": -0.089
+      "check": -0.12,
+      "all": -0.084
      },
      "target 1.5R": {
       "learn": 0.122,
-      "check": -0.127,
-      "all": 0.022
+      "check": -0.116,
+      "all": 0.027
      },
      "target 2R": {
       "learn": 0.242,
-      "check": 0.468,
-      "all": 0.333
+      "check": 0.479,
+      "all": 0.337
      },
      "target 3R": {
       "learn": 0.052,
-      "check": 0.369,
-      "all": 0.179
+      "check": 0.38,
+      "all": 0.183
      },
      "hold 1h": {
       "learn": -0.461,
@@ -3245,18 +3426,18 @@
      },
      "hold 12h": {
       "learn": -0.352,
-      "check": -0.25,
-      "all": -0.311
+      "check": -0.238,
+      "all": -0.307
      },
      "hold 24h": {
       "learn": -0.184,
-      "check": -0.146,
-      "all": -0.169
+      "check": -0.134,
+      "all": -0.164
      },
      "target 2R, 12h": {
       "learn": -0.292,
-      "check": -0.003,
-      "all": -0.176
+      "check": 0.008,
+      "all": -0.172
      }
     },
     "best_learn": "target 2R"
@@ -3347,194 +3528,6 @@
    },
    "entry_exit": {
     "entries": 0
-   },
-   "status": "new idea (not added)"
-  },
-  {
-   "id": "S120837",
-   "name": "Volume spike +1.7% on 2.9x volume, Bitcoin-up only \u00b7 5m \u00b7 up market",
-   "check_every": 5,
-   "about": "Buys a 15-minute candle up 1.7%+ on 2.9x volume; only while Bitcoin is above its 200-hour average; bets 31% a trade, up to 3 at once; stop 1.7 ATR (max 17%), trails from 2.4x risk at 3.1 ATR, gives up after 8h under +3.8%. Only opens trades when the market is up (Bitcoin vs its 50-day average).",
-   "value": 495.35,
-   "return_pct": -0.93,
-   "closed": 84,
-   "wins": 29,
-   "win_rate": 34.5,
-   "avg_win": 8.76,
-   "avg_loss": -4.7,
-   "profit_factor": 0.98,
-   "max_drawdown_pct": -15.61,
-   "trades_per_day": 0.93,
-   "first_half_pct": -0.93,
-   "second_half_pct": 0.0,
-   "exits": {
-    "judged": 84,
-    "too_early_pct": 36.9,
-    "good_pct": 44.0,
-    "about_right_pct": 19.0,
-    "avg_missed_when_early_pct": 9.11
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 84,
-    "chance_profit_pct": 42.3,
-    "median_pct": -3.0,
-    "bad_case_pct": -24.6,
-    "good_case_pct": 28.6,
-    "median_drawdown_pct": -16.3,
-    "bad_drawdown_pct": -29.3,
-    "median_losing_streak": 8,
-    "bad_losing_streak": 14
-   },
-   "entries": {
-    "judged": 84,
-    "good_pct": 41.7,
-    "late_pct": 25.0,
-    "wait_pct": 22.6,
-    "flat_pct": 10.7,
-    "median_run_up_pct": 3.76
-   },
-   "entry_exit": {
-    "entries": 84,
-    "learn_n": 84,
-    "check_n": 0,
-    "up_first_pct": 49.4,
-    "actual": {
-     "learn": -0.053,
-     "check": null
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -0.737,
-      "check": null,
-      "all": -0.737
-     },
-     "target 1.5R": {
-      "learn": -0.859,
-      "check": null,
-      "all": -0.859
-     },
-     "target 2R": {
-      "learn": -0.586,
-      "check": null,
-      "all": -0.586
-     },
-     "target 3R": {
-      "learn": -0.381,
-      "check": null,
-      "all": -0.381
-     },
-     "hold 1h": {
-      "learn": -0.502,
-      "check": null,
-      "all": -0.502
-     },
-     "hold 4h": {
-      "learn": -0.378,
-      "check": null,
-      "all": -0.378
-     },
-     "hold 12h": {
-      "learn": 0.145,
-      "check": null,
-      "all": 0.145
-     },
-     "hold 24h": {
-      "learn": -0.442,
-      "check": null,
-      "all": -0.442
-     },
-     "target 2R, 12h": {
-      "learn": -0.169,
-      "check": null,
-      "all": -0.169
-     }
-    },
-    "best_learn": "hold 12h"
-   },
-   "status": "new idea (not added)"
-  },
-  {
-   "id": "S120831",
-   "name": "Short: Follow stocks: Nasdaq +1.3% today \u00b7 15m \u00b7 up/chop market",
-   "check_every": 15,
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. While the stock market is open: buys when the Nasdaq is up 1.3%+ today, the S&P 500 rose 0.2%+ in the last hour and the coin turns up; buys with a limit order 1% under the bid, waiting up to 30 min; bets 26% a trade, up to 1 at once; stop 3.7 ATR (max 15%), trails from 1.6x risk at 2.7 ATR, gives up after 12h under +4.0%. Only opens trades when the market is up or chop (Bitcoin vs its 50-day average).",
-   "value": 494.6,
-   "return_pct": -1.08,
-   "closed": 6,
-   "wins": 1,
-   "win_rate": 16.7,
-   "avg_win": 8.85,
-   "avg_loss": -2.85,
-   "profit_factor": 0.62,
-   "max_drawdown_pct": -2.06,
-   "trades_per_day": 0.07,
-   "first_half_pct": 0.42,
-   "second_half_pct": -1.49,
-   "exits": {
-    "judged": 0
-   },
-   "stress": null,
-   "entries": {
-    "judged": 0
-   },
-   "entry_exit": {
-    "entries": 6,
-    "learn_n": 6,
-    "check_n": 0,
-    "up_first_pct": 33.3,
-    "actual": {
-     "learn": -0.687,
-     "check": null
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -0.556,
-      "check": null,
-      "all": -0.556
-     },
-     "target 1.5R": {
-      "learn": 0.084,
-      "check": null,
-      "all": 0.084
-     },
-     "target 2R": {
-      "learn": 0.264,
-      "check": null,
-      "all": 0.264
-     },
-     "target 3R": {
-      "learn": -0.852,
-      "check": null,
-      "all": -0.852
-     },
-     "hold 1h": {
-      "learn": -0.189,
-      "check": null,
-      "all": -0.189
-     },
-     "hold 4h": {
-      "learn": -0.85,
-      "check": null,
-      "all": -0.85
-     },
-     "hold 12h": {
-      "learn": -0.726,
-      "check": null,
-      "all": -0.726
-     },
-     "hold 24h": {
-      "learn": -1.06,
-      "check": null,
-      "all": -1.06
-     },
-     "target 2R, 12h": {
-      "learn": -0.618,
-      "check": null,
-      "all": -0.618
-     }
-    },
-    "best_learn": "target 2R"
    },
    "status": "new idea (not added)"
   },
@@ -3764,11 +3757,11 @@
    "first_half_pct": 7.75,
    "second_half_pct": -10.08,
    "exits": {
-    "judged": 69,
-    "too_early_pct": 40.6,
-    "good_pct": 39.1,
-    "about_right_pct": 20.3,
-    "avg_missed_when_early_pct": 9.67
+    "judged": 70,
+    "too_early_pct": 41.4,
+    "good_pct": 38.6,
+    "about_right_pct": 20.0,
+    "avg_missed_when_early_pct": 9.53
    },
    "stress": {
     "sims": 1000,
@@ -3959,8 +3952,8 @@
    "name": "Short: weakest coins (bottom 15% by 7 days)",
    "check_every": 15,
    "about": "Bets on further falls in the coins that fell most over the last week; holds up to a week.",
-   "value": 482.88,
-   "return_pct": -3.42,
+   "value": 483.01,
+   "return_pct": -3.4,
    "closed": 225,
    "wins": 104,
    "win_rate": 46.2,
@@ -3969,7 +3962,7 @@
    "profit_factor": 0.96,
    "max_drawdown_pct": -29.33,
    "trades_per_day": 2.5,
-   "first_half_pct": -17.24,
+   "first_half_pct": -17.22,
    "second_half_pct": 16.69,
    "exits": {
     "judged": 0
@@ -3978,9 +3971,9 @@
     "sims": 1000,
     "trades": 225,
     "chance_profit_pct": 63.0,
-    "median_pct": 8.9,
-    "bad_case_pct": -26.9,
-    "good_case_pct": 70.3,
+    "median_pct": 9.1,
+    "bad_case_pct": -27.3,
+    "good_case_pct": 70.2,
     "median_drawdown_pct": -20.7,
     "bad_drawdown_pct": -37.7,
     "median_losing_streak": 8,
@@ -4001,48 +3994,48 @@
     "menu": {
      "target 1R": {
       "learn": -0.59,
-      "check": 0.436,
-      "all": -0.176
+      "check": 0.443,
+      "all": -0.173
      },
      "target 1.5R": {
       "learn": -0.396,
-      "check": 0.564,
-      "all": -0.009
+      "check": 0.571,
+      "all": -0.006
      },
      "target 2R": {
       "learn": -0.438,
-      "check": 0.861,
-      "all": 0.086
+      "check": 0.875,
+      "all": 0.092
      },
      "target 3R": {
-      "learn": -0.445,
-      "check": 0.884,
-      "all": 0.091
+      "learn": -0.49,
+      "check": 0.897,
+      "all": 0.07
      },
      "hold 1h": {
-      "learn": -0.618,
+      "learn": -0.617,
       "check": -0.22,
       "all": -0.457
      },
      "hold 4h": {
-      "learn": -0.622,
+      "learn": -0.633,
       "check": -0.318,
-      "all": -0.5
+      "all": -0.506
      },
      "hold 12h": {
-      "learn": -0.579,
-      "check": 0.08,
-      "all": -0.313
+      "learn": -0.563,
+      "check": 0.082,
+      "all": -0.303
      },
      "hold 24h": {
-      "learn": -0.804,
-      "check": 0.449,
-      "all": -0.298
+      "learn": -0.824,
+      "check": 0.456,
+      "all": -0.307
      },
      "target 2R, 12h": {
-      "learn": -0.576,
-      "check": 0.217,
-      "all": -0.256
+      "learn": -0.569,
+      "check": 0.219,
+      "all": -0.251
      }
     },
     "best_learn": "target 1.5R"
@@ -4258,6 +4251,110 @@
    "status": "active"
   },
   {
+   "id": "S120838",
+   "name": "Buy the dip, RSI under 23, any trend \u00b7 15m",
+   "check_every": 15,
+   "about": "Hourly trend up, buys when the 15-minute RSI is under 23 and turning up; bets 55% a trade, up to 1 at once; stop 3.2 ATR (max 10%), trails from 1.6x risk at 5.7 ATR, gives up after 72h under +2.3%.",
+   "value": 480.21,
+   "return_pct": -3.96,
+   "closed": 65,
+   "wins": 25,
+   "win_rate": 38.5,
+   "avg_win": 15.51,
+   "avg_loss": -10.19,
+   "profit_factor": 0.95,
+   "max_drawdown_pct": -26.16,
+   "trades_per_day": 0.72,
+   "first_half_pct": 13.68,
+   "second_half_pct": -15.51,
+   "exits": {
+    "judged": 64,
+    "too_early_pct": 31.2,
+    "good_pct": 43.8,
+    "about_right_pct": 25.0,
+    "avg_missed_when_early_pct": 9.98
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 65,
+    "chance_profit_pct": 30.7,
+    "median_pct": -12.7,
+    "bad_case_pct": -43.8,
+    "good_case_pct": 35.9,
+    "median_drawdown_pct": -29.6,
+    "bad_drawdown_pct": -47.9,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 12
+   },
+   "entries": {
+    "judged": 65,
+    "good_pct": 23.1,
+    "late_pct": 0.0,
+    "wait_pct": 29.2,
+    "flat_pct": 47.7,
+    "median_run_up_pct": 0.81
+   },
+   "entry_exit": {
+    "entries": 66,
+    "learn_n": 41,
+    "check_n": 25,
+    "up_first_pct": 56.8,
+    "actual": {
+     "learn": 0.347,
+     "check": -1.338
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -0.611,
+      "check": -0.637,
+      "all": -0.621
+     },
+     "target 1.5R": {
+      "learn": 0.039,
+      "check": -1.101,
+      "all": -0.393
+     },
+     "target 2R": {
+      "learn": 0.106,
+      "check": -1.048,
+      "all": -0.331
+     },
+     "target 3R": {
+      "learn": 0.182,
+      "check": -1.729,
+      "all": -0.542
+     },
+     "hold 1h": {
+      "learn": -0.929,
+      "check": -0.598,
+      "all": -0.803
+     },
+     "hold 4h": {
+      "learn": -0.811,
+      "check": 0.159,
+      "all": -0.444
+     },
+     "hold 12h": {
+      "learn": -0.327,
+      "check": 0.337,
+      "all": -0.075
+     },
+     "hold 24h": {
+      "learn": -0.071,
+      "check": -1.107,
+      "all": -0.463
+     },
+     "target 2R, 12h": {
+      "learn": -0.218,
+      "check": 0.516,
+      "all": 0.06
+     }
+    },
+    "best_learn": "target 3R"
+   },
+   "status": "active"
+  },
+  {
    "id": "L5",
    "name": "Bounce after a 8% drop \u00b7 5m \u00b7 limit buys",
    "check_every": 5,
@@ -4379,11 +4476,11 @@
    "first_half_pct": 1.29,
    "second_half_pct": -7.78,
    "exits": {
-    "judged": 116,
-    "too_early_pct": 37.1,
-    "good_pct": 38.8,
-    "about_right_pct": 24.1,
-    "avg_missed_when_early_pct": 12.25
+    "judged": 117,
+    "too_early_pct": 37.6,
+    "good_pct": 38.5,
+    "about_right_pct": 23.9,
+    "avg_missed_when_early_pct": 12.1
    },
    "stress": {
     "sims": 1000,
@@ -4625,23 +4722,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.675,
-      "check": -1.46,
-      "all": -0.904
+      "check": -1.43,
+      "all": -0.895
      },
      "target 1.5R": {
       "learn": -0.884,
-      "check": -1.284,
-      "all": -1.001
+      "check": -1.254,
+      "all": -0.992
      },
      "target 2R": {
       "learn": -0.855,
-      "check": -0.485,
-      "all": -0.747
+      "check": -0.454,
+      "all": -0.738
      },
      "target 3R": {
       "learn": -0.426,
-      "check": -2.685,
-      "all": -1.086
+      "check": -2.654,
+      "all": -1.077
      },
      "hold 1h": {
       "learn": -0.526,
@@ -4877,89 +4974,89 @@
    "name": "Short: random entries (control)",
    "check_every": 5,
    "about": "Shorts at random: the luck yardstick for every short strategy. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
-   "value": 434.36,
-   "return_pct": -13.13,
-   "closed": 331,
+   "value": 431.5,
+   "return_pct": -13.7,
+   "closed": 332,
    "wins": 162,
-   "win_rate": 48.9,
-   "avg_win": 2.81,
-   "avg_loss": -3.11,
-   "profit_factor": 0.87,
-   "max_drawdown_pct": -35.74,
-   "trades_per_day": 3.68,
-   "first_half_pct": -28.43,
-   "second_half_pct": 21.37,
+   "win_rate": 48.8,
+   "avg_win": 2.79,
+   "avg_loss": -3.09,
+   "profit_factor": 0.86,
+   "max_drawdown_pct": -35.91,
+   "trades_per_day": 3.69,
+   "first_half_pct": -28.88,
+   "second_half_pct": 21.35,
    "exits": {
     "judged": 0
    },
    "stress": {
     "sims": 1000,
-    "trades": 331,
-    "chance_profit_pct": 43.7,
-    "median_pct": -4.0,
-    "bad_case_pct": -34.5,
-    "good_case_pct": 44.4,
-    "median_drawdown_pct": -24.3,
-    "bad_drawdown_pct": -41.0,
+    "trades": 332,
+    "chance_profit_pct": 41.0,
+    "median_pct": -5.1,
+    "bad_case_pct": -35.4,
+    "good_case_pct": 40.4,
+    "median_drawdown_pct": -23.8,
+    "bad_drawdown_pct": -41.7,
     "median_losing_streak": 8,
-    "bad_losing_streak": 11
+    "bad_losing_streak": 12
    },
    "entries": {
     "judged": 0
    },
    "entry_exit": {
-    "entries": 334,
-    "learn_n": 227,
+    "entries": 335,
+    "learn_n": 228,
     "check_n": 107,
     "up_first_pct": 54.4,
     "actual": {
-     "learn": -0.413,
+     "learn": -0.42,
      "check": 0.866
     },
     "menu": {
      "target 1R": {
-      "learn": -0.034,
-      "check": 0.78,
-      "all": 0.227
+      "learn": -0.052,
+      "check": 0.795,
+      "all": 0.219
      },
      "target 1.5R": {
-      "learn": -0.174,
-      "check": 1.169,
-      "all": 0.256
+      "learn": -0.191,
+      "check": 1.184,
+      "all": 0.248
      },
      "target 2R": {
-      "learn": 0.037,
-      "check": 1.303,
-      "all": 0.442
+      "learn": 0.018,
+      "check": 1.319,
+      "all": 0.434
      },
      "target 3R": {
-      "learn": -0.121,
-      "check": 1.874,
-      "all": 0.518
+      "learn": -0.136,
+      "check": 1.89,
+      "all": 0.511
      },
      "hold 1h": {
-      "learn": -0.464,
+      "learn": -0.491,
       "check": -0.152,
-      "all": -0.364
+      "all": -0.383
      },
      "hold 4h": {
-      "learn": -0.368,
+      "learn": -0.371,
       "check": -0.227,
-      "all": -0.323
+      "all": -0.325
      },
      "hold 12h": {
-      "learn": -0.315,
-      "check": 0.347,
+      "learn": -0.32,
+      "check": 0.36,
       "all": -0.103
      },
      "hold 24h": {
-      "learn": -0.293,
-      "check": 0.995,
-      "all": 0.119
+      "learn": -0.291,
+      "check": 1.007,
+      "all": 0.124
      },
      "target 2R, 12h": {
-      "learn": -0.289,
-      "check": 0.373,
+      "learn": -0.294,
+      "check": 0.385,
       "all": -0.077
      }
     },
@@ -5068,110 +5165,6 @@
      }
     },
     "best_learn": "hold 24h"
-   },
-   "status": "active"
-  },
-  {
-   "id": "S120838",
-   "name": "Buy the dip, RSI under 23, any trend \u00b7 15m",
-   "check_every": 15,
-   "about": "Hourly trend up, buys when the 15-minute RSI is under 23 and turning up; bets 55% a trade, up to 1 at once; stop 3.2 ATR (max 10%), trails from 1.6x risk at 5.7 ATR, gives up after 72h under +2.3%.",
-   "value": 414.71,
-   "return_pct": -17.06,
-   "closed": 63,
-   "wins": 22,
-   "win_rate": 34.9,
-   "avg_win": 12.9,
-   "avg_loss": -9.0,
-   "profit_factor": 0.77,
-   "max_drawdown_pct": -24.96,
-   "trades_per_day": 0.7,
-   "first_half_pct": -0.25,
-   "second_half_pct": -16.85,
-   "exits": {
-    "judged": 62,
-    "too_early_pct": 30.6,
-    "good_pct": 38.7,
-    "about_right_pct": 30.6,
-    "avg_missed_when_early_pct": 9.39
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 63,
-    "chance_profit_pct": 17.0,
-    "median_pct": -21.1,
-    "bad_case_pct": -48.2,
-    "good_case_pct": 18.7,
-    "median_drawdown_pct": -31.9,
-    "bad_drawdown_pct": -50.9,
-    "median_losing_streak": 8,
-    "bad_losing_streak": 13
-   },
-   "entries": {
-    "judged": 63,
-    "good_pct": 20.6,
-    "late_pct": 0.0,
-    "wait_pct": 25.4,
-    "flat_pct": 54.0,
-    "median_run_up_pct": 0.78
-   },
-   "entry_exit": {
-    "entries": 63,
-    "learn_n": 39,
-    "check_n": 24,
-    "up_first_pct": 51.2,
-    "actual": {
-     "learn": -0.241,
-     "check": -1.338
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -0.965,
-      "check": -0.629,
-      "all": -0.837
-     },
-     "target 1.5R": {
-      "learn": -0.27,
-      "check": -1.113,
-      "all": -0.591
-     },
-     "target 2R": {
-      "learn": 0.006,
-      "check": -1.057,
-      "all": -0.399
-     },
-     "target 3R": {
-      "learn": -0.245,
-      "check": -1.767,
-      "all": -0.825
-     },
-     "hold 1h": {
-      "learn": -0.853,
-      "check": -0.589,
-      "all": -0.752
-     },
-     "hold 4h": {
-      "learn": -0.862,
-      "check": 0.199,
-      "all": -0.458
-     },
-     "hold 12h": {
-      "learn": -0.787,
-      "check": 0.385,
-      "all": -0.34
-     },
-     "hold 24h": {
-      "learn": -0.779,
-      "check": -1.119,
-      "all": -0.909
-     },
-     "target 2R, 12h": {
-      "learn": -0.672,
-      "check": 0.572,
-      "all": -0.198
-     }
-    },
-    "best_learn": "target 2R"
    },
    "status": "active"
   },
@@ -5345,29 +5338,29 @@
       "all": -1.452
      },
      "hold 1h": {
-      "learn": -0.575,
+      "learn": -0.591,
       "check": null,
-      "all": -0.575
+      "all": -0.591
      },
      "hold 4h": {
-      "learn": -0.799,
+      "learn": -0.794,
       "check": null,
-      "all": -0.799
+      "all": -0.794
      },
      "hold 12h": {
-      "learn": -1.022,
+      "learn": -1.032,
       "check": null,
-      "all": -1.022
+      "all": -1.032
      },
      "hold 24h": {
-      "learn": -1.706,
+      "learn": -1.67,
       "check": null,
-      "all": -1.706
+      "all": -1.67
      },
      "target 2R, 12h": {
-      "learn": -0.848,
+      "learn": -0.859,
       "check": null,
-      "all": -0.848
+      "all": -0.859
      }
     },
     "best_learn": "hold 1h"
@@ -5704,11 +5697,11 @@
    "first_half_pct": -14.21,
    "second_half_pct": -11.68,
    "exits": {
-    "judged": 100,
-    "too_early_pct": 46.0,
-    "good_pct": 38.0,
-    "about_right_pct": 16.0,
-    "avg_missed_when_early_pct": 13.31
+    "judged": 101,
+    "too_early_pct": 46.5,
+    "good_pct": 37.6,
+    "about_right_pct": 15.8,
+    "avg_missed_when_early_pct": 13.14
    },
    "stress": {
     "sims": 1000,
@@ -6003,17 +5996,17 @@
    "name": "Short: breakdowns, any trend, every 5 min",
    "check_every": 5,
    "about": "Bets on a fall on any break below the 12-candle low on 1.5x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
-   "value": 356.45,
-   "return_pct": -28.71,
+   "value": 356.26,
+   "return_pct": -28.75,
    "closed": 321,
    "wins": 144,
    "win_rate": 44.9,
    "avg_win": 2.67,
    "avg_loss": -2.99,
    "profit_factor": 0.73,
-   "max_drawdown_pct": -38.93,
+   "max_drawdown_pct": -38.94,
    "trades_per_day": 3.57,
-   "first_half_pct": -32.01,
+   "first_half_pct": -32.05,
    "second_half_pct": 4.85,
    "exits": {
     "judged": 0
@@ -6022,7 +6015,7 @@
     "sims": 1000,
     "trades": 321,
     "chance_profit_pct": 8.0,
-    "median_pct": -27.1,
+    "median_pct": -27.2,
     "bad_case_pct": -50.0,
     "good_case_pct": 5.3,
     "median_drawdown_pct": -35.8,
@@ -6039,29 +6032,29 @@
     "check_n": 107,
     "up_first_pct": 52.5,
     "actual": {
-     "learn": -0.689,
+     "learn": -0.69,
      "check": 0.582
     },
     "menu": {
      "target 1R": {
       "learn": -0.208,
-      "check": 0.631,
-      "all": 0.069
+      "check": 0.628,
+      "all": 0.068
      },
      "target 1.5R": {
       "learn": -0.33,
-      "check": 0.937,
-      "all": 0.088
+      "check": 0.934,
+      "all": 0.087
      },
      "target 2R": {
       "learn": -0.329,
-      "check": 1.281,
-      "all": 0.203
+      "check": 1.283,
+      "all": 0.204
      },
      "target 3R": {
-      "learn": -0.559,
-      "check": 1.288,
-      "all": 0.051
+      "learn": -0.573,
+      "check": 1.29,
+      "all": 0.042
      },
      "hold 1h": {
       "learn": -0.506,
@@ -6069,23 +6062,23 @@
       "all": -0.456
      },
      "hold 4h": {
-      "learn": -0.532,
+      "learn": -0.525,
       "check": 0.068,
-      "all": -0.334
+      "all": -0.329
      },
      "hold 12h": {
-      "learn": -0.524,
-      "check": -0.032,
-      "all": -0.361
+      "learn": -0.523,
+      "check": -0.036,
+      "all": -0.362
      },
      "hold 24h": {
-      "learn": -0.729,
-      "check": 0.348,
-      "all": -0.373
+      "learn": -0.735,
+      "check": 0.346,
+      "all": -0.378
      },
      "target 2R, 12h": {
-      "learn": -0.502,
-      "check": 0.081,
+      "learn": -0.501,
+      "check": 0.078,
       "all": -0.31
      }
     },
@@ -6140,23 +6133,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.512,
-      "check": 0.101,
-      "all": -0.303
+      "check": 0.117,
+      "all": -0.298
      },
      "target 1.5R": {
       "learn": -0.424,
-      "check": 0.607,
-      "all": -0.074
+      "check": 0.623,
+      "all": -0.069
      },
      "target 2R": {
       "learn": -0.304,
-      "check": 0.988,
-      "all": 0.135
+      "check": 1.004,
+      "all": 0.14
      },
      "target 3R": {
       "learn": -0.25,
-      "check": 1.427,
-      "all": 0.32
+      "check": 1.443,
+      "all": 0.325
      },
      "hold 1h": {
       "learn": -0.336,
@@ -6165,23 +6158,23 @@
      },
      "hold 4h": {
       "learn": -0.244,
-      "check": -0.053,
-      "all": -0.179
+      "check": -0.039,
+      "all": -0.175
      },
      "hold 12h": {
       "learn": -0.646,
-      "check": -0.311,
-      "all": -0.532
+      "check": -0.297,
+      "all": -0.527
      },
      "hold 24h": {
       "learn": -0.406,
-      "check": 0.31,
-      "all": -0.163
+      "check": 0.323,
+      "all": -0.159
      },
      "target 2R, 12h": {
       "learn": -0.594,
-      "check": -0.02,
-      "all": -0.399
+      "check": -0.006,
+      "all": -0.394
      }
     },
     "best_learn": "hold 4h"
@@ -6244,23 +6237,23 @@
     "menu": {
      "target 1R": {
       "learn": -1.088,
-      "check": -1.52,
-      "all": -1.197
+      "check": -1.525,
+      "all": -1.199
      },
      "target 1.5R": {
       "learn": -1.061,
-      "check": -1.865,
+      "check": -1.863,
       "all": -1.264
      },
      "target 2R": {
       "learn": -1.07,
-      "check": -1.734,
-      "all": -1.238
+      "check": -1.732,
+      "all": -1.237
      },
      "target 3R": {
       "learn": -0.904,
-      "check": -1.932,
-      "all": -1.164
+      "check": -1.951,
+      "all": -1.169
      },
      "hold 1h": {
       "learn": -0.817,
@@ -6274,18 +6267,18 @@
      },
      "hold 12h": {
       "learn": -0.958,
-      "check": -1.797,
-      "all": -1.17
+      "check": -1.79,
+      "all": -1.168
      },
      "hold 24h": {
       "learn": -0.975,
-      "check": -1.918,
-      "all": -1.213
+      "check": -1.898,
+      "all": -1.208
      },
      "target 2R, 12h": {
       "learn": -1.036,
-      "check": -1.606,
-      "all": -1.18
+      "check": -1.599,
+      "all": -1.179
      }
     },
     "best_learn": "hold 1h"
@@ -6310,11 +6303,11 @@
    "first_half_pct": -14.97,
    "second_half_pct": -16.74,
    "exits": {
-    "judged": 108,
-    "too_early_pct": 54.6,
-    "good_pct": 34.3,
-    "about_right_pct": 11.1,
-    "avg_missed_when_early_pct": 12.64
+    "judged": 109,
+    "too_early_pct": 55.0,
+    "good_pct": 33.9,
+    "about_right_pct": 11.0,
+    "avg_missed_when_early_pct": 12.52
    },
    "stress": {
     "sims": 1000,
@@ -6452,23 +6445,23 @@
     "menu": {
      "target 1R": {
       "learn": null,
-      "check": -1.65,
-      "all": -1.65
+      "check": -1.659,
+      "all": -1.659
      },
      "target 1.5R": {
       "learn": null,
-      "check": -1.469,
-      "all": -1.469
+      "check": -1.477,
+      "all": -1.477
      },
      "target 2R": {
       "learn": null,
-      "check": -1.349,
-      "all": -1.349
+      "check": -1.358,
+      "all": -1.358
      },
      "target 3R": {
       "learn": null,
-      "check": -1.014,
-      "all": -1.014
+      "check": -1.023,
+      "all": -1.023
      },
      "hold 1h": {
       "learn": null,
@@ -6660,23 +6653,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.907,
-      "check": -1.914,
-      "all": -1.201
+      "check": -1.918,
+      "all": -1.202
      },
      "target 1.5R": {
       "learn": -0.918,
-      "check": -2.156,
-      "all": -1.279
+      "check": -2.159,
+      "all": -1.28
      },
      "target 2R": {
       "learn": -0.772,
-      "check": -2.92,
-      "all": -1.398
+      "check": -2.923,
+      "all": -1.4
      },
      "target 3R": {
       "learn": -1.106,
-      "check": -2.91,
-      "all": -1.632
+      "check": -2.914,
+      "all": -1.633
      },
      "hold 1h": {
       "learn": -0.485,
@@ -6690,21 +6683,125 @@
      },
      "hold 12h": {
       "learn": -0.774,
-      "check": -2.658,
-      "all": -1.323
+      "check": -2.662,
+      "all": -1.324
      },
      "hold 24h": {
       "learn": -0.162,
-      "check": -3.024,
-      "all": -0.997
+      "check": -3.028,
+      "all": -0.998
      },
      "target 2R, 12h": {
       "learn": -0.801,
-      "check": -2.658,
-      "all": -1.343
+      "check": -2.662,
+      "all": -1.344
      }
     },
     "best_learn": "hold 24h"
+   },
+   "status": "active"
+  },
+  {
+   "id": "ST1",
+   "name": "Strongest coins (top 15% by 7 days)",
+   "check_every": 15,
+   "about": "Buys the coins that rose most over the last week among ours (momentum across coins); holds up to a week.",
+   "value": 338.52,
+   "return_pct": -32.3,
+   "closed": 224,
+   "wins": 79,
+   "win_rate": 35.3,
+   "avg_win": 5.83,
+   "avg_loss": -4.29,
+   "profit_factor": 0.74,
+   "max_drawdown_pct": -35.71,
+   "trades_per_day": 2.49,
+   "first_half_pct": -18.41,
+   "second_half_pct": -17.01,
+   "exits": {
+    "judged": 224,
+    "too_early_pct": 42.9,
+    "good_pct": 36.6,
+    "about_right_pct": 20.5,
+    "avg_missed_when_early_pct": 10.46
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 224,
+    "chance_profit_pct": 1.0,
+    "median_pct": -54.1,
+    "bad_case_pct": -69.7,
+    "good_case_pct": -24.5,
+    "median_drawdown_pct": -57.8,
+    "bad_drawdown_pct": -71.4,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 17
+   },
+   "entries": {
+    "judged": 226,
+    "good_pct": 29.2,
+    "late_pct": 1.8,
+    "wait_pct": 44.2,
+    "flat_pct": 24.8,
+    "median_run_up_pct": 0.7
+   },
+   "entry_exit": {
+    "entries": 226,
+    "learn_n": 183,
+    "check_n": 43,
+    "up_first_pct": 46.9,
+    "actual": {
+     "learn": -0.729,
+     "check": -2.062
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -1.053,
+      "check": -0.544,
+      "all": -0.956
+     },
+     "target 1.5R": {
+      "learn": -0.966,
+      "check": -1.141,
+      "all": -1.0
+     },
+     "target 2R": {
+      "learn": -0.825,
+      "check": -1.418,
+      "all": -0.938
+     },
+     "target 3R": {
+      "learn": -0.635,
+      "check": -2.474,
+      "all": -0.984
+     },
+     "hold 1h": {
+      "learn": -0.814,
+      "check": -0.595,
+      "all": -0.772
+     },
+     "hold 4h": {
+      "learn": -1.044,
+      "check": -0.554,
+      "all": -0.951
+     },
+     "hold 12h": {
+      "learn": -0.819,
+      "check": -0.67,
+      "all": -0.791
+     },
+     "hold 24h": {
+      "learn": -0.654,
+      "check": -1.228,
+      "all": -0.763
+     },
+     "target 2R, 12h": {
+      "learn": -0.75,
+      "check": -0.531,
+      "all": -0.708
+     }
+    },
+    "best_learn": "target 3R"
    },
    "status": "active"
   },
@@ -6764,23 +6861,23 @@
     "menu": {
      "target 1R": {
       "learn": -0.689,
-      "check": -1.49,
-      "all": -0.906
+      "check": -1.485,
+      "all": -0.904
      },
      "target 1.5R": {
       "learn": -0.616,
-      "check": -2.459,
-      "all": -1.114
+      "check": -2.453,
+      "all": -1.113
      },
      "target 2R": {
       "learn": -0.616,
-      "check": -2.68,
-      "all": -1.174
+      "check": -2.674,
+      "all": -1.172
      },
      "target 3R": {
       "learn": -0.683,
-      "check": -2.596,
-      "all": -1.2
+      "check": -2.591,
+      "all": -1.199
      },
      "hold 1h": {
       "learn": -0.144,
@@ -6809,110 +6906,6 @@
      }
     },
     "best_learn": "hold 1h"
-   },
-   "status": "active"
-  },
-  {
-   "id": "ST1",
-   "name": "Strongest coins (top 15% by 7 days)",
-   "check_every": 15,
-   "about": "Buys the coins that rose most over the last week among ours (momentum across coins); holds up to a week.",
-   "value": 315.46,
-   "return_pct": -36.91,
-   "closed": 223,
-   "wins": 76,
-   "win_rate": 34.1,
-   "avg_win": 5.59,
-   "avg_loss": -4.15,
-   "profit_factor": 0.7,
-   "max_drawdown_pct": -37.8,
-   "trades_per_day": 2.48,
-   "first_half_pct": -23.7,
-   "second_half_pct": -17.32,
-   "exits": {
-    "judged": 223,
-    "too_early_pct": 43.0,
-    "good_pct": 37.2,
-    "about_right_pct": 19.7,
-    "avg_missed_when_early_pct": 10.44
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 223,
-    "chance_profit_pct": 0.1,
-    "median_pct": -55.7,
-    "bad_case_pct": -71.9,
-    "good_case_pct": -29.8,
-    "median_drawdown_pct": -59.1,
-    "bad_drawdown_pct": -73.3,
-    "median_losing_streak": 11,
-    "bad_losing_streak": 17
-   },
-   "entries": {
-    "judged": 225,
-    "good_pct": 29.8,
-    "late_pct": 1.8,
-    "wait_pct": 44.0,
-    "flat_pct": 24.4,
-    "median_run_up_pct": 0.7
-   },
-   "entry_exit": {
-    "entries": 225,
-    "learn_n": 182,
-    "check_n": 43,
-    "up_first_pct": 46.4,
-    "actual": {
-     "learn": -0.84,
-     "check": -2.062
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -1.095,
-      "check": -0.544,
-      "all": -0.989
-     },
-     "target 1.5R": {
-      "learn": -1.089,
-      "check": -1.155,
-      "all": -1.102
-     },
-     "target 2R": {
-      "learn": -0.914,
-      "check": -1.432,
-      "all": -1.013
-     },
-     "target 3R": {
-      "learn": -0.695,
-      "check": -2.488,
-      "all": -1.038
-     },
-     "hold 1h": {
-      "learn": -0.801,
-      "check": -0.595,
-      "all": -0.762
-     },
-     "hold 4h": {
-      "learn": -1.066,
-      "check": -0.554,
-      "all": -0.968
-     },
-     "hold 12h": {
-      "learn": -0.948,
-      "check": -0.67,
-      "all": -0.895
-     },
-     "hold 24h": {
-      "learn": -0.703,
-      "check": -1.228,
-      "all": -0.803
-     },
-     "target 2R, 12h": {
-      "learn": -0.896,
-      "check": -0.531,
-      "all": -0.826
-     }
-    },
-    "best_learn": "target 3R"
    },
    "status": "active"
   },
@@ -7176,43 +7169,43 @@
      },
      "target 1.5R": {
       "learn": -0.596,
-      "check": -1.528,
-      "all": -1.044
+      "check": -1.537,
+      "all": -1.049
      },
      "target 2R": {
       "learn": -0.433,
-      "check": -1.341,
-      "all": -0.87
+      "check": -1.35,
+      "all": -0.875
      },
      "target 3R": {
       "learn": -0.388,
-      "check": -1.542,
-      "all": -0.943
+      "check": -1.552,
+      "all": -0.948
      },
      "hold 1h": {
-      "learn": -0.783,
+      "learn": -0.781,
       "check": -1.072,
-      "all": -0.922
+      "all": -0.921
      },
      "hold 4h": {
-      "learn": -0.664,
+      "learn": -0.663,
       "check": -1.115,
       "all": -0.881
      },
      "hold 12h": {
       "learn": -0.682,
-      "check": -1.133,
-      "all": -0.899
+      "check": -1.139,
+      "all": -0.902
      },
      "hold 24h": {
       "learn": -0.49,
-      "check": -1.764,
-      "all": -1.103
+      "check": -1.774,
+      "all": -1.108
      },
      "target 2R, 12h": {
       "learn": -0.587,
-      "check": -1.214,
-      "all": -0.889
+      "check": -1.22,
+      "all": -0.892
      }
     },
     "best_learn": "target 3R"
@@ -7275,8 +7268,8 @@
     "menu": {
      "target 1R": {
       "learn": -1.362,
-      "check": -1.52,
-      "all": -1.408
+      "check": -1.519,
+      "all": -1.407
      },
      "target 1.5R": {
       "learn": -1.182,
@@ -7290,7 +7283,7 @@
      },
      "target 3R": {
       "learn": -1.316,
-      "check": -2.115,
+      "check": -2.116,
       "all": -1.544
      },
      "hold 1h": {
@@ -7310,8 +7303,8 @@
      },
      "hold 24h": {
       "learn": -0.79,
-      "check": -2.301,
-      "all": -1.222
+      "check": -2.3,
+      "all": -1.221
      },
      "target 2R, 12h": {
       "learn": -1.05,
@@ -7379,23 +7372,23 @@
     "menu": {
      "target 1R": {
       "learn": -1.146,
-      "check": -1.785,
-      "all": -1.322
+      "check": -1.779,
+      "all": -1.321
      },
      "target 1.5R": {
       "learn": -1.254,
-      "check": -2.366,
-      "all": -1.561
+      "check": -2.361,
+      "all": -1.559
      },
      "target 2R": {
       "learn": -1.323,
-      "check": -2.696,
-      "all": -1.702
+      "check": -2.691,
+      "all": -1.7
      },
      "target 3R": {
       "learn": -1.237,
-      "check": -2.658,
-      "all": -1.628
+      "check": -2.652,
+      "all": -1.627
      },
      "hold 1h": {
       "learn": -0.537,
@@ -7640,102 +7633,206 @@
    "name": "Buy the dip, any trend",
    "check_every": 5,
    "about": "Oversold (RSI under 30) and starting to bounce, even in a downtrend.",
-   "value": 256.58,
-   "return_pct": -48.68,
+   "value": 260.42,
+   "return_pct": -47.92,
    "closed": 299,
    "wins": 110,
    "win_rate": 36.8,
-   "avg_win": 2.88,
-   "avg_loss": -2.96,
+   "avg_win": 2.93,
+   "avg_loss": -2.97,
    "profit_factor": 0.57,
-   "max_drawdown_pct": -49.12,
+   "max_drawdown_pct": -48.3,
    "trades_per_day": 3.32,
-   "first_half_pct": -32.79,
-   "second_half_pct": -23.64,
+   "first_half_pct": -31.73,
+   "second_half_pct": -23.71,
    "exits": {
     "judged": 299,
-    "too_early_pct": 25.8,
+    "too_early_pct": 26.1,
     "good_pct": 37.8,
-    "about_right_pct": 36.5,
+    "about_right_pct": 36.1,
     "avg_missed_when_early_pct": 7.74
    },
    "stress": {
     "sims": 1000,
     "trades": 299,
     "chance_profit_pct": 0.0,
-    "median_pct": -65.2,
-    "bad_case_pct": -75.6,
-    "good_case_pct": -50.6,
-    "median_drawdown_pct": -66.5,
-    "bad_drawdown_pct": -76.0,
-    "median_losing_streak": 11,
+    "median_pct": -65.4,
+    "bad_case_pct": -74.8,
+    "good_case_pct": -50.8,
+    "median_drawdown_pct": -66.4,
+    "bad_drawdown_pct": -75.6,
+    "median_losing_streak": 10,
     "bad_losing_streak": 16
    },
    "entries": {
     "judged": 299,
     "good_pct": 21.1,
     "late_pct": 0.0,
-    "wait_pct": 29.1,
-    "flat_pct": 49.8,
+    "wait_pct": 28.4,
+    "flat_pct": 50.5,
     "median_run_up_pct": 0.64
    },
    "entry_exit": {
     "entries": 299,
-    "learn_n": 224,
-    "check_n": 75,
-    "up_first_pct": 45.0,
+    "learn_n": 223,
+    "check_n": 76,
+    "up_first_pct": 45.2,
     "actual": {
-     "learn": -0.872,
-     "check": -1.56
+     "learn": -0.855,
+     "check": -1.548
     },
     "menu": {
      "target 1R": {
-      "learn": -1.131,
-      "check": -1.679,
+      "learn": -1.115,
+      "check": -1.718,
       "all": -1.268
      },
      "target 1.5R": {
-      "learn": -1.269,
-      "check": -1.775,
+      "learn": -1.254,
+      "check": -1.813,
       "all": -1.396
      },
      "target 2R": {
-      "learn": -1.335,
-      "check": -2.376,
+      "learn": -1.32,
+      "check": -2.406,
       "all": -1.596
      },
      "target 3R": {
-      "learn": -1.195,
-      "check": -2.659,
+      "learn": -1.179,
+      "check": -2.686,
       "all": -1.562
      },
      "hold 1h": {
-      "learn": -0.789,
-      "check": -0.95,
+      "learn": -0.787,
+      "check": -0.953,
       "all": -0.829
      },
      "hold 4h": {
-      "learn": -1.01,
-      "check": -0.803,
-      "all": -0.958
+      "learn": -1.004,
+      "check": -0.815,
+      "all": -0.956
      },
      "hold 12h": {
-      "learn": -0.948,
-      "check": -1.115,
-      "all": -0.99
+      "learn": -0.934,
+      "check": -1.117,
+      "all": -0.98
      },
      "hold 24h": {
-      "learn": -0.872,
-      "check": -1.85,
-      "all": -1.117
+      "learn": -0.855,
+      "check": -1.835,
+      "all": -1.104
      },
      "target 2R, 12h": {
-      "learn": -0.871,
-      "check": -1.104,
-      "all": -0.929
+      "learn": -0.856,
+      "check": -1.106,
+      "all": -0.92
      }
     },
     "best_learn": "hold 1h"
+   },
+   "status": "active"
+  },
+  {
+   "id": "G",
+   "name": "Buy the dip",
+   "check_every": 15,
+   "about": "Hourly trend up, but the 15-minute chart is oversold (RSI under 30) and starting to bounce.",
+   "value": 256.21,
+   "return_pct": -48.76,
+   "closed": 168,
+   "wins": 52,
+   "win_rate": 31.0,
+   "avg_win": 4.5,
+   "avg_loss": -4.13,
+   "profit_factor": 0.49,
+   "max_drawdown_pct": -50.63,
+   "trades_per_day": 1.87,
+   "first_half_pct": -28.45,
+   "second_half_pct": -28.39,
+   "exits": {
+    "judged": 166,
+    "too_early_pct": 30.7,
+    "good_pct": 35.5,
+    "about_right_pct": 33.7,
+    "avg_missed_when_early_pct": 8.52
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 168,
+    "chance_profit_pct": 0.0,
+    "median_pct": -60.6,
+    "bad_case_pct": -71.5,
+    "good_case_pct": -44.7,
+    "median_drawdown_pct": -62.0,
+    "bad_drawdown_pct": -71.8,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 18
+   },
+   "entries": {
+    "judged": 170,
+    "good_pct": 21.2,
+    "late_pct": 0.0,
+    "wait_pct": 27.1,
+    "flat_pct": 51.8,
+    "median_run_up_pct": 0.61
+   },
+   "entry_exit": {
+    "entries": 170,
+    "learn_n": 123,
+    "check_n": 47,
+    "up_first_pct": 43.3,
+    "actual": {
+     "learn": -1.129,
+     "check": -1.968
+    },
+    "menu": {
+     "target 1R": {
+      "learn": -1.14,
+      "check": -1.576,
+      "all": -1.261
+     },
+     "target 1.5R": {
+      "learn": -1.166,
+      "check": -2.042,
+      "all": -1.408
+     },
+     "target 2R": {
+      "learn": -1.019,
+      "check": -1.886,
+      "all": -1.258
+     },
+     "target 3R": {
+      "learn": -1.126,
+      "check": -2.456,
+      "all": -1.494
+     },
+     "hold 1h": {
+      "learn": -0.853,
+      "check": -0.776,
+      "all": -0.832
+     },
+     "hold 4h": {
+      "learn": -1.032,
+      "check": -0.852,
+      "all": -0.982
+     },
+     "hold 12h": {
+      "learn": -0.742,
+      "check": -1.346,
+      "all": -0.909
+     },
+     "hold 24h": {
+      "learn": -0.975,
+      "check": -2.292,
+      "all": -1.339
+     },
+     "target 2R, 12h": {
+      "learn": -0.78,
+      "check": -1.123,
+      "all": -0.875
+     }
+    },
+    "best_learn": "hold 12h"
    },
    "status": "active"
   },
@@ -7923,9 +8020,9 @@
       "all": -0.822
      },
      "hold 4h": {
-      "learn": -0.964,
+      "learn": -0.962,
       "check": -1.317,
-      "all": -1.037
+      "all": -1.035
      },
      "hold 12h": {
       "learn": -0.914,
@@ -7948,115 +8045,11 @@
    "status": "active"
   },
   {
-   "id": "G",
-   "name": "Buy the dip",
-   "check_every": 15,
-   "about": "Hourly trend up, but the 15-minute chart is oversold (RSI under 30) and starting to bounce.",
-   "value": 253.71,
-   "return_pct": -49.26,
-   "closed": 167,
-   "wins": 51,
-   "win_rate": 30.5,
-   "avg_win": 4.51,
-   "avg_loss": -4.11,
-   "profit_factor": 0.48,
-   "max_drawdown_pct": -50.79,
-   "trades_per_day": 1.86,
-   "first_half_pct": -29.02,
-   "second_half_pct": -28.51,
-   "exits": {
-    "judged": 165,
-    "too_early_pct": 30.9,
-    "good_pct": 35.8,
-    "about_right_pct": 33.3,
-    "avg_missed_when_early_pct": 8.56
-   },
-   "stress": {
-    "sims": 1000,
-    "trades": 167,
-    "chance_profit_pct": 0.0,
-    "median_pct": -61.2,
-    "bad_case_pct": -72.6,
-    "good_case_pct": -46.3,
-    "median_drawdown_pct": -62.2,
-    "bad_drawdown_pct": -72.9,
-    "median_losing_streak": 11,
-    "bad_losing_streak": 18
-   },
-   "entries": {
-    "judged": 169,
-    "good_pct": 20.7,
-    "late_pct": 0.0,
-    "wait_pct": 26.6,
-    "flat_pct": 52.7,
-    "median_run_up_pct": 0.61
-   },
-   "entry_exit": {
-    "entries": 169,
-    "learn_n": 122,
-    "check_n": 47,
-    "up_first_pct": 42.9,
-    "actual": {
-     "learn": -1.151,
-     "check": -1.968
-    },
-    "menu": {
-     "target 1R": {
-      "learn": -1.176,
-      "check": -1.576,
-      "all": -1.288
-     },
-     "target 1.5R": {
-      "learn": -1.219,
-      "check": -2.036,
-      "all": -1.446
-     },
-     "target 2R": {
-      "learn": -1.043,
-      "check": -1.88,
-      "all": -1.276
-     },
-     "target 3R": {
-      "learn": -1.151,
-      "check": -2.45,
-      "all": -1.513
-     },
-     "hold 1h": {
-      "learn": -0.846,
-      "check": -0.776,
-      "all": -0.827
-     },
-     "hold 4h": {
-      "learn": -1.01,
-      "check": -0.852,
-      "all": -0.966
-     },
-     "hold 12h": {
-      "learn": -0.751,
-      "check": -1.346,
-      "all": -0.917
-     },
-     "hold 24h": {
-      "learn": -0.998,
-      "check": -2.292,
-      "all": -1.358
-     },
-     "target 2R, 12h": {
-      "learn": -0.789,
-      "check": -1.123,
-      "all": -0.882
-     }
-    },
-    "best_learn": "hold 12h"
-   },
-   "status": "active"
-  },
-  {
    "id": "E",
    "name": "Looser breakout, every 5 min",
    "check_every": 5,
    "about": "Looser breakout, can buy mid-candle.",
-   "value": 253.16,
+   "value": 253.15,
    "return_pct": -49.37,
    "closed": 211,
    "wins": 64,
@@ -8089,9 +8082,9 @@
    },
    "entries": {
     "judged": 211,
-    "good_pct": 27.0,
+    "good_pct": 27.5,
     "late_pct": 7.1,
-    "wait_pct": 28.4,
+    "wait_pct": 28.0,
     "flat_pct": 37.4,
     "median_run_up_pct": 1.9
    },
@@ -8126,14 +8119,14 @@
       "all": -2.064
      },
      "hold 1h": {
-      "learn": -0.799,
+      "learn": -0.8,
       "check": -0.926,
       "all": -0.832
      },
      "hold 4h": {
-      "learn": -1.13,
+      "learn": -1.124,
       "check": -0.918,
-      "all": -1.076
+      "all": -1.071
      },
      "hold 12h": {
       "learn": -1.231,
@@ -8192,11 +8185,11 @@
     "bad_losing_streak": 16
    },
    "entries": {
-    "judged": 179,
-    "good_pct": 25.7,
+    "judged": 180,
+    "good_pct": 25.6,
     "late_pct": 3.9,
-    "wait_pct": 22.9,
-    "flat_pct": 47.5,
+    "wait_pct": 23.3,
+    "flat_pct": 47.2,
     "median_run_up_pct": 1.4
    },
    "entry_exit": {
@@ -8211,23 +8204,23 @@
     "menu": {
      "target 1R": {
       "learn": -1.097,
-      "check": -1.556,
-      "all": -1.23
+      "check": -1.566,
+      "all": -1.232
      },
      "target 1.5R": {
       "learn": -1.086,
-      "check": -1.837,
-      "all": -1.303
+      "check": -1.847,
+      "all": -1.306
      },
      "target 2R": {
       "learn": -1.009,
-      "check": -2.239,
-      "all": -1.364
+      "check": -2.248,
+      "all": -1.367
      },
      "target 3R": {
       "learn": -1.249,
-      "check": -2.817,
-      "all": -1.702
+      "check": -2.826,
+      "all": -1.705
      },
      "hold 1h": {
       "learn": -0.79,
@@ -8236,23 +8229,23 @@
      },
      "hold 4h": {
       "learn": -0.843,
-      "check": -0.781,
-      "all": -0.825
+      "check": -0.79,
+      "all": -0.828
      },
      "hold 12h": {
       "learn": -1.02,
-      "check": -1.454,
-      "all": -1.145
+      "check": -1.469,
+      "all": -1.15
      },
      "hold 24h": {
       "learn": -0.747,
-      "check": -1.863,
-      "all": -1.069
+      "check": -1.879,
+      "all": -1.074
      },
      "target 2R, 12h": {
       "learn": -0.971,
-      "check": -1.454,
-      "all": -1.111
+      "check": -1.469,
+      "all": -1.115
      }
     },
     "best_learn": "hold 24h"
@@ -8277,11 +8270,11 @@
    "first_half_pct": -27.28,
    "second_half_pct": -35.09,
    "exits": {
-    "judged": 218,
-    "too_early_pct": 32.1,
-    "good_pct": 36.7,
-    "about_right_pct": 31.2,
-    "avg_missed_when_early_pct": 8.48
+    "judged": 219,
+    "too_early_pct": 32.4,
+    "good_pct": 36.5,
+    "about_right_pct": 31.1,
+    "avg_missed_when_early_pct": 8.42
    },
    "stress": {
     "sims": 1000,
@@ -8472,99 +8465,99 @@
    "name": "Random entries, quick exits (control)",
    "check_every": 5,
    "about": "Buys at random with quick exits: tells us how much of a result comes from the exits alone.",
-   "value": 214.47,
-   "return_pct": -57.11,
-   "closed": 580,
-   "wins": 159,
-   "win_rate": 27.4,
-   "avg_win": 1.47,
-   "avg_loss": -1.23,
-   "profit_factor": 0.45,
-   "max_drawdown_pct": -57.11,
-   "trades_per_day": 6.44,
-   "first_half_pct": -57.11,
+   "value": 217.0,
+   "return_pct": -56.6,
+   "closed": 581,
+   "wins": 160,
+   "win_rate": 27.5,
+   "avg_win": 1.49,
+   "avg_loss": -1.24,
+   "profit_factor": 0.46,
+   "max_drawdown_pct": -56.6,
+   "trades_per_day": 6.46,
+   "first_half_pct": -56.6,
    "second_half_pct": 0.0,
    "exits": {
-    "judged": 580,
-    "too_early_pct": 34.1,
+    "judged": 581,
+    "too_early_pct": 34.6,
     "good_pct": 29.1,
-    "about_right_pct": 36.7,
-    "avg_missed_when_early_pct": 7.94
+    "about_right_pct": 36.3,
+    "avg_missed_when_early_pct": 7.93
    },
    "stress": {
     "sims": 1000,
-    "trades": 580,
+    "trades": 581,
     "chance_profit_pct": 0.0,
-    "median_pct": -68.5,
-    "bad_case_pct": -76.1,
-    "good_case_pct": -59.8,
-    "median_drawdown_pct": -68.9,
-    "bad_drawdown_pct": -76.3,
-    "median_losing_streak": 16,
+    "median_pct": -68.9,
+    "bad_case_pct": -75.8,
+    "good_case_pct": -59.4,
+    "median_drawdown_pct": -69.4,
+    "bad_drawdown_pct": -75.9,
+    "median_losing_streak": 17,
     "bad_losing_streak": 25
    },
    "entries": {
-    "judged": 580,
-    "good_pct": 20.3,
+    "judged": 581,
+    "good_pct": 20.5,
     "late_pct": 0.3,
-    "wait_pct": 20.5,
-    "flat_pct": 58.8,
-    "median_run_up_pct": 0.52
+    "wait_pct": 21.2,
+    "flat_pct": 58.0,
+    "median_run_up_pct": 0.53
    },
    "entry_exit": {
-    "entries": 580,
-    "learn_n": 580,
+    "entries": 581,
+    "learn_n": 581,
     "check_n": 0,
-    "up_first_pct": 49.6,
+    "up_first_pct": 50.0,
     "actual": {
-     "learn": -0.601,
+     "learn": -0.6,
      "check": null
     },
     "menu": {
      "target 1R": {
-      "learn": -0.808,
+      "learn": -0.81,
       "check": null,
-      "all": -0.808
+      "all": -0.81
      },
      "target 1.5R": {
-      "learn": -0.686,
+      "learn": -0.688,
       "check": null,
-      "all": -0.686
+      "all": -0.688
      },
      "target 2R": {
-      "learn": -0.549,
+      "learn": -0.547,
       "check": null,
-      "all": -0.549
+      "all": -0.547
      },
      "target 3R": {
-      "learn": -0.475,
+      "learn": -0.48,
       "check": null,
-      "all": -0.475
+      "all": -0.48
      },
      "hold 1h": {
-      "learn": -0.715,
+      "learn": -0.713,
       "check": null,
-      "all": -0.715
+      "all": -0.713
      },
      "hold 4h": {
-      "learn": -0.639,
+      "learn": -0.637,
       "check": null,
-      "all": -0.639
+      "all": -0.637
      },
      "hold 12h": {
-      "learn": -0.701,
+      "learn": -0.681,
       "check": null,
-      "all": -0.701
+      "all": -0.681
      },
      "hold 24h": {
-      "learn": -0.677,
-      "check": null,
-      "all": -0.677
-     },
-     "target 2R, 12h": {
       "learn": -0.665,
       "check": null,
       "all": -0.665
+     },
+     "target 2R, 12h": {
+      "learn": -0.637,
+      "check": null,
+      "all": -0.637
      }
     },
     "best_learn": "target 3R"
@@ -8576,17 +8569,17 @@
    "name": "Fast breakout, no filters, every 5 min",
    "check_every": 5,
    "about": "Same as O but looks every 5 minutes (so it can also be tested on past prices).",
-   "value": 207.63,
-   "return_pct": -58.47,
+   "value": 207.4,
+   "return_pct": -58.52,
    "closed": 498,
    "wins": 153,
    "win_rate": 30.7,
    "avg_win": 1.42,
    "avg_loss": -1.48,
    "profit_factor": 0.43,
-   "max_drawdown_pct": -58.47,
+   "max_drawdown_pct": -58.52,
    "trades_per_day": 5.53,
-   "first_half_pct": -58.47,
+   "first_half_pct": -58.52,
    "second_half_pct": 0.0,
    "exits": {
     "judged": 498,
@@ -8599,10 +8592,10 @@
     "sims": 1000,
     "trades": 498,
     "chance_profit_pct": 0.0,
-    "median_pct": -69.1,
+    "median_pct": -69.2,
     "bad_case_pct": -75.8,
-    "good_case_pct": -59.1,
-    "median_drawdown_pct": -69.5,
+    "good_case_pct": -59.0,
+    "median_drawdown_pct": -69.6,
     "bad_drawdown_pct": -76.1,
     "median_losing_streak": 14,
     "bad_losing_streak": 21
@@ -8621,7 +8614,7 @@
     "check_n": 0,
     "up_first_pct": 51.7,
     "actual": {
-     "learn": -0.702,
+     "learn": -0.703,
      "check": null
     },
     "menu": {
@@ -8651,9 +8644,9 @@
       "all": -0.882
      },
      "hold 4h": {
-      "learn": -0.856,
+      "learn": -0.857,
       "check": null,
-      "all": -0.856
+      "all": -0.857
      },
      "hold 12h": {
       "learn": -0.426,
@@ -8679,6 +8672,17 @@
  "hour_tests": [
   {
    "id": "H120801",
+   "parent": "X120801",
+   "hours": [
+    "us_am",
+    "us_pm"
+   ],
+   "check_pnl": 72.75,
+   "parent_check_pnl": 105.2,
+   "kept": false
+  },
+  {
+   "id": "H120802",
    "parent": "MD2",
    "hours": [
     "london"
@@ -8688,7 +8692,7 @@
    "kept": false
   },
   {
-   "id": "H120802",
+   "id": "H120803",
    "parent": "D120801",
    "hours": [
     "us_am",
@@ -8699,20 +8703,19 @@
    "kept": false
   },
   {
-   "id": "H120803",
-   "parent": "R120801",
-   "hours": [
-    "asia",
-    "london",
-    "us_am",
-    "us_pm"
+   "id": "R120802",
+   "parent": "X120801",
+   "hours": [],
+   "moods": [
+    "up",
+    "chop"
    ],
-   "check_pnl": 0.0,
-   "parent_check_pnl": 0.0,
+   "check_pnl": 0,
+   "parent_check_pnl": 105.2,
    "kept": false
   },
   {
-   "id": "R120802",
+   "id": "R120804",
    "parent": "G1",
    "hours": [],
    "moods": [
@@ -8723,6 +8726,6 @@
    "kept": true
   }
  ],
- "sessions_cut": "2026-11-08T16:30:00+00:00",
- "tested_new": 48
+ "sessions_cut": "2026-11-08T17:00:00+00:00",
+ "tested_new": 47
 }

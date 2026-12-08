@@ -270,5 +270,13 @@
   "name": "Duplicates of D120801 and D120802",
   "reason": "Same strategies; the study's thresholds shifted in the 7th decimal place, so the duplicate check missed them. Fixed: numbers now compare to 3 significant digits",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "X120804",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+  "reason": "made money in both halves of the 90-day test (+46.7%, 79 trades, profit factor 1.85)",
+  "by": "daily lab job"
  }
 ]

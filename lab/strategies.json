@@ -2222,6 +2222,43 @@
    }
   },
   {
+   "id": "X120804",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0
+   },
+   "origin": "learned",
+   "parent": "X120801",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Same entries as X120801, but sells by 'target 3R'. Replayed on X120801's own entries, that exit averaged +1.05% per trade on the learn days and +4.28% on the unseen check days, vs +2.63% with its own exits.",
+   "past_test": {
+    "return_pct": 46.68,
+    "closed": 79,
+    "win_rate": 51.9,
+    "profit_factor": 1.85,
+    "max_drawdown_pct": -13.08
+   }
+  },
+  {
    "id": "D120803",
    "family": "early_signs",
    "check_every": 5,
