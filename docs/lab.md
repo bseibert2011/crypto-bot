@@ -70,6 +70,20 @@ came before a 4%+ jump within the hour. Signs are found on the first 60 days and
 the dashboard, and up to 3 a day become "early signs" strategies (family early_signs, measured by the same code) that
 compete like any new idea.
 
+## Learning from top traders (Hyperliquid)
+
+Brandon (2026-12-08): not to copy top traders blindly, but to learn from their timing to train our bot.
+Hyperliquid is a crypto exchange on a public blockchain, so every trader's trades are public (free API, no key).
+- **Who:** each day the lab job takes the leaderboard and keeps up to 40 consistent winners (profitable this week, month
+  and all-time; $100k+ accounts; month return 3-500%; no market-making/high-frequency bots). `lab/smart/traders.json`.
+- **What they do:** the lab service on the server polls their trades every 3 minutes and records buys, sells and closes
+  on our coins (`bot/smartmoney.py`). The daily job also collects their last 90 days (`lab/smart/events.csv`).
+- **What we learn** (`lab/smart/README.md`, dashboard): their buy timing and exits judged with the same checks as ours,
+  how long they hold, what the price did on Coinbase after their trades vs normal, and how often they got into the
+  coins our bot bought before us, and how much earlier.
+- **Strategies:** SM1-SM4 follow them live (any one buying $25k+, two agreeing, limit buys, big buys with quick
+  exits). Live only: the traders are chosen for recent wins, so a past-price test would flatter them.
+
 ## Cheaper buying: limit orders
 
 On clean Coinbase prices every strategy lost, mostly to costs: about 0.7% per buy-and-sell (0.25% fee and 0.1%

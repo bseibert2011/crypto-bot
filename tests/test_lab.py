@@ -184,7 +184,7 @@ def test_new_ideas_are_varied_valid_and_repeatable():
     a = manage.make_candidates("2026-12-08", set())
     b = manage.make_candidates("2026-12-08", set())
     assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
-    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random", "early_signs"}   # those two come from elsewhere
+    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random", "early_signs", "smart_money"}   # made elsewhere
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
     assert manage.make_candidates("2026-12-09", set())[0]["set"] != a[0]["set"]

@@ -49,3 +49,6 @@
   versions of its best strategies from it. New daily big-move study (bot/lab/moves.py): which early signs come
   before 4%+ jumps, found on 60 days and confirmed on 30 unseen days; confirmed signs become early_signs strategies.
   Both shown on the dashboard. Contest bot trading unchanged (it only records the checks).
+- 2026-12-08: top-trader tracking on Hyperliquid (bot/smartmoney.py, bot/lab/smart.py): up to 40 consistent winners
+  picked daily, their trades on our coins recorded live and studied (their timing, exits, hold times, them vs our bot).
+  Lab strategies SM1-SM4 follow them (live only). Lab limit raised to 50 strategies. Contest bot unchanged.

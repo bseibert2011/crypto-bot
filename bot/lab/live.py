@@ -23,6 +23,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot import data as market
 from bot.data import market_data
+from bot.smartmoney import Collector
 from bot.indicators import atr, ema
 from bot.lab import variants as V
 from bot.lab.engine import aggregate, iso, parse, split_forming, stats, step
@@ -77,6 +78,7 @@ class Lab:
         self.retired = d.get("retired", {})        # id -> final report card
         self.pending = d.get("pending", {})        # id -> waiting limit buys
         self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
+        self.smart = None                           # top-trader collector (set by main on the server)
         self.reload(datetime.now(timezone.utc), {})
 
     def _archive(self, old):
@@ -210,6 +212,14 @@ class Lab:
                          "trend": (closes1h[-1] > ema(closes1h[-96:], 50)) if len(closes1h) >= 50 else None,
                          "base": (b1.get(s) or [])[-40:], "_done": done15, "_forming": forming, "_frac": frac,
                          "_long": (closes1h[-1] > ema(closes1h, 200)) if len(closes1h) >= 200 else None}
+        smart = self.smart.snapshot() if self.smart else []
+        cut = iso(now - timedelta(hours=4)).replace("Z", "+00:00")
+        by_sym = {}
+        for e in smart:
+            if e["ts"] >= cut:
+                by_sym.setdefault(e["symbol"], []).append(e)
+        for s, m in market.items():
+            m["smart"] = by_sym.get(s, [])
         btc = market.get("BTC/USD", {})
         b15btc = btc.get("_done") or []
         btc_4h = b15btc[-1]["c"] / b15btc[-17]["c"] - 1 if len(b15btc) >= 17 else None
@@ -241,6 +251,10 @@ class Lab:
 
 def main():
     data, lab, cache, last_minute, prices = market_data(), Lab(), {}, None, {}
+    try:                                          # top traders' trades, collected in the background
+        lab.smart = Collector(lab.dir, ROOT / "lab" / "smart" / "traders.json", log=log).start()
+    except Exception:                             # noqa: BLE001 - the lab runs without it
+        log("top-trader collector failed to start:\n" + traceback.format_exc())
     watcher = Watcher()
     log("strategy lab started: " + ", ".join(v["id"] for v in lab.strategies))
     while True:

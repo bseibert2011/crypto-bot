@@ -1130,6 +1130,92 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "SM1",
+   "name": "Follow top traders: any one buys $25k+",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "sm_traders": 1,
+    "sm_window": 30,
+    "sm_usd": 25000,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys within a minute when one of the tracked Hyperliquid top traders opens a long of $25k+ on the coin (and they aren't net selling). Live only: the past-price test can't judge these fairly.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SM2",
+   "name": "Follow top traders: 2+ agree within an hour",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "sm_traders": 2,
+    "sm_window": 60,
+    "sm_usd": 25000,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Buys only when at least two different top traders opened longs on the same coin within an hour. Live only: the past-price test can't judge these fairly.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SM3",
+   "name": "Follow top traders, limit buys",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "sm_traders": 1,
+    "sm_window": 30,
+    "sm_usd": 25000,
+    "entry_order": "limit",
+    "limit_wait_min": 30,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "about": "Same as SM1, but waits at the bid with a limit order (cheaper; may not fill). Live only: the past-price test can't judge these fairly.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "SM4",
+   "name": "Follow top traders: big buys only, quick exits",
+   "family": "smart_money",
+   "check_every": 1,
+   "set": {
+    "sm_traders": 1,
+    "sm_window": 30,
+    "sm_usd": 250000,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      2.5
+     ],
+     [
+      0.1,
+      3.0
+     ],
+     [
+      0.25,
+      3.5
+     ]
+    ],
+    "time_stop_hours": 8
+   },
+   "about": "Only follows buys of $250k+, takes profit sooner and gives up after 8 hours. Live only: the past-price test can't judge these fairly.",
+   "origin": "claude",
+   "added": "2026-12-08",
+   "status": "active"
   }
  ]
 }

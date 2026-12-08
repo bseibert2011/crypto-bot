@@ -148,5 +148,25 @@ def early_signs(m, p):
     return None
 
 
+def smart_money(m, p):
+    """Follow Hyperliquid's top traders (bot/smartmoney.py): buy when at least sm_traders of them opened longs on this
+    coin within the last sm_window minutes, for sm_usd or more in total, and more was bought than sold.
+    Live only: the past-price test has no trader data (and would flatter them, since they're picked on recent wins)."""
+    from datetime import datetime, timedelta
+    ev, now = m.get("smart") or [], m.get("now")
+    if not ev or now is None:
+        return None
+    cut = now - timedelta(minutes=p.get("sm_window", 60))
+    recent = [e for e in ev if cut <= datetime.fromisoformat(e["ts"]) <= now]
+    bulls = [e for e in recent if e["action"] == "buy"]
+    bears = [e for e in recent if e["action"] in ("sell", "close long")]
+    traders = {e["trader"] for e in bulls}
+    bought, sold = sum(e["usd"] for e in bulls), sum(e["usd"] for e in bears)
+    if len(traders) >= p.get("sm_traders", 1) and bought >= p.get("sm_usd", 25000) and bought > sold:
+        return len(traders) + bought / 1e6
+    return None
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
-            "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs}
+            "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
+            "smart_money": smart_money}

@@ -99,7 +99,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         for sym, m in market.items():
             if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
                 continue
-            score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym}, p)
+            score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now}, p)
             if score is not None:
                 picks.append((score, sym))
         for score, sym in sorted(picks, reverse=True):

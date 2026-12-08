@@ -28,7 +28,7 @@ from bot.lab.variants import YARDSTICK, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
 NEW_PER_DAY = 40
-MAX_ACTIVE = 40          # Brandon wants lots of data: many strategies trading side by side
+MAX_ACTIVE = 50          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
@@ -341,6 +341,11 @@ def main():
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
     bars5 = fetch_history(market_data(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    try:                              # top traders on Hyperliquid: who to follow, and what their trades did
+        from bot.lab import smart
+        smart.run(lab, bars5, log=lambda m: print(m, flush=True))
+    except Exception as e:            # noqa: BLE001 - never stops the daily job
+        print(f"top-trader study failed: {e}", flush=True)
     try:                              # what shows up before big moves; confirmed signs become new strategies
         b15 = {s: [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(v, 15)][:-1] for s, v in bars5.items()}
         res = moves.study(b15)

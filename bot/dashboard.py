@@ -73,7 +73,7 @@ def read_json(name, default):
 def read_csv(name):
     try:
         with (run.ROOT / name).open() as f:
-            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy", "verdict", "done", "order") else v) for k, v in r.items()}
+            return [{k: (_num(v) if k not in ("ts", "symbol", "side", "reason", "strategy", "verdict", "done", "order", "trader", "action") else v) for k, v in r.items()}
                     for r in csv.DictReader(f)]
     except OSError:
         return []
@@ -107,6 +107,23 @@ def early_signs():
             "signs": [{"text": describe(c["conds"]), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
                        "jump_pct": c["jump_pct_check"], "drop_pct": c["drop_pct_check"], "n": c["n_check"]}
                       for c in res.get("confirmed", [])[:8]]}
+
+
+def top_traders():
+    """Hyperliquid top traders: who we track, what they just did on our coins, and what we learned from them."""
+    tr = read_json("lab/smart/traders.json", None)
+    res = read_json("lab/smart/results.json", None)
+    if not tr:
+        return None
+    names = {t["address"]: {"name": t.get("name") or (t["address"][:6] + "…" + t["address"][-4:]),
+                            "roi_month": t["roi_month"], "pnl_month": t["pnl_month"]} for t in tr.get("traders", [])}
+    ev = read_csv("lab/live/smart_events.csv") or read_csv("lab/smart/events.csv")
+    recent = [{**e, "who": names.get(e["trader"], {"name": str(e["trader"])[:8]})} for e in ev[-60:]][::-1]
+    out = {"updated": tr.get("updated"), "count": len(names), "recent": recent}
+    if res and res.get("timing"):
+        out.update(timing=res["timing"], holds=res.get("holds"), vs_contest=res.get("vs_contest_bot"), vs_lab=res.get("vs_lab"),
+                   after_buys=res.get("after_their_buys"), normal=res.get("normal"), events=res.get("events"))
+    return out
 
 
 def with_exit_checks(trades, rows):
@@ -144,7 +161,7 @@ def lab_state(prices=None):
     trades = with_entry_checks(trades, read_csv("lab/live/entry_check.csv") or read_csv("lab/live-entry-check.csv"))
     return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
             "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info,
-            "early": early_signs()}
+            "early": early_signs(), "top": top_traders()}
 
 
 def lab_symbols():

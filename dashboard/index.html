@@ -111,6 +111,12 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
   <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
 </section>
 
+<section class="card" style="margin-top:16px"><h2>Top traders (Hyperliquid) <span class="muted" id="topNote"></span></h2>
+  <div class="sub" style="margin-bottom:8px">Consistent winners from Hyperliquid's public leaderboard, an exchange where every trade is public. We don't copy them blindly: we learn when they get in and out, and the lab tests following them (SM1-SM4) against random buying.</div>
+  <ul id="topLearn" style="margin:0 0 10px 18px;padding:0;font-size:14px;line-height:1.5"></ul>
+  <div class="feed scroll"><table><thead><tr><th>Time</th><th>Trader (this month)</th><th>Coin</th><th>Did</th><th>Size</th><th>Price</th></tr></thead><tbody id="topFeed"></tbody></table></div>
+</section>
+
 <section class="card" style="margin-top:16px"><h2>What comes before big moves <span class="muted" id="earlyNote"></span></h2>
   <div class="sub" id="earlySub" style="margin-bottom:8px"></div>
   <div class="scroll"><table><thead><tr><th>When...</th><th title="How many times likelier a 4%+ jump within the hour was than normal: on the learn days / on the 30 unseen check days">Jump likelier (learn / check)</th><th>Jump vs drop (check days)</th><th>Times seen</th></tr></thead><tbody id="early"></tbody></table></div>
@@ -305,6 +311,27 @@ function renderLab(s) {
     feed.append(tr);
   }
   all.forEach(t => S.seen.add(key(t)));
+
+  const TT = lab.top;
+  $("topNote").textContent = TT ? "· tracking " + TT.count + ", list refreshed " + when(TT.updated) : "";
+  const learn = [];
+  if (TT && TT.timing) {
+    const b = TT.timing.their_buys || {}, x = TT.timing.their_exits || {}, h = TT.holds || {}, vc = TT.vs_contest || {}, vl = TT.vs_lab || {};
+    if (b.judged) learn.push("Their buys: " + b.good_pct + "% good timing, " + b.late_pct + "% late, " + b.wait_pct + "% could have waited (typical run-up before their buy " + b.median_run_up_pct + "%).");
+    if (x.judged) learn.push("Their exits: " + x.too_early_pct + "% too early (price kept rising), " + x.good_pct + "% good.");
+    if (h.trades) learn.push("They hold a median " + h.median_hours + " h; " + h.won_share + "% of round trips closed higher.");
+    if (TT.after_buys && TT.after_buys["4h"] && TT.normal) learn.push("4 h after their buys, the coin moved " + TT.after_buys["4h"].avg_pct + "% on average (normal: " + TT.normal["4h"].avg_pct + "%; costs ~0.7%).");
+    if (vc.our_buys) learn.push("Contest bot: on " + vc.they_bought_first_pct + "% of its buys a top trader got in first, a median " + vc.median_minutes_ahead_on_buys + " min earlier.");
+    if (vl.our_buys) learn.push("Lab: on " + vl.they_bought_first_pct + "% of its buys a top trader got in first, a median " + vl.median_minutes_ahead_on_buys + " min earlier.");
+  }
+  $("topLearn").replaceChildren(...(learn.length ? learn : [TT ? "Learning from their trades starts with the next daily lab job." : "Starts with the next daily lab job."]).map(t => el("li", {textContent: t})));
+  const act = {"buy": "Bought (long)", "sell": "Sold (short)", "close long": "Closed long", "close short": "Closed short"};
+  $("topFeed").replaceChildren(...(TT && TT.recent.length ? TT.recent.map(e => {
+    const w = e.who || {}, tr = el("tr", {className: "click"}, [when(e.ts), w.name + (w.roi_month != null ? " (" + (w.roi_month >= 0 ? "+" : "") + (w.roi_month * 100).toFixed(0) + "%)" : ""),
+      short(e.symbol), act[e.action] || e.action, usd(e.usd, 0), px(e.px)].map(v => el("td", {textContent: v})));
+    tr.children[3].className = e.action === "buy" ? "up" : e.action === "sell" ? "down" : "muted";
+    tr.onclick = () => choose(e.symbol, true);
+    return tr; }) : [el("tr", {}, [el("td", {colSpan: 6, className: "empty", textContent: "No top-trader trades on our coins yet."})])]));
 
   const E = lab.early;
   $("earlyNote").textContent = E ? "· from the daily study" : "";
