@@ -1626,50 +1626,6 @@
    }
   },
   {
-   "id": "S120721",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.024,
-    "spike_vol": 3.2,
-    "stop_atr": 3.5,
-    "stop_max": 0.1,
-    "trail_start_r": 2.6,
-    "trail_atr": [
-     [
-      0.0,
-      5.1
-     ],
-     [
-      0.1,
-      6.1
-     ],
-     [
-      0.25,
-      7.1
-     ]
-    ],
-    "time_stop_hours": 12,
-    "time_stop_min_gain": 0.022,
-    "position_pct": 0.5,
-    "max_positions": 2
-   },
-   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
-   "origin": "search",
-   "added": "2026-12-07",
-   "status": "retired",
-   "past_test": {
-    "return_pct": -13.94,
-    "closed": 62,
-    "win_rate": 38.7,
-    "profit_factor": 0.81,
-    "max_drawdown_pct": -32.11
-   },
-   "retired_at": "2026-12-07",
-   "reason": "exact copy of S120720 (a bug, now fixed)"
-  },
-  {
    "id": "TD1",
    "name": "Daily trend: new 20-day high",
    "family": "trend_daily",
@@ -1867,6 +1823,98 @@
    "origin": "claude",
    "added": "2026-12-08",
    "status": "active"
+  },
+  {
+   "id": "R120801",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 1.6,
+    "stop_max": 0.1,
+    "trail_start_r": 2.2,
+    "trail_atr": [
+     [
+      0.0,
+      3.9
+     ],
+     [
+      0.1,
+      4.9
+     ],
+     [
+      0.25,
+      5.9
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.034,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "regime": [
+     "up",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "PF1",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Same as PF1, but only opens trades in a up market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 16.63,
+    "closed": 53,
+    "win_rate": 39.6,
+    "profit_factor": 1.48,
+    "max_drawdown_pct": -8.61
+   }
+  },
+  {
+   "id": "S120721",
+   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.024,
+    "spike_vol": 3.2,
+    "stop_atr": 3.5,
+    "stop_max": 0.1,
+    "trail_start_r": 2.6,
+    "trail_atr": [
+     [
+      0.0,
+      5.1
+     ],
+     [
+      0.1,
+      6.1
+     ],
+     [
+      0.25,
+      7.1
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.022,
+    "position_pct": 0.5,
+    "max_positions": 2
+   },
+   "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
+   "origin": "search",
+   "added": "2026-12-07",
+   "status": "retired",
+   "past_test": {
+    "return_pct": -13.94,
+    "closed": 62,
+    "win_rate": 38.7,
+    "profit_factor": 0.81,
+    "max_drawdown_pct": -32.11
+   },
+   "retired_at": "2026-12-07",
+   "reason": "exact copy of S120720 (a bug, now fixed)"
   }
  ]
 }

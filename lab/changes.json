@@ -182,5 +182,13 @@
   "name": "10 strategies on market context: daily trend, strongest/weakest coins, crowded trades, fear/greed, market mood",
   "reason": "Brandon: track everything that could give an edge. These use funding, Fear & Greed, daily trends and market mood",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "R120801",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only",
+  "reason": "made money in both halves of the 90-day test (+16.6%, 53 trades, profit factor 1.48)",
+  "by": "daily lab job"
  }
 ]
