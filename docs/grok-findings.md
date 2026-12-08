@@ -10,7 +10,8 @@ Brandon shares data between the two labs (2026-12-08). Rules both labs agreed on
   use its results there as data. We focus on market context (mood, trends, Fear & Greed), economic/stock-market
   days, Coinbase listings, token unlocks and shorts. Both track funding and Hyperliquid top traders (a cross-check).
 
-Raw data: `research/grok/<date>/` (its README explains every column).
+Raw data: Grok's private repo `bseibert2011/grok-lab-feed` (rebuilt every ~10 minutes; start with its README).
+It is private, so its raw files are not copied into this public repo; only our own summaries are kept here.
 
 ## Export of 2026-12-08
 
@@ -56,3 +57,20 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
   market-mood version (R120803): +22.0%, profit factor 1.74, made money in both halves.
 - Reading: fixed targets suit bounce trades (they snap back a set amount); trailing stops suit trend trades,
   like shorts in a falling market.
+
+## Feed update 2026-12-08 (bseibert2011/grok-lab-feed)
+
+- **Most strategies have no edge even before costs.** Grok re-scored its 210 test versions at zero fees: the middle
+  one has profit factor 0.98 and random entries 1.02. Costs don't create the losses, they just reveal them. The
+  question for any strategy is whether it beats random entries before fees, not only after.
+- **The drop bounce survives real US costs.** At Coinbase US futures costs on the 21 coins it lists: profit factor
+  1.65 (1h) and 1.51 (15m) over 3 years, 1.76 and 1.92 in the held-back year. It stays above 1.1 until costs pass
+  0.8% per side, so it doesn't depend on cheap fees. Grok's own caveat: with ~210 versions tested, a few passes
+  happen by chance, so it needs live paper trades before real money.
+- **Where shorts could really trade (Grok's venue research):** Coinbase US perp-style futures is the only venue that's
+  legal for US retail, allows long and short, and has a bot-usable API. All-in cost is about 0.08-0.16% per side
+  on BTC/SOL/XRP/LINK/DOGE and 0.3%+ on small contracts. Our lab's futures model (0.05% + slippage) is close on big
+  coins and too cheap on small ones. Only 21 coins are listed there, so a short strategy on other coins could not be
+  traded for real. To do: limit futures/short strategies to listed coins and use per-coin costs.
+- Grok's live tape (now 1,021 closed trades over about 18 hours): still losing overall (-1.3% per trade); no
+  drop-bounce trades closed yet.
