@@ -216,7 +216,7 @@ function renderTrades(s) {
   for (const t of rows) {
     const sell = t.side === "sell";
     const tr = el("tr", {}, [when(t.ts), short(t.symbol), sell ? "Sell" : "Buy", px(t.price), usd(t.dollars),
-      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : "", sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "breakout",
+      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : "", sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow", target: "hit target"}[t.reason] || t.reason || "") : "breakout",
       sell ? held(t.held_hours) : "", sell ? afterText(t) : timingText(t)].map(v => el("td", {textContent: v})));
     if (sell) tr.children[5].className = cls(t.pnl);
     tr.children[8].className = sell ? afterCls(t) : timingCls(t);
@@ -286,6 +286,7 @@ function renderLab(s) {
     nameCell.style.minWidth = "15em";
     if (r.id === "A") nameCell.append(el("span", {className: "tag", textContent: "contest bot"}));
     if (r.origin === "search") nameCell.append(el("span", {className: "tag auto", textContent: "found by lab"}));
+    if (r.origin === "grok") nameCell.append(el("span", {className: "tag", textContent: "idea from Grok"}));
     if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned"}));
     if (r.side === "short") nameCell.append(el("span", {className: "tag new", textContent: "short"}));
     if (r.joined && Date.now() - new Date(r.joined) < 48 * 3600e3 && live && live.days > 2) nameCell.append(el("span", {className: "tag new", textContent: "new"}));
@@ -338,7 +339,7 @@ function renderLab(s) {
     const sell = t.side === "sell" || t.side === "cover", k = key(t);
     const nm = labName(lab, t.strategy);
     const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), {sell: "Sell", cover: "Buy back (short)", short: "Short", buy: "Buy"}[t.side] || t.side, px(t.price),
-      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
+      sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow", target: "hit target"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
     if (sell) tr.children[5].className = cls(t.pnl);
     tr.children[6].append(el("div", {className: sell ? afterCls(t) : timingCls(t), style: "font-size:12px", textContent: sell ? afterText(t) : timingText(t)}));
     tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };

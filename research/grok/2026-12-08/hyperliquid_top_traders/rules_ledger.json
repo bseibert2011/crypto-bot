@@ -1,0 +1,64 @@
+{
+ "rules": [
+  {
+   "id": "R001",
+   "created_ms": 1796705297289,
+   "created": "2026-12-07 23:48 EST",
+   "direction": "short",
+   "cond": [
+    [
+     "n_opp",
+     "<=",
+     0
+    ]
+   ],
+   "text": "short when n_opp <= 0",
+   "in_sample": {
+    "n": 87,
+    "mean": 0.0036573226659086192,
+    "win": 0.5172413793103449,
+    "pf": 1.478088980647913,
+    "t": 1.2135168463710746,
+    "baseline_mean": 0.0006908270749579127,
+    "baseline_n": 191
+   },
+   "oos_n": 0,
+   "oos_mean": null,
+   "oos_win": null,
+   "oos_pf": null,
+   "base_n": 0,
+   "base_mean": null,
+   "verdict": "pending"
+  },
+  {
+   "id": "R002",
+   "created_ms": 1796705297289,
+   "created": "2026-12-07 23:48 EST",
+   "direction": "short",
+   "cond": [
+    [
+     "btc_ret_24h",
+     "<=",
+     -0.05810942052444157
+    ]
+   ],
+   "text": "short when btc_ret_24h <= -0.058109",
+   "in_sample": {
+    "n": 63,
+    "mean": 0.0067816915488878885,
+    "win": 0.49206349206349204,
+    "pf": 1.5322506828440206,
+    "t": 1.1948546160704658,
+    "baseline_mean": 0.0006908270749579127,
+    "baseline_n": 191
+   },
+   "oos_n": 0,
+   "oos_mean": null,
+   "oos_win": null,
+   "oos_pf": null,
+   "base_n": 0,
+   "base_mean": null,
+   "verdict": "pending"
+  }
+ ]
+}

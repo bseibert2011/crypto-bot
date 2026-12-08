@@ -80,6 +80,12 @@ def manage_position(pos, new_bars, atr_value, now, p):
         pos["mae"] = min(pos["mae"], b["l"] / pos["entry"] - 1)
         if b["l"] <= pos["stop"]:
             return {"price": min(pos["stop"], b["o"]), "reason": "trail" if pos["trailing"] else "stop"}
+        if p.get("take_profit_r"):          # fixed profit target (lab only; the contest bot has none)
+            target = pos["entry"] * (1 + p["take_profit_r"] * pos["risk_pct"])
+            if b["h"] > target:
+                pos["high"] = max(pos["high"], b["h"])
+                pos["mfe"] = max(pos["mfe"], b["h"] / pos["entry"] - 1)
+                return {"price": max(target, b["o"]), "reason": "target"}
         pos["high"] = max(pos["high"], b["h"])
         gain = pos["high"] / pos["entry"] - 1
         pos["mfe"] = max(pos["mfe"], gain)

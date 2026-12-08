@@ -28,7 +28,7 @@ from bot.lab.variants import YARDSTICK, params_for
 ROOT = Path(__file__).resolve().parent.parent.parent
 DAYS = 90
 NEW_PER_DAY = 40
-MAX_ACTIVE = 75          # Brandon wants lots of data: many strategies trading side by side
+MAX_ACTIVE = 80          # Brandon wants lots of data: many strategies trading side by side
 RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these

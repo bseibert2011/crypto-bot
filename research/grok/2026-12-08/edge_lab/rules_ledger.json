@@ -1,0 +1,194 @@
+{
+ "note": "Append-only rules ledger. A rule is only scored on data recorded at/after its defined_at. Changing a rule creates a new version with a new defined_at.",
+ "rules": [
+  {
+   "id": "S1_LIQ_CASCADE_FADE",
+   "version": 1,
+   "hash": "ebe1bf1ffc7e802f",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "Coin liquidations (OKX+Bybit) on one side >= floor in last 5 min and >= 3x the other side -> fade (long after long-liq cascade, short after short-liq cascade).",
+   "params": {
+    "window_s": 300,
+    "floor_usd": {
+     "BTC": 1000000,
+     "ETH": 500000,
+     "SOL": 200000,
+     "XRP": 200000,
+     "DOGE": 200000,
+     "HYPE": 200000
+    },
+    "floor_default": 75000,
+    "dominance": 3.0,
+    "cooldown_s": 900
+   },
+   "declared_direction": "fade"
+  },
+  {
+   "id": "S2_MKT_LIQ_CASCADE_FADE",
+   "version": 1,
+   "hash": "3a64725f568e0741",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "Market-wide liquidations (all OKX swaps + Bybit tracked coins) of one side >= $5M in 5 min and >= 3x other side -> fade on every tracked coin.",
+   "params": {
+    "window_s": 300,
+    "floor_usd": 5000000,
+    "dominance": 3.0,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "fade"
+  },
+  {
+   "id": "S3_FUNDING_EXTREME_OI_UP",
+   "version": 1,
+   "hash": "e8799d21a2607a1c",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "HL funding >= max(coin p99 of last 365d, 2.5e-5/h) and total OI (HL+Bybit+OKX USD) up >= 2% over 1h -> short (crowded longs). Funding <= coin p05 and OI up >= 2%/1h -> long (crowded shorts, squeeze).",
+   "params": {
+    "oi_window_s": 3600,
+    "oi_up": 0.02,
+    "hi_floor": 2.5e-05,
+    "cooldown_s": 3600,
+    "thresholds": "study/funding_thresholds.json"
+   },
+   "declared_direction": "fade_crowd"
+  },
+  {
+   "id": "S4_OI_PRICE_FOLLOW",
+   "version": 1,
+   "hash": "66fdc62b7abe88d3",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "15m: OI up >= 1% and price moves >= 0.5% -> follow the price move (new positions opening in that direction).",
+   "params": {
+    "window_s": 900,
+    "oi_chg": 0.01,
+    "px_chg": 0.005,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "follow"
+  },
+  {
+   "id": "S5_OI_FLUSH_FADE",
+   "version": 1,
+   "hash": "56cc31ae2c6cd78e",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "15m: OI down >= 1% and price moves >= 0.5% -> fade the move (forced closing/liquidation flush).",
+   "params": {
+    "window_s": 900,
+    "oi_chg": -0.01,
+    "px_chg": 0.005,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "fade"
+  },
+  {
+   "id": "S6_CVD_DIVERGENCE",
+   "version": 1,
+   "hash": "151dc2772453ed33",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "15m price change >= 1.5x trailing-4h sigma of 15m changes (min 0.3%) while 15m CVD (Coinbase+HL taker buy-sell USD) has the opposite sign -> trade against the price move.",
+   "params": {
+    "window_s": 900,
+    "k_sigma": 1.5,
+    "min_move": 0.003,
+    "sigma_window_s": 14400,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "fade"
+  },
+  {
+   "id": "S7_BOOK_IMBALANCE_FLIP",
+   "version": 1,
+   "hash": "78ce876fb9f9519f",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "Coinbase depth imbalance within 10 bps (bid-ask)/(bid+ask): prior 1-min mean <= -0.4 and now >= +0.4 -> long; mirror -> short.",
+   "params": {
+    "prior_s": 60,
+    "level": 0.4,
+    "cooldown_s": 300
+   },
+   "declared_direction": "follow"
+  },
+  {
+   "id": "S8_LARGE_PRINT_BURST",
+   "version": 1,
+   "hash": "abf1a31f74c9a1e7",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "1-min net large prints (Coinbase+HL, large = $100k BTC/ETH, $50k SOL/XRP/DOGE/HYPE, $20k others) >= 3x the large-trade size -> follow.",
+   "params": {
+    "window_s": 60,
+    "mult": 3.0,
+    "cooldown_s": 600
+   },
+   "declared_direction": "follow"
+  },
+  {
+   "id": "S9_BTC_LEADS_ALT",
+   "version": 1,
+   "hash": "51843137bce0b806",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "Alts only: BTC Coinbase mid 1-min return >= +0.30% while the alt's 1-min return <= +0.10% -> long the alt (catch-up); mirror -> short.",
+   "params": {
+    "window_s": 60,
+    "btc_move": 0.003,
+    "alt_max": 0.001,
+    "cooldown_s": 600
+   },
+   "declared_direction": "follow_btc"
+  },
+  {
+   "id": "S10_PERP_LEADS_SPOT",
+   "version": 1,
+   "hash": "439ba7d22516882a",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "HL perp mid 30s return minus Coinbase spot mid 30s return >= +0.15% -> long spot; <= -0.15% -> short.",
+   "params": {
+    "window_s": 30,
+    "gap": 0.0015,
+    "cooldown_s": 300
+   },
+   "declared_direction": "follow_perp"
+  },
+  {
+   "id": "S11_CB_PREMIUM_Z",
+   "version": 1,
+   "hash": "64326f0bea447d52",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "Coinbase premium (cb mid / HL mid - 1) z-score vs trailing 6h >= +2.5 -> long (US spot demand); <= -2.5 -> short. Needs >= 1h history.",
+   "params": {
+    "z": 2.5,
+    "window_s": 21600,
+    "min_s": 3600,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "follow_premium"
+  },
+  {
+   "id": "S12_PERP_BASIS_FADE",
+   "version": 1,
+   "hash": "692ad40ce36a1d5c",
+   "defined_at": "2026-12-08T12:26:01+00:00",
+   "description": "HL premium (perp vs oracle) z-score vs trailing 6h >= +2.5 -> short (over-eager perp longs); <= -2.5 -> long.",
+   "params": {
+    "z": 2.5,
+    "window_s": 21600,
+    "min_s": 3600,
+    "cooldown_s": 1800
+   },
+   "declared_direction": "fade_basis"
+  },
+  {
+   "id": "S10_PERP_LEADS_SPOT",
+   "version": 2,
+   "hash": "71f02941245f646a",
+   "defined_at": "2026-12-08T12:34:04+00:00",
+   "description": "HL perp mid 30s return minus Coinbase spot mid 30s return >= max(0.15%, 1.5x Coinbase spread) -> long spot; mirror -> short. (v2: spread floor added so coarse-tick coins like PEPE/BONK don't fire on tick noise.)",
+   "params": {
+    "window_s": 30,
+    "gap": 0.0015,
+    "spread_mult": 1.5,
+    "cooldown_s": 300
+   },
+   "declared_direction": "follow_perp"
+  }
+ ]
+}

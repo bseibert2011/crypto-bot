@@ -1915,6 +1915,92 @@
    },
    "retired_at": "2026-12-07",
    "reason": "exact copy of S120720 (a bug, now fixed)"
+  },
+  {
+   "id": "G1",
+   "name": "Grok: bounce after an 8% drop, 2.5x target, futures fees",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "drop_bars": 5,
+    "drop_pct": 0.084,
+    "bounce_vol": 2.3,
+    "stop_atr": 2.5,
+    "stop_max": 0.1,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "fee": 0.0005
+   },
+   "about": "Grok's only result that held up over 3 years (2023-2025, 107 coins): our 8% drop bounce, but sold at a fixed target of 2.5x the risk, no trailing stop, 96h limit, at futures fees. Grok: profit factor 1.24-1.36, every test period positive.",
+   "origin": "grok",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "G2",
+   "name": "Grok: bounce after an 8% drop, 2.5x target, Alpaca fees",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "drop_bars": 5,
+    "drop_pct": 0.084,
+    "bounce_vol": 2.3,
+    "stop_atr": 2.5,
+    "stop_max": 0.1,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "G1 at Alpaca's 0.25% fees. Grok found the same idea only breaks even at these costs; checks that here.",
+   "origin": "grok",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "G3",
+   "name": "Grok exit on our best short: down market, 2.5x target",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
+   "origin": "grok",
+   "added": "2026-12-08",
+   "status": "active"
+  },
+  {
+   "id": "G4",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 1.6,
+    "stop_max": 0.1,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "PF1 with Grok's fixed 2.5x-risk target instead of our trailing stop.",
+   "origin": "grok",
+   "added": "2026-12-08",
+   "status": "active"
   }
  ]
 }

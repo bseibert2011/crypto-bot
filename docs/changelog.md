@@ -64,3 +64,7 @@
   daily trends, coin strength and market mood; the big-move study checks them; added 10 lab strategies using them
   (TD1-2 daily trend, ST1-2 strongest coins, CF1-2 crowded bets, FG1-2 fear/greed, MD1-2 market mood). Lab cap
   raised to 75. Dashboard: new Market context card. Contest bot unchanged.
+- 2026-12-08: shared data with Grok's lab (docs/grok-findings.md, raw data in research/grok/2026-12-08). Added 4
+  borrowed ideas, tagged "idea from Grok" (G1-G4): the 8% drop bounce with a fixed 2.5x-risk target (Grok's only
+  3-year-robust result) at futures and Alpaca fees, and Grok's fixed-target exit on MD2 and PF1. New lab setting
+  take_profit_r. Lab cap 80. Contest bot unchanged.
