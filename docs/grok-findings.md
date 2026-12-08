@@ -45,3 +45,14 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
 
 **For our own to-do:** a long-history check (2+ years) of our top strategies before any contest switch; Grok's
 3-year results show 90 days can mislead.
+
+**First test on our data (90 days, 2026-12-08):**
+- G1 (bounce + fixed target, futures fees): +16.1%, profit factor 1.17. Our own version with our exits (S120731):
+  -3.9%. Grok's exit turned our losing idea into a winner here too: the first result both labs agree on. Still
+  lost money in the second half of our test, so not proven yet.
+- G2 (same at Alpaca fees): +8.3%, profit factor 1.06. Fees again.
+- G3 (our down-market short with Grok's fixed target): +17.5% vs +28.5% with our trailing stop. Our exit wins here.
+- G4 (volume spike with Grok's fixed target): +11.8% vs +10.4% with our exit, about a tie. The daily job then made a
+  market-mood version (R120803): +22.0%, profit factor 1.74, made money in both halves.
+- Reading: fixed targets suit bounce trades (they snap back a set amount); trailing stops suit trend trades,
+  like shorts in a falling market.
