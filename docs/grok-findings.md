@@ -74,3 +74,5 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
   traded for real. To do: limit futures/short strategies to listed coins and use per-coin costs.
 - Grok's live tape (now 1,021 closed trades over about 18 hours): still losing overall (-1.3% per trade); no
   drop-bounce trades closed yet.
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-08T15:19:30Z (read by hand, 2026-12-08 10:30 ET).
