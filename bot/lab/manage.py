@@ -21,7 +21,8 @@ from pathlib import Path
 
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, write_report
-from bot.lab.engine import iso
+from bot.lab import moves
+from bot.lab.engine import aggregate, iso
 from bot.lab.variants import YARDSTICK, params_for
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -140,6 +141,53 @@ def make_candidates(today, taken, n=NEW_PER_DAY, known=()):
 
 LEARN_MIN_EXITS = 15
 EXIT_SUFFIXES = (" · looser exits", " · tighter exits")
+ENTRY_SUFFIXES = (" · patient buys", " · quicker buys")
+
+
+def _new_id(prefix, today, taken, start=1):
+    n = start
+    while f"{prefix}{today[5:7]}{today[8:10]}{n:02d}" in taken:
+        n += 1
+    return f"{prefix}{today[5:7]}{today[8:10]}{n:02d}"
+
+
+def learned_entries(active, past, base_p, today, taken, top=3):
+    """Learn from buy timing. Mostly bought late / a cheaper price came soon after -> a version that waits for a
+    better price with a limit order (or waits longer and deeper if it already does). Mostly good timing on a
+    limit-order strategy -> a version that buys straight away."""
+    ranked = sorted((s for s in active if (past.get(s["id"], {}).get("entries") or {}).get("judged", 0) >= LEARN_MIN_EXITS),
+                    key=lambda s: -past[s["id"]]["return_pct"])
+    out, taken = [], set(taken)
+    for s in ranked[:top]:
+        en, p = past[s["id"]]["entries"], params_for(s, base_p)
+        early = en["late_pct"] + en["wait_pct"]
+        new = dict(s.get("set", {}))
+        if early >= 50 and early > en["good_pct"]:
+            mode = "patient"
+            if p.get("entry_order") == "limit":
+                new["limit_offset"] = round(min(0.02, p.get("limit_offset", 0.0) + 0.005), 4)
+                new["limit_wait_min"] = int(min(240, p.get("limit_wait_min", 15) * 2))
+            else:
+                new.update(entry_order="limit", limit_offset=0.01 if en["late_pct"] > en["wait_pct"] else 0.005,
+                           limit_wait_min=60)
+            how = (f"waits for a price {new['limit_offset'] * 100:.1f}% lower (up to {new['limit_wait_min']} min) "
+                   f"because {early:.0f}% of its buys dipped first")
+        elif en["good_pct"] >= 55 and p.get("entry_order") == "limit":
+            mode = "quicker"
+            for k in ("entry_order", "limit_offset", "limit_wait_min"):
+                new.pop(k, None)
+            how = f"buys straight away because {en['good_pct']:.0f}% of its buys rose first"
+        else:
+            continue
+        sid = _new_id("E", today, taken)
+        taken.add(sid)
+        name = s["name"]
+        for suf in ENTRY_SUFFIXES:
+            name = name.replace(suf, "")
+        out.append({"id": sid, "name": f"{name} · {mode} buys", "family": s["family"], "check_every": s["check_every"],
+                    "set": new, "origin": "learned", "parent": s["id"], "added": today, "status": "candidate",
+                    "about": f"Same signals as {s['id']}, but {how} in the 90-day test."})
+    return out
 
 
 def learned_exits(active, past, base_p, today, taken, top=3):
@@ -181,6 +229,33 @@ def learned_exits(active, past, base_p, today, taken, top=3):
                     "about": f"Same buys as {s['id']}. After its sales in the 90-day test, {ex['too_early_pct']}% were too early"
                              + (f" (missing {early}% on those)" if early else "") + f" and {ex['good_pct']}% were good exits, "
                              f"so this version {how}."})
+    return out
+
+
+def from_study(res, today, taken, known, top=3):
+    """Turn the study's confirmed early signs into new strategies to test."""
+    r = random.Random(f"early-{today}")
+    out, taken = [], set(taken)
+    for c in res.get("confirmed", []):
+        if len(out) == top:
+            break
+        s = {"conds": c["conds"]}
+        if r.random() < 0.5:
+            s.update(entry_order="limit", limit_wait_min=r.choice([15, 30, 60]))
+        if r.random() < 0.5:
+            s.update(trail_start_r=1.0, trail_atr=[[0.0, 2.5], [0.10, 3.0], [0.25, 3.5]], time_stop_hours=6)
+        every = r.choice([5, 15])
+        cand = {"id": _new_id("M", today, taken), "family": "early_signs", "check_every": every, "set": s,
+                "name": f"Early signs: {moves.describe(c['conds'])}"[:90] + f" · {every}m",
+                "about": f"From the big-move study: when {moves.describe(c['conds'])}, a 4%+ jump within the hour was "
+                         f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
+                         f"30 unseen check days (jump {c['jump_pct_check']}% vs drop {c['drop_pct_check']}%)."
+                         + (" Buys with a limit order." if s.get("entry_order") else ""),
+                "origin": "study", "added": today, "status": "candidate"}
+        if fingerprint(cand) in known:
+            continue
+        taken.add(cand["id"])
+        out.append(cand)
     return out
 
 
@@ -265,11 +340,21 @@ def main():
     symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
-    print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
     bars5 = fetch_history(market_data(), symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    try:                              # what shows up before big moves; confirmed signs become new strategies
+        b15 = {s: [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(v, 15)][:-1] for s, v in bars5.items()}
+        res = moves.study(b15)
+        moves.write_report(res, lab / "moves")
+        study_cands = from_study(res, today, taken | {c["id"] for c in cands}, known)
+        cands += study_cands
+        print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)
+    except Exception as e:            # noqa: BLE001 - the study must never stop the daily job
+        print(f"big-move study failed: {e}", flush=True)
+    print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
     out = run_backtest(bars5, base_p, variants=act + cands, progress=lambda t: print("  at", iso(t), flush=True))
     past = {r["id"]: r for r in out["results"]}
-    learned = [x for x in learned_exits(act, past, base_p, today, taken | {c["id"] for c in cands})
+    used = taken | {c["id"] for c in cands}
+    learned = [x for x in learned_exits(act, past, base_p, today, used) + learned_entries(act, past, base_p, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)

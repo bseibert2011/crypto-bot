@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bot import afterexit
+from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
@@ -96,6 +96,12 @@ class Coin:
         """5-minute candles in the 24 hours after t0 (for judging exits)."""
         i = bisect.bisect_left(self.t5, t0)
         j = bisect.bisect_left(self.t5, t0 + afterexit.WINDOW)
+        return self.b5[i:j]
+
+    def around(self, t0, before, after):
+        """5-minute candles from `before` ahead of t0 to `after` past it (for judging buys)."""
+        i = bisect.bisect_left(self.t5, t0 - before)
+        j = bisect.bisect_left(self.t5, t0 + after)
         return self.b5[i:j]
 
     def last_close(self):
@@ -199,6 +205,9 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         judged = [afterexit.judge(t, coins[t["symbol"]].after(parse(t["ts"])), last)
                   for t in trades[vid] if t["side"] == "sell" and t["symbol"] in coins]
         st["exits"] = afterexit.summarize(judged)
+        st["entries"] = entrycheck.summarize([
+            entrycheck.judge(t, coins[t["symbol"]].around(parse(t["ts"]), entrycheck.BEFORE, entrycheck.AFTER), last)
+            for t in trades[vid] if t["side"] == "buy" and t["symbol"] in coins])
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
@@ -218,18 +227,21 @@ def write_report(out, folder):
         "# Strategy lab: past-price test", "",
         f"Replayed {out['days']} days of real Coinbase prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
         "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
-        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Status |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Buy timing good / late / could wait | Status |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     if out.get("tested_new"):
         lines.insert(3, f"Also tested {out['tested_new']} brand-new strategy ideas today; the 10 best are listed as \"new idea\".\n")
     for i, r in enumerate(out["results"], 1):
         lines.append(f"| {i} | {r['id']}. {r['name']} | {r['check_every']} min | ${r['value']:.2f} | {r['return_pct']:+.1f}% | "
                      f"{r['closed']} | {fmt(r['trades_per_day'])} | {fmt(r['win_rate'], '%')} | {fmt(r['profit_factor'])} | "
-                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} | {fmt((r.get('exits') or {}).get('too_early_pct'), '%')} | {fmt((r.get('exits') or {}).get('good_pct'), '%')} | {r.get('status', 'active')} |")
+                     f"{r['max_drawdown_pct']:.1f}% | {fmt(r.get('first_half_pct'), '%')} | {fmt(r.get('second_half_pct'), '%')} | {fmt((r.get('exits') or {}).get('too_early_pct'), '%')} | {fmt((r.get('exits') or {}).get('good_pct'), '%')} | {fmt((r.get('entries') or {}).get('good_pct'), '%')} / {fmt((r.get('entries') or {}).get('late_pct'), '%')} / {fmt((r.get('entries') or {}).get('wait_pct'), '%')} | {r.get('status', 'active')} |")
     lines += ["", "Sold too early / good exits: after each sale the price was watched for 24 hours. Too early = it rose one "
               "risk unit (the trade's first stop distance) before falling one; good exit = it fell first (holding would have lost "
               "or been stopped out anyway). The rest were about right.", "",
+              "Buy timing: in the 4 hours after each buy, good = the price rose half a risk unit before falling half a unit; "
+              "late = it fell first after the coin had already run up a full unit in the hour before (chasing); could wait = "
+              "it fell first without that run-up (a cheaper price came soon after).", "",
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     (folder / "README.md").write_text("\n".join(lines))

@@ -1,0 +1,76 @@
+import random
+from datetime import datetime, timedelta, timezone
+
+from bot.lab import moves, signals
+
+T0 = datetime(2026, 9, 1, tzinfo=timezone.utc)
+
+
+def coin(seed, n=4000, planted=True):
+    """15-min candles. If planted: every ~40 candles volume triples for 2 candles, then the price jumps 5%."""
+    r, px, out = random.Random(seed), 1.0, []
+    for i in range(n):
+        phase = i % 40
+        v = 100 * r.uniform(0.8, 1.2)
+        d = r.gauss(0, 0.004)
+        if planted and phase in (30, 31):
+            v *= 3
+        if planted and phase == 32:
+            d = 0.05
+        o, c = px, px * (1 + d)
+        out.append({"t": (T0 + timedelta(minutes=15 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": o,
+                    "h": max(o, c) * 1.001, "l": min(o, c) * 0.999, "c": c, "v": v})
+        px = c
+    return out
+
+
+def test_study_finds_a_planted_early_sign_and_confirms_it_on_unseen_days():
+    res = moves.study({"BTC/USD": coin(1, planted=False), "AAA/USD": coin(2), "BBB/USD": coin(3)})
+    assert res["confirmed"]
+    signs = {c[0] for x in res["confirmed"] for c in x["conds"]}
+    assert signs & {"vol_ratio", "vol_trend"}
+    top = res["confirmed"][0]
+    assert top["jump_lift_check"] >= 1.3 and top["n_check"] >= moves.MIN_CHECK
+
+
+def test_pure_noise_confirms_nothing():
+    res = moves.study({f"C{i}/USD": coin(10 + i, planted=False) for i in range(3)})
+    assert res["confirmed"] == []
+
+
+def test_features_only_use_the_past():
+    b = coin(5)
+    w = b[100:157]
+    f1 = moves.features(w)
+    w2 = [dict(x) for x in w]
+    assert moves.features(w2) == f1
+    assert moves.features(w[:-1] + [{**w[-1], "t": w[-1]["t"]}]) == f1
+    assert moves.features(w[:40]) is None
+
+
+def test_early_signs_strategy_uses_the_same_measurements():
+    b = coin(2)
+    w = b[200 - 56:231]                               # ends on a high-volume candle
+    f = moves.features(w)
+    conds = [["vol_ratio", f["vol_ratio"] - 0.01, 1e18]]
+    m = {"b15": w, "frac": 1.0, "btc_4h": None}
+    assert signals.early_signs(m, {"conds": conds}) is not None
+    assert signals.early_signs(m, {"conds": [["vol_ratio", f["vol_ratio"] + 1, 1e18]]}) is None
+
+
+def test_report_is_plain_english(tmp_path):
+    res = moves.study({"BTC/USD": coin(1, planted=False), "AAA/USD": coin(2), "BBB/USD": coin(3)})
+    moves.write_report(res, tmp_path)
+    txt = (tmp_path / "README.md").read_text()
+    assert "Confirmed early signs" in txt and "volume" in txt
+    assert moves.describe([["mom_1h", -1e18, 0.02]]) == "price change over the last hour under +2.0%"
+
+
+def test_daily_job_turns_confirmed_signs_into_strategies():
+    from bot.lab import manage
+    res = moves.study({"BTC/USD": coin(1, planted=False), "AAA/USD": coin(2), "BBB/USD": coin(3)})
+    out = manage.from_study(res, "2026-12-08", set(), set())
+    assert out and all(o["family"] == "early_signs" and o["id"].startswith("M1208") for o in out)
+    again = manage.from_study(res, "2026-12-08", {o["id"] for o in out}, {manage.fingerprint(o) for o in out})
+    assert not {manage.fingerprint(o) for o in again} & {manage.fingerprint(o) for o in out}       # never a copy
+    assert not {o["id"] for o in again} & {o["id"] for o in out}

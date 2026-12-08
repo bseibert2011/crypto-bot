@@ -19,7 +19,7 @@ PATH = Path(__file__).resolve().parent.parent.parent / "lab" / "strategies.json"
 YARDSTICK = "A"
 EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_pct", "spike_vol", "mom_bars", "mom_pct",
                   "mom_vol", "drop_bars", "drop_pct", "bounce_vol", "rand_pct", "rand_seed",
-                  "entry_order", "limit_offset", "limit_wait_min", "maker_fee"}
+                  "entry_order", "limit_offset", "limit_wait_min", "maker_fee", "conds"}
 
 
 def load(path=PATH):

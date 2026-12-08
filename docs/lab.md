@@ -50,6 +50,26 @@ The lab now runs up to 40 strategies, including fast and loose ones that look fo
 important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
 good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
 
+## Learning when to buy
+
+Every buy (contest bot, live lab, past-price test) gets a timing check over the 4 hours after it
+(`bot/entrycheck.py`): **good timing** (rose half a risk unit before falling half), **bought late** (fell first after
+the coin had already run up a full unit in the hour before: chasing), **could have waited** (fell first without
+that run-up: a cheaper price came soon after) or **flat**. Files: `data/entry_check.csv`, `lab/live-entry-check.csv`.
+
+The daily job uses it like the exit check: for its 3 best strategies, mostly late / could-have-waited buys -> a
+"patient buys" version (limit order 0.5-1% lower, or deeper and longer if it already uses one); mostly good timing on
+a limit-order strategy -> a "quicker buys" version that buys straight away.
+
+## What comes before big moves (getting in earlier)
+
+The daily job also studies every 15-minute moment of every coin over the 90 days (`bot/lab/moves.py`): which early
+signs (volume building, quiet price, distance from the high, momentum, RSI, up-candle streaks, Bitcoin, time of day)
+came before a 4%+ jump within the hour. Signs are found on the first 60 days and must still work on the last 30
+(unseen) days, and must make a jump likelier than a drop. Confirmed signs are listed in `lab/moves/README.md` and on
+the dashboard, and up to 3 a day become "early signs" strategies (family early_signs, measured by the same code) that
+compete like any new idea.
+
 ## Cheaper buying: limit orders
 
 On clean Coinbase prices every strategy lost, mostly to costs: about 0.7% per buy-and-sell (0.25% fee and 0.1%

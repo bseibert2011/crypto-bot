@@ -44,3 +44,8 @@
 - 2026-12-07: lab can test limit-order buying (0.15% fee, no slippage, may not fill); added LA-L7, limit versions of the
   contest rules, the three near-break-even ideas and the random control. The daily job now tries limit buys in 40% of
   new ideas. Contest bot unchanged.
+- 2026-12-08: every buy now gets a 4-hour timing check (good timing / bought late / could have waited / flat;
+  bot/entrycheck.py) in the contest bot, live lab and past-price test; the daily job tests patient-buy and quick-buy
+  versions of its best strategies from it. New daily big-move study (bot/lab/moves.py): which early signs come
+  before 4%+ jumps, found on 60 days and confirmed on 30 unseen days; confirmed signs become early_signs strategies.
+  Both shown on the dashboard. Contest bot trading unchanged (it only records the checks).

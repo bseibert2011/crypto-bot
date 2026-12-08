@@ -5,7 +5,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bot import afterexit
+from bot import afterexit, entrycheck
 from bot.data import market_data
 from bot.indicators import atr
 from bot.ledger import Ledger, manage_position
@@ -121,7 +121,9 @@ def cycle(now, data, p):
     (state_dir / "universe.json").write_text(json.dumps(uni, indent=1))
     try:                                 # watch each sale for 24h to learn if it was a good exit; never blocks trading
         with (ROOT / "data" / "trades.csv").open() as f:
-            afterexit.update(ROOT / "data" / "after_exit.csv", list(csv.DictReader(f)), data, now)
+            rows = list(csv.DictReader(f))
+        afterexit.update(ROOT / "data" / "after_exit.csv", rows, data, now)
+        entrycheck.update(ROOT / "data" / "entry_check.csv", rows, data, now)
     except Exception as e:               # noqa: BLE001
         print(f"after-exit check skipped: {e}", file=sys.stderr)
     write_scoreboard(ROOT, ledger, prices, p, now, view)

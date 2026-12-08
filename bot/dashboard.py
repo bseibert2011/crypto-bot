@@ -85,6 +85,30 @@ def check_symbol(sym):
     return sym
 
 
+def with_entry_checks(trades, rows):
+    """Add the 4-hour buy-timing verdict to each buy."""
+    by = {(str(r.get("strategy") or ""), str(r["ts"]), r["symbol"]): r for r in rows}
+    for t in trades:
+        r = by.get((str(t.get("strategy") or ""), str(t["ts"]), t["symbol"])) if t.get("side") == "buy" else None
+        if r:
+            t["timing"] = {"verdict": r["verdict"], "run_up_pct": _num(r["run_up_pct"]), "cheaper_pct": _num(r["cheaper_pct"]),
+                           "rose_pct": _num(r["rose_pct"]), "minutes_to_low": _num(r["minutes_to_low"])}
+    return trades
+
+
+def early_signs():
+    """The big-move study's confirmed early signs, in plain English."""
+    res = read_json("lab/moves/results.json", None)
+    if not res or res.get("error"):
+        return None
+    from bot.lab.moves import describe
+    return {"learn_until": res["learn_until"], "jump_pct": res["jump_pct_check"], "drop_pct": res["drop_pct_check"],
+            "move_pct": res["move_pct"], "within_min": res["within_min"],
+            "signs": [{"text": describe(c["conds"]), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
+                       "jump_pct": c["jump_pct_check"], "drop_pct": c["drop_pct_check"], "n": c["n_check"]}
+                      for c in res.get("confirmed", [])[:8]]}
+
+
 def with_exit_checks(trades, rows):
     """Add the 24-hour after-sale verdict to each sell."""
     by = {(str(r.get("strategy") or ""), str(r["ts"]), r["symbol"]): r for r in rows}
@@ -117,8 +141,10 @@ def lab_state(prices=None):
     for t in trades:
         t["strategy"] = str(t.get("strategy"))
     trades = with_exit_checks(trades[-300:], read_csv("lab/live/after_exit.csv") or read_csv("lab/live-after-exit.csv"))
+    trades = with_entry_checks(trades, read_csv("lab/live/entry_check.csv") or read_csv("lab/live-entry-check.csv"))
     return {"live": live, "past": {k: v for k, v in past.items() if k != "trades"} if past else None,
-            "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info}
+            "trades": trades[-300:], "changes": read_json("lab/changes.json", [])[-40:], "info": info,
+            "early": early_signs()}
 
 
 def lab_symbols():
@@ -146,7 +172,8 @@ def build_state(data, now, watch=None):
             "opened": pos["opened"], "price": px, "value": value, "pnl": value - pos["cost"],
             "pnl_pct": value / pos["cost"] - 1, "to_stop_pct": (pos["stop"] / px - 1) if px else None})
 
-    trades = with_exit_checks(read_csv("data/trades.csv"), read_csv("data/after_exit.csv"))
+    trades = with_entry_checks(with_exit_checks(read_csv("data/trades.csv"), read_csv("data/after_exit.csv")),
+                               read_csv("data/entry_check.csv"))
     sells = [t for t in trades if t.get("side") == "sell"]
     wins = [t for t in sells if (t.get("pnl") or 0) > 0]
     tradable = ledger.tradable(prices)

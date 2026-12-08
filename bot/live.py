@@ -91,7 +91,7 @@ def copy_lab_results():
     try:
         src = run.ROOT / "lab" / "live"
         for name, dest in (("summary.json", "live-summary.json"), ("trades.csv", "live-trades.csv"),
-                           ("after_exit.csv", "live-after-exit.csv")):
+                           ("after_exit.csv", "live-after-exit.csv"), ("entry_check.csv", "live-entry-check.csv")):
             if (src / name).exists():
                 (run.ROOT / "lab" / dest).write_bytes((src / name).read_bytes())
     except OSError:

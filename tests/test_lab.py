@@ -184,7 +184,7 @@ def test_new_ideas_are_varied_valid_and_repeatable():
     a = manage.make_candidates("2026-12-08", set())
     b = manage.make_candidates("2026-12-08", set())
     assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
-    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random"}       # the control is hand-made only
+    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random", "early_signs"}   # those two come from elsewhere
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
     assert manage.make_candidates("2026-12-09", set())[0]["set"] != a[0]["set"]
@@ -467,3 +467,22 @@ def test_limit_strategies_run_in_the_past_test(market):
     mkt = [t for t in out["trades"]["MKT"] if t["side"] == "buy"]
     assert mkt and all(t.get("order") == "limit" for t in lim)
     assert len(lim) <= len(mkt) + 2                               # some limit buys never fill
+
+
+def test_learned_entry_versions_follow_buy_timing():
+    act = [{"id": "A", "name": "Current bot", "family": "breakout", "check_every": 15, "set": {}},
+           {"id": "B", "name": "Lim", "family": "breakout", "check_every": 5, "set": {"entry_order": "limit", "limit_offset": 0.005, "limit_wait_min": 30}},
+           {"id": "C", "name": "Good", "family": "breakout", "check_every": 5, "set": {"entry_order": "limit"}}]
+    e = lambda g, l, w: {"judged": 40, "good_pct": g, "late_pct": l, "wait_pct": w}
+    past = {"A": {"return_pct": -5, "entries": e(30, 40, 20)}, "B": {"return_pct": -8, "entries": e(35, 10, 50)},
+            "C": {"return_pct": -9, "entries": e(70, 10, 10)}}
+    by = {o["parent"]: o for o in manage.learned_entries(act, past, P, "2026-12-08", set())}
+    assert by["A"]["set"] == {"entry_order": "limit", "limit_offset": 0.01, "limit_wait_min": 60}   # late-heavy: deeper
+    assert by["B"]["set"]["limit_offset"] == 0.01 and by["B"]["set"]["limit_wait_min"] == 60
+    assert by["C"]["set"] == {} and by["C"]["name"] == "Good · quicker buys"
+    assert len({o["id"] for o in by.values()}) == 3 and all(o["id"].startswith("E1208") for o in by.values())
+
+
+def test_past_test_reports_buy_timing(market):
+    a = next(r for r in backtest.run_backtest(market, P)["results"] if r["id"] == "A")
+    assert a["entries"]["judged"] > 0 and abs(sum(a["entries"][k] for k in ("good_pct", "late_pct", "wait_pct", "flat_pct")) - 100) < 0.5

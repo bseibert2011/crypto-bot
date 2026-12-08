@@ -7,6 +7,7 @@
    "sold too early" = price rose one risk unit (R, the first stop distance) before falling one; "good exit" = it fell
    first; "about right" = neither. Report the counts and the average missed gain on early exits. Also look at
    lab/live-after-exit.csv and the "Sold too early" column in lab/backtest/README.md for the lab strategies.
+   Do the same for buys with data/entry_check.csv (good timing / bought late / could have waited; bot/entrycheck.py).
    - Winners that gave back a lot (mfe much bigger than final gain) -> trailing stop may be too loose or start too late.
    - Losers that were stopped and then would have worked (look at later prices) -> starting stop may be too tight.
    - Time stops: did they save money or cut trades that later ran?

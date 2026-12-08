@@ -107,18 +107,23 @@ details summary{cursor:pointer;color:var(--dim);font-size:14px;margin-top:12px}
 
 <section class="card" style="margin-top:16px"><h2>Strategy lab <span class="muted" id="labNote"></span></h2>
   <div class="sub" style="margin-bottom:8px">Every strategy trades its own $500 of play money under the contest bot's house rules and fees. Each day the lab tests 30 new ideas on 90 days of past prices, adds winners and retires losers on its own. The contest bot only switches strategy with Brandon's OK. <b>Click a strategy</b> to see its trades on the chart.</div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 d</th><th>Past trades</th><th>Past won</th><th title="Worst drop in the 90-day test">Past drop</th><th title="Share of sales in the 90-day test where the price kept rising afterwards">Sold early</th></tr></thead><tbody id="lab"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Strategy</th><th>Looks</th><th>Live value</th><th>Live</th><th>Trades</th><th>Won</th><th>Open now</th><th>Past 90 d</th><th>Past trades</th><th>Past won</th><th title="Worst drop in the 90-day test">Past drop</th><th title="90-day test: share of buys with good timing / share of sales where the price kept rising">Good buys / sold early</th></tr></thead><tbody id="lab"></tbody></table></div>
   <details id="retiredBox"><summary id="retiredSum">Retired strategies</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Retired</th><th>Final live</th><th>Trades</th><th>Why</th></tr></thead><tbody id="retired"></tbody></table></div></details>
+</section>
+
+<section class="card" style="margin-top:16px"><h2>What comes before big moves <span class="muted" id="earlyNote"></span></h2>
+  <div class="sub" id="earlySub" style="margin-bottom:8px"></div>
+  <div class="scroll"><table><thead><tr><th>When...</th><th title="How many times likelier a 4%+ jump within the hour was than normal: on the learn days / on the 30 unseen check days">Jump likelier (learn / check)</th><th>Jump vs drop (check days)</th><th>Times seen</th></tr></thead><tbody id="early"></tbody></table></div>
 </section>
 
 <div class="row2" style="grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)">
   <section class="card"><h2>Lab trades, live <span class="muted" id="feedNote"></span></h2>
-    <div class="feed scroll"><table><thead><tr><th>Time</th><th>Strategy</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount / profit</th><th>Why / after the sale</th></tr></thead><tbody id="labFeed"></tbody></table></div></section>
+    <div class="feed scroll"><table><thead><tr><th>Time</th><th>Strategy</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount / profit</th><th>Why / timing check</th></tr></thead><tbody id="labFeed"></tbody></table></div></section>
   <section class="card"><h2>What the lab changed</h2><div class="feed" id="changes"></div></section>
 </div>
 
 <section class="card" style="margin-top:16px"><h2>Trade history</h2>
-  <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th><th title="Price watched for 24 hours after each sale">After the sale (24 h)</th></tr></thead><tbody id="trades"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Coin</th><th>Side</th><th>Price</th><th>Amount</th><th>Profit</th><th>Why</th><th>Held</th><th title="Buys: was the timing good (4 h after)? Sells: did the price keep rising (24 h after)?">Timing check</th></tr></thead><tbody id="trades"></tbody></table></div>
 </section>
 
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -199,8 +204,9 @@ function renderTrades(s) {
     const sell = t.side === "sell";
     const tr = el("tr", {}, [when(t.ts), short(t.symbol), sell ? "Sell" : "Buy", px(t.price), usd(t.dollars),
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : "", sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : "breakout",
-      sell ? held(t.held_hours) : "", sell ? afterText(t) : ""].map(v => el("td", {textContent: v})));
-    if (sell) { tr.children[5].className = cls(t.pnl); tr.children[8].className = afterCls(t); }
+      sell ? held(t.held_hours) : "", sell ? afterText(t) : timingText(t)].map(v => el("td", {textContent: v})));
+    if (sell) tr.children[5].className = cls(t.pnl);
+    tr.children[8].className = sell ? afterCls(t) : timingCls(t);
     tr.style.cursor = "pointer"; tr.onclick = () => choose(t.symbol, true);
     body.append(tr);
   }
@@ -218,6 +224,17 @@ function renderView(s) {
   $("rules").textContent = `Buys a coin when it breaks above its 20-bar high on heavy volume in an uptrend, holding at most ${Math.round(s.max_positions)} trades at once. ` +
     `Each trade has a stop that trails up as it gains. Stops new buys if trading money falls to ${usd(s.floor, 0)} or the day is down ${Math.round(s.daily_halt_pct * 100)}%.`;
 }
+
+function timingText(t) {
+  const a = t.timing; if (!a) return "checking…";
+  const v = a.verdict;
+  if (v === "good timing") return "Good timing: rose " + pct(a.rose_pct / 100) + " after";
+  if (v === "bought late") return "Late: had already run " + pct(a.run_up_pct / 100) + ", then dipped " + pct(a.cheaper_pct / 100);
+  if (v === "could have waited") return "Could have waited: dipped " + pct(a.cheaper_pct / 100) + " within " + Math.round(a.minutes_to_low) + " min";
+  if (v === "flat") return "Flat";
+  return "Checking (first 4 h)";
+}
+const timingCls = t => !t.timing ? "muted" : t.timing.verdict === "good timing" ? "up" : (t.timing.verdict === "bought late" || t.timing.verdict === "could have waited") ? "down" : "muted";
 
 function afterText(t) {
   const a = t.after; if (!a) return t.side === "sell" ? "watching…" : "";
@@ -247,7 +264,7 @@ function renderLab(s) {
       L && ((L.open || []).length || (L.waiting || []).length) ? (L.open || []).map(o => short(o.symbol) + " " + pct(o.pnl_pct))
         .concat((L.waiting || []).map(w => short(w.symbol) + " waiting @ " + px(w.limit))).join(", ") : "—",
       P ? pct1(P.return_pct) : (r.check_every === 1 ? "live only" : "next test"), P ? String(P.closed) : "—", P && P.win_rate != null ? P.win_rate + "%" : "—",
-      P ? P.max_drawdown_pct.toFixed(1) + "%" : "—", P && P.exits && P.exits.judged ? P.exits.too_early_pct + "%" : "—"];
+      P ? P.max_drawdown_pct.toFixed(1) + "%" : "—", (P && P.entries && P.entries.judged ? Math.round(P.entries.good_pct) + "%" : "—") + " / " + (P && P.exits && P.exits.judged ? Math.round(P.exits.too_early_pct) + "%" : "—")];
     const tr = el("tr", {title: r.about || "", className: "click" + (S.lab === r.id ? " sel" : "")}, cells.map(v => el("td", {textContent: v})));
     if (L) tr.children[4].className = cls(L.return_pct);
     if (P) tr.children[8].className = cls(P.return_pct);
@@ -282,11 +299,21 @@ function renderLab(s) {
     const nm = labName(lab, t.strategy);
     const tr = el("tr", {className: "click" + (!firstLoad && !S.seen.has(k) ? " fresh" : ""), title: nm}, [when(t.ts), nm.length > 26 ? nm.slice(0, 25) + "…" : nm, short(t.symbol), sell ? "Sell" : "Buy", px(t.price),
       sell ? signed(t.pnl) + " (" + pct(t.pnl_pct) + ")" : usd(t.dollars), sell ? ({stop: "hit stop", trail: "trailing stop", time: "too slow"}[t.reason] || t.reason || "") : (t.order === "limit" ? "limit buy" + (t.waited_min != null ? ", waited " + Math.round(t.waited_min) + " min" : "") : "signal")].map(v => el("td", {textContent: v})));
-    if (sell) { tr.children[5].className = cls(t.pnl); tr.children[6].append(el("div", {className: afterCls(t), style: "font-size:12px", textContent: afterText(t)})); }
+    if (sell) tr.children[5].className = cls(t.pnl);
+    tr.children[6].append(el("div", {className: sell ? afterCls(t) : timingCls(t), style: "font-size:12px", textContent: sell ? afterText(t) : timingText(t)}));
     tr.onclick = () => { S.lab = t.strategy; renderLab(S.state); choose(t.symbol, true); drawMarkers(S.state); drawLines(S.state); };
     feed.append(tr);
   }
   all.forEach(t => S.seen.add(key(t)));
+
+  const E = lab.early;
+  $("earlyNote").textContent = E ? "· from the daily study" : "";
+  $("earlySub").textContent = E ? "Every 15-minute moment of every coin over 90 days. Normally a " + E.move_pct + "%+ jump follows within " + E.within_min +
+    " min " + E.jump_pct + "% of the time (a drop " + E.drop_pct + "%). Signs are found on the days before " + E.learn_until.slice(0, 10) +
+    " and only listed if they still worked on the 30 days after. Each confirmed sign becomes a strategy for the lab to test." : "";
+  $("early").replaceChildren(...(E && E.signs.length ? E.signs.map(x => el("tr", {}, [x.text, x.lift_learn + "x / " + x.lift_check + "x",
+    x.jump_pct + "% vs " + x.drop_pct + "%", String(x.n)].map((v, i) => { const td = el("td", {textContent: v}); if (!i) { td.style.whiteSpace = "normal"; td.style.minWidth = "20em"; } return td; })))
+    : [el("tr", {}, [el("td", {colSpan: 4, className: "empty", textContent: E ? "No sign has held up on unseen days yet." : "The first study runs with the next daily lab job."})])]));
 
   $("changes").replaceChildren(...(lab.changes || []).slice().reverse().map(c => el("div", {className: "change"}, [
     el("b", {className: c.action === "added" ? "add" : "ret", textContent: c.action === "added" ? "Added " : "Retired "}),

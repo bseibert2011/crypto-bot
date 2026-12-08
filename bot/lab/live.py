@@ -20,7 +20,7 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bot import afterexit
+from bot import afterexit, entrycheck
 from bot import data as market
 from bot.data import market_data
 from bot.indicators import atr, ema
@@ -82,7 +82,7 @@ class Lab:
     def _archive(self, old):
         dest = self.dir / f"archive-{old}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
         dest.mkdir(parents=True, exist_ok=True)
-        for name in ("books.json", "trades.csv", "after_exit.csv", "summary.json"):
+        for name in ("books.json", "trades.csv", "after_exit.csv", "entry_check.csv", "summary.json"):
             if (self.dir / name).exists():
                 os.replace(self.dir / name, dest / name)
         log(f"price source changed from {old} to {market.SOURCE}: old lab books moved to {dest.name}, fresh start")
@@ -228,7 +228,9 @@ class Lab:
         cache["prices"] = prices
         if now.minute % 15 == 3:                # watch lab sales for 24h to learn which exits were good
             try:
-                afterexit.update(self.dir / "after_exit.csv", self.all_trades(), data, now)
+                rows = self.all_trades()
+                afterexit.update(self.dir / "after_exit.csv", rows, data, now)
+                entrycheck.update(self.dir / "entry_check.csv", rows, data, now)
             except Exception:                   # noqa: BLE001 - never blocks the lab
                 log("after-exit check failed:\n" + traceback.format_exc())
         if now.minute == 0:

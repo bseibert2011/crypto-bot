@@ -136,5 +136,17 @@ def random_entry(m, p):
     return 1 - u if u < p.get("rand_pct", 0.02) else None
 
 
+def early_signs(m, p):
+    """Buys when every early sign in p["conds"] ([[sign, low, high], ...]) is present. The signs come from the
+    lab's big-move study (bot/lab/moves.py), measured by the same code."""
+    from bot.lab.moves import features
+    f = features(m["b15"], m["frac"], m.get("btc_4h"))
+    if f is None or not p.get("conds"):
+        return None
+    if all(lo <= f[k] < hi for k, lo, hi in p["conds"]):
+        return 1 + f["vol_ratio"]
+    return None
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
-            "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry}
+            "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs}
