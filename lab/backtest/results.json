@@ -1,6 +1,6 @@
 {
- "from": "2026-09-09T03:15:00Z",
- "to": "2026-12-08T03:05:00Z",
+ "from": "2026-09-09T03:45:00Z",
+ "to": "2026-12-08T03:40:00Z",
  "days": 90.0,
  "coins": 32,
  "results": [
@@ -23,6 +23,18 @@
    "second_half_pct": 10.17,
    "exits": {
     "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 39,
+    "chance_profit_pct": 83.5,
+    "median_pct": 21.2,
+    "bad_case_pct": -12.2,
+    "good_case_pct": 75.5,
+    "median_drawdown_pct": -12.3,
+    "bad_drawdown_pct": -23.5,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 9
    },
    "entries": {
     "judged": 0
@@ -53,6 +65,18 @@
     "about_right_pct": 42.3,
     "avg_missed_when_early_pct": 14.88
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 72,
+    "chance_profit_pct": 75.7,
+    "median_pct": 16.3,
+    "bad_case_pct": -16.8,
+    "good_case_pct": 67.3,
+    "median_drawdown_pct": -14.4,
+    "bad_drawdown_pct": -27.2,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 18
+   },
    "entries": {
     "judged": 72,
     "good_pct": 47.2,
@@ -60,6 +84,43 @@
     "wait_pct": 16.7,
     "flat_pct": 22.2,
     "median_run_up_pct": 4.88
+   },
+   "status": "new idea (not added)"
+  },
+  {
+   "id": "S120804",
+   "name": "Short: Breakout 27-candle high, 2.0x volume, Bitcoin-up only \u00b7 5m",
+   "check_every": 5,
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 27-candle high on 2.0x normal volume, hourly trend up; only while Bitcoin is above its 200-hour average; stop 2.2 ATR (max 13%), trails from 2.7x risk at 2.9 ATR, gives up after 72h under +2.9%.",
+   "value": 562.37,
+   "return_pct": 12.47,
+   "closed": 68,
+   "wins": 29,
+   "win_rate": 42.6,
+   "avg_win": 11.27,
+   "avg_loss": -6.61,
+   "profit_factor": 1.27,
+   "max_drawdown_pct": -13.01,
+   "trades_per_day": 0.76,
+   "first_half_pct": -6.03,
+   "second_half_pct": 19.69,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 68,
+    "chance_profit_pct": 81.2,
+    "median_pct": 17.4,
+    "bad_case_pct": -13.2,
+    "good_case_pct": 64.6,
+    "median_drawdown_pct": -12.7,
+    "bad_drawdown_pct": -24.0,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 10
+   },
+   "entries": {
+    "judged": 0
    },
    "status": "new idea (not added)"
   },
@@ -83,60 +144,59 @@
    "exits": {
     "judged": 0
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 46,
+    "chance_profit_pct": 71.8,
+    "median_pct": 14.7,
+    "bad_case_pct": -19.9,
+    "good_case_pct": 71.3,
+    "median_drawdown_pct": -15.3,
+    "bad_drawdown_pct": -29.7,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 11
+   },
    "entries": {
     "judged": 0
    },
    "status": "active"
   },
   {
-   "id": "S120821",
-   "name": "Short: Moving-average cross \u00b7 5m",
-   "check_every": 5,
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys when the 9 average crosses above the 21 on 15-minute candles; stop 3.9 ATR (max 16%), trails from 2.7x risk at 4.5 ATR, gives up after 72h under +0.6%.",
-   "value": 549.21,
-   "return_pct": 9.84,
-   "closed": 81,
-   "wins": 32,
-   "win_rate": 39.5,
-   "avg_win": 12.2,
-   "avg_loss": -6.89,
-   "profit_factor": 1.16,
-   "max_drawdown_pct": -19.06,
-   "trades_per_day": 0.9,
-   "first_half_pct": -3.02,
-   "second_half_pct": 13.26,
+   "id": "SA",
+   "name": "Short: contest rules upside down",
+   "check_every": 15,
+   "about": "Bets on a fall when a coin breaks below its 20-candle low on 2x volume, with the hourly trend down and Bitcoin not rising. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "value": 557.41,
+   "return_pct": 11.48,
+   "closed": 181,
+   "wins": 96,
+   "win_rate": 53.0,
+   "avg_win": 4.9,
+   "avg_loss": -4.91,
+   "profit_factor": 1.13,
+   "max_drawdown_pct": -19.8,
+   "trades_per_day": 2.01,
+   "first_half_pct": -6.4,
+   "second_half_pct": 19.1,
    "exits": {
     "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 181,
+    "chance_profit_pct": 81.6,
+    "median_pct": 19.6,
+    "bad_case_pct": -14.2,
+    "good_case_pct": 70.2,
+    "median_drawdown_pct": -15.2,
+    "bad_drawdown_pct": -27.4,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 9
    },
    "entries": {
     "judged": 0
    },
-   "status": "new idea (not added)"
-  },
-  {
-   "id": "S120804",
-   "name": "Short: Breakout 27-candle high, 2.0x volume, Bitcoin-up only \u00b7 5m",
-   "check_every": 5,
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 27-candle high on 2.0x normal volume, hourly trend up; only while Bitcoin is above its 200-hour average; stop 2.2 ATR (max 13%), trails from 2.7x risk at 2.9 ATR, gives up after 72h under +2.9%.",
-   "value": 548.05,
-   "return_pct": 9.61,
-   "closed": 71,
-   "wins": 30,
-   "win_rate": 42.3,
-   "avg_win": 10.71,
-   "avg_loss": -6.5,
-   "profit_factor": 1.2,
-   "max_drawdown_pct": -15.16,
-   "trades_per_day": 0.79,
-   "first_half_pct": -8.35,
-   "second_half_pct": 19.6,
-   "exits": {
-    "judged": 0
-   },
-   "entries": {
-    "judged": 0
-   },
-   "status": "new idea (not added)"
+   "status": "active"
   },
   {
    "id": "PF1",
@@ -161,6 +221,18 @@
     "good_pct": 38.4,
     "about_right_pct": 20.9,
     "avg_missed_when_early_pct": 9.74
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 87,
+    "chance_profit_pct": 62.4,
+    "median_pct": 6.0,
+    "bad_case_pct": -20.1,
+    "good_case_pct": 46.7,
+    "median_drawdown_pct": -14.5,
+    "bad_drawdown_pct": -26.7,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 87,
@@ -192,13 +264,25 @@
    "exits": {
     "judged": 0
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 117,
+    "chance_profit_pct": 73.8,
+    "median_pct": 11.7,
+    "bad_case_pct": -17.3,
+    "good_case_pct": 47.7,
+    "median_drawdown_pct": -13.7,
+    "bad_drawdown_pct": -25.9,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 12
+   },
    "entries": {
     "judged": 0
    },
    "status": "new idea (not added)"
   },
   {
-   "id": "H120802",
+   "id": "H120803",
    "name": "Volume spike (5x), futures fees \u00b7 Asia, London, US morning, US afternoon only",
    "check_every": 5,
    "about": "Same as PF1, but only opens trades in Asia (7 PM-2 AM ET), London (2-8 AM ET), US morning (8 AM-12 PM ET), US afternoon (12-4 PM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
@@ -220,6 +304,18 @@
     "good_pct": 41.0,
     "about_right_pct": 19.3,
     "avg_missed_when_early_pct": 9.87
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 84,
+    "chance_profit_pct": 59.7,
+    "median_pct": 5.4,
+    "bad_case_pct": -21.0,
+    "good_case_pct": 41.7,
+    "median_drawdown_pct": -14.3,
+    "bad_drawdown_pct": -26.7,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 84,
@@ -255,6 +351,18 @@
     "about_right_pct": 15.6,
     "avg_missed_when_early_pct": 11.76
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 109,
+    "chance_profit_pct": 64.0,
+    "median_pct": 8.8,
+    "bad_case_pct": -26.8,
+    "good_case_pct": 61.9,
+    "median_drawdown_pct": -18.7,
+    "bad_drawdown_pct": -34.6,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 15
+   },
    "entries": {
     "judged": 110,
     "good_pct": 51.8,
@@ -266,29 +374,78 @@
    "status": "active"
   },
   {
-   "id": "SA",
-   "name": "Short: contest rules upside down",
+   "id": "H120802",
+   "name": "Short: contest rules upside down \u00b7 London only",
    "check_every": 15,
-   "about": "Bets on a fall when a coin breaks below its 20-candle low on 2x volume, with the hourly trend down and Bitcoin not rising. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
-   "value": 523.32,
-   "return_pct": 4.66,
-   "closed": 183,
-   "wins": 96,
-   "win_rate": 52.5,
-   "avg_win": 4.48,
-   "avg_loss": -4.73,
-   "profit_factor": 1.05,
-   "max_drawdown_pct": -20.17,
-   "trades_per_day": 2.03,
-   "first_half_pct": -12.43,
-   "second_half_pct": 19.52,
+   "about": "Same as SA, but only opens trades in London (2-8 AM ET): the sessions where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-day version on the last 30 days, which that choice never saw.",
+   "value": 535.79,
+   "return_pct": 7.16,
+   "closed": 127,
+   "wins": 68,
+   "win_rate": 53.5,
+   "avg_win": 5.29,
+   "avg_loss": -5.51,
+   "profit_factor": 1.11,
+   "max_drawdown_pct": -24.11,
+   "trades_per_day": 1.41,
+   "first_half_pct": -12.8,
+   "second_half_pct": 22.89,
    "exits": {
     "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 127,
+    "chance_profit_pct": 74.9,
+    "median_pct": 13.0,
+    "bad_case_pct": -16.8,
+    "good_case_pct": 58.9,
+    "median_drawdown_pct": -14.1,
+    "bad_drawdown_pct": -26.5,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 9
    },
    "entries": {
     "judged": 0
    },
-   "status": "active"
+   "status": "retired"
+  },
+  {
+   "id": "S120811",
+   "name": "Short: Breakout 14-candle high, 2.3x volume \u00b7 15m",
+   "check_every": 15,
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 14-candle high on 2.3x normal volume, hourly trend up; stop 2.7 ATR (max 15%), trails from 1.2x risk at 3.8 ATR, gives up after 24h under +1.7%.",
+   "value": 526.35,
+   "return_pct": 5.27,
+   "closed": 189,
+   "wins": 93,
+   "win_rate": 49.2,
+   "avg_win": 4.96,
+   "avg_loss": -4.56,
+   "profit_factor": 1.05,
+   "max_drawdown_pct": -21.0,
+   "trades_per_day": 2.1,
+   "first_half_pct": -7.54,
+   "second_half_pct": 13.85,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 189,
+    "chance_profit_pct": 68.4,
+    "median_pct": 11.3,
+    "bad_case_pct": -24.1,
+    "good_case_pct": 59.6,
+    "median_drawdown_pct": -17.7,
+    "bad_drawdown_pct": -32.2,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 10
+   },
+   "entries": {
+    "judged": 0
+   },
+   "status": "new idea (not added)"
   },
   {
    "id": "L2",
@@ -313,6 +470,18 @@
     "good_pct": 36.2,
     "about_right_pct": 15.0,
     "avg_missed_when_early_pct": 10.23
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 81,
+    "chance_profit_pct": 51.6,
+    "median_pct": 0.9,
+    "bad_case_pct": -23.6,
+    "good_case_pct": 38.6,
+    "median_drawdown_pct": -16.3,
+    "bad_drawdown_pct": -29.3,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 81,
@@ -348,6 +517,18 @@
     "about_right_pct": 12.8,
     "avg_missed_when_early_pct": 11.83
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 109,
+    "chance_profit_pct": 51.9,
+    "median_pct": 1.7,
+    "bad_case_pct": -29.2,
+    "good_case_pct": 49.4,
+    "median_drawdown_pct": -20.6,
+    "bad_drawdown_pct": -37.7,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 14
+   },
    "entries": {
     "judged": 110,
     "good_pct": 53.6,
@@ -381,6 +562,18 @@
     "good_pct": 39.5,
     "about_right_pct": 17.4,
     "avg_missed_when_early_pct": 9.69
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 87,
+    "chance_profit_pct": 44.4,
+    "median_pct": -2.1,
+    "bad_case_pct": -26.6,
+    "good_case_pct": 35.5,
+    "median_drawdown_pct": -17.7,
+    "bad_drawdown_pct": -31.2,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 12
    },
    "entries": {
     "judged": 87,
@@ -416,6 +609,18 @@
     "about_right_pct": 51.6,
     "avg_missed_when_early_pct": 12.65
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 31,
+    "chance_profit_pct": 47.1,
+    "median_pct": -1.5,
+    "bad_case_pct": -23.8,
+    "good_case_pct": 32.7,
+    "median_drawdown_pct": -14.7,
+    "bad_drawdown_pct": -27.7,
+    "median_losing_streak": 4,
+    "bad_losing_streak": 8
+   },
    "entries": {
     "judged": 31,
     "good_pct": 35.5,
@@ -427,24 +632,73 @@
    "status": "active"
   },
   {
-   "id": "S120811",
-   "name": "Short: Breakout 14-candle high, 2.3x volume \u00b7 15m",
+   "id": "S120813",
+   "name": "Short: Breakout 28-candle high, 2.6x volume, Bitcoin-up only \u00b7 15m",
    "check_every": 15,
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 14-candle high on 2.3x normal volume, hourly trend up; stop 2.7 ATR (max 15%), trails from 1.2x risk at 3.8 ATR, gives up after 24h under +1.7%.",
-   "value": 496.59,
-   "return_pct": -0.68,
-   "closed": 190,
-   "wins": 92,
-   "win_rate": 48.4,
-   "avg_win": 4.63,
-   "avg_loss": -4.41,
-   "profit_factor": 0.99,
-   "max_drawdown_pct": -21.58,
-   "trades_per_day": 2.11,
-   "first_half_pct": -12.97,
-   "second_half_pct": 14.12,
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 28-candle high on 2.6x normal volume, hourly trend up; only while Bitcoin is above its 200-hour average; buys with a limit order 0% under the bid, waiting up to 5 min; bets 33% a trade, up to 3 at once; stop 2.0 ATR (max 20%), trails from 2.5x risk at 2.7 ATR, gives up after 12h under +1.4%.",
+   "value": 503.38,
+   "return_pct": 0.68,
+   "closed": 245,
+   "wins": 113,
+   "win_rate": 46.1,
+   "avg_win": 3.21,
+   "avg_loss": -2.75,
+   "profit_factor": 1.0,
+   "max_drawdown_pct": -27.05,
+   "trades_per_day": 2.72,
+   "first_half_pct": -15.33,
+   "second_half_pct": 18.91,
    "exits": {
     "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 245,
+    "chance_profit_pct": 60.6,
+    "median_pct": 5.0,
+    "bad_case_pct": -21.3,
+    "good_case_pct": 45.0,
+    "median_drawdown_pct": -16.3,
+    "bad_drawdown_pct": -29.2,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 12
+   },
+   "entries": {
+    "judged": 0
+   },
+   "status": "new idea (not added)"
+  },
+  {
+   "id": "S120821",
+   "name": "Short: Moving-average cross \u00b7 5m",
+   "check_every": 5,
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys when the 9 average crosses above the 21 on 15-minute candles; stop 3.9 ATR (max 16%), trails from 2.7x risk at 4.5 ATR, gives up after 72h under +0.6%.",
+   "value": 496.67,
+   "return_pct": -0.67,
+   "closed": 85,
+   "wins": 31,
+   "win_rate": 36.5,
+   "avg_win": 11.13,
+   "avg_loss": -6.4,
+   "profit_factor": 1.0,
+   "max_drawdown_pct": -27.02,
+   "trades_per_day": 0.94,
+   "first_half_pct": -12.44,
+   "second_half_pct": 13.45,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 85,
+    "chance_profit_pct": 51.3,
+    "median_pct": 0.7,
+    "bad_case_pct": -29.9,
+    "good_case_pct": 47.9,
+    "median_drawdown_pct": -20.1,
+    "bad_drawdown_pct": -38.1,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 14
    },
    "entries": {
     "judged": 0
@@ -474,6 +728,18 @@
     "good_pct": 38.4,
     "about_right_pct": 20.9,
     "avg_missed_when_early_pct": 9.74
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 87,
+    "chance_profit_pct": 38.2,
+    "median_pct": -5.5,
+    "bad_case_pct": -28.7,
+    "good_case_pct": 30.6,
+    "median_drawdown_pct": -18.9,
+    "bad_drawdown_pct": -33.3,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 87,
@@ -509,6 +775,7 @@
     "about_right_pct": 0.0,
     "avg_missed_when_early_pct": 6.09
    },
+   "stress": null,
    "entries": {
     "judged": 3,
     "good_pct": 66.7,
@@ -539,6 +806,7 @@
    "exits": {
     "judged": 0
    },
+   "stress": null,
    "entries": {
     "judged": 0
    },
@@ -567,6 +835,18 @@
     "good_pct": 51.0,
     "about_right_pct": 22.4,
     "avg_missed_when_early_pct": 9.25
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 49,
+    "chance_profit_pct": 39.4,
+    "median_pct": -4.2,
+    "bad_case_pct": -26.8,
+    "good_case_pct": 26.4,
+    "median_drawdown_pct": -17.0,
+    "bad_drawdown_pct": -31.3,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 12
    },
    "entries": {
     "judged": 49,
@@ -602,6 +882,18 @@
     "about_right_pct": 7.0,
     "avg_missed_when_early_pct": 14.2
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 43,
+    "chance_profit_pct": 33.4,
+    "median_pct": -5.8,
+    "bad_case_pct": -24.7,
+    "good_case_pct": 22.0,
+    "median_drawdown_pct": -15.2,
+    "bad_drawdown_pct": -27.4,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 9
+   },
    "entries": {
     "judged": 43,
     "good_pct": 58.1,
@@ -635,6 +927,18 @@
     "good_pct": 42.2,
     "about_right_pct": 15.6,
     "avg_missed_when_early_pct": 11.76
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 109,
+    "chance_profit_pct": 40.2,
+    "median_pct": -5.4,
+    "bad_case_pct": -36.3,
+    "good_case_pct": 40.6,
+    "median_drawdown_pct": -23.4,
+    "bad_drawdown_pct": -41.1,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 16
    },
    "entries": {
     "judged": 110,
@@ -670,6 +974,18 @@
     "about_right_pct": 10.2,
     "avg_missed_when_early_pct": 13.99
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 59,
+    "chance_profit_pct": 33.9,
+    "median_pct": -5.9,
+    "bad_case_pct": -26.7,
+    "good_case_pct": 23.8,
+    "median_drawdown_pct": -17.3,
+    "bad_drawdown_pct": -30.8,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 10
+   },
    "entries": {
     "judged": 59,
     "good_pct": 40.7,
@@ -700,6 +1016,18 @@
    "exits": {
     "judged": 0
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 52,
+    "chance_profit_pct": 32.0,
+    "median_pct": -5.4,
+    "bad_case_pct": -20.8,
+    "good_case_pct": 16.0,
+    "median_drawdown_pct": -12.8,
+    "bad_drawdown_pct": -23.3,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 9
+   },
    "entries": {
     "judged": 0
    },
@@ -728,6 +1056,18 @@
     "good_pct": 34.9,
     "about_right_pct": 23.3,
     "avg_missed_when_early_pct": 9.79
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 43,
+    "chance_profit_pct": 34.7,
+    "median_pct": -4.7,
+    "bad_case_pct": -19.7,
+    "good_case_pct": 17.8,
+    "median_drawdown_pct": -13.1,
+    "bad_drawdown_pct": -22.9,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 12
    },
    "entries": {
     "judged": 43,
@@ -763,6 +1103,18 @@
     "about_right_pct": 20.3,
     "avg_missed_when_early_pct": 9.75
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 71,
+    "chance_profit_pct": 32.3,
+    "median_pct": -7.0,
+    "bad_case_pct": -29.4,
+    "good_case_pct": 26.2,
+    "median_drawdown_pct": -19.2,
+    "bad_drawdown_pct": -33.6,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 13
+   },
    "entries": {
     "judged": 71,
     "good_pct": 45.1,
@@ -772,31 +1124,6 @@
     "median_run_up_pct": 4.07
    },
    "status": "active"
-  },
-  {
-   "id": "S120813",
-   "name": "Short: Breakout 28-candle high, 2.6x volume, Bitcoin-up only \u00b7 15m",
-   "check_every": 15,
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a break above the 28-candle high on 2.6x normal volume, hourly trend up; only while Bitcoin is above its 200-hour average; buys with a limit order 0% under the bid, waiting up to 5 min; bets 33% a trade, up to 3 at once; stop 2.0 ATR (max 20%), trails from 2.5x risk at 2.7 ATR, gives up after 12h under +1.4%.",
-   "value": 473.18,
-   "return_pct": -5.36,
-   "closed": 248,
-   "wins": 112,
-   "win_rate": 45.2,
-   "avg_win": 2.92,
-   "avg_loss": -2.63,
-   "profit_factor": 0.92,
-   "max_drawdown_pct": -27.62,
-   "trades_per_day": 2.76,
-   "first_half_pct": -20.75,
-   "second_half_pct": 19.41,
-   "exits": {
-    "judged": 0
-   },
-   "entries": {
-    "judged": 0
-   },
-   "status": "new idea (not added)"
   },
   {
    "id": "L5",
@@ -821,6 +1148,18 @@
     "good_pct": 42.4,
     "about_right_pct": 10.2,
     "avg_missed_when_early_pct": 14.0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 59,
+    "chance_profit_pct": 28.9,
+    "median_pct": -8.5,
+    "bad_case_pct": -29.1,
+    "good_case_pct": 21.9,
+    "median_drawdown_pct": -18.7,
+    "bad_drawdown_pct": -32.5,
+    "median_losing_streak": 6,
+    "bad_losing_streak": 11
    },
    "entries": {
     "judged": 59,
@@ -852,6 +1191,18 @@
    "exits": {
     "judged": 0
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 56,
+    "chance_profit_pct": 32.4,
+    "median_pct": -5.7,
+    "bad_case_pct": -22.5,
+    "good_case_pct": 15.3,
+    "median_drawdown_pct": -13.6,
+    "bad_drawdown_pct": -25.2,
+    "median_losing_streak": 5,
+    "bad_losing_streak": 8
+   },
    "entries": {
     "judged": 0
    },
@@ -880,6 +1231,18 @@
     "good_pct": 44.6,
     "about_right_pct": 24.6,
     "avg_missed_when_early_pct": 9.96
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 65,
+    "chance_profit_pct": 30.4,
+    "median_pct": -14.7,
+    "bad_case_pct": -44.3,
+    "good_case_pct": 40.4,
+    "median_drawdown_pct": -30.0,
+    "bad_drawdown_pct": -48.6,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 12
    },
    "entries": {
     "judged": 66,
@@ -915,6 +1278,18 @@
     "about_right_pct": 14.7,
     "avg_missed_when_early_pct": 10.78
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 102,
+    "chance_profit_pct": 32.4,
+    "median_pct": -11.0,
+    "bad_case_pct": -37.5,
+    "good_case_pct": 34.6,
+    "median_drawdown_pct": -25.2,
+    "bad_drawdown_pct": -42.3,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 15
+   },
    "entries": {
     "judged": 103,
     "good_pct": 50.5,
@@ -932,14 +1307,14 @@
    "about": "Buys a 15-minute candle up 2.4%+ on 3.2x volume; bets 50% a trade, up to 2 at once; stop 3.5 ATR (max 10%), trails from 2.6x risk at 5.1 ATR, gives up after 12h under +2.2%.",
    "value": 454.81,
    "return_pct": -9.04,
-   "closed": 118,
+   "closed": 119,
    "wins": 45,
-   "win_rate": 38.1,
+   "win_rate": 37.8,
    "avg_win": 11.19,
-   "avg_loss": -7.47,
+   "avg_loss": -7.42,
    "profit_factor": 0.92,
    "max_drawdown_pct": -27.37,
-   "trades_per_day": 1.31,
+   "trades_per_day": 1.32,
    "first_half_pct": -1.41,
    "second_half_pct": -7.74,
    "exits": {
@@ -948,6 +1323,18 @@
     "good_pct": 38.5,
     "about_right_pct": 23.9,
     "avg_missed_when_early_pct": 12.12
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 119,
+    "chance_profit_pct": 24.8,
+    "median_pct": -22.6,
+    "bad_case_pct": -56.0,
+    "good_case_pct": 49.0,
+    "median_drawdown_pct": -40.3,
+    "bad_drawdown_pct": -61.1,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 119,
@@ -983,6 +1370,18 @@
     "about_right_pct": 17.2,
     "avg_missed_when_early_pct": 11.34
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 65,
+    "chance_profit_pct": 19.4,
+    "median_pct": -13.2,
+    "bad_case_pct": -31.3,
+    "good_case_pct": 18.3,
+    "median_drawdown_pct": -21.0,
+    "bad_drawdown_pct": -33.9,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
+   },
    "entries": {
     "judged": 66,
     "good_pct": 54.5,
@@ -990,31 +1389,6 @@
     "wait_pct": 12.1,
     "flat_pct": 9.1,
     "median_run_up_pct": 4.45
-   },
-   "status": "active"
-  },
-  {
-   "id": "SR",
-   "name": "Short: random entries (control)",
-   "check_every": 5,
-   "about": "Shorts at random: the luck yardstick for every short strategy. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
-   "value": 435.15,
-   "return_pct": -12.97,
-   "closed": 334,
-   "wins": 165,
-   "win_rate": 49.4,
-   "avg_win": 2.79,
-   "avg_loss": -3.13,
-   "profit_factor": 0.87,
-   "max_drawdown_pct": -34.02,
-   "trades_per_day": 3.71,
-   "first_half_pct": -28.82,
-   "second_half_pct": 22.26,
-   "exits": {
-    "judged": 0
-   },
-   "entries": {
-    "judged": 0
    },
    "status": "active"
   },
@@ -1042,6 +1416,18 @@
     "about_right_pct": 14.3,
     "avg_missed_when_early_pct": 11.32
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 105,
+    "chance_profit_pct": 19.4,
+    "median_pct": -18.0,
+    "bad_case_pct": -43.2,
+    "good_case_pct": 18.4,
+    "median_drawdown_pct": -28.0,
+    "bad_drawdown_pct": -46.8,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 17
+   },
    "entries": {
     "judged": 106,
     "good_pct": 51.9,
@@ -1049,6 +1435,43 @@
     "wait_pct": 10.4,
     "flat_pct": 6.6,
     "median_run_up_pct": 4.73
+   },
+   "status": "active"
+  },
+  {
+   "id": "SR",
+   "name": "Short: random entries (control)",
+   "check_every": 5,
+   "about": "Shorts at random: the luck yardstick for every short strategy. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "value": 422.54,
+   "return_pct": -15.49,
+   "closed": 334,
+   "wins": 166,
+   "win_rate": 49.7,
+   "avg_win": 2.64,
+   "avg_loss": -3.09,
+   "profit_factor": 0.84,
+   "max_drawdown_pct": -35.25,
+   "trades_per_day": 3.71,
+   "first_half_pct": -31.2,
+   "second_half_pct": 22.83,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 334,
+    "chance_profit_pct": 40.2,
+    "median_pct": -5.7,
+    "bad_case_pct": -35.4,
+    "good_case_pct": 36.9,
+    "median_drawdown_pct": -24.3,
+    "bad_drawdown_pct": -41.1,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 11
+   },
+   "entries": {
+    "judged": 0
    },
    "status": "active"
   },
@@ -1071,6 +1494,55 @@
    "second_half_pct": 7.73,
    "exits": {
     "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 177,
+    "chance_profit_pct": 18.8,
+    "median_pct": -15.7,
+    "bad_case_pct": -39.5,
+    "good_case_pct": 15.5,
+    "median_drawdown_pct": -26.3,
+    "bad_drawdown_pct": -43.4,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 11
+   },
+   "entries": {
+    "judged": 0
+   },
+   "status": "active"
+  },
+  {
+   "id": "SB",
+   "name": "Short: breakdowns, any trend, every 5 min",
+   "check_every": 5,
+   "about": "Bets on a fall on any break below the 12-candle low on 1.5x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "value": 396.28,
+   "return_pct": -20.74,
+   "closed": 320,
+   "wins": 146,
+   "win_rate": 45.6,
+   "avg_win": 3.05,
+   "avg_loss": -3.15,
+   "profit_factor": 0.81,
+   "max_drawdown_pct": -37.48,
+   "trades_per_day": 3.56,
+   "first_half_pct": -25.36,
+   "second_half_pct": 6.18,
+   "exits": {
+    "judged": 0
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 320,
+    "chance_profit_pct": 19.0,
+    "median_pct": -19.3,
+    "bad_case_pct": -46.0,
+    "good_case_pct": 20.5,
+    "median_drawdown_pct": -31.5,
+    "bad_drawdown_pct": -49.2,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 0
@@ -1100,6 +1572,18 @@
     "good_pct": 34.4,
     "about_right_pct": 20.0,
     "avg_missed_when_early_pct": 11.72
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 196,
+    "chance_profit_pct": 7.5,
+    "median_pct": -30.5,
+    "bad_case_pct": -53.1,
+    "good_case_pct": 6.6,
+    "median_drawdown_pct": -38.9,
+    "bad_drawdown_pct": -56.1,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 196,
@@ -1135,6 +1619,18 @@
     "about_right_pct": 28.2,
     "avg_missed_when_early_pct": 11.31
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 124,
+    "chance_profit_pct": 3.0,
+    "median_pct": -30.0,
+    "bad_case_pct": -48.5,
+    "good_case_pct": -4.6,
+    "median_drawdown_pct": -35.0,
+    "bad_drawdown_pct": -49.9,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 12
+   },
    "entries": {
     "judged": 124,
     "good_pct": 27.4,
@@ -1168,6 +1664,18 @@
     "good_pct": 38.8,
     "about_right_pct": 14.3,
     "avg_missed_when_early_pct": 13.31
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 101,
+    "chance_profit_pct": 4.6,
+    "median_pct": -33.1,
+    "bad_case_pct": -53.6,
+    "good_case_pct": -0.3,
+    "median_drawdown_pct": -39.2,
+    "bad_drawdown_pct": -55.9,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 14
    },
    "entries": {
     "judged": 101,
@@ -1203,6 +1711,18 @@
     "about_right_pct": 38.2,
     "avg_missed_when_early_pct": 13.07
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 55,
+    "chance_profit_pct": 1.4,
+    "median_pct": -33.4,
+    "bad_case_pct": -47.4,
+    "good_case_pct": -11.5,
+    "median_drawdown_pct": -36.2,
+    "bad_drawdown_pct": -48.8,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 19
+   },
    "entries": {
     "judged": 55,
     "good_pct": 27.3,
@@ -1233,30 +1753,17 @@
    "exits": {
     "judged": 0
    },
-   "entries": {
-    "judged": 0
-   },
-   "status": "active"
-  },
-  {
-   "id": "SB",
-   "name": "Short: breakdowns, any trend, every 5 min",
-   "check_every": 5,
-   "about": "Bets on a fall on any break below the 12-candle low on 1.5x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
-   "value": 358.16,
-   "return_pct": -28.37,
-   "closed": 320,
-   "wins": 144,
-   "win_rate": 45.0,
-   "avg_win": 2.67,
-   "avg_loss": -2.98,
-   "profit_factor": 0.73,
-   "max_drawdown_pct": -38.92,
-   "trades_per_day": 3.56,
-   "first_half_pct": -32.77,
-   "second_half_pct": 6.55,
-   "exits": {
-    "judged": 0
+   "stress": {
+    "sims": 1000,
+    "trades": 315,
+    "chance_profit_pct": 9.4,
+    "median_pct": -32.3,
+    "bad_case_pct": -56.5,
+    "good_case_pct": 9.3,
+    "median_drawdown_pct": -41.0,
+    "bad_drawdown_pct": -59.6,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 0
@@ -1286,6 +1793,18 @@
     "good_pct": 34.3,
     "about_right_pct": 11.1,
     "avg_missed_when_early_pct": 12.64
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 109,
+    "chance_profit_pct": 1.1,
+    "median_pct": -35.8,
+    "bad_case_pct": -52.5,
+    "good_case_pct": -10.2,
+    "median_drawdown_pct": -38.9,
+    "bad_drawdown_pct": -53.7,
+    "median_losing_streak": 7,
+    "bad_losing_streak": 13
    },
    "entries": {
     "judged": 109,
@@ -1321,6 +1840,18 @@
     "about_right_pct": 26.7,
     "avg_missed_when_early_pct": 8.56
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 174,
+    "chance_profit_pct": 0.6,
+    "median_pct": -48.2,
+    "bad_case_pct": -64.9,
+    "good_case_pct": -22.3,
+    "median_drawdown_pct": -51.7,
+    "bad_drawdown_pct": -66.6,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 15
+   },
    "entries": {
     "judged": 175,
     "good_pct": 30.3,
@@ -1354,6 +1885,18 @@
     "good_pct": 44.7,
     "about_right_pct": 26.2,
     "avg_missed_when_early_pct": 9.09
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 141,
+    "chance_profit_pct": 0.7,
+    "median_pct": -46.7,
+    "bad_case_pct": -64.6,
+    "good_case_pct": -17.3,
+    "median_drawdown_pct": -51.0,
+    "bad_drawdown_pct": -66.2,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 17
    },
    "entries": {
     "judged": 143,
@@ -1389,6 +1932,18 @@
     "about_right_pct": 35.3,
     "avg_missed_when_early_pct": 7.88
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 85,
+    "chance_profit_pct": 0.2,
+    "median_pct": -40.2,
+    "bad_case_pct": -53.1,
+    "good_case_pct": -19.9,
+    "median_drawdown_pct": -41.9,
+    "bad_drawdown_pct": -53.7,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 15
+   },
    "entries": {
     "judged": 85,
     "good_pct": 23.5,
@@ -1422,6 +1977,18 @@
     "good_pct": 40.6,
     "about_right_pct": 30.2,
     "avg_missed_when_early_pct": 9.82
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 194,
+    "chance_profit_pct": 0.1,
+    "median_pct": -49.8,
+    "bad_case_pct": -64.5,
+    "good_case_pct": -28.4,
+    "median_drawdown_pct": -52.3,
+    "bad_drawdown_pct": -65.4,
+    "median_losing_streak": 9,
+    "bad_losing_streak": 14
    },
    "entries": {
     "judged": 196,
@@ -1457,6 +2024,18 @@
     "about_right_pct": 27.0,
     "avg_missed_when_early_pct": 10.01
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 202,
+    "chance_profit_pct": 0.3,
+    "median_pct": -56.2,
+    "bad_case_pct": -72.0,
+    "good_case_pct": -26.8,
+    "median_drawdown_pct": -59.5,
+    "bad_drawdown_pct": -72.9,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 18
+   },
    "entries": {
     "judged": 204,
     "good_pct": 27.0,
@@ -1487,6 +2066,18 @@
    "exits": {
     "judged": 0
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 176,
+    "chance_profit_pct": 0.1,
+    "median_pct": -44.0,
+    "bad_case_pct": -58.4,
+    "good_case_pct": -22.5,
+    "median_drawdown_pct": -46.8,
+    "bad_drawdown_pct": -59.5,
+    "median_losing_streak": 8,
+    "bad_losing_streak": 13
+   },
    "entries": {
     "judged": 0
    },
@@ -1515,6 +2106,18 @@
     "good_pct": 42.7,
     "about_right_pct": 24.3,
     "avg_missed_when_early_pct": 9.69
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 208,
+    "chance_profit_pct": 0.2,
+    "median_pct": -59.4,
+    "bad_case_pct": -73.8,
+    "good_case_pct": -37.1,
+    "median_drawdown_pct": -61.6,
+    "bad_drawdown_pct": -74.4,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 18
    },
    "entries": {
     "judged": 210,
@@ -1550,6 +2153,18 @@
     "about_right_pct": 28.1,
     "avg_missed_when_early_pct": 10.58
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 194,
+    "chance_profit_pct": 0.0,
+    "median_pct": -61.6,
+    "bad_case_pct": -73.1,
+    "good_case_pct": -42.9,
+    "median_drawdown_pct": -62.9,
+    "bad_drawdown_pct": -73.6,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 16
+   },
    "entries": {
     "judged": 196,
     "good_pct": 26.0,
@@ -1583,6 +2198,18 @@
     "good_pct": 33.8,
     "about_right_pct": 30.1,
     "avg_missed_when_early_pct": 8.44
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 299,
+    "chance_profit_pct": 0.0,
+    "median_pct": -64.0,
+    "bad_case_pct": -74.8,
+    "good_case_pct": -48.1,
+    "median_drawdown_pct": -65.5,
+    "bad_drawdown_pct": -75.5,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 17
    },
    "entries": {
     "judged": 299,
@@ -1618,6 +2245,18 @@
     "about_right_pct": 33.7,
     "avg_missed_when_early_pct": 7.93
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 323,
+    "chance_profit_pct": 0.0,
+    "median_pct": -64.3,
+    "bad_case_pct": -75.1,
+    "good_case_pct": -49.3,
+    "median_drawdown_pct": -65.4,
+    "bad_drawdown_pct": -75.7,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 17
+   },
    "entries": {
     "judged": 323,
     "good_pct": 20.7,
@@ -1652,6 +2291,18 @@
     "about_right_pct": 28.3,
     "avg_missed_when_early_pct": 9.06
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 214,
+    "chance_profit_pct": 0.0,
+    "median_pct": -65.6,
+    "bad_case_pct": -77.5,
+    "good_case_pct": -44.9,
+    "median_drawdown_pct": -67.6,
+    "bad_drawdown_pct": -77.7,
+    "median_losing_streak": 12,
+    "bad_losing_streak": 18
+   },
    "entries": {
     "judged": 216,
     "good_pct": 26.4,
@@ -1675,7 +2326,7 @@
    "avg_win": 2.76,
    "avg_loss": -2.97,
    "profit_factor": 0.56,
-   "max_drawdown_pct": -49.89,
+   "max_drawdown_pct": -49.82,
    "trades_per_day": 3.32,
    "first_half_pct": -31.76,
    "second_half_pct": -25.88,
@@ -1685,6 +2336,18 @@
     "good_pct": 38.1,
     "about_right_pct": 36.1,
     "avg_missed_when_early_pct": 7.83
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 299,
+    "chance_profit_pct": 0.0,
+    "median_pct": -65.6,
+    "bad_case_pct": -75.7,
+    "good_case_pct": -50.9,
+    "median_drawdown_pct": -66.7,
+    "bad_drawdown_pct": -76.0,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 16
    },
    "entries": {
     "judged": 299,
@@ -1720,6 +2383,18 @@
     "about_right_pct": 21.8,
     "avg_missed_when_early_pct": 9.43
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 271,
+    "chance_profit_pct": 0.0,
+    "median_pct": -65.1,
+    "bad_case_pct": -75.6,
+    "good_case_pct": -49.0,
+    "median_drawdown_pct": -66.4,
+    "bad_drawdown_pct": -76.4,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 15
+   },
    "entries": {
     "judged": 271,
     "good_pct": 36.5,
@@ -1753,6 +2428,18 @@
     "good_pct": 34.3,
     "about_right_pct": 33.7,
     "avg_missed_when_early_pct": 8.92
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 177,
+    "chance_profit_pct": 0.0,
+    "median_pct": -59.7,
+    "bad_case_pct": -70.3,
+    "good_case_pct": -45.6,
+    "median_drawdown_pct": -60.9,
+    "bad_drawdown_pct": -70.6,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 16
    },
    "entries": {
     "judged": 179,
@@ -1788,6 +2475,18 @@
     "about_right_pct": 32.5,
     "avg_missed_when_early_pct": 8.56
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 169,
+    "chance_profit_pct": 0.0,
+    "median_pct": -62.4,
+    "bad_case_pct": -72.8,
+    "good_case_pct": -46.6,
+    "median_drawdown_pct": -63.6,
+    "bad_drawdown_pct": -73.4,
+    "median_losing_streak": 12,
+    "bad_losing_streak": 19
+   },
    "entries": {
     "judged": 169,
     "good_pct": 20.7,
@@ -1821,6 +2520,18 @@
     "good_pct": 31.5,
     "about_right_pct": 37.0,
     "avg_missed_when_early_pct": 8.26
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 305,
+    "chance_profit_pct": 0.0,
+    "median_pct": -66.2,
+    "bad_case_pct": -75.1,
+    "good_case_pct": -53.0,
+    "median_drawdown_pct": -66.9,
+    "bad_drawdown_pct": -75.8,
+    "median_losing_streak": 10,
+    "bad_losing_streak": 16
    },
    "entries": {
     "judged": 305,
@@ -1856,6 +2567,18 @@
     "about_right_pct": 30.9,
     "avg_missed_when_early_pct": 8.52
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 219,
+    "chance_profit_pct": 0.0,
+    "median_pct": -68.3,
+    "bad_case_pct": -77.8,
+    "good_case_pct": -54.2,
+    "median_drawdown_pct": -69.2,
+    "bad_drawdown_pct": -78.6,
+    "median_losing_streak": 11,
+    "bad_losing_streak": 17
+   },
    "entries": {
     "judged": 220,
     "good_pct": 23.6,
@@ -1890,6 +2613,18 @@
     "about_right_pct": 29.9,
     "avg_missed_when_early_pct": 10.24
    },
+   "stress": {
+    "sims": 1000,
+    "trades": 301,
+    "chance_profit_pct": 0.0,
+    "median_pct": -69.3,
+    "bad_case_pct": -78.3,
+    "good_case_pct": -56.0,
+    "median_drawdown_pct": -70.1,
+    "bad_drawdown_pct": -78.6,
+    "median_losing_streak": 13,
+    "bad_losing_streak": 20
+   },
    "entries": {
     "judged": 301,
     "good_pct": 26.6,
@@ -1905,32 +2640,44 @@
    "name": "Random entries, quick exits (control)",
    "check_every": 5,
    "about": "Buys at random with quick exits: tells us how much of a result comes from the exits alone.",
-   "value": 212.88,
-   "return_pct": -57.42,
-   "closed": 587,
-   "wins": 160,
-   "win_rate": 27.3,
-   "avg_win": 1.43,
-   "avg_loss": -1.21,
+   "value": 213.69,
+   "return_pct": -57.26,
+   "closed": 576,
+   "wins": 161,
+   "win_rate": 28.0,
+   "avg_win": 1.42,
+   "avg_loss": -1.24,
    "profit_factor": 0.44,
-   "max_drawdown_pct": -57.93,
-   "trades_per_day": 6.52,
-   "first_half_pct": -57.42,
+   "max_drawdown_pct": -57.58,
+   "trades_per_day": 6.4,
+   "first_half_pct": -57.26,
    "second_half_pct": 0.0,
    "exits": {
-    "judged": 587,
-    "too_early_pct": 33.7,
-    "good_pct": 30.2,
-    "about_right_pct": 36.1,
-    "avg_missed_when_early_pct": 7.93
+    "judged": 576,
+    "too_early_pct": 34.2,
+    "good_pct": 30.0,
+    "about_right_pct": 35.8,
+    "avg_missed_when_early_pct": 7.94
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 576,
+    "chance_profit_pct": 0.0,
+    "median_pct": -68.5,
+    "bad_case_pct": -75.1,
+    "good_case_pct": -58.1,
+    "median_drawdown_pct": -69.0,
+    "bad_drawdown_pct": -75.5,
+    "median_losing_streak": 16,
+    "bad_losing_streak": 24
    },
    "entries": {
-    "judged": 587,
-    "good_pct": 20.3,
+    "judged": 576,
+    "good_pct": 20.8,
     "late_pct": 0.3,
-    "wait_pct": 20.3,
-    "flat_pct": 59.1,
-    "median_run_up_pct": 0.51
+    "wait_pct": 21.0,
+    "flat_pct": 57.8,
+    "median_run_up_pct": 0.52
    },
    "status": "active"
   },
@@ -1939,32 +2686,44 @@
    "name": "Fast breakout, no filters, every 5 min",
    "check_every": 5,
    "about": "Same as O but looks every 5 minutes (so it can also be tested on past prices).",
-   "value": 197.81,
-   "return_pct": -60.44,
-   "closed": 476,
+   "value": 199.81,
+   "return_pct": -60.04,
+   "closed": 478,
    "wins": 146,
-   "win_rate": 30.7,
-   "avg_win": 1.35,
+   "win_rate": 30.5,
+   "avg_win": 1.37,
    "avg_loss": -1.51,
    "profit_factor": 0.4,
-   "max_drawdown_pct": -60.44,
-   "trades_per_day": 5.29,
-   "first_half_pct": -60.44,
+   "max_drawdown_pct": -60.34,
+   "trades_per_day": 5.31,
+   "first_half_pct": -60.04,
    "second_half_pct": 0.0,
    "exits": {
-    "judged": 476,
-    "too_early_pct": 39.7,
-    "good_pct": 31.1,
-    "about_right_pct": 29.2,
-    "avg_missed_when_early_pct": 10.13
+    "judged": 478,
+    "too_early_pct": 39.3,
+    "good_pct": 31.0,
+    "about_right_pct": 29.7,
+    "avg_missed_when_early_pct": 10.11
+   },
+   "stress": {
+    "sims": 1000,
+    "trades": 478,
+    "chance_profit_pct": 0.0,
+    "median_pct": -69.3,
+    "bad_case_pct": -76.3,
+    "good_case_pct": -60.0,
+    "median_drawdown_pct": -69.7,
+    "bad_drawdown_pct": -76.7,
+    "median_losing_streak": 14,
+    "bad_losing_streak": 22
    },
    "entries": {
-    "judged": 476,
-    "good_pct": 28.2,
-    "late_pct": 3.8,
-    "wait_pct": 24.4,
-    "flat_pct": 43.7,
-    "median_run_up_pct": 1.69
+    "judged": 478,
+    "good_pct": 28.0,
+    "late_pct": 3.6,
+    "wait_pct": 24.3,
+    "flat_pct": 44.1,
+    "median_run_up_pct": 1.68
    },
    "status": "active"
   }
@@ -1983,6 +2742,16 @@
   },
   {
    "id": "H120802",
+   "parent": "SA",
+   "hours": [
+    "london"
+   ],
+   "check_pnl": 69.53,
+   "parent_check_pnl": 90.5,
+   "kept": false
+  },
+  {
+   "id": "H120803",
    "parent": "PF1",
    "hours": [
     "asia",
@@ -1995,7 +2764,7 @@
    "kept": false
   },
   {
-   "id": "H120803",
+   "id": "H120804",
    "parent": "PF2",
    "hours": [
     "asia",
@@ -2004,17 +2773,6 @@
    ],
    "check_pnl": 41.87,
    "parent_check_pnl": 20.15,
-   "kept": true
-  },
-  {
-   "id": "H120804",
-   "parent": "SA",
-   "hours": [
-    "london",
-    "us_am"
-   ],
-   "check_pnl": 111.48,
-   "parent_check_pnl": 86.54,
    "kept": true
   },
   {
@@ -2031,6 +2789,6 @@
    "kept": true
   }
  ],
- "sessions_cut": "2026-11-08T03:15:00+00:00",
- "tested_new": 46
+ "sessions_cut": "2026-11-08T03:45:00+00:00",
+ "tested_new": 45
 }

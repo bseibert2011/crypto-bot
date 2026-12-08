@@ -27,16 +27,16 @@
    "beat_costs_share": 14.1
   },
   "4h": {
-   "n": 2917,
-   "avg_pct": -0.133,
+   "n": 2919,
+   "avg_pct": -0.134,
    "up_share": 47.4,
    "beat_costs_share": 24.8
   },
   "24h": {
-   "n": 2659,
-   "avg_pct": -1.071,
+   "n": 2666,
+   "avg_pct": -1.069,
    "up_share": 41.6,
-   "beat_costs_share": 33.2
+   "beat_costs_share": 33.1
   }
  },
  "after_big_buys": {
@@ -62,21 +62,21 @@
  "normal": {
   "1h": {
    "n": 19008,
-   "avg_pct": 0.052,
-   "up_share": 51.3,
-   "beat_costs_share": 16.2
+   "avg_pct": 0.021,
+   "up_share": 49.3,
+   "beat_costs_share": 16.3
   },
   "4h": {
    "n": 18976,
-   "avg_pct": -0.043,
-   "up_share": 46.8,
-   "beat_costs_share": 27.7
+   "avg_pct": -0.045,
+   "up_share": 47.5,
+   "beat_costs_share": 28.4
   },
   "24h": {
    "n": 18816,
-   "avg_pct": -0.284,
-   "up_share": 45.2,
-   "beat_costs_share": 37.4
+   "avg_pct": -0.283,
+   "up_share": 45.3,
+   "beat_costs_share": 37.6
   }
  },
  "cost_pct": 0.7,
@@ -91,18 +91,18 @@
    "median_run_up_pct": 0.62
   },
   "their_exits": {
-   "judged": 286,
+   "judged": 287,
    "too_early_pct": 12.9,
-   "good_pct": 38.8,
-   "about_right_pct": 48.3,
+   "good_pct": 38.7,
+   "about_right_pct": 48.4,
    "avg_missed_when_early_pct": 8.46
   }
  },
  "holds": {
-  "trades": 317,
-  "median_hours": 5.13,
-  "median_move_pct": -0.12,
-  "won_share": 45.7
+  "trades": 172,
+  "median_hours": 3.93,
+  "median_move_pct": -0.03,
+  "won_share": 48.3
  },
  "vs_contest_bot": {
   "our_buys": 2,
@@ -121,18 +121,18 @@
   "they_bought_first_pct": 8.9,
   "median_minutes_ahead_on_buys": 42.4,
   "we_paid_more_pct_median": 0.5,
-  "our_sells": 1,
-  "they_sold_first": 0,
-  "median_minutes_ahead_on_sells": null,
+  "our_sells": 7,
+  "they_sold_first": 2,
+  "median_minutes_ahead_on_sells": 68.5,
   "lookback_hours": 24
  },
- "updated": "2026-12-08T03:16:07.737013+00:00",
+ "updated": "2026-12-08T03:53:12.689911+00:00",
  "traders": 40,
- "events": 9785,
+ "events": 5769,
  "events_on_our_coins_by_action": {
-  "buy": 749,
-  "sell": 4935,
-  "close long": 615,
-  "close short": 3486
+  "buy": 383,
+  "sell": 2924,
+  "close long": 306,
+  "close short": 2156
  }
 }
