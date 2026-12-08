@@ -103,7 +103,7 @@ def early_signs():
         return None
     from bot.lab.moves import describe
     down = read_json("lab/moves/drops/results.json", None) or {}
-    return {"signs_down": [{"text": describe(c["conds"]), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
+    return {"signs_down": [{"text": describe(c["conds"], flipped=True), "lift_learn": c["jump_lift_learn"], "lift_check": c["jump_lift_check"],
                             "jump_pct": c["drop_pct_check"], "drop_pct": c["jump_pct_check"], "n": c["n_check"]}
                            for c in down.get("confirmed", [])[:6]],"learn_until": res["learn_until"], "jump_pct": res["jump_pct_check"], "drop_pct": res["drop_pct_check"],
             "move_pct": res["move_pct"], "within_min": res["within_min"],

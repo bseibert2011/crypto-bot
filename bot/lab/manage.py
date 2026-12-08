@@ -261,9 +261,9 @@ def from_study(res, today, taken, known, top=3, side="long"):
         every = r.choice([5, 15])
         word = "drop" if side == "short" else "jump"
         cand = {"id": _new_id("D" if side == "short" else "M", today, taken), "family": "early_signs", "check_every": every, "set": s,
-                "name": ("Short: early signs of a drop: " if side == "short" else "Early signs: ") + f"{moves.describe(c['conds'])}"[:80] + f" · {every}m",
+                "name": ("Short: early signs of a drop: " if side == "short" else "Early signs: ") + f"{moves.describe(c['conds'], side == 'short')}"[:80] + f" · {every}m",
                 "about": ("Short (bets on a fall), upside-down prices: " if side == "short" else "") +
-                         f"From the big-move study: when {moves.describe(c['conds'])}, a 4%+ {word} within the hour was "
+                         f"From the big-move study: when {moves.describe(c['conds'], side == 'short')}, a 4%+ {word} within the hour was "
                          f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
                          f"30 unseen check days."
                          + (" Buys with a limit order." if s.get("entry_order") else ""),
@@ -370,7 +370,7 @@ def main():
         from bot.lab.shorts import flip_bars                  # the same study upside down: what comes before drops
         res_down = moves.study({s: flip_bars(v) for s, v in b15.items()})
         moves.write_report(res_down, lab / "moves" / "drops", title="What comes before big drops",
-                           move_word=("drop", "jump"))
+                           move_word=("drop", "jump"), flipped=True)
         study_cands += from_study(res_down, today, taken | {c["id"] for c in cands + study_cands}, known, side="short")
         cands += study_cands
         print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)

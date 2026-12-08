@@ -74,3 +74,11 @@ def test_daily_job_turns_confirmed_signs_into_strategies():
     again = manage.from_study(res, "2026-12-08", {o["id"] for o in out}, {manage.fingerprint(o) for o in out})
     assert not {manage.fingerprint(o) for o in again} & {manage.fingerprint(o) for o in out}       # never a copy
     assert not {o["id"] for o in again} & {o["id"] for o in out}
+
+
+def test_drop_signs_are_described_in_real_price_terms():
+    # measured upside down: "+1.1% over 4 hours" there is a ~1.1% FALL in real prices
+    assert moves.describe([["mom_4h", 0.011, 1e18]], flipped=True) == "price change over the last 4 hours under -1.1%"
+    assert moves.describe([["rsi", 64, 1e18]], flipped=True).endswith("under 36")
+    assert moves.describe([["green_run", 2, 1e18]], flipped=True) == "down candles in a row 2 or more"
+    assert moves.describe([["vol_ratio", 1.5, 1e18]], flipped=True) == moves.describe([["vol_ratio", 1.5, 1e18]])

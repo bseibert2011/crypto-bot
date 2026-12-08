@@ -146,10 +146,29 @@ def study(b15_by_coin, learn_share=2 / 3):
             "singles": singles[:30], "combos": combos[:30]}
 
 
-def describe(conds):
+FLIPPED = {"mom_1h", "mom_4h", "btc_4h", "from_high"}
+
+
+def _real(k, lo, hi):
+    """Bounds measured on upside-down prices, turned back into real-price terms (for the study of drops)."""
+    inv = lambda v: v if abs(v) >= 1e17 else 1 / (1 + v) - 1
+    if k in FLIPPED:                            # a +x% move upside down is a fall in real prices; order swaps
+        return inv(hi) if hi < 1e17 else -1e18, inv(lo) if lo > -1e17 else 1e18
+    if k == "rsi":
+        return (100 - hi if hi < 1e17 else -1e18), (100 - lo if lo > -1e17 else 1e18)
+    return lo, hi
+
+
+def describe(conds, flipped=False):
+    """Plain English. flipped=True: the conditions were measured on upside-down prices (the drops study)."""
     parts = []
     for k, lo, hi in conds:
-        name, unit = PLAIN[k]
+        if flipped:
+            lo, hi = _real(k, lo, hi)
+            k_name = {"from_high": ("distance above the 5-hour low", "%"), "green_run": ("down candles in a row", "")}.get(k)
+        else:
+            k_name = None
+        name, unit = k_name or PLAIN[k]
         fmt = (lambda v: f"{v * 100:+.1f}%") if unit == "%" else (lambda v: f"{v:.2f}x") if unit == "x" else (lambda v: f"{v:.0f}")
         if lo <= -1e17:
             parts.append(f"{name} under {fmt(hi)}")
@@ -160,29 +179,28 @@ def describe(conds):
     return " and ".join(parts)
 
 
-def write_report(res, folder, title="What comes before big moves", move_word=("jump", "drop")):
+def write_report(res, folder, title="What comes before big moves", move_word=("jump", "drop"), flipped=False):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(res, indent=1))
     if res.get("error"):
         (folder / "README.md").write_text(f"# {title}\n\nNot enough history yet ({res['samples']} samples).\n")
         return
     up, down = move_word
-    if move_word != ("jump", "drop"):
-        title += " (measured on upside-down prices: a 'jump' below means a drop)"
+    d = lambda conds: describe(conds, flipped)
     lines = ["# " + title, "",
              f"Every 15-minute close of every coin over the last 90 days ({res['samples']:,} moments). A jump = trading "
-             f"{res['move_pct']:.0f}%+ higher within {res['within_min']} minutes; a drop = {res['move_pct']:.0f}%+ lower. "
+             f"{res['move_pct']:.0f}%+ {'lower' if flipped else 'higher'} within {res['within_min']} minutes; the opposite = {res['move_pct']:.0f}%+ {'higher' if flipped else 'lower'}. "
              f"Normally a jump follows {res['jump_pct_check']}% of the time and a drop {res['drop_pct_check']}% (last 30 days).", "",
              f"Signs were found on the days before {res['learn_until'][:10]} and checked on the 30 days after, which the search "
              "never saw. Only signs that still worked there, and made a jump likelier than a drop, are listed as confirmed.", "",
              "## Confirmed early signs", "",
-             "| When... | Jump this much likelier (learn / check) | Jump vs drop (check) | Times seen (check) |", "|---|---|---|---|"]
+             f"| When... | {up.title()} this much likelier (learn / check) | {up.title()} vs {down} (check) | Times seen (check) |", "|---|---|---|---|"]
     for c in res["confirmed"]:
-        lines.append(f"| {describe(c['conds'])} | {c['jump_lift_learn']}x / {c['jump_lift_check']}x | "
+        lines.append(f"| {d(c['conds'])} | {c['jump_lift_learn']}x / {c['jump_lift_check']}x | "
                      f"{c['jump_pct_check']}% vs {c['drop_pct_check']}% | {c['n_check']} |")
     if not res["confirmed"]:
         lines.append("| none yet | | | |")
-    lines += ["", "## All signs tested (single)", "", "| When... | Learn | Check | Jump vs drop (check) |", "|---|---|---|---|"]
+    lines += ["", "## All signs tested (single)", "", f"| When... | Learn | Check | {up.title()} vs {down} (check) |", "|---|---|---|---|"]
     for c in res["singles"]:
-        lines.append(f"| {describe(c['conds'])} | {c['jump_lift_learn']}x | {c['jump_lift_check']}x | {c['jump_pct_check']}% vs {c['drop_pct_check']}% |")
+        lines.append(f"| {d(c['conds'])} | {c['jump_lift_learn']}x | {c['jump_lift_check']}x | {c['jump_pct_check']}% vs {c['drop_pct_check']}% |")
     (folder / "README.md").write_text("\n".join(lines) + "\n")
