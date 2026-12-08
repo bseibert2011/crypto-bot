@@ -1,0 +1,138 @@
+{
+ "after_their_buys": {
+  "1h": {
+   "n": 381,
+   "avg_pct": 0.102,
+   "up_share": 51.2,
+   "beat_costs_share": 22.8
+  },
+  "4h": {
+   "n": 372,
+   "avg_pct": -0.156,
+   "up_share": 51.6,
+   "beat_costs_share": 30.1
+  },
+  "24h": {
+   "n": 364,
+   "avg_pct": -0.804,
+   "up_share": 44.8,
+   "beat_costs_share": 33.5
+  }
+ },
+ "after_their_sells": {
+  "1h": {
+   "n": 2916,
+   "avg_pct": -0.055,
+   "up_share": 47.6,
+   "beat_costs_share": 14.0
+  },
+  "4h": {
+   "n": 2910,
+   "avg_pct": -0.13,
+   "up_share": 47.5,
+   "beat_costs_share": 24.8
+  },
+  "24h": {
+   "n": 2642,
+   "avg_pct": -1.078,
+   "up_share": 41.6,
+   "beat_costs_share": 33.3
+  }
+ },
+ "after_big_buys": {
+  "1h": {
+   "n": 134,
+   "avg_pct": 0.221,
+   "up_share": 55.2,
+   "beat_costs_share": 28.4
+  },
+  "4h": {
+   "n": 132,
+   "avg_pct": 0.351,
+   "up_share": 59.8,
+   "beat_costs_share": 37.9
+  },
+  "24h": {
+   "n": 130,
+   "avg_pct": -0.751,
+   "up_share": 45.4,
+   "beat_costs_share": 36.2
+  }
+ },
+ "normal": {
+  "1h": {
+   "n": 19008,
+   "avg_pct": 0.003,
+   "up_share": 48.0,
+   "beat_costs_share": 16.6
+  },
+  "4h": {
+   "n": 18976,
+   "avg_pct": -0.043,
+   "up_share": 47.5,
+   "beat_costs_share": 27.9
+  },
+  "24h": {
+   "n": 18816,
+   "avg_pct": -0.284,
+   "up_share": 45.4,
+   "beat_costs_share": 37.2
+  }
+ },
+ "cost_pct": 0.7,
+ "lag_min": 2,
+ "timing": {
+  "their_buys": {
+   "judged": 372,
+   "good_pct": 21.8,
+   "late_pct": 2.4,
+   "wait_pct": 19.6,
+   "flat_pct": 56.2,
+   "median_run_up_pct": 0.61
+  },
+  "their_exits": {
+   "judged": 284,
+   "too_early_pct": 13.0,
+   "good_pct": 38.7,
+   "about_right_pct": 48.2,
+   "avg_missed_when_early_pct": 8.46
+  }
+ },
+ "holds": {
+  "trades": 310,
+  "median_hours": 5.18,
+  "median_move_pct": -0.13,
+  "won_share": 45.2
+ },
+ "vs_contest_bot": {
+  "our_buys": 1,
+  "they_bought_first": 0,
+  "they_bought_first_pct": 0.0,
+  "median_minutes_ahead_on_buys": null,
+  "we_paid_more_pct_median": null,
+  "our_sells": 0,
+  "they_sold_first": 0,
+  "median_minutes_ahead_on_sells": null,
+  "lookback_hours": 24
+ },
+ "vs_lab": {
+  "our_buys": 25,
+  "they_bought_first": 4,
+  "they_bought_first_pct": 16.0,
+  "median_minutes_ahead_on_buys": 42.4,
+  "we_paid_more_pct_median": 0.5,
+  "our_sells": 0,
+  "they_sold_first": 0,
+  "median_minutes_ahead_on_sells": null,
+  "lookback_hours": 24
+ },
+ "updated": "2026-12-08T02:03:34.525680+00:00",
+ "traders": 40,
+ "events": 9446,
+ "events_on_our_coins_by_action": {
+  "buy": 739,
+  "sell": 4794,
+  "close long": 584,
+  "close short": 3329
+ }
+}

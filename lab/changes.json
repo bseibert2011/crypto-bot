@@ -126,5 +126,37 @@
   "name": "Follow Hyperliquid's top traders (4 versions)",
   "reason": "Brandon: learn from top traders. Their trades are public on Hyperliquid; these test following them live, against random",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "S120823",
+  "name": "Bounce after a 7% drop \u00b7 5m",
+  "reason": "one of today's best new ideas: beat the contest rules by 25.9 points in the 90-day test; live trial (+1.8%, 31 trades, profit factor 1.06)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "S120834",
+  "name": "Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m",
+  "reason": "one of today's best new ideas: beat the contest rules by 21.9 points in the 90-day test; live trial (-2.2%, 49 trades, profit factor 0.95)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "S120825",
+  "name": "Bounce after a 4% drop, Bitcoin-up only \u00b7 15m",
+  "reason": "one of today's best new ideas: beat the contest rules by 19.7 points in the 90-day test; live trial (-4.4%, 43 trades, profit factor 0.86)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "S120838",
+  "name": "Buy the dip, RSI under 23, any trend \u00b7 15m",
+  "reason": "one of today's best new ideas: beat the contest rules by 17.8 points in the 90-day test; live trial (-6.3%, 65 trades, profit factor 0.93)",
+  "by": "daily lab job"
  }
 ]
