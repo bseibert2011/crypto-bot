@@ -222,5 +222,21 @@
   "name": "Follow the stock market: buy (or short) coins that lag a strong (or weak) Nasdaq/S&P while the stock market is open",
   "reason": "Brandon: compare crypto with stocks (Dow, S&P...) to find links. The lab now tracks the stock market and the daily study tests it as an early sign",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "D120801",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made money in both halves of the 90-day test (+23.5%, 111 trades, profit factor 1.71)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "D120802",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made money in both halves of the 90-day test (+13.6%, 121 trades, profit factor 1.36)",
+  "by": "daily lab job"
  }
 ]
