@@ -82,3 +82,6 @@
 - 2026-12-08: 2-year check fixed: each 6-month period now starts fresh with $500 (the vault/floor rules ended
   strategies for good after one bad stretch, hiding later markets). Daily job's save step re-applies its decisions
   on top of the newest files (bot/lab/merge.py), so changes by other jobs no longer make it lose a day's results.
+- 2026-12-08: the lab costs every strategy (except A) as a Coinbase US perpetual-style futures trade and trades only
+  coins with a Coinbase perp contract (bot/lab/venue.py); the lab also watches those coins. Brandon: real money would
+  use Coinbase, not Alpaca; shorting stays on the table. Coinbase US spot (0.9% per market order) isn't viable.

@@ -20,7 +20,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
-from bot.lab import exitlab
+from bot.lab import exitlab, venue
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.variants import active, params_for
@@ -216,8 +216,8 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         st["entries"] = entrycheck.summarize([
             entrycheck.judge(t, coins[t["symbol"]].around(parse(t["ts"]), entrycheck.BEFORE, entrycheck.AFTER), last)
             for t in trades[vid] if t["side"] == "buy" and t["symbol"] in coins])
-        cost = pars[vid]["fee"] + pars[vid]["slippage"]
-        judged_e = [exitlab.judge(t, coins[t["symbol"]].around(parse(t["ts"]), timedelta(0), exitlab.WINDOW), cost)
+        pc = lambda sym, pv=pars[vid]: (lambda q: q["fee"] + q["slippage"])(venue.params(pv, sym))
+        judged_e = [exitlab.judge(t, coins[t["symbol"]].around(parse(t["ts"]), timedelta(0), exitlab.WINDOW), pc(t["symbol"]))
                     for t in trades[vid] if t["side"] in ("buy", "short") and t["symbol"] in coins]
         actual = [(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)), t["pnl_pct"])
                   for t in trades[vid] if t["side"] in ("sell", "cover") and t.get("pnl_pct") is not None]

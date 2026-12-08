@@ -25,6 +25,7 @@ from bot import data as market
 from bot.data import market_data
 from bot.smartmoney import Collector
 from bot.indicators import atr, ema
+from bot.lab import venue
 from bot.lab import variants as V
 from bot.lab.engine import aggregate, iso, parse, split_forming, stats, step
 from bot.lab.shorts import LabLedger as Ledger
@@ -55,7 +56,7 @@ def base_params():
 
 def universe():
     try:
-        return json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
+        return venue.lab_symbols(json.loads((ROOT / "state" / "universe.json").read_text())["symbols"])
     except (OSError, ValueError, KeyError):
         return ["BTC/USD", "ETH/USD", "SOL/USD", "DOGE/USD", "PEPE/USD"]
 
@@ -190,10 +191,10 @@ class Lab:
                 mid = (q["ap"] + q["bp"]) / 2
                 if pos.get("side") == "short":       # a short is stopped when the price rises to its stop
                     if mid >= pos["stop"]:
-                        t = led.sell(s, q["ap"], "trail" if pos["trailing"] else "stop", now, p)
+                        t = led.sell(s, q["ap"], "trail" if pos["trailing"] else "stop", now, venue.params(p, s, q["ap"], pos, now))
                         done.append({"strategy": v["id"], **t})
                 elif mid <= pos["stop"]:
-                    t = led.sell(s, q["bp"], "trail" if pos["trailing"] else "stop", now, p)
+                    t = led.sell(s, q["bp"], "trail" if pos["trailing"] else "stop", now, venue.params(p, s, q["bp"], pos, now))
                     done.append({"strategy": v["id"], **t})
         return done
 

@@ -99,6 +99,14 @@ sessions that made money on the first 60 days. The hours version is tested, and 
 all-day version on the last 30 days, which the choice never saw (`lab/backtest/README.md`, "Trading-hours tests").
 15% of new random ideas also try random hours.
 
+## Where real money would trade: Coinbase US futures (Brandon, 2026-12-08)
+Real money would go through Coinbase, not Alpaca. Coinbase US spot costs 0.50% (limit) / 0.90% (market) per order
+since Sept 2026, about 1.8% a round trip, which no short-term strategy survives. Coinbase US perpetual-style futures
+cost about 0.05% + $0.15 per contract per side, allow longs and shorts, and have an API. So every lab strategy except A
+(the contest rules) is costed as a Coinbase futures trade per coin (bot/lab/venue.py: fee + per-contract fee +
+slippage, plus 0.001%/h funding for longs and shorts) and trades only coins with a Coinbase US perp contract. The
+contract list and sizes come from Coinbase's public product list each day (lab/venue/coinbase_futures.json).
+
 ## Short selling (betting on falls)
 
 Brandon (2026-12-08): we're not tied to Alpaca; if shorting makes money, we short. The legal US route is perpetual

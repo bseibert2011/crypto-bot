@@ -98,7 +98,9 @@ def main():
     variants = pick(doc, past, a.top)
     ret90 = {r["id"]: r.get("return_pct") for r in past}
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
-    symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
+    from bot.lab import venue
+    venue.refresh()
+    symbols = venue.lab_symbols(json.loads((ROOT / "state" / "universe.json").read_text())["symbols"])
     end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     md = market_data()
     print(f"2-year check of {len(variants)} strategies: {', '.join(v['id'] for v in variants)}", flush=True)

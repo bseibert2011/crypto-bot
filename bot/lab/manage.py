@@ -554,7 +554,10 @@ def main():
     cands = make_candidates(today, taken, known=known)
     act = [s for s in doc["strategies"] if s.get("status", "active") == "active"]
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
-    symbols = json.loads((ROOT / "state" / "universe.json").read_text())["symbols"]
+    from bot.lab import venue                     # Coinbase US futures: which coins, what it costs (bot/lab/venue.py)
+    got = venue.refresh()
+    print(f"Coinbase futures: {len(got) or 'fetch failed, using saved/built-in list of ' + str(len(venue.contracts()))} contracts", flush=True)
+    symbols = venue.lab_symbols(json.loads((ROOT / "state" / "universe.json").read_text())["symbols"])
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
     md = market_data()

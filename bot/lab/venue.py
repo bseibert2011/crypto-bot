@@ -1,0 +1,119 @@
+"""Where real money would trade: Coinbase US perpetual-style futures (Brandon, 2026-12-08: "if we trade real money it
+will be using Coinbase ... if shorting is the most profitable I wouldn't rule it out").
+
+Why futures and not Coinbase spot: since Sept 16, 2026 US spot on Coinbase Advanced starts at 0.50% (limit) / 0.90%
+(market) per order, about 1.8% for a buy and a sell, which no short-term strategy survives. US perpetual-style
+futures (Coinbase Financial Markets) charge about 0.02-0.05% plus $0.15 per contract, allow longs and shorts, and
+have an API. So every lab strategy (except A, which mirrors the contest bot) is costed as a Coinbase futures trade:
+
+  per side = 0.05% fee + $0.15 per contract (as a share of one contract's value) + slippage (bigger on smaller coins)
+  plus funding: 0.001% an hour of the position (charged to longs and shorts alike, to stay on the safe side)
+
+and only coins that have a Coinbase US perpetual-style contract can be traded. The list and contract sizes come from
+Coinbase's public product list (no login), refreshed by the daily job into lab/venue/coinbase_futures.json; if that
+fails, a built-in list is used. Confirm fees on the order preview before any real money.
+"""
+import json
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+PATH = ROOT / "lab" / "venue" / "coinbase_futures.json"
+PRODUCTS_URL = "https://api.coinbase.com/api/v3/brokerage/market/products"
+FEE = 0.0005                    # per side, Coinbase Advanced futures (docs: 0.05%; "as low as 0.02%")
+CONTRACT_FEE_USD = 0.15         # per contract per side (exchange, NFA, clearing)
+FUNDING_PER_HOUR = 0.00001      # 0.001% an hour, paid by longs and shorts alike in the lab (conservative)
+MAJORS = {"BTC", "ETH", "SOL", "XRP"}
+SLIP_MAJOR, SLIP_OTHER = 0.0003, 0.0008
+DEFAULT_CONTRACT_FEE = 0.0004   # when a contract's value is unknown: 0.04% per side
+# Coinbase US perpetual-style futures on 2026-12-08 (from Grok's venue research; replaced by the live list when fetched)
+FALLBACK = ["AAVE", "ADA", "AVAX", "BCH", "BNB", "BTC", "DOGE", "DOT", "ENA", "ETH", "HBAR", "HYPE", "LINK", "LTC",
+            "NEAR", "ONDO", "SOL", "SUI", "XLM", "XRP", "ZEC"]
+
+_cache = {"at": None, "data": None}
+
+
+def _f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch(session=None):
+    """{base: {"contract_size", "price", "product_id"}} for every US perpetual-style contract, or {} on failure."""
+    s = session or requests.Session()
+    out = {}
+    try:
+        r = s.get(PRODUCTS_URL, params={"product_type": "FUTURE", "contract_expiry_type": "PERPETUAL", "limit": 500},
+                  timeout=30, headers={"User-Agent": "claude-crypto-bot"})
+        if r.status_code != 200:
+            return {}
+        for p in r.json().get("products", []):
+            d = p.get("future_product_details") or {}
+            if "PERP" not in str(d.get("contract_expiry_type", "")).upper() and "PERP" not in str(p.get("display_name", "")).upper():
+                continue
+            base = (d.get("contract_root_unit") or p.get("base_display_symbol") or "").upper()
+            size, price = _f(d.get("contract_size")), _f(p.get("price"))
+            if base and base not in out:
+                out[base] = {"contract_size": size, "price": price, "product_id": p.get("product_id")}
+    except (requests.RequestException, ValueError, TypeError, AttributeError):
+        return {}
+    return out
+
+
+def refresh(path=None, session=None):
+    """Daily job: save the live list (keeps the old file if Coinbase can't be reached)."""
+    path = Path(path or PATH)
+    data = fetch(session)
+    if data:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"source": PRODUCTS_URL, "contracts": data}, indent=1))
+    _cache["data"] = None
+    return data
+
+
+def contracts(path=None):
+    if _cache["data"] is None:
+        try:
+            _cache["data"] = json.loads(Path(path or PATH).read_text())["contracts"]
+        except (OSError, ValueError, KeyError):
+            _cache["data"] = {b: {} for b in FALLBACK}
+    return _cache["data"]
+
+
+def base(symbol):
+    return symbol.split("/")[0].upper()
+
+
+def lab_symbols(symbols):
+    """The coins the lab watches: the contest bot's list plus every coin with a Coinbase futures contract (the ones
+    without a Coinbase price history simply drop out)."""
+    return sorted(set(symbols) | {f"{b}/USD" for b in contracts()})
+
+
+def listed(symbol):
+    return base(symbol) in contracts()
+
+
+def cost(symbol, price=None):
+    """{"fee", "slippage"} per side for one trade of this coin."""
+    b = base(symbol)
+    c = contracts().get(b) or {}
+    value = (c.get("contract_size") or 0) * (price or c.get("price") or 0)
+    per_contract = CONTRACT_FEE_USD / value if value > 0 else DEFAULT_CONTRACT_FEE
+    return {"fee": FEE + min(per_contract, 0.01), "slippage": SLIP_MAJOR if b in MAJORS else SLIP_OTHER}
+
+
+def params(p, symbol, price=None, pos=None, now=None):
+    """The strategy's settings with this coin's Coinbase futures costs (unchanged unless p["venue"] is set). For a
+    long being closed, the funding for the hours held is added to the exit fee (shorts already pay it)."""
+    if p.get("venue") != "cb_futures":
+        return p
+    q = {**p, **cost(symbol, price)}
+    if pos is not None and now is not None and pos.get("side") != "short":
+        from datetime import datetime
+        held = (now - datetime.fromisoformat(pos["opened"])).total_seconds() / 3600
+        q["fee"] += max(0.0, held) * p.get("funding_per_hour", FUNDING_PER_HOUR)
+    return q

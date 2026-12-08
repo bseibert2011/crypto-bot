@@ -1,0 +1,66 @@
+from datetime import timedelta
+
+import pytest
+
+from bot.lab import engine, venue
+from bot.lab.variants import load, params_for
+from tests.test_core import P
+from tests.test_shorts import SP, T0, c, mk
+
+
+@pytest.fixture(autouse=True)
+def fake_list(tmp_path, monkeypatch):
+    f = tmp_path / "cb.json"
+    f.write_text('{"contracts": {"BTC": {"contract_size": 0.01, "price": 90000}, "DOGE": {"contract_size": 5000, "price": 0.2}}}')
+    monkeypatch.setattr(venue, "PATH", f)
+    venue._cache["data"] = None
+    yield
+    venue._cache["data"] = None
+
+
+def test_costs_per_coin():
+    btc, doge = venue.cost("BTC/USD"), venue.cost("DOGE/USD")
+    assert btc["fee"] == pytest.approx(0.0005 + 0.15 / 900) and btc["slippage"] == venue.SLIP_MAJOR
+    assert doge["fee"] == pytest.approx(0.0005 + 0.15 / 1000) and doge["slippage"] == venue.SLIP_OTHER
+    assert venue.listed("BTC/USD") and not venue.listed("PEPE/USD")
+    assert "DOGE/USD" in venue.lab_symbols(["PEPE/USD"])
+
+
+def test_lab_strategies_use_coinbase_futures_but_the_contest_rules_do_not():
+    doc = load()
+    a = next(s for s in doc["strategies"] if s["id"] == "A")
+    other = next(s for s in doc["strategies"] if s["id"] != "A")
+    assert params_for(a, P).get("venue") is None and params_for(other, P)["venue"] == "cb_futures"
+
+
+def test_unlisted_coins_are_not_traded_and_listed_ones_pay_futures_costs():
+    s = {"id": "S", "family": "random", "check_every": 5, "set": {}}
+    p = {**P, "rand_pct": 1.0, "venue": "cb_futures", "max_positions": 3}
+    led = engine.fresh_book(p)
+    market = {**mk([c(0, 100, 100.2, 99.8, 100)]), "PEPE/USD": mk([c(0, 1, 1, 1, 1)], 1.0)["DOGE/USD"]}
+    t = engine.step(led, s, p, T0, market, 0.0, True)
+    assert [x["symbol"] for x in t] == ["DOGE/USD"]
+    assert led.positions["DOGE/USD"]["entry"] == pytest.approx(100.1 * (1 + venue.SLIP_OTHER))
+
+
+def test_longs_pay_funding_for_the_hours_held():
+    pos = {"opened": T0.isoformat(), "side": None}
+    q = venue.params({**P, "venue": "cb_futures"}, "BTC/USD", None, pos, T0 + timedelta(hours=10))
+    assert q["fee"] == pytest.approx(venue.cost("BTC/USD")["fee"] + 10 * venue.FUNDING_PER_HOUR)
+    assert venue.params(P, "BTC/USD") is P                                 # contest settings untouched
+
+
+def test_fetch_parses_coinbase_products():
+    class R:
+        status_code = 200
+        def json(self):
+            return {"products": [{"product_id": "BIP-20DEC30-CDE", "price": "90000", "display_name": "BTC PERP",
+                                  "future_product_details": {"contract_root_unit": "BTC", "contract_size": "0.01",
+                                                             "contract_expiry_type": "PERPETUAL"}},
+                                 {"product_id": "BIT-26DEC26-CDE", "price": "90000", "display_name": "BTC 26 DEC 26",
+                                  "future_product_details": {"contract_root_unit": "BTC", "contract_size": "0.01",
+                                                             "contract_expiry_type": "EXPIRING"}}]}
+    class S:
+        def get(self, *a, **k):
+            return R()
+    assert venue.fetch(S()) == {"BTC": {"contract_size": 0.01, "price": 90000.0, "product_id": "BIP-20DEC30-CDE"}}

@@ -6,6 +6,7 @@ strategies are the ones listed in variants.py.
 from datetime import datetime, timedelta, timezone
 
 from bot.ledger import manage_position
+from bot.lab import venue
 from bot.lab.context import regime as regime_of
 from bot.lab.sessions import hours_ok
 from bot.lab.shorts import LabLedger, flip_bars, mirror, short_stop
@@ -66,7 +67,9 @@ def _fill_limits(ledger, pending, p, now, market):
             dollars = min(o["dollars"], ledger.cash)
             if dollars >= 10:
                 stop = initial_stop(o["limit"], m.get("atr") or o["atr"], p)
-                t = ledger.buy(sym, o["limit"], dollars, stop, now, {**p, "slippage": 0.0, "fee": p.get("maker_fee", MAKER_FEE)},
+                pv = venue.params(p, sym, o["limit"])
+                fee = pv["fee"] if p.get("venue") == "cb_futures" else p.get("maker_fee", MAKER_FEE)
+                t = ledger.buy(sym, o["limit"], dollars, stop, now, {**pv, "slippage": 0.0, "fee": fee},
                                info={"score": o["score"], "order": "limit", "waited_min": round((now - parse(o["placed"])).total_seconds() / 60, 1)})
                 ledger.positions[sym]["last_bar"] = hit["t"]
                 trades.append(t)
@@ -96,12 +99,12 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             pos["stop"], pos["trailing"] = 1 / inv["stop"], inv["trailing"]
             if ex:
                 price = m["ask"] if ex["reason"] == "time" and m.get("ask") else 1 / ex["price"]
-                trades.append(ledger.sell(sym, price, ex["reason"], now, p))
+                trades.append(ledger.sell(sym, price, ex["reason"], now, venue.params(p, sym, price, pos, now)))
             continue
         ex = manage_position(pos, m["base"], m["atr"], now, p)
         if ex:
             price = m["bid"] if ex["reason"] == "time" and m.get("bid") else ex["price"]
-            trades.append(ledger.sell(sym, price, ex["reason"], now, p))
+            trades.append(ledger.sell(sym, price, ex["reason"], now, venue.params(p, sym, price, pos, now)))
 
     if limit:
         trades += _fill_limits(ledger, pending, p, now, market)
@@ -116,6 +119,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         picks = []
         for sym, m in market.items():
             if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
+                continue
+            if p.get("venue") == "cb_futures" and not venue.listed(sym):    # no Coinbase futures contract: can't trade it
                 continue
             if short:
                 mm, b4, bt = mirror(m, btc_4h, btc_trend)
@@ -135,8 +140,9 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             if short:
                 if not m.get("bid"):
                     continue
-                stop = short_stop(m["bid"] * (1 - p["slippage"]), m["atr"], p)
-                trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, p, info={"score": round(score, 4), "regime": mood}))
+                pv = venue.params(p, sym, m["bid"])
+                stop = short_stop(m["bid"] * (1 - pv["slippage"]), m["atr"], p)
+                trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, pv, info={"score": round(score, 4), "regime": mood}))
                 last = m["base"][-1]["t"] if m.get("base") else None
                 ledger.positions[sym]["last_bar"] = ledger.positions[sym]["inv"]["last_bar"] = last
                 continue
@@ -148,8 +154,9 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                                 "score": round(score, 4), "placed": iso(now), "placed_bar": nxt,
                                 "expires": iso(now + timedelta(minutes=p.get("limit_wait_min", 15)))}
                 continue
-            stop = initial_stop(m["ask"] * (1 + p["slippage"]), m["atr"], p)
-            trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, p, info={"score": round(score, 4), "regime": mood}))
+            pv = venue.params(p, sym, m["ask"])
+            stop = initial_stop(m["ask"] * (1 + pv["slippage"]), m["atr"], p)
+            trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, pv, info={"score": round(score, 4), "regime": mood}))
             ledger.positions[sym]["last_bar"] = m["base"][-1]["t"] if m.get("base") else None
     ledger.can_open(prices, now, p)         # keeps the day's starting balance current
     return trades
