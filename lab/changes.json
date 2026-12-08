@@ -238,5 +238,29 @@
   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
   "reason": "made money in both halves of the 90-day test (+13.6%, 121 trades, profit factor 1.36)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "X120801",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R",
+  "reason": "made money in both halves of the 90-day test (+39.8%, 83 trades, profit factor 1.73)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "D120803",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made money in both halves of the 90-day test (+23.5%, 111 trades, profit factor 1.71)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "D120804",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made money in both halves of the 90-day test (+13.6%, 121 trades, profit factor 1.36)",
+  "by": "daily lab job"
  }
 ]
