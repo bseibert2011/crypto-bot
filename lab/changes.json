@@ -198,5 +198,21 @@
   "name": "4 ideas from Grok's lab: 8% drop bounce with a fixed 2.5x target (futures and Alpaca fees), and Grok's fixed-target exit on our best short (MD2) and volume spike (PF1)",
   "reason": "Brandon shared Grok's lab data. Borrowed ideas are capped at a quarter of the lab and must pass our own tests",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "R120803",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only",
+  "reason": "made money in both halves of the 90-day test (+22.0%, 39 trades, profit factor 1.74)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "T120801",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits",
+  "reason": "made money in both halves of the 90-day test (+13.7%, 45 trades, profit factor 1.45)",
+  "by": "daily lab job"
  }
 ]
