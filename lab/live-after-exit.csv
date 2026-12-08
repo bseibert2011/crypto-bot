@@ -1,2 +1,8 @@
 strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours_to_high,watched_hours,done
-Z,2026-12-08T02:37:46+00:00,TRUMP/USD,trail,0.75924,4.0,watching,0.0,-0.73,-0.44,0.0,0.67,False
+Z,2026-12-08T02:37:46+00:00,TRUMP/USD,trail,0.75924,4.0,watching,0.05,-0.73,-0.32,0.62,0.92,False
+O,2026-12-08T03:18:00+00:00,LTC/USD,time,35.247717,4.0,watching,0.0,0.0,0.0,0.0,0.25,False
+O,2026-12-08T03:22:00+00:00,BTC/USD,time,46809.9432,4.0,watching,0.0,0.0,0.0,0.0,0.18,False
+O,2026-12-08T03:30:00+00:00,XRP/USD,time,0.7871121000000001,4.0,watching,0.0,0.0,0.0,0.0,0.05,False
+P,2026-12-08T03:30:00+00:00,BTC/USD,time,46880.32275,4.0,watching,0.0,0.0,0.0,0.0,0.05,False
+P,2026-12-08T03:30:00+00:00,XRP/USD,time,0.7871121000000001,4.0,watching,0.0,0.0,0.0,0.0,0.05,False
+Z,2026-12-08T03:30:00+00:00,DOGE/USD,time,0.04820175,4.0,watching,0.0,0.0,0.0,0.0,0.05,False
