@@ -137,11 +137,12 @@ def verdict(per, pf, closed):
 
 def holds(per, pf, closed):
     """The full rule (Claude's decision 2026-12-09, Brandon left it to Claude): profit in 3 of the 4 periods, profit
-    factor 1.1+, 50+ trades, AND profit in at least 2 of the 3 periods that don't overlap the 90-day test the
-    strategy was picked on (so a strategy can't pass just by fitting the recent market)."""
+    factor 1.1+, 50+ trades, AND over the periods that don't overlap the 90-day test the strategy was picked on:
+    profit in at least 2 of the 3 and a profit on average (two tiny wins and one big loss don't pass), so a strategy
+    can't pass just by fitting the recent market."""
     v, u = verdict(per, pf, closed), unseen(per)
     need = max(1, u["unseen_periods"] - 1)
-    v["holds_up"] = v["holds_up"] and u["unseen_profitable"] >= need
+    v["holds_up"] = v["holds_up"] and u["unseen_profitable"] >= need and (u["unseen_avg_pct"] or 0) > 0
     return {**v, **u}
 
 

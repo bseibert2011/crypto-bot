@@ -127,12 +127,8 @@ def test_report_shows_unseen_periods_and_what_it_cant_judge(tmp_path):
     assert "abc123" in txt
 
 
-def test_must_also_win_in_the_periods_it_was_not_picked_on():
-    per = [{"return_pct": -1, "overlaps_90d": False}, {"return_pct": 5, "overlaps_90d": False},
-           {"return_pct": 4, "overlaps_90d": False}, {"return_pct": 9, "overlaps_90d": True}]
-    assert longcheck.holds(per, 1.3, 80)["holds_up"]
-    per[1]["return_pct"] = -2                       # 3 of 4 profitable? no: only 2 -> fails anyway
-    assert not longcheck.holds(per, 1.3, 80)["holds_up"]
-    per = [{"return_pct": 5, "overlaps_90d": False}, {"return_pct": -1, "overlaps_90d": False},
-           {"return_pct": -2, "overlaps_90d": False}, {"return_pct": 9, "overlaps_90d": True}]
-    assert not longcheck.holds(per, 1.3, 80)["holds_up"]
+def test_must_also_win_on_average_in_the_periods_it_was_not_picked_on():
+    mk = lambda *r: [{"return_pct": x, "overlaps_90d": i == 3} for i, x in enumerate(r)]
+    assert longcheck.holds(mk(-1, 5, 4, 9), 1.3, 80)["holds_up"]
+    assert not longcheck.holds(mk(1, 1, -20, 30), 1.3, 80)["holds_up"]      # 3 of 4 profitable, but the unseen ones lose
+    assert not longcheck.holds(mk(5, -1, -2, 9), 1.3, 80)["holds_up"]
