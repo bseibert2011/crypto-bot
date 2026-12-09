@@ -3,177 +3,177 @@
  "contracts": {
   "BTC": {
    "contract_size": 0.01,
-   "price": 47420.0,
+   "price": 47335.0,
    "product_id": "BIP-20DEC30-CDE",
-   "volume_usd": 380456350.4
+   "volume_usd": 363137079.4
   },
   "ETH": {
    "contract_size": 0.1,
-   "price": 1431.5,
+   "price": 1427.5,
    "product_id": "ETP-20DEC30-CDE",
-   "volume_usd": 29854648.25
+   "volume_usd": 27940029.25
   },
   "CDETEK": {
    "contract_size": 1.0,
-   "price": 3508.7,
+   "price": 3500.8,
    "product_id": "TEK-19DEC30-CDE",
-   "volume_usd": 34995773.8
+   "volume_usd": 35137529.6
   },
   "ZEC": {
    "contract_size": 1.0,
-   "price": 773.95,
+   "price": 763.05,
    "product_id": "ZEC-20DEC30-CDE",
-   "volume_usd": 27862200.0
+   "volume_usd": 27257672.1
   },
   "CDEUS5": {
    "contract_size": 1.0,
-   "price": 2914.7,
+   "price": 2911.8,
    "product_id": "US5-19DEC30-CDE",
-   "volume_usd": 17601873.3
+   "volume_usd": 17441682.0
   },
   "CDEAI": {
    "contract_size": 1.0,
-   "price": 2403.4,
+   "price": 2395.8,
    "product_id": "AIP-19DEC30-CDE",
-   "volume_usd": 8673870.6
-  },
-  "SOL": {
-   "contract_size": 5.0,
-   "price": 59.85,
-   "product_id": "SLP-20DEC30-CDE",
-   "volume_usd": 22098714.75
+   "volume_usd": 8536235.4
   },
   "PAXG": {
    "contract_size": 1.0,
-   "price": 3745.1,
+   "price": 3725.0,
    "product_id": "PAU-20DEC30-CDE",
-   "volume_usd": 4419218.0
+   "volume_usd": 4559400.0
+  },
+  "SOL": {
+   "contract_size": 5.0,
+   "price": 59.76,
+   "product_id": "SLP-20DEC30-CDE",
+   "volume_usd": 21073168.8
   },
   "CDEDEF": {
    "contract_size": 1.0,
-   "price": 2757.1,
+   "price": 2757.4,
    "product_id": "DEF-19DEC30-CDE",
-   "volume_usd": 3614558.1
+   "volume_usd": 3719732.6
   },
   "HYPE": {
    "contract_size": 10.0,
-   "price": 59.69,
+   "price": 59.31,
    "product_id": "HYP-20DEC30-CDE",
-   "volume_usd": 11934418.6
+   "volume_usd": 11522746.8
   },
   "BNB": {
    "contract_size": 1.0,
-   "price": 447.15,
+   "price": 446.55,
    "product_id": "BNB-20DEC30-CDE",
-   "volume_usd": 1105354.8
+   "volume_usd": 1084223.4
   },
   "BCH": {
    "contract_size": 1.0,
-   "price": 187.55,
+   "price": 187.1,
    "product_id": "BCP-20DEC30-CDE",
-   "volume_usd": 771768.25
+   "volume_usd": 740541.8
   },
   "CDECHN": {
    "contract_size": 1.0,
-   "price": 2497.9,
+   "price": 2489.3,
    "product_id": "CHN-19DEC30-CDE",
-   "volume_usd": 666939.3
+   "volume_usd": 689536.1
   },
   "AAVE": {
    "contract_size": 5.0,
-   "price": 88.65,
+   "price": 88.27,
    "product_id": "AVE-20DEC30-CDE",
-   "volume_usd": 3114274.5
+   "volume_usd": 3000738.65
   },
   "LTC": {
    "contract_size": 5.0,
-   "price": 35.11,
+   "price": 34.69,
    "product_id": "LCP-20DEC30-CDE",
-   "volume_usd": 1280637.25
+   "volume_usd": 1284223.8
   },
   "LINK": {
    "contract_size": 50.0,
-   "price": 7.272,
+   "price": 7.254,
    "product_id": "LNP-20DEC30-CDE",
-   "volume_usd": 3653452.8
+   "volume_usd": 3422437.2
   },
   "AVAX": {
    "contract_size": 10.0,
-   "price": 5.69,
+   "price": 5.67,
    "product_id": "AVP-20DEC30-CDE",
-   "volume_usd": 302878.7
+   "volume_usd": 303912.0
   },
   "NEAR": {
    "contract_size": 500.0,
-   "price": 2.9366,
+   "price": 2.915,
    "product_id": "NER-20DEC30-CDE",
-   "volume_usd": 14957572.1
+   "volume_usd": 14197507.5
   },
   "XRP": {
    "contract_size": 500.0,
-   "price": 0.7894,
+   "price": 0.7877,
    "product_id": "XPP-20DEC30-CDE",
-   "volume_usd": 11588786.7
+   "volume_usd": 10869866.15
   },
   "SUI": {
    "contract_size": 500.0,
-   "price": 0.5934,
+   "price": 0.5875,
    "product_id": "SUP-20DEC30-CDE",
-   "volume_usd": 4131844.2
+   "volume_usd": 3759706.25
   },
   "ADA": {
    "contract_size": 1000.0,
-   "price": 0.1281,
+   "price": 0.1275,
    "product_id": "ADP-20DEC30-CDE",
-   "volume_usd": 4479400.8
+   "volume_usd": 4125900.0
   },
   "XLM": {
    "contract_size": 5000.0,
-   "price": 0.12163,
+   "price": 0.12136,
    "product_id": "XLP-20DEC30-CDE",
-   "volume_usd": 13723512.9
+   "volume_usd": 13213070.0
   },
   "DOT": {
    "contract_size": 100.0,
-   "price": 0.526,
+   "price": 0.525,
    "product_id": "POP-20DEC30-CDE",
-   "volume_usd": 208401.2
+   "volume_usd": 203752.5
   },
   "ENA": {
    "contract_size": 5000.0,
-   "price": 0.11081,
+   "price": 0.11087,
    "product_id": "ENA-20DEC30-CDE",
-   "volume_usd": 9003866.55
+   "volume_usd": 9089122.6
   },
   "ONDO": {
    "contract_size": 1000.0,
-   "price": 0.2261,
+   "price": 0.2245,
    "product_id": "OND-20DEC30-CDE",
-   "volume_usd": 1299848.9
+   "volume_usd": 1220382.0
   },
   "HBAR": {
    "contract_size": 5000.0,
-   "price": 0.04765,
+   "price": 0.04748,
    "product_id": "HEP-20DEC30-CDE",
-   "volume_usd": 2647195.75
+   "volume_usd": 2526410.8
   },
   "DOGE": {
    "contract_size": 5000.0,
-   "price": 0.04862,
+   "price": 0.04838,
    "product_id": "DOP-20DEC30-CDE",
-   "volume_usd": 2375573.2
+   "volume_usd": 2215078.3
   },
   "PEPE": {
    "contract_size": 100000.0,
-   "price": 0.003708,
+   "price": 0.003715,
    "product_id": "PEP-20DEC30-CDE",
-   "volume_usd": 3172935.6
+   "volume_usd": 3107597.5
   },
   "SHIB": {
    "contract_size": 10000.0,
    "price": 0.0033,
    "product_id": "SHP-20DEC30-CDE",
-   "volume_usd": 85338.0
+   "volume_usd": 85371.0
   }
  }
 }
