@@ -53,7 +53,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | Coin | Periods | Long chance | Short chance |
 |---|---|---|---|
-| ENA | 98 | 74% | 78% |
+| ENA | 98 | 74% | 77% |
 | NEAR | 98 | 77% | 72% |
 | ZEC | 98 | 71% | 76% |
 | ARB | 98 | 65% | 72% |
@@ -75,19 +75,19 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| daily swings, last 3 days vs last 30 1.34x or more | 1.34x / 1.33x | 15.42% vs 13.83% | 17719 |
+| daily swings, last 3 days vs last 30 1.34x or more | 1.34x / 1.33x | 15.42% vs 13.85% | 17613 |
 
 ## What came before a daily short chance
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
 | 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.96x / 2.8x | 67.67% vs 4.72% | 2184 |
-| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.37x / 2.81x | 67.95% vs 0.85% | 234 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.37x / 2.32x | 56.13% vs 0.57% | 351 |
 | yesterday's close vs the 20-day low +36.6% or more and S&P 500 today -0.4% to +0.3% | 1.98x / 2.58x | 62.41% vs 9.77% | 133 |
 | day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.12x / 1.96x | 47.44% vs 2.63% | 1638 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.88x / 2.12x | 51.28% vs 1.54% | 195 |
-| S&P 500 today -0.4% to +0.3% and funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.69x / 1.74x | 41.94% vs 11.29% | 62 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.39x / 1.55x | 37.36% vs 2.93% | 273 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.77x / 1.73x | 41.76% vs 2.2% | 273 |
+| S&P 500 today -0.4% to +0.3% and funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.69x / 1.73x | 41.94% vs 11.29% | 62 |
+| Nasdaq 100 today -1.1% to -0.0% and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.14x / 1.55x | 37.36% vs 2.93% | 273 |
 | day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 today -0.4% to +0.3% | 2.31x / 1.42x | 34.29% vs 2.64% | 2730 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
@@ -100,12 +100,12 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| coin's change over 30 days under -15.7% and Coinbase stock today -3.9% to -2.7% | 1.44x / 1.46x | 74.53% vs 0.94% | 106 |
-| coin vs its 50-day average under -8.2% and Coinbase stock today -3.9% to -2.7% | 1.88x / 1.42x | 72.57% vs 0.88% | 113 |
-| MicroStrategy stock today +0.1% to +3.6% and daily swings, last 3 days vs last 30 under 0.49x | 3.94x / 1.41x | 71.93% vs 0.0% | 57 |
-| Bitcoin vs its 50-day average under -1.9% and Coinbase stock today -3.9% to -2.7% | 1.81x / 1.41x | 71.79% vs 0.85% | 117 |
-| Fear & Greed index under 50 and Coinbase stock today -3.9% to -2.7% | 1.81x / 1.41x | 71.79% vs 0.85% | 117 |
-| Coinbase stock today -3.9% to -2.7% | 1.56x / 1.41x | 71.79% vs 0.85% | 117 |
+| coin's change over 30 days under -15.7% and Coinbase stock today -4.0% to -2.7% | 1.44x / 1.46x | 74.53% vs 0.94% | 106 |
+| coin vs its 50-day average under -8.2% and Coinbase stock today -4.0% to -2.7% | 1.88x / 1.42x | 72.57% vs 0.88% | 113 |
+| Bitcoin vs its 50-day average under -1.9% and Coinbase stock today -4.0% to -2.7% | 1.81x / 1.41x | 71.79% vs 0.85% | 117 |
+| Fear & Greed index under 50 and Coinbase stock today -4.0% to -2.7% | 1.81x / 1.41x | 71.79% vs 0.85% | 117 |
+| MicroStrategy stock today +0.1% to +3.6% and daily swings, last 3 days vs last 30 under 0.49x | 3.9x / 1.4x | 71.19% vs 0.0% | 59 |
+| Coinbase stock today -4.0% to -2.7% | 1.56x / 1.41x | 71.79% vs 0.85% | 117 |
 | S&P 500 today +0.6% or more | 1.49x / 1.4x | 71.43% vs 1.47% | 273 |
 | futures price vs spot -0.0% to -0.0% | 1.45x / 1.34x | 68.09% vs 0.0% | 94 |
 
