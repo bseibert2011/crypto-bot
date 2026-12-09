@@ -284,10 +284,19 @@ def build(symbols, market, src=None, days=99, now=None, log=print, stock_period=
     """History for the daily job: funding (Hyperliquid), Fear & Greed, 400 days of daily candles (Coinbase)."""
     src = src or Sources()
     now = now or datetime.now(timezone.utc)
+    from bot.lab import cache
     funding = {}
+    start = now - timedelta(days=days)
     for s in symbols:
         try:
-            funding[s] = src.funding_history(s, now - timedelta(days=days), now)
+            have = [(datetime.fromisoformat(t), r, pr) for t, r, pr in (cache.load("funding", s) or [])]
+            have = [x for x in have if x[0] >= start]
+            since = have[-1][0] + timedelta(seconds=1) if have and have[0][0] <= start + timedelta(days=1) else start
+            if since == start:
+                have = []
+            got = have + src.funding_history(s, since, now)
+            funding[s] = got
+            cache.save("funding", s, [(t.isoformat(), r, pr) for t, r, pr in got])
         except Exception as e:              # noqa: BLE001
             log(f"context: funding for {s} failed: {e}")
     fng = src.fear_greed()

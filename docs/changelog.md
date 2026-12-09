@@ -94,3 +94,7 @@
   (W ids); a second big-move study looks at 10%+ swings within a day (lab/moves/big, big-drops; B/K ids with wide
   stops and 3x targets). Exit tests run faster.
 - 2026-12-08: the lab's tests run on all 4 processors of GitHub's computers at once (same results, about 3-4x faster).
+- 2026-12-08: fixed the Coinbase futures list: it had picked up Coinbase's international perps ("-INTX", not open to
+  US residents: 131 contracts, so the lab watched 140 coins and the daily job took 90 minutes). Now only US
+  perpetual-style contracts ("-CDE"), and the lab watches the contest coins plus the 12 busiest US contracts. Price
+  and funding history are saved between runs, so only new data is downloaded.

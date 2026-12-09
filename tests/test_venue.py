@@ -59,8 +59,18 @@ def test_fetch_parses_coinbase_products():
                                                              "contract_expiry_type": "PERPETUAL"}},
                                  {"product_id": "BIT-26DEC26-CDE", "price": "90000", "display_name": "BTC 26 DEC 26",
                                   "future_product_details": {"contract_root_unit": "BTC", "contract_size": "0.01",
-                                                             "contract_expiry_type": "EXPIRING"}}]}
+                                                             "contract_expiry_type": "EXPIRING"}},
+                                 {"product_id": "SOL-PERP-INTX", "price": "150", "display_name": "SOL PERP",
+                                  "future_product_details": {"contract_root_unit": "SOL", "contract_size": "1",
+                                                             "contract_expiry_type": "PERPETUAL"}}]}
     class S:
         def get(self, *a, **k):
             return R()
-    assert venue.fetch(S()) == {"BTC": {"contract_size": 0.01, "price": 90000.0, "product_id": "BIP-20DEC30-CDE"}}
+    got = venue.fetch(S())
+    assert list(got) == ["BTC"] and got["BTC"]["product_id"] == "BIP-20DEC30-CDE"      # no international (INTX) perps
+
+
+def test_lab_watches_only_the_busiest_extra_coins(monkeypatch):
+    monkeypatch.setattr(venue, "MAX_EXTRA", 1)
+    venue._cache["data"] = {"BTC": {"volume_usd": 9e9}, "DOGE": {"volume_usd": 5e6}, "SUI": {"volume_usd": 8e7}}
+    assert venue.lab_symbols(["BTC/USD", "PEPE/USD"]) == ["BTC/USD", "PEPE/USD", "SUI/USD"]

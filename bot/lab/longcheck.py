@@ -104,7 +104,9 @@ def main():
     end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     md = market_data()
     print(f"2-year check of {len(variants)} strategies: {', '.join(v['id'] for v in variants)}", flush=True)
-    bars = fetch_history(md, symbols, end - timedelta(days=a.days + 9), end, timeframe="15Min")
+    from bot.lab import cache
+    bars = cache.bars(md, symbols, end - timedelta(days=a.days + 9), end, "15Min",
+                      lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15)
     timeline = None
     try:
         from bot.lab import context

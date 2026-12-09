@@ -667,7 +667,8 @@ def main():
     end = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     end -= timedelta(minutes=end.minute % 5)
     md = market_data()
-    bars5 = fetch_history(md, symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end)
+    from bot.lab import cache                     # saved history: only the newest candles are downloaded
+    bars5 = cache.bars(md, symbols, end - timedelta(days=DAYS + WARMUP_DAYS), end, "5Min", fetch_history, 5)
     timeline = None
     try:                              # market context: funding, Fear & Greed, daily candles (bot/lab/context.py)
         from bot.lab import context

@@ -33,6 +33,7 @@ CHECK_DAYS = 30                 # the last 30 days are kept for checking what wa
 
 
 def fetch_history(data, symbols, start, end, timeframe="5Min", batch=6):
+    """Candles for each symbol from start to end (bot/lab/cache.py keeps them between runs)."""
     if not isinstance(data, AlpacaData):              # Coinbase: one coin at a time, it pages by itself
         out = {}
         for s in symbols:

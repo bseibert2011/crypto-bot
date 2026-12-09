@@ -41,23 +41,37 @@ def _f(x):
         return None
 
 
+def _us_perp_style(p, d):
+    """A Coinbase US perpetual-style contract (Coinbase Derivatives, ids ending "-CDE", 5-year expiry), not an
+    international perp ("-PERP-INTX": not open to US residents) or a monthly future."""
+    pid = str(p.get("product_id", "")).upper()
+    if not pid.endswith("-CDE"):
+        return False
+    if "PERP" in str(d.get("contract_expiry_type", "")).upper() or "PERP" in str(p.get("display_name", "")).upper():
+        return True
+    exp = str(d.get("contract_expiry") or "")[:4]
+    return exp.isdigit() and int(exp) >= 2029
+
+
 def fetch(session=None):
-    """{base: {"contract_size", "price", "product_id"}} for every US perpetual-style contract, or {} on failure."""
+    """{base: {"contract_size", "price", "product_id", "volume_usd"}} for every Coinbase US perpetual-style contract,
+    or {} on failure."""
     s = session or requests.Session()
     out = {}
     try:
-        r = s.get(PRODUCTS_URL, params={"product_type": "FUTURE", "contract_expiry_type": "PERPETUAL", "limit": 500},
-                  timeout=30, headers={"User-Agent": "claude-crypto-bot"})
+        r = s.get(PRODUCTS_URL, params={"product_type": "FUTURE", "limit": 1000}, timeout=30,
+                  headers={"User-Agent": "claude-crypto-bot"})
         if r.status_code != 200:
             return {}
         for p in r.json().get("products", []):
             d = p.get("future_product_details") or {}
-            if "PERP" not in str(d.get("contract_expiry_type", "")).upper() and "PERP" not in str(p.get("display_name", "")).upper():
+            if not _us_perp_style(p, d):
                 continue
             base = (d.get("contract_root_unit") or p.get("base_display_symbol") or "").upper()
             size, price = _f(d.get("contract_size")), _f(p.get("price"))
-            if base and base not in out:
-                out[base] = {"contract_size": size, "price": price, "product_id": p.get("product_id")}
+            vol = _f(p.get("approximate_quote_24h_volume")) or ((_f(p.get("volume_24h")) or 0) * (price or 0) * (size or 1))
+            if base and (base not in out or (vol or 0) > (out[base].get("volume_usd") or 0)):
+                out[base] = {"contract_size": size, "price": price, "product_id": p.get("product_id"), "volume_usd": vol}
     except (requests.RequestException, ValueError, TypeError, AttributeError):
         return {}
     return out
@@ -87,10 +101,16 @@ def base(symbol):
     return symbol.split("/")[0].upper()
 
 
+MAX_EXTRA = 12                # extra coins the lab watches beyond the contest list (busiest US contracts first)
+
+
 def lab_symbols(symbols):
-    """The coins the lab watches: the contest bot's list plus every coin with a Coinbase futures contract (the ones
-    without a Coinbase price history simply drop out)."""
-    return sorted(set(symbols) | {f"{b}/USD" for b in contracts()})
+    """The coins the lab watches: the contest bot's list plus the busiest coins with a Coinbase US perpetual-style
+    contract (at most MAX_EXTRA more; ones without a Coinbase price history simply drop out)."""
+    have = set(symbols)
+    extra = sorted((b for b in contracts() if f"{b}/USD" not in have),
+                   key=lambda b: -((contracts()[b] or {}).get("volume_usd") or 0))
+    return sorted(have | {f"{b}/USD" for b in extra[:MAX_EXTRA]})
 
 
 def listed(symbol):
