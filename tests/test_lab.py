@@ -94,7 +94,7 @@ def test_every_variant_has_known_family_and_valid_settings():
         assert v["family"] in signals.FAMILIES and v["check_every"] in (1, 5, 15)
         p = params_for(v, P)
         assert set(v["set"]) <= set(P) | EXTRA_SETTINGS
-        assert p["start_cash"] == 500
+        assert p["start_cash"] == (500 if v["id"] == "A" else variants_house()["start_cash"])
 
 
 class FakeAlpaca:
@@ -267,7 +267,7 @@ def test_live_lab_adds_and_retires_from_the_file(tmp_path, monkeypatch):
     two["strategies"][1]["status"] = "retired"
     sp.write_text(json.dumps(two))
     lab.reload(T0, {})
-    assert set(lab.books) == {"A"} and lab.retired["Z"]["name"] == "zed" and lab.retired["Z"]["value"] == 500
+    assert set(lab.books) == {"A"} and lab.retired["Z"]["name"] == "zed" and lab.retired["Z"]["value"] == variants_house()["start_cash"]
     sp.write_text("{half written")
     lab.reload(T0, {})
     assert set(lab.books) == {"A"}                               # a bad file never retires everything
@@ -300,7 +300,8 @@ def test_lab_house_rules_are_looser_except_for_the_contest_rules():
     assert x["floor"] == 100 and x["daily_halt_pct"] == 0.25 and x["position_pct"] == 0.5
     assert x["vault_share"] == P["vault_share"] == 0.5                        # Brandon's vault rule always stays
     from bot.lab import variants
-    assert variants.load()["house"]["floor"] < P["floor"]
+    h = variants.load()["house"]
+    assert h["floor"] / h["start_cash"] < P["floor"] / P["start_cash"]          # looser, as a share of the account
 
 
 def test_random_bet_sizes_never_exceed_the_account():
@@ -535,3 +536,8 @@ def test_backtest_reports_the_unseen_last_30_days(market):
     for r in out["results"]:
         assert r["check"] == sessions.check_stats(out["trades"][r["id"]], cut)
         assert r["check"]["n"] <= r["closed"]
+
+
+def variants_house():
+    from bot.lab import variants
+    return {**{"start_cash": 500}, **variants.load().get("house", {})}

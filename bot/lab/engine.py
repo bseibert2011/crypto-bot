@@ -174,6 +174,11 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             if dollars < 10:
                 break
             m = market[sym]
+            px_in = m.get("bid") if short else (m.get("ask") or m.get("bid"))
+            if px_in:                         # a futures account trades whole contracts only
+                dollars = venue.whole_contracts(p, sym, px_in, dollars)
+                if dollars <= 0:
+                    continue                  # smaller than one contract: can't be placed
             if short:
                 if not m.get("bid"):
                     continue

@@ -33,7 +33,8 @@ def test_lab_strategies_use_coinbase_futures_but_the_contest_rules_do_not():
     assert params_for(a, P).get("venue") is None and params_for(other, P)["venue"] == "cb_futures"
 
 
-def test_unlisted_coins_are_not_traded_and_listed_ones_pay_futures_costs():
+def test_unlisted_coins_are_not_traded_and_listed_ones_pay_futures_costs(monkeypatch):
+    monkeypatch.setattr(venue, "whole_contracts", lambda p, s, px, d: d)      # made-up prices: ignore contract sizes
     s = {"id": "S", "family": "random", "check_every": 5, "set": {}}
     p = {**P, "rand_pct": 1.0, "venue": "cb_futures", "max_positions": 3}
     led = engine.fresh_book(p)
@@ -74,3 +75,17 @@ def test_lab_watches_only_the_busiest_extra_coins(monkeypatch):
     monkeypatch.setattr(venue, "MAX_EXTRA", 1)
     venue._cache["data"] = {"BTC": {"volume_usd": 9e9}, "DOGE": {"volume_usd": 5e6}, "SUI": {"volume_usd": 8e7}}
     assert venue.lab_symbols(["BTC/USD", "PEPE/USD"]) == ["BTC/USD", "PEPE/USD", "SUI/USD"]
+
+
+def test_lab_trades_whole_contracts():
+    p = {**P, "venue": "cb_futures"}
+    assert venue.whole_contracts(p, "BTC/USD", 90000, 3000) == 2700          # 3 contracts of 0.01 BTC
+    assert venue.whole_contracts(p, "BTC/USD", 90000, 800) == 0               # less than one contract
+    assert venue.whole_contracts(P, "BTC/USD", 90000, 800) == 800             # contest rules: unchanged
+    assert venue.whole_contracts(p, "PEPE/USD", 1.0, 123) == 123              # size unknown: unchanged
+
+
+def test_lab_accounts_start_with_ten_thousand():
+    doc = load()
+    other = next(s for s in doc["strategies"] if s["id"] != "A")
+    assert params_for(other, P)["start_cash"] == 10000 and params_for(other, P)["floor"] == 2000

@@ -12,9 +12,9 @@ Claude may add and remove lab strategies on its own judgment. Switching the **co
 ## How it runs
 
 1. **Live lab** (`bot/lab/live.py`, server service `claude-crypto-bot-lab`). Every active strategy in
-   `lab/strategies.json` trades its own $500 of play money on live prices: looks for buys every 1, 5 or 15 minutes,
+   `lab/strategies.json` trades its own play money on live prices ($10,000 for lab strategies since 2026-12-09, like a Coinbase futures account; A keeps the contest's $500): looks for buys every 1, 5 or 15 minutes,
    checks stops every 10 seconds. It reloads the strategy file every minute (the server pulls it from GitHub every
-   15 minutes), so added strategies start with a fresh $500 and retired ones stop and keep their final score.
+   15 minutes), so added strategies start with a fresh account and retired ones stop and keep their final score.
    Runs apart from the contest bot, so it can't touch its trades.
 2. **Daily lab job** (`bot/lab/manage.py`, GitHub workflow "lab daily", about 5 AM Eastern and whenever lab code
    changes). Makes 30 new random strategies, replays 90 days of real prices through them and every active one,
@@ -98,6 +98,13 @@ is UTC-5): Asia 0-7, London 7-13, US morning 13-17, US afternoon 17-21, US eveni
 sessions that made money on the first 60 days. The hours version is tested, and kept only if it made more than the
 all-day version on the last 30 days, which the choice never saw (`lab/backtest/README.md`, "Trading-hours tests").
 15% of new random ideas also try random hours.
+
+## The lab account (Brandon, 2026-12-09)
+The $500 and its rules are the contest's. The lab is set up like a real Coinbase futures account so the rules don't
+hold strategies back: every lab strategy except A starts with $10,000, keeps trading down to $2,000 (20%), and places
+whole contracts only (one contract is about $470-$1,450 on most coins, so $500 couldn't place most trades). Results are
+compared in percent. A winner is tested on the contest rules before any switch, and a real-money account would be
+sized to the strategy.
 
 ## Where real money would trade: Coinbase US futures (Brandon, 2026-12-08)
 Real money would go through Coinbase, not Alpaca. Coinbase US spot costs 0.50% (limit) / 0.90% (market) per order
@@ -196,7 +203,7 @@ Random new ideas (40 a day, random settings) and the exit menu with stop widths 
 ## The 2-year check
 bot/lab/longcheck.py, weekly on GitHub (Sundays) and on demand: the contest rules, the random controls and the
 best strategies of the daily job, replayed on 2 years of 15-minute prices with market context, in four 6-month
-periods that each start fresh with $500. Fair to every strategy (Brandon, 2026-12-09):
+periods that each start fresh (lab strategies $10,000, A $500). Fair to every strategy (Brandon, 2026-12-09):
 - periods a strategy sat out (under 5 trades, e.g. one built for falling markets) don't count against it;
 - under 50 trades over the 2 years = "too few trades to judge yet", not a fail;
 - holds up = profit in all but one of the periods it traded, profit factor 1.1+, and a profit on average in the

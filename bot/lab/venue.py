@@ -124,6 +124,23 @@ def lab_symbols(symbols):
     return sorted(have | {f"{b}/USD" for b in extra[:MAX_EXTRA]})
 
 
+def contract_value(symbol, price):
+    """Dollar value of one contract at this price, or None if the contract size is unknown."""
+    c = contracts().get(base(symbol)) or {}
+    size = c.get("contract_size")
+    return size * price if size and price else None
+
+
+def whole_contracts(p, symbol, price, dollars):
+    """A futures account trades whole contracts: round the trade down to them (0 = too small for one contract)."""
+    if p.get("venue") != "cb_futures":
+        return dollars
+    cv = contract_value(symbol, price)
+    if not cv:
+        return dollars
+    return int(dollars // cv) * cv
+
+
 def listed(symbol):
     return base(symbol) in contracts()
 

@@ -72,6 +72,11 @@ class Lab:
         if d and d.get("data", "alpaca") != market.SOURCE:
             self._archive(d.get("data", "alpaca"))   # results on another price source don't mix with these
             d = {}
+        acct = V.load(self.spath).get("house", {}).get("start_cash", 500.0)
+        if d and d.get("account", 500.0) != acct:   # lab account size changed (2026-12-09: $500 -> $10,000)
+            self._archive(f"account{int(d.get('account', 500.0))}", why=f"lab account changed to ${acct:,.0f}")
+            d = {}
+        self.account = acct
         self.started = d.get("started") or iso(datetime.now(timezone.utc))
         self.books = {vid: Ledger(b) for vid, b in d.get("books", {}).items()}
         self.curve = d.get("curve", {})
@@ -83,13 +88,13 @@ class Lab:
         self.context = None                         # market context collector (set by main on the server)
         self.reload(datetime.now(timezone.utc), {})
 
-    def _archive(self, old):
+    def _archive(self, old, why=None):
         dest = self.dir / f"archive-{old}-{datetime.now(timezone.utc):%Y%m%d%H%M}"
         dest.mkdir(parents=True, exist_ok=True)
         for name in ("books.json", "trades.csv", "after_exit.csv", "entry_check.csv", "summary.json"):
             if (self.dir / name).exists():
                 os.replace(self.dir / name, dest / name)
-        log(f"price source changed from {old} to {market.SOURCE}: old lab books moved to {dest.name}, fresh start")
+        log(f"{why or f'price source changed from {old} to {market.SOURCE}'}: old lab books moved to {dest.name}, fresh start")
 
     def reload(self, now, prices):
         """Follow lab/strategies.json: fresh books for new strategies, final scores for retired ones."""
@@ -117,7 +122,7 @@ class Lab:
     # ---------- files
     def save(self, new_trades):
         write_atomic(self.dir / "books.json", json.dumps(
-            {"started": self.started, "books": {k: b.to_dict() for k, b in self.books.items()},
+            {"started": self.started, "account": self.account, "books": {k: b.to_dict() for k, b in self.books.items()},
              "curve": self.curve, "joined": self.joined, "retired": self.retired, "strategies": self.strategies,
              "data": market.SOURCE, "pending": self.pending}))
         if new_trades:

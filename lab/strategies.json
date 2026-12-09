@@ -1,11 +1,12 @@
 {
  "_note": "Strategies the lab tests. Changed by the daily lab job and by Claude; the live lab and past-price test reload it on their own. The contest bot never reads this file.",
  "house": {
-  "floor": 100.0,
+  "floor": 2000.0,
   "daily_halt_pct": 0.25,
-  "venue": "cb_futures"
+  "venue": "cb_futures",
+  "start_cash": 10000.0
  },
- "_house_note": "Looser rules for lab strategies (not A): keep trading down to $100 instead of $250, pause for the day only after a 25% drop instead of 10%. Every lab strategy except A is costed as a Coinbase US perpetual-style futures trade (fee + per-contract fee + slippage per side, plus funding) and only trades coins with such a contract (bot/lab/venue.py; Brandon 2026-12-08: real money would trade on Coinbase). Strategies may also set their own trade size (position_pct) and number of trades at once (max_positions).",
+ "_house_note": "Lab rules, not the contest's (Brandon 2026-12-09: the $500 and its rules are for the competition; the lab can be set up like a real futures account). Every lab strategy except A starts with $10,000, keeps trading down to $2,000 (20%, as before) and pauses for the day only after a 25% drop. It is costed as a Coinbase US perpetual-style futures trade (fee + per-contract fee + slippage per side, plus funding), trades only coins with such a contract and places whole contracts only (bot/lab/venue.py). A keeps the contest rules ($500) as the yardstick; results are compared in percent. Winners are tested on the contest rules before any switch.",
  "strategies": [
   {
    "id": "A",
