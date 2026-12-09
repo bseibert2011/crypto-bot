@@ -1,26 +1,26 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 09, 02:45 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 09, 03:00 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$474.89** (-5.0% vs $500.00 start) |
+| **Total value** | **$473.05** (-5.4% vs $500.00 start) |
 | Vault (locked profit) | $0.00 |
-| Trading money | $474.89 (stops opening trades at $250.00) |
-| Cash | $91.14 |
-| Closed trades | 3 (0 wins, 0% win rate), net -$22.66 |
+| Trading money | $473.05 (stops opening trades at $250.00) |
+| Cash | $283.89 |
+| Closed trades | 4 (0 wins, 0% win rate), net -$26.00 |
 
 ## Open trades
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| BCH/USD | 188.388 | 186.87 | -0.8% | 180.853 | Dec 08 03:00 AM |
-| SHIB/USD | 3.3033e-06 | 3.305e-06 | +0.1% | 3.17117e-06 | Dec 09 02:15 AM |
+| SHIB/USD | 3.3033e-06 | 3.295e-06 | -0.3% | 3.17117e-06 | Dec 09 02:15 AM |
 
 ## Last 15 closed trades
 
 | Closed | Coin | Result | Why it closed | Held |
 |---|---|---|---|---|
+| Dec 09 03:00 AM | BCH/USD | -$3.33 (-1.7%) | time | 24.0h |
 | Dec 08 05:01 PM | TRUMP/USD | -$9.90 (-5.1%) | stop | 3.8h |
 | Dec 08 09:47 AM | TRUMP/USD | -$9.22 (-4.7%) | stop | 12.3h |
 | Dec 08 03:00 AM | PEPE/USD | -$3.55 (-1.8%) | time | 24.1h |
