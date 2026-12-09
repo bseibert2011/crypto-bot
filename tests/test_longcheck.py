@@ -157,3 +157,34 @@ def test_diagnosis_and_fixes_are_chosen_on_the_first_periods():
     assert kinds[:2] == ["market", "exit"] and fixes[0][1] == {"regime": ["down"]}
     _, fixes = longcheck.diagnose("W", [res(-0.9, 40, -0.6, -0.7)] * 4, [[]] * 4, base_gross=0.0, base_up=48)
     assert [k for k, _, _ in fixes] == ["flip", "entry"]
+
+
+def test_twins_keep_the_exit_and_coins_and_vary_the_entry():
+    from bot.lab.longcheck import twins
+    s = {"id": "UC4~exit", "name": "fade", "family": "us_close_fade", "check_every": 15,
+         "set": {"at_hour_et": 11, "coins": ["BTC/USD", "ETH/USD"], "take_profit_r": 3.0, "side": "short"}}
+    tw = twins(s, 200, 40, 730)
+    r = [t for t in tw if t["family"] == "random"][0]
+    assert r["set"]["take_profit_r"] == 3.0 and r["set"]["side"] == "short" and r["set"]["coins"] == ["BTC/USD", "ETH/USD"]
+    assert abs(r["set"]["rand_pct"] * 730 * 96 * 2 - 200) < 1          # about as many entries as the strategy
+    hours = sorted(t["set"]["at_hour_et"] for t in tw if t["family"] == "us_close_fade")
+    assert 11 not in hours and len(hours) == 5
+
+
+def test_edge_verdict():
+    from bot.lab.longcheck import edge_verdict
+    assert "adds" in edge_verdict(0.8, 0.1, [0.5, 1.0, 0.6, 0.9], [0.1, 0.0, 0.2, 0.1], [])
+    v = edge_verdict(0.8, 0.7, [0.5, 1.0, 0.6, 0.9], [0.6, 0.9, 0.7, 0.8], [0.5, 0.4, 0.3, -0.1, 0.6])
+    assert "random entries with the same exit do about as well" in v and "hour isn't special" in v
+
+
+def test_random_entries_respect_the_coin_list():
+    from bot.lab.signals import random_entry
+    m = {"symbol": "DOGE/USD", "b15": [{"t": "2026-01-01T00:00:00Z"}], "frac": 1.0}
+    assert random_entry(m, {"rand_pct": 1.0, "coins": ["BTC/USD"]}) is None
+    assert random_entry({**m, "symbol": "BTC/USD"}, {"rand_pct": 1.0, "coins": ["BTC/USD"]}) is not None
+
+
+def test_edge_verdict_for_a_loser():
+    from bot.lab.longcheck import edge_verdict
+    assert edge_verdict(-1.0, 0.2, [-1.0] * 4, [0.2] * 4, []).startswith("loses")

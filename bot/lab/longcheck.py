@@ -169,6 +169,52 @@ def unseen(per):
             "unseen_profitable": sum(1 for c in rest if c["return_pct"] > 0)}
 
 
+# ---------- is it the entry, or just the exit and the market? (Brandon, 2026-12-09: "let's find winning strategies")
+# A strategy that passes is re-run next to twins with the same coins, side and exit: random entries at about the same
+# rate, and (for a time-of-day rule) the same rule at other hours. If the twins make money too, the profit comes from
+# the exit or from the market's direction, not from the entry, and it is not an edge we understand.
+TWIN_HOURS = (3, 7, 14, 16, 20)
+EDGE_MARGIN = 0.2            # % per trade the entry must add over random entries with the same exit
+
+
+def twins(s, n_trades, n_coins, days):
+    st = s.get("set", {})
+    looks = days * 24 * 60 / s.get("check_every", 15) * (len(st.get("coins") or []) or n_coins)
+    out = [{**s, "id": f"{s['id']}~random", "name": f"{s['name']} · random entries", "family": "random",
+            "twin_of": s["id"], "twin": "random entries, same exit",
+            "set": {**st, "rand_pct": max(n_trades / max(looks, 1), 1e-5), "rand_seed": 7}}]
+    if s.get("family") == "us_close_fade":
+        out += [{**s, "id": f"{s['id']}~{h}h", "name": f"{s['name']} · at {h}:00 ET", "twin_of": s["id"],
+                 "twin": f"same rule at {h}:00 ET", "set": {**st, "at_hour_et": h}}
+                for h in TWIN_HOURS if h != st.get("at_hour_et")]
+    return out
+
+
+def per_trade(trs):
+    """Average result per closed trade, in % after costs (None if none)."""
+    xs = [t["pnl_pct"] for t in trs if t.get("side") in ("sell", "cover") and t.get("pnl_pct") is not None]
+    return round(sum(xs) / len(xs) * 100, 2) if xs else None
+
+
+def edge_verdict(own, rand, own_per, rand_per, hours):
+    """own/rand: per-trade % over all periods; own_per/rand_per: per period; hours: per-trade % of the other hours."""
+    if own is None or rand is None:
+        return "not enough trades to compare"
+    beats = sum(1 for a, b in zip(own_per, rand_per) if a is not None and b is not None and a > b)
+    msg = []
+    if own <= 0:
+        msg.append(f"loses {own:+.2f}% a trade here (random entries with the same exit: {rand:+.2f}%)")
+    elif own - rand >= EDGE_MARGIN and beats >= len(own_per) - 1:
+        msg.append(f"the entry adds {own - rand:+.2f}% a trade over random entries with the same exit (better in {beats} of {len(own_per)} periods)")
+    else:
+        msg.append(f"random entries with the same exit do about as well ({rand:+.2f}% vs {own:+.2f}% a trade): the profit comes "
+                   "from the exit or the market's direction, not the entry")
+    if hours:
+        good = sum(1 for h in hours if h is not None and h > 0)
+        msg.append(f"{good} of {len(hours)} other hours also make money" + (" (the hour isn't special)" if good > len(hours) / 2 else ""))
+    return "; ".join(msg)
+
+
 # ---------- why a strategy doesn't work, and an honest attempt to fix it (Brandon, 2026-12-09)
 DIRECTION_MARGIN = 0.3       # % per trade (24 h, before costs) vs random entries
 RESCUE_MAX = 16              # rescue versions tried per run
@@ -336,6 +382,20 @@ def write(out, folder):
             per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']})" for c in x["periods"])
             lines.append(f"| {x['parent']} | {x['fix']} | {x['avg_period_return_pct']:+.1f}% | {x['closed']} | "
                          f"{x.get('profit_factor')} | {per} | {'**yes**' if x['rescued'] else 'no'} |")
+    if out.get("edge_check"):
+        pc = lambda v: "—" if v is None else f"{v:+.2f}%"
+        lines += ["", "## Is it the entry, or just the exit and the market?", "",
+                  "Every strategy that holds up or was rescued, re-run next to twins with the same coins, side and exit: "
+                  "random entries at about the same rate and, for a time-of-day rule, the same rule at other hours. A real "
+                  f"entry edge beats random entries by {EDGE_MARGIN}%+ a trade in most periods. Beta: how much its daily "
+                  "results follow Bitcoin (-1 = a plain Bitcoin short).", "",
+                  "| Strategy | Per trade | Random entries, same exit | Per period: it / random | Other hours | Beta to BTC | Verdict |",
+                  "|---|---|---|---|---|---|---|"]
+        for e in out["edge_check"]:
+            per = ", ".join(f"{pc(a)} / {pc(b)}" for a, b in zip(e["own_periods"], e["random_periods"]))
+            hrs = ", ".join(f"{k.split('at ')[-1]}: {pc(v)}" for k, v in e["hours"].items()) or "—"
+            lines.append(f"| {e['id']}. {e['name'][:60]} | {pc(e['own'])} | {pc(e['random'])} | {per} | {hrs} | "
+                         f"{'—' if e['beta_btc'] is None else e['beta_btc']} | {e['verdict']} |")
     if out.get("not_checked"):
         lines += ["", "Can't be checked here (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
     if out.get("costly_coins"):
@@ -463,11 +523,37 @@ def main():
             rescued_rows.append({"id": v["id"], "parent": v["parent"], "fix": v["fix"], "periods": per, "closed": n,
                                  "profit_factor": pf, "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                                  **h, "rescued": ok, "strategy": {k: v[k] for k in ("id", "name", "family", "check_every", "set", "parent", "fix")}})
+    # the winners (holding up or rescued) next to their twins
+    cands = [by_id[r["id"]] for r in rows if r["holds_up"] and r["id"] not in CONTROLS] + \
+            [x["strategy"] for x in rescued_rows if x["rescued"]]
+    edge_rows = []
+    if cands:
+        n_of = {r["id"]: r["closed"] for r in rows} | {x["id"]: x["closed"] for x in rescued_rows}
+        tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), len(bars), a.days)]
+        print(f"edge check: {len(cands)} winners, {len(tw)} twins", flush=True)
+        ep = []
+        for k in range(PERIODS):
+            p0, p1 = first + span * k, first + span * (k + 1)
+            ep.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, cands + tw,
+                                   timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+        for c in cands:
+            trs = lambda vid: [pr["trades"].get(vid, []) for pr in ep]
+            own_per, rid = [per_trade(t) for t in trs(c["id"])], f"{c['id']}~random"
+            rand_per = [per_trade(t) for t in trs(rid)]
+            own, rand = per_trade(sum(trs(c["id"]), [])), per_trade(sum(trs(rid), []))
+            hrs = [t for t in tw if t["twin_of"] == c["id"] and t["family"] != "random"]
+            hours = {t["twin"]: per_trade(sum(trs(t["id"]), [])) for t in hrs}
+            betas = [((({x["id"]: x for x in pr["results"]}.get(c["id"]) or {}).get("score") or {}).get("beta_btc")) for pr in ep]
+            betas = [b for b in betas if b is not None]
+            edge_rows.append({"id": c["id"], "name": c["name"], "own": own, "random": rand, "own_periods": own_per,
+                              "random_periods": rand_per, "hours": hours,
+                              "beta_btc": round(sum(betas) / len(betas), 2) if betas else None,
+                              "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()))})
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),
            "costly_coins": costly(sorted(bars)), "commit": code_commit(), "window_90d": list(window) if window else None,
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
-           "rescue": rescued_rows}
+           "rescue": rescued_rows, "edge_check": edge_rows}
     write(out, lab / "longcheck")
     (lab / "longcheck" / "rescued.json").write_text(json.dumps([x["strategy"] for x in rescued_rows if x["rescued"]], indent=1))
     for r in rows:

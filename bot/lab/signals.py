@@ -130,7 +130,7 @@ def random_entry(m, p):
     """The control group: buys at random (about rand_pct of the time per coin per look). Any strategy worth keeping
     must beat this. Repeatable: the same coin and candle always give the same answer."""
     b = m["b15"]
-    if not b:
+    if not b or (p.get("coins") and m.get("symbol") not in p["coins"]):
         return None
     h = hashlib.sha256(f"{m.get('symbol')}|{b[-1]['t']}|{round(m['frac'], 3)}|{p.get('rand_seed', 1)}".encode()).digest()
     u = int.from_bytes(h[:8], "big") / 2 ** 64
