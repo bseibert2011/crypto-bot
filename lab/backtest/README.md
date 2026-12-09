@@ -1,107 +1,120 @@
 # Strategy lab: past-price test
 
-Replayed 90.0 days of real Coinbase prices (2026-09-09 to 2026-12-08) on 94 coins. Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.
-Also tested 55 brand-new strategy ideas today; the 10 best are listed as "new idea".
+Replayed 90.0 days of real Coinbase prices (2026-09-10 to 2026-12-09) on 40 coins. Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.
+Also tested 64 brand-new strategy ideas today; the 10 best are listed as "new idea".
 
 
 | Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Buy timing good / late / could wait | Stress test: chance of profit (bad case) | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | N120806. Short: daily downtrend, new 20-day low · sweep: time limit x2 | 15 min | $738.50 | +47.7% | 56 | 0.62 | 55.4% | 1.92 | -12.9% | 7.05% | 37.97% | — | — | — / — / — | 96.4% (+6%) | active |
-| 2 | N120805. Short: daily downtrend, new 20-day low · sweep: time limit x0.5 | 15 min | $695.88 | +39.2% | 70 | 0.78 | 50.0% | 1.57 | -18.1% | 7.34% | 29.65% | — | — | — / — / — | 92.5% (-4%) | active |
-| 3 | N120803. Short: daily downtrend, new 20-day low · sweep: stop x1.5 | 15 min | $693.30 | +38.7% | 41 | 0.46 | 48.8% | 1.71 | -13.2% | 7.0% | 29.59% | — | — | — / — / — | 90.8% (-8%) | retired |
-| 4 | TD2. Short: daily downtrend, new 20-day low | 15 min | $679.23 | +35.9% | 56 | 0.62 | 51.8% | 1.62 | -13.0% | 6.72% | 27.3% | — | — | — / — / — | 91.8% (-6%) | active |
-| 5 | R120802. Short: daily downtrend, new 20-day low · chop market only | 15 min | $554.45 | +10.9% | 21 | 0.23 | 52.4% | 1.6 | -8.2% | 6.72% | 3.91% | — | — | — / — / — | 82.6% (-7%) | retired |
-| 6 | K120802. Short: big-swing signs: 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% · 15m | 15 min | $547.49 | +9.5% | 26 | 0.29 | 53.8% | 1.37 | -13.7% | -3.01% | 12.9% | — | — | — / — / — | 75.2% (-12%) | new idea (not added) |
-| 7 | H120801. Short: daily downtrend, new 20-day low · Asia, US morning only | 15 min | $527.18 | +5.4% | 57 | 0.63 | 40.4% | 1.08 | -21.2% | 6.12% | -0.65% | — | — | — / — / — | 59.8% (-29%) | retired |
-| 8 | N120801. Short: daily downtrend, new 20-day low · sweep: stop x0.75 | 15 min | $516.78 | +3.4% | 69 | 0.77 | 43.5% | 1.04 | -21.3% | 0.5% | 2.84% | — | — | — / — / — | 56.0% (-37%) | retired |
-| 9 | R120806. Short: stocks falling, coin turning down · chop market only | 5 min | $511.91 | +2.4% | 8 | 0.09 | 62.5% | 1.64 | -4.2% | 4.5% | -2.03% | — | — | — / — / — | — | retired |
-| 10 | FG2. Short: extreme greed (Fear & Greed over 80) | 15 min | $500.00 | +0.0% | 0 | 0.0 | — | — | 0.0% | 0.0% | 0.0% | — | — | — / — / — | — | active |
-| 11 | S120827. Short: Buy extreme fear (Fear & Greed under 20), Bitcoin-up only · 5m | 5 min | $500.00 | +0.0% | 0 | 0.0 | — | — | 0.0% | 0.0% | 0.0% | — | — | — / — / — | — | new idea (not added) |
-| 12 | S120832. Buy extreme fear (Fear & Greed under 27) · 15m · up/chop market | 15 min | $500.00 | +0.0% | 0 | 0.0 | — | — | 0.0% | 0.0% | 0.0% | — | — | — / — / — | — | new idea (not added) |
-| 13 | K120801. Short: big-swing signs: yesterday's close vs the 20-day low +35.3% or more and 10-year Treasury yield to · 15m | 15 min | $495.86 | -0.8% | 53 | 0.59 | 39.6% | 0.88 | -25.9% | -7.16% | 6.81% | — | — | — / — / — | 36.4% (-41%) | new idea (not added) |
-| 14 | S120831. Short: Follow stocks: Nasdaq +1.3% today · 15m · up/chop market | 15 min | $495.21 | -1.0% | 5 | 0.06 | 60.0% | 0.57 | -2.3% | -1.28% | 0.32% | — | — | — / — / — | — | new idea (not added) |
-| 15 | R120805. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R · sweep: stop x1.5 · down market only | 5 min | $486.95 | -2.6% | 41 | 0.46 | 46.3% | 0.98 | -19.2% | 0.0% | -2.61% | — | — | — / — / — | 45.7% (-26%) | retired |
-| 16 | A. Current bot | 15 min | $462.59 | -7.5% | 134 | 1.49 | 43.3% | 0.92 | -23.9% | -7.48% | 0.0% | 38.8% | 41.0% | 32.8% / 13.4% / 31.3% | 23.0% (-42%) | active |
-| 17 | S120808. Buy extreme fear (Fear & Greed under 26), limit buys · 15m | 15 min | $430.70 | -13.9% | 34 | 0.38 | 38.2% | 0.72 | -24.4% | 0.0% | -13.86% | 45.5% | 39.4% | 25.7% / 2.9% / 37.1% | 25.0% (-37%) | new idea (not added) |
-| 18 | G3. Grok exit on our best short: down market, 2.5x target | 15 min | $419.42 | -16.1% | 58 | 0.64 | 41.4% | 0.76 | -19.1% | 0.0% | -16.12% | — | — | — / — / — | 17.4% (-40%) | active |
-| 19 | S120815. Short: Daily trend: new 20-day high · 5m | 5 min | $413.05 | -17.4% | 130 | 1.44 | 33.1% | 0.83 | -33.1% | -0.68% | -16.83% | — | — | — / — / — | 22.6% (-54%) | new idea (not added) |
-| 20 | MD2. Short: contest rules upside down, down market only | 15 min | $397.16 | -20.6% | 102 | 1.13 | 35.3% | 0.73 | -31.7% | 0.0% | -20.57% | — | — | — / — / — | 19.2% (-49%) | active |
-| 21 | N120802. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R · sweep: stop x1.5 | 5 min | $380.89 | -23.8% | 87 | 0.97 | 41.4% | 0.72 | -29.1% | -20.1% | -4.65% | — | — | — / — / — | 14.0% (-49%) | active |
-| 22 | SK3. Short: stocks falling, coin turning down | 5 min | $372.08 | -25.6% | 40 | 0.44 | 25.0% | 0.42 | -29.7% | -17.75% | -9.53% | — | — | — / — / — | 3.1% (-42%) | active |
-| 23 | N120816. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: time limit x2 | 5 min | $370.27 | -25.9% | 92 | 1.02 | 46.7% | 0.69 | -31.6% | -22.71% | -4.19% | — | — | — / — / — | 6.1% (-51%) | active |
-| 24 | X120801. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R | 5 min | $355.14 | -29.0% | 100 | 1.11 | 47.0% | 0.65 | -32.8% | -25.46% | -4.72% | — | — | — / — / — | 3.7% (-52%) | active |
-| 25 | S120830. Moving-average cross · 5m · chop market · Asia, London, US evening only | 5 min | $345.28 | -30.9% | 59 | 0.66 | 37.3% | 0.31 | -35.9% | -23.35% | -9.91% | 30.5% | 40.7% | 20.3% / 3.4% / 25.4% | 0.0% (-42%) | new idea (not added) |
-| 26 | X120804. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R | 5 min | $337.69 | -32.5% | 89 | 0.99 | 38.2% | 0.61 | -36.5% | -27.25% | -7.17% | — | — | — / — / — | 3.9% (-55%) | active |
-| 27 | SK1. Follow stocks: Nasdaq up, coin lagging | 5 min | $334.08 | -33.2% | 31 | 0.34 | 16.1% | 0.11 | -33.5% | -8.3% | -27.14% | 22.6% | 32.3% | 16.1% / 0.0% / 32.3% | 0.0% (-40%) | active |
-| 28 | SK2. Follow stocks, futures fees | 5 min | $334.08 | -33.2% | 31 | 0.34 | 16.1% | 0.11 | -33.5% | -8.3% | -27.14% | 22.6% | 32.3% | 16.1% / 0.0% / 32.3% | 0.0% (-40%) | active |
-| 29 | N120804. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R · sweep: time limit x2 | 5 min | $332.74 | -33.5% | 77 | 0.86 | 35.1% | 0.6 | -39.9% | -31.65% | -2.64% | — | — | — / — / — | 3.2% (-56%) | active |
-| 30 | S120801. Strongest coins (top 8% by 7 days) · 15m · chop market | 15 min | $323.51 | -35.3% | 69 | 0.77 | 26.1% | 0.65 | -61.0% | -25.75% | -12.85% | 39.1% | 49.3% | 37.7% / 4.3% / 24.6% | 1.6% (-74%) | new idea (not added) |
-| 31 | S120805. Short: Bounce after a 8% drop · 15m | 15 min | $320.82 | -35.8% | 108 | 1.2 | 36.1% | 0.69 | -37.5% | -22.65% | -17.05% | — | — | — / — / — | 6.0% (-70%) | new idea (not added) |
-| 32 | S120820. Short: Momentum +2.9% in 5 candles · 15m | 15 min | $314.71 | -37.1% | 76 | 0.84 | 30.3% | 0.54 | -42.4% | -28.68% | -11.75% | — | — | — / — / — | 2.1% (-63%) | active |
-| 33 | MD1. Contest rules, up market only | 15 min | $308.69 | -38.3% | 105 | 1.17 | 31.4% | 0.57 | -38.3% | -38.26% | 0.0% | 42.9% | 38.1% | 46.7% / 14.3% / 20.0% | 0.7% (-63%) | active |
-| 34 | TD1. Daily trend: new 20-day high | 15 min | $306.14 | -38.8% | 34 | 0.38 | 11.8% | 0.41 | -45.4% | -36.35% | -3.81% | 11.8% | 23.5% | 20.6% / 0.0% / 5.9% | 0.7% (-63%) | active |
-| 35 | T120801. Volume spike (5x), futures fees · up/chop market only · looser exits | 5 min | $279.76 | -44.0% | 73 | 0.81 | 23.3% | 0.34 | -44.0% | -41.43% | -4.48% | 42.5% | 41.1% | 38.4% / 30.1% / 24.7% | 0.1% (-59%) | active |
-| 36 | G2. Grok: bounce after an 8% drop, 2.5x target, Alpaca fees | 5 min | $277.93 | -44.4% | 103 | 1.14 | 28.2% | 0.62 | -49.7% | -35.7% | -13.56% | 45.6% | 42.7% | 41.7% / 35.9% / 15.5% | 0.1% (-79%) | active |
-| 37 | G1. Grok: bounce after an 8% drop, 2.5x target, futures fees | 5 min | $277.93 | -44.4% | 103 | 1.14 | 28.2% | 0.62 | -49.7% | -35.7% | -13.56% | 45.6% | 42.7% | 41.7% / 35.9% / 15.5% | 0.1% (-79%) | active |
-| 38 | R120803. Grok exit on volume spike (futures fees), 2.5x target · up/chop market only | 5 min | $274.45 | -45.1% | 58 | 0.64 | 20.7% | 0.32 | -45.7% | -44.64% | -0.84% | 43.1% | 46.6% | 41.4% / 24.1% / 25.9% | 0.0% (-59%) | active |
-| 39 | FG1. Buy extreme fear (Fear & Greed under 20) | 15 min | $263.26 | -47.4% | 82 | 0.91 | 30.5% | 0.33 | -48.9% | 0.0% | -47.35% | 38.8% | 51.2% | 34.1% / 3.5% / 42.4% | 0.0% (-64%) | active |
-| 40 | S120838. Buy the dip, RSI under 23, any trend · 15m | 15 min | $255.46 | -48.9% | 65 | 0.72 | 35.4% | 0.41 | -53.3% | -22.06% | -34.45% | 34.4% | 39.1% | 16.7% / 0.0% / 33.3% | 0.0% (-69%) | active |
-| 41 | S120825. Bounce after a 4% drop, Bitcoin-up only · 15m | 15 min | $254.67 | -49.1% | 69 | 0.77 | 17.4% | 0.22 | -49.3% | -41.98% | -12.22% | 31.9% | 58.0% | 37.7% / 24.6% / 29.0% | 0.0% (-59%) | active |
-| 42 | S120734. Momentum +2.7% in 2 candles · 5m | 5 min | $243.63 | -51.3% | 110 | 1.22 | 24.5% | 0.38 | -52.5% | -34.41% | -25.71% | 37.3% | 48.2% | 45.9% / 22.5% / 20.7% | 0.0% (-68%) | active |
-| 43 | S120834. Volume spike +2.1% on 4.8x volume, Bitcoin-up only · 15m | 15 min | $241.80 | -51.6% | 96 | 1.07 | 26.0% | 0.38 | -55.8% | -45.93% | -10.56% | 39.6% | 44.8% | 42.7% / 33.3% / 18.8% | 0.0% (-71%) | active |
-| 44 | M. Big breakouts | 5 min | $237.54 | -52.5% | 75 | 0.83 | 24.0% | 0.34 | -52.5% | -41.44% | -18.87% | 41.3% | 40.0% | 26.7% / 14.7% / 29.3% | 0.0% (-69%) | active |
-| 45 | D120802. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m | 5 min | $237.03 | -52.6% | 126 | 1.4 | 23.0% | 0.31 | -55.5% | -40.13% | -20.82% | — | — | — / — / — | 0.0% (-66%) | active |
-| 46 | PF3. Contest rules, futures fees | 15 min | $231.99 | -53.6% | 159 | 1.77 | 30.8% | 0.5 | -53.6% | -52.89% | -1.52% | 40.3% | 38.4% | 40.3% / 13.2% / 23.3% | 0.0% (-80%) | active |
-| 47 | ST1. Strongest coins (top 15% by 7 days) | 15 min | $224.36 | -55.1% | 173 | 1.92 | 37.6% | 0.48 | -55.7% | -55.13% | 0.0% | 51.4% | 39.3% | 45.7% / 0.6% / 38.2% | 0.0% (-80%) | active |
-| 48 | G4. Grok exit on volume spike (futures fees), 2.5x target | 5 min | $222.48 | -55.5% | 100 | 1.11 | 24.0% | 0.37 | -57.6% | -44.64% | -19.62% | 44.4% | 43.4% | 42.6% / 30.7% / 18.8% | 0.0% (-73%) | active |
-| 49 | S120823. Bounce after a 7% drop · 5m | 5 min | $219.35 | -56.1% | 95 | 1.06 | 23.2% | 0.47 | -60.2% | -35.54% | -31.94% | 37.9% | 31.6% | 45.3% / 28.4% / 18.9% | 0.0% (-84%) | active |
-| 50 | LA. Contest bot rules, limit buys | 15 min | $213.21 | -57.4% | 149 | 1.66 | 31.5% | 0.45 | -57.4% | -57.36% | 0.0% | 40.9% | 37.6% | 36.2% / 13.4% / 26.2% | 0.0% (-81%) | active |
-| 51 | D120801. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m | 5 min | $211.41 | -57.7% | 128 | 1.42 | 25.0% | 0.23 | -59.7% | -42.8% | -26.08% | — | — | — / — / — | 0.0% (-68%) | active |
-| 52 | CF1. Short squeeze: crowded shorts | 15 min | $209.68 | -58.1% | 200 | 2.22 | 29.5% | 0.44 | -58.3% | -47.11% | -20.71% | 33.0% | 36.0% | 25.5% / 1.5% / 33.5% | 0.0% (-79%) | active |
-| 53 | H. Moving-average cross | 15 min | $207.58 | -58.5% | 146 | 1.62 | 28.1% | 0.43 | -58.7% | -56.79% | -3.93% | 38.4% | 37.0% | 33.6% / 3.4% / 30.8% | 0.0% (-81%) | active |
-| 54 | L4. Momentum +4.8% in 6 candles · 15m · limit buys lower | 15 min | $205.48 | -58.9% | 145 | 1.61 | 30.3% | 0.42 | -60.2% | -58.9% | 0.0% | 42.1% | 51.7% | 58.6% / 24.1% / 13.8% | 0.0% (-78%) | active |
-| 55 | U. Bounce after a drop | 5 min | $203.84 | -59.2% | 171 | 1.9 | 31.6% | 0.41 | -59.2% | -59.23% | 0.0% | 54.4% | 39.8% | 39.8% / 28.7% / 20.5% | 0.0% (-79%) | active |
-| 56 | F. Breakout, no filters | 15 min | $202.38 | -59.5% | 146 | 1.62 | 28.1% | 0.42 | -59.5% | -59.52% | 0.0% | 41.1% | 38.4% | 28.8% / 14.4% / 25.3% | 0.0% (-82%) | active |
-| 57 | T120703. Volume spike +2.0% on 5.0x volume · 5m · limit buys · looser exits | 5 min | $202.31 | -59.5% | 125 | 1.39 | 24.8% | 0.34 | -59.8% | -39.02% | -33.64% | 41.9% | 45.2% | 33.3% / 31.0% / 26.2% | 0.0% (-75%) | active |
-| 58 | ST2. Short: weakest coins (bottom 15% by 7 days) | 15 min | $199.91 | -60.0% | 185 | 2.06 | 44.9% | 0.41 | -60.8% | -51.58% | -17.43% | — | — | — / — / — | 0.0% (-77%) | active |
-| 59 | X. Moving-average cross, any trend | 5 min | $197.70 | -60.5% | 194 | 2.16 | 26.8% | 0.4 | -60.5% | -60.46% | 0.0% | 38.7% | 38.7% | 27.8% / 5.7% / 27.3% | 0.0% (-80%) | active |
-| 60 | LB. Contest bot rules, limit buys 0.5% lower | 15 min | $197.46 | -60.5% | 134 | 1.49 | 25.4% | 0.39 | -60.5% | -60.51% | 0.0% | 41.0% | 39.6% | 36.6% / 11.9% / 26.1% | 0.0% (-81%) | active |
-| 61 | L7. Random entries, limit buys (control) | 5 min | $197.33 | -60.5% | 202 | 2.24 | 28.7% | 0.39 | -60.8% | -57.79% | -6.51% | 36.1% | 28.7% | 30.7% / 0.5% / 23.3% | 0.0% (-80%) | active |
-| 62 | S120731. Bounce after a 8% drop · 5m | 5 min | $194.65 | -61.1% | 137 | 1.52 | 27.0% | 0.39 | -61.8% | -50.26% | -21.74% | 51.1% | 40.9% | 39.4% / 38.0% / 15.3% | 0.0% (-82%) | active |
-| 63 | R120801. Volume spike (5x), futures fees · up/chop market only | 5 min | $187.90 | -62.4% | 107 | 1.19 | 25.2% | 0.19 | -62.4% | -58.44% | -9.58% | 40.2% | 43.0% | 37.4% / 29.9% / 28.0% | 0.0% (-73%) | active |
-| 64 | L5. Bounce after a 8% drop · 5m · limit buys | 5 min | $187.64 | -62.5% | 136 | 1.51 | 27.2% | 0.37 | -63.0% | -46.93% | -29.28% | 51.5% | 41.9% | 44.1% / 32.4% / 17.6% | 0.0% (-82%) | active |
-| 65 | T120702. Momentum +4.8% in 6 candles · 15m · limit buys · looser exits | 15 min | $186.66 | -62.7% | 127 | 1.41 | 25.2% | 0.37 | -63.6% | -62.67% | 0.0% | 48.8% | 41.7% | 46.5% / 30.7% / 15.7% | 0.0% (-81%) | active |
-| 66 | S120720. Volume spike +2.4% on 3.2x volume · 5m | 5 min | $185.46 | -62.9% | 106 | 1.18 | 18.9% | 0.35 | -62.9% | -62.91% | 0.0% | 48.1% | 33.0% | 40.6% / 29.2% / 23.6% | 0.0% (-83%) | active |
-| 67 | L. Current bot, only when Bitcoin is trending up | 15 min | $184.26 | -63.1% | 111 | 1.23 | 26.1% | 0.29 | -63.8% | -51.63% | -23.82% | 35.1% | 45.9% | 27.9% / 13.5% / 36.0% | 0.0% (-78%) | active |
-| 68 | L3. Momentum +4.8% in 6 candles · 15m · limit buys | 15 min | $184.17 | -63.2% | 138 | 1.53 | 26.8% | 0.36 | -64.1% | -63.17% | 0.0% | 42.0% | 50.0% | 47.1% / 34.1% / 10.1% | 0.0% (-81%) | active |
-| 69 | Y. Random entries (control) | 5 min | $183.18 | -63.4% | 196 | 2.18 | 25.5% | 0.35 | -63.4% | -63.36% | 0.0% | 40.3% | 31.6% | 24.5% / 0.0% / 24.0% | 0.0% (-80%) | active |
-| 70 | W. Buy the dip, any trend | 5 min | $181.96 | -63.6% | 197 | 2.19 | 28.9% | 0.35 | -64.3% | -62.74% | -2.34% | 34.5% | 38.1% | 25.9% / 0.0% / 26.4% | 0.0% (-80%) | active |
-| 71 | K. Current entries, wide exits | 15 min | $180.97 | -63.8% | 123 | 1.37 | 22.8% | 0.34 | -63.8% | -56.52% | -16.77% | 42.3% | 34.1% | 38.2% / 5.7% / 28.5% | 0.0% (-82%) | active |
-| 72 | SA. Short: contest rules upside down | 15 min | $180.02 | -64.0% | 185 | 2.06 | 32.4% | 0.34 | -64.0% | -55.7% | -18.72% | — | — | — / — / — | 0.0% (-79%) | active |
-| 73 | PF2. Momentum (+4.8%/6 candles), futures fees | 15 min | $179.96 | -64.0% | 134 | 1.49 | 26.1% | 0.34 | -64.9% | -64.01% | 0.0% | 44.0% | 47.8% | 47.0% / 35.1% / 8.2% | 0.0% (-81%) | active |
-| 74 | S120728. Momentum +4.8% in 6 candles · 15m | 15 min | $179.96 | -64.0% | 134 | 1.49 | 26.1% | 0.34 | -64.9% | -64.01% | 0.0% | 44.0% | 47.8% | 47.0% / 35.1% / 8.2% | 0.0% (-81%) | active |
-| 75 | H120802. Current bot · US morning, US evening only | 15 min | $179.95 | -64.0% | 141 | 1.57 | 29.1% | 0.34 | -64.0% | -57.93% | -14.46% | 41.1% | 44.0% | 35.5% / 11.3% / 29.8% | 0.0% (-82%) | retired |
-| 76 | D. Looser breakout | 15 min | $179.60 | -64.1% | 148 | 1.64 | 29.1% | 0.34 | -64.1% | -64.08% | 0.0% | 36.5% | 41.2% | 33.8% / 10.8% / 29.7% | 0.0% (-82%) | active |
-| 77 | L2. Volume spike +2.0% on 5.0x volume · 5m · limit buys lower | 5 min | $177.66 | -64.5% | 158 | 1.76 | 27.8% | 0.33 | -64.5% | -51.15% | -27.27% | 44.3% | 43.7% | 39.9% / 19.0% / 30.4% | 0.0% (-81%) | active |
-| 78 | E. Looser breakout, every 5 min | 5 min | $176.80 | -64.6% | 136 | 1.51 | 25.0% | 0.33 | -64.8% | -64.64% | 0.0% | 40.4% | 40.4% | 33.1% / 12.5% / 34.6% | 0.0% (-82%) | active |
-| 79 | I. Volume spike | 5 min | $176.75 | -64.7% | 129 | 1.43 | 31.8% | 0.33 | -65.5% | -64.65% | 0.0% | 44.2% | 44.2% | 43.4% / 43.4% / 8.5% | 0.0% (-81%) | active |
-| 80 | SR. Short: random entries (control) | 5 min | $171.04 | -65.8% | 204 | 2.27 | 29.9% | 0.3 | -66.9% | -62.75% | -8.18% | — | — | — / — / — | 0.0% (-79%) | active |
-| 81 | B. Current bot, looks every 5 min | 5 min | $170.65 | -65.9% | 139 | 1.54 | 26.6% | 0.31 | -65.9% | -65.87% | 0.0% | 42.4% | 37.4% | 34.5% / 14.4% / 33.8% | 0.0% (-82%) | active |
-| 82 | SC. Short: volume dump | 5 min | $168.01 | -66.4% | 164 | 1.82 | 34.1% | 0.3 | -66.8% | -66.4% | 0.0% | — | — | — / — / — | 0.0% (-80%) | active |
-| 83 | Q. Momentum burst | 5 min | $166.62 | -66.7% | 170 | 1.89 | 29.4% | 0.29 | -66.7% | -66.68% | 0.0% | 42.9% | 44.1% | 39.4% / 17.6% / 33.5% | 0.0% (-81%) | active |
-| 84 | L6. Bounce after a 8% drop · 5m · limit buys lower | 5 min | $165.79 | -66.8% | 126 | 1.4 | 23.0% | 0.29 | -67.7% | -41.67% | -43.16% | 45.2% | 43.7% | 50.8% / 22.2% / 21.4% | 0.0% (-83%) | active |
-| 85 | SB. Short: breakdowns, any trend, every 5 min | 5 min | $154.05 | -69.2% | 194 | 2.16 | 27.3% | 0.25 | -69.2% | -67.62% | -4.85% | — | — | — / — / — | 0.0% (-81%) | active |
-| 86 | CF2. Short: crowded longs | 15 min | $153.75 | -69.2% | 142 | 1.58 | 26.1% | 0.24 | -70.0% | -69.25% | 0.0% | — | — | — / — / — | 0.0% (-81%) | active |
-| 87 | SD. Short: falling momentum | 5 min | $151.24 | -69.8% | 159 | 1.77 | 28.9% | 0.24 | -70.2% | -69.75% | 0.0% | — | — | — / — / — | 0.0% (-81%) | active |
-| 88 | G. Buy the dip | 15 min | $150.94 | -69.8% | 135 | 1.5 | 24.4% | 0.23 | -69.9% | -69.45% | -1.17% | 38.5% | 37.8% | 25.9% / 0.0% / 35.6% | 0.0% (-82%) | active |
-| 89 | J. Current entries, tight exits | 15 min | $149.75 | -70.0% | 170 | 1.89 | 23.5% | 0.23 | -70.0% | -70.05% | 0.0% | 51.2% | 32.4% | 32.9% / 13.5% / 29.4% | 0.0% (-81%) | active |
-| 90 | L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | 5 min | $147.12 | -70.6% | 140 | 1.56 | 20.0% | 0.21 | -70.6% | -58.26% | -29.51% | 37.9% | 47.9% | 33.6% / 30.0% / 26.4% | 0.0% (-82%) | active |
-| 91 | PF1. Volume spike (5x), futures fees | 5 min | $146.77 | -70.7% | 155 | 1.72 | 25.8% | 0.21 | -70.7% | -58.44% | -29.37% | 36.1% | 43.9% | 36.1% / 30.3% / 23.2% | 0.0% (-81%) | active |
-| 92 | S120708. Volume spike +2.0% on 5.0x volume · 5m | 5 min | $146.77 | -70.7% | 155 | 1.72 | 25.8% | 0.21 | -70.7% | -58.44% | -29.37% | 36.1% | 43.9% | 36.1% / 30.3% / 23.2% | 0.0% (-81%) | active |
-| 93 | N. Volume spike, tight exits | 5 min | $135.58 | -72.9% | 133 | 1.48 | 24.1% | 0.17 | -72.9% | -72.88% | 0.0% | 57.1% | 36.1% | 45.1% / 45.1% / 5.3% | 0.0% (-83%) | active |
-| 94 | SE. Short: fade a spike | 5 min | $132.87 | -73.4% | 155 | 1.72 | 25.8% | 0.16 | -73.7% | -73.43% | 0.0% | — | — | — / — / — | 0.0% (-82%) | active |
-| 95 | Z. Random entries, quick exits (control) | 5 min | $124.67 | -75.1% | 254 | 2.82 | 15.7% | 0.12 | -75.1% | -75.07% | 0.0% | 48.8% | 24.4% | 29.1% / 1.6% / 22.8% | 0.0% (-81%) | active |
-| 96 | P. Fast breakout, no filters, every 5 min | 5 min | $115.28 | -76.9% | 228 | 2.53 | 16.2% | 0.08 | -76.9% | -76.94% | 0.0% | 46.9% | 24.1% | 31.1% / 6.1% / 25.9% | 0.0% (-82%) | active |
+| 1 | H120903. Volume spike +2.4% on 3.2x volume · 5m · London, US morning, US afternoon only | 5 min | $670.37 | +34.1% | 69 | 0.77 | 40.6% | 1.45 | -20.8% | 57.15% | -14.68% | 33.3% | 43.9% | 48.6% / 28.6% / 14.3% | 80.5% (-20%) | retired |
+| 2 | N120905. Contest rules, up market only · sweep: stop x0.75 | 15 min | $634.97 | +27.0% | 70 | 0.78 | 41.4% | 1.52 | -12.4% | 26.99% | 0.0% | 40.0% | 35.7% | 27.1% / 10.0% / 24.3% | 85.8% (-10%) | retired |
+| 3 | MD1. Contest rules, up market only | 15 min | $633.10 | +26.6% | 70 | 0.78 | 41.4% | 1.51 | -12.4% | 26.62% | 0.0% | 40.0% | 35.7% | 27.1% / 10.0% / 24.3% | 85.5% (-10%) | active |
+| 4 | X120901. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 1.5R, stop x1.5 | 5 min | $633.02 | +26.6% | 84 | 0.93 | 60.7% | 1.5 | -17.6% | 0.58% | 25.87% | — | — | — / — / — | 96.7% (+2%) | active |
+| 5 | K120902. Short: big-swing signs: Nasdaq 100 today +0.5% to +0.9% and Coinbase stock today -0.4% to +3.5% · 5m | 5 min | $623.35 | +24.7% | 13 | 0.14 | 84.6% | 5.63 | -5.1% | 19.01% | 4.75% | — | — | — / — / — | — | new idea (not added) |
+| 6 | N120909. Short: daily downtrend, new 20-day low · sweep: stop x0.75 | 15 min | $616.13 | +23.2% | 38 | 0.42 | 47.4% | 1.81 | -11.9% | -2.17% | 25.96% | — | — | — / — / — | 95.2% (+0%) | retired |
+| 7 | N120910. Short: daily downtrend, new 20-day low · sweep: stop x1.5 | 15 min | $615.38 | +23.1% | 27 | 0.3 | 55.6% | 2.03 | -13.5% | -2.17% | 25.81% | — | — | — / — / — | 94.5% (-0%) | retired |
+| 8 | N120805. Short: daily downtrend, new 20-day low · sweep: time limit x0.5 | 15 min | $615.11 | +23.0% | 34 | 0.38 | 50.0% | 1.8 | -12.8% | -2.17% | 25.75% | — | — | — / — / — | 93.7% (-2%) | active |
+| 9 | N120908. Contest rules, up market only · sweep: time limit x2 | 15 min | $602.31 | +20.5% | 57 | 0.63 | 43.9% | 1.43 | -11.6% | 20.46% | 0.0% | 38.6% | 33.3% | 33.3% / 8.8% / 24.6% | 83.4% (-11%) | retired |
+| 10 | N120906. Contest rules, up market only · sweep: stop x1.5 | 15 min | $600.71 | +20.1% | 67 | 0.74 | 41.8% | 1.41 | -12.8% | 20.14% | 0.0% | 40.3% | 28.4% | 28.4% / 6.0% / 22.4% | 82.9% (-12%) | retired |
+| 11 | N120816. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: time limit x2 | 5 min | $599.35 | +19.9% | 64 | 0.71 | 51.6% | 1.43 | -21.4% | -9.5% | 32.46% | — | — | — / — / — | 91.9% (-4%) | active |
+| 12 | N120913. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: stop x0.75 | 5 min | $599.35 | +19.9% | 64 | 0.71 | 51.6% | 1.43 | -21.4% | -9.5% | 32.46% | — | — | — / — / — | 91.9% (-4%) | retired |
+| 13 | TD2. Short: daily downtrend, new 20-day low | 15 min | $598.68 | +19.7% | 34 | 0.38 | 52.9% | 1.62 | -12.8% | 1.13% | 18.4% | — | — | — / — / — | 90.1% (-5%) | active |
+| 14 | H120904. Volume spike +2.0% on 5.0x volume · 5m · London, US morning only | 5 min | $598.49 | +19.7% | 43 | 0.48 | 51.2% | 1.84 | -10.3% | 23.13% | -2.78% | 33.3% | 42.9% | 51.2% / 16.3% / 18.6% | 90.4% (-5%) | retired |
+| 15 | H120905. Volume spike (5x), futures fees · London, US morning only | 5 min | $598.49 | +19.7% | 43 | 0.48 | 51.2% | 1.84 | -10.3% | 23.13% | -2.78% | 33.3% | 42.9% | 51.2% / 16.3% / 18.6% | 90.4% (-5%) | retired |
+| 16 | N120914. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: stop x1.5 | 5 min | $589.26 | +17.9% | 63 | 0.7 | 50.8% | 1.38 | -23.2% | -11.64% | 33.38% | — | — | — / — / — | 89.9% (-4%) | retired |
+| 17 | R120801. Volume spike (5x), futures fees · up/chop market only | 5 min | $585.46 | +17.1% | 35 | 0.39 | 54.3% | 1.87 | -7.2% | 19.28% | -1.84% | 42.9% | 45.7% | 54.3% / 22.9% / 11.4% | 88.7% (-5%) | active |
+| 18 | N120911. Short: daily downtrend, new 20-day low · sweep: time limit x0.5 | 15 min | $585.14 | +17.0% | 37 | 0.41 | 45.9% | 1.52 | -13.0% | -2.24% | 19.71% | — | — | — / — / — | 88.3% (-7%) | retired |
+| 19 | K120901. Short: big-swing signs: yesterday's close vs the 20-day low +36.5% or more and Bitcoin vs its 50-day ave · 15m | 15 min | $584.85 | +17.0% | 5 | 0.06 | 60.0% | 6.52 | -9.3% | 0.0% | 16.97% | — | — | — / — / — | — | new idea (not added) |
+| 20 | S120720. Volume spike +2.4% on 3.2x volume · 5m | 5 min | $582.30 | +16.5% | 88 | 0.98 | 38.6% | 1.2 | -21.1% | 38.43% | -15.87% | 32.9% | 45.9% | 43.8% / 31.5% / 15.7% | 58.3% (-35%) | active |
+| 21 | N120806. Short: daily downtrend, new 20-day low · sweep: time limit x2 | 15 min | $581.76 | +16.4% | 32 | 0.36 | 53.1% | 1.51 | -12.9% | 1.13% | 15.06% | — | — | — / — / — | 84.7% (-10%) | active |
+| 22 | N120916. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: time limit x2 | 5 min | $581.00 | +16.2% | 58 | 0.64 | 50.0% | 1.35 | -21.4% | -13.35% | 34.11% | — | — | — / — / — | 89.7% (-6%) | retired |
+| 23 | PF1. Volume spike (5x), futures fees | 5 min | $580.80 | +16.2% | 58 | 0.64 | 46.6% | 1.51 | -8.4% | 19.28% | -2.62% | 36.8% | 45.6% | 49.2% / 20.3% / 13.6% | 83.7% (-8%) | active |
+| 24 | S120708. Volume spike +2.0% on 5.0x volume · 5m | 5 min | $580.80 | +16.2% | 58 | 0.64 | 46.6% | 1.51 | -8.4% | 19.28% | -2.62% | 36.8% | 45.6% | 49.2% / 20.3% / 13.6% | 83.7% (-8%) | active |
+| 25 | L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | 5 min | $579.14 | +15.8% | 58 | 0.64 | 46.6% | 1.48 | -9.4% | 18.25% | -2.05% | 42.1% | 43.9% | 49.2% / 22.0% / 13.6% | 83.7% (-8%) | active |
+| 26 | M. Big breakouts | 5 min | $577.86 | +15.6% | 47 | 0.52 | 40.4% | 1.37 | -17.6% | 31.74% | -12.27% | 25.5% | 36.2% | 27.7% / 10.6% / 8.5% | 73.7% (-18%) | active |
+| 27 | R120803. Grok exit on volume spike (futures fees), 2.5x target · up/chop market only | 5 min | $576.71 | +15.3% | 29 | 0.32 | 48.3% | 1.7 | -6.3% | 14.54% | 0.7% | 44.8% | 44.8% | 72.4% / 20.7% / 3.4% | 90.1% (-4%) | active |
+| 28 | H120902. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: time limit x2 · US morning only | 5 min | $575.40 | +15.1% | 44 | 0.49 | 52.3% | 1.45 | -11.9% | 1.55% | 13.32% | — | — | — / — / — | 89.2% (-6%) | retired |
+| 29 | N120903. Contest rules, up market only · sweep: vol_mult 2 -> 1.5 | 15 min | $574.61 | +14.9% | 78 | 0.87 | 42.3% | 1.27 | -10.1% | 14.92% | 0.0% | 39.7% | 33.3% | 29.5% / 14.1% / 20.5% | 75.7% (-16%) | retired |
+| 30 | N120804. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R · sweep: time limit x2 | 5 min | $572.52 | +14.5% | 56 | 0.62 | 46.4% | 1.33 | -24.6% | -18.32% | 40.19% | — | — | — / — / — | 84.9% (-9%) | active |
+| 31 | S120734. Momentum +2.7% in 2 candles · 5m | 5 min | $571.97 | +14.4% | 55 | 0.61 | 40.0% | 1.34 | -7.7% | 13.1% | 1.14% | 44.4% | 35.2% | 50.0% / 25.0% / 16.1% | 80.7% (-11%) | active |
+| 32 | T120801. Volume spike (5x), futures fees · up/chop market only · looser exits | 5 min | $568.37 | +13.7% | 30 | 0.33 | 50.0% | 1.69 | -6.2% | 14.31% | -0.56% | 40.0% | 33.3% | 56.7% / 23.3% / 10.0% | 85.5% (-6%) | active |
+| 33 | N120901. Contest rules, up market only · sweep: breakout_lookback 20 -> 15 | 15 min | $567.22 | +13.4% | 72 | 0.8 | 37.5% | 1.25 | -13.9% | 13.44% | 0.0% | 34.7% | 38.9% | 23.6% / 8.3% / 29.2% | 72.9% (-16%) | retired |
+| 34 | S120908. Volume spike +5.7% on 1.7x volume · 15m | 15 min | $565.21 | +13.0% | 12 | 0.13 | 58.3% | 2.16 | -8.2% | 17.92% | -4.14% | 16.7% | 41.7% | 66.7% / 33.3% / 0.0% | — | new idea (not added) |
+| 35 | T120703. Volume spike +2.0% on 5.0x volume · 5m · limit buys · looser exits | 5 min | $557.24 | +11.4% | 51 | 0.57 | 45.1% | 1.34 | -9.5% | 15.03% | -3.11% | 42.0% | 34.0% | 51.9% / 17.3% / 13.5% | 75.7% (-11%) | active |
+| 36 | X120801. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R | 5 min | $554.58 | +10.9% | 78 | 0.87 | 46.2% | 1.21 | -23.4% | -8.76% | 21.57% | — | — | — / — / — | 82.8% (-11%) | active |
+| 37 | G4. Grok exit on volume spike (futures fees), 2.5x target | 5 min | $549.60 | +9.9% | 47 | 0.52 | 40.4% | 1.26 | -8.6% | 14.54% | -4.04% | 37.0% | 45.7% | 60.4% / 20.8% / 6.2% | 71.2% (-12%) | active |
+| 38 | G3. Grok exit on our best short: down market, 2.5x target | 15 min | $543.60 | +8.7% | 40 | 0.44 | 42.5% | 1.26 | -10.8% | 0.0% | 8.72% | — | — | — / — / — | 77.5% (-12%) | active |
+| 39 | H120901. Contest rules, up market only · Asia, London, US evening only | 15 min | $542.81 | +8.6% | 62 | 0.69 | 40.3% | 1.2 | -8.5% | 8.56% | 0.0% | 29.0% | 40.3% | 27.4% / 4.8% / 27.4% | 67.3% (-17%) | retired |
+| 40 | R120901. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 2R · sweep: time limit x2 · chop market only | 5 min | $541.95 | +8.4% | 18 | 0.2 | 55.6% | 1.6 | -7.5% | 0.29% | 8.08% | — | — | — / — / — | — | retired |
+| 41 | L2. Volume spike +2.0% on 5.0x volume · 5m · limit buys lower | 5 min | $538.61 | +7.7% | 48 | 0.53 | 41.7% | 1.25 | -14.1% | 19.0% | -9.47% | 48.9% | 40.4% | 40.8% / 14.3% / 26.5% | 66.5% (-16%) | active |
+| 42 | S120902. Short: Follow stocks: Nasdaq +0.4% today · 5m | 5 min | $537.86 | +7.6% | 64 | 0.71 | 54.7% | 1.23 | -10.7% | 2.78% | 4.67% | — | — | — / — / — | 71.2% (-14%) | new idea (not added) |
+| 43 | S120903. Short: Momentum +2.4% in 6 candles · 5m · down market | 5 min | $537.17 | +7.4% | 56 | 0.62 | 44.6% | 1.18 | -10.7% | 0.0% | 7.43% | — | — | — / — / — | 71.1% (-15%) | new idea (not added) |
+| 44 | S120823. Bounce after a 7% drop · 5m | 5 min | $536.40 | +7.3% | 25 | 0.28 | 48.0% | 1.28 | -13.2% | 17.98% | -9.07% | 36.0% | 28.0% | 32.0% / 24.0% / 40.0% | 65.3% (-17%) | active |
+| 45 | S120820. Short: Momentum +2.9% in 5 candles · 15m | 15 min | $528.51 | +5.7% | 44 | 0.49 | 40.9% | 1.13 | -13.8% | 7.81% | -1.96% | — | — | — / — / — | 59.0% (-20%) | active |
+| 46 | N120907. Contest rules, up market only · sweep: time limit x0.5 | 15 min | $524.13 | +4.8% | 99 | 1.1 | 38.4% | 1.09 | -15.3% | 4.83% | 0.0% | 38.4% | 29.3% | 26.3% / 6.1% / 25.3% | 58.7% (-24%) | retired |
+| 47 | S120934. Bounce after a 7% drop, limit buys · 15m | 15 min | $519.38 | +3.9% | 25 | 0.28 | 56.0% | 1.05 | -18.2% | -8.86% | 13.98% | 37.5% | 33.3% | 34.6% / 3.8% / 30.8% | 58.6% (-26%) | new idea (not added) |
+| 48 | SK3. Short: stocks falling, coin turning down | 5 min | $518.15 | +3.6% | 37 | 0.41 | 40.5% | 1.17 | -12.6% | -5.35% | 9.48% | — | — | — / — / — | 62.9% (-14%) | active |
+| 49 | TD1. Daily trend: new 20-day high | 15 min | $514.12 | +2.8% | 18 | 0.2 | 33.3% | 1.1 | -20.6% | 2.82% | 0.0% | 16.7% | 5.6% | 27.8% / 0.0% / 16.7% | — | active |
+| 50 | M120903. Early signs: coin's change over 7 days +8.9% or more and RSI (0-100: low = oversold, high = o · 5m | 5 min | $513.93 | +2.8% | 92 | 1.02 | 41.3% | 1.04 | -28.7% | 23.97% | -17.09% | 34.8% | 44.6% | 22.8% / 3.3% / 31.5% | 39.4% (-34%) | new idea (not added) |
+| 51 | S120921. Short: Follow stocks: Nasdaq +0.9% today · 15m · down market | 15 min | $513.11 | +2.6% | 10 | 0.11 | 50.0% | 1.76 | -4.8% | 0.0% | 2.62% | — | — | — / — / — | — | new idea (not added) |
+| 52 | S120917. Short: Buy the dip, RSI under 23, any trend · 5m | 5 min | $510.61 | +2.1% | 143 | 1.59 | 54.5% | 1.02 | -21.4% | -5.37% | 7.92% | — | — | — / — / — | 54.1% (-28%) | new idea (not added) |
+| 53 | N120904. Contest rules, up market only · sweep: vol_mult 2 -> 2.66 | 15 min | $509.67 | +1.9% | 73 | 0.81 | 38.4% | 1.04 | -10.1% | 1.93% | 0.0% | 43.8% | 31.5% | 24.7% / 15.1% / 28.8% | 50.5% (-25%) | retired |
+| 54 | X120804. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R | 5 min | $509.43 | +1.9% | 69 | 0.77 | 39.1% | 1.04 | -24.9% | -10.95% | 14.41% | — | — | — / — / — | 64.3% (-19%) | active |
+| 55 | N120802. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m · exit: target 3R · sweep: stop x1.5 | 5 min | $506.88 | +1.4% | 69 | 0.77 | 39.1% | 1.03 | -25.5% | -11.56% | 14.62% | — | — | — / — / — | 62.6% (-20%) | active |
+| 56 | LA. Contest bot rules, limit buys | 15 min | $506.57 | +1.3% | 160 | 1.78 | 37.5% | 1.01 | -33.4% | 30.58% | -22.41% | 29.7% | 39.2% | 25.9% / 3.1% / 19.1% | 25.2% (-44%) | active |
+| 57 | S120915. Short: Daily trend: new 20-day high · 5m | 5 min | $504.46 | +0.9% | 70 | 0.78 | 52.9% | 1.02 | -12.4% | -6.17% | 7.53% | — | — | — / — / — | 54.5% (-23%) | new idea (not added) |
+| 58 | L. Current bot, only when Bitcoin is trending up | 15 min | $504.14 | +0.8% | 74 | 0.82 | 32.4% | 1.01 | -27.4% | 11.73% | -9.76% | 24.3% | 45.9% | 24.3% / 12.2% / 20.3% | 36.3% (-30%) | active |
+| 59 | FG2. Short: extreme greed (Fear & Greed over 80) | 15 min | $500.00 | +0.0% | 0 | 0.0 | — | — | 0.0% | 0.0% | 0.0% | — | — | — / — / — | — | active |
+| 60 | S120834. Volume spike +2.1% on 4.8x volume, Bitcoin-up only · 15m | 15 min | $498.12 | -0.4% | 35 | 0.39 | 28.6% | 0.99 | -15.7% | 7.52% | -7.34% | 17.1% | 48.6% | 37.1% / 40.0% / 11.4% | 41.6% (-20%) | active |
+| 61 | LB. Contest bot rules, limit buys 0.5% lower | 15 min | $495.08 | -1.0% | 148 | 1.64 | 40.5% | 0.99 | -33.7% | 28.13% | -22.72% | 40.1% | 36.7% | 34.7% / 3.3% / 26.0% | 21.1% (-49%) | active |
+| 62 | S120731. Bounce after a 8% drop · 5m | 5 min | $491.80 | -1.6% | 35 | 0.39 | 42.9% | 0.95 | -13.2% | 2.19% | -3.75% | 44.1% | 41.2% | 37.1% / 31.4% / 25.7% | 41.0% (-22%) | active |
+| 63 | D. Looser breakout | 15 min | $489.59 | -2.1% | 179 | 1.99 | 38.5% | 0.95 | -31.0% | 20.41% | -18.68% | 28.2% | 36.7% | 27.8% / 3.3% / 18.9% | 18.5% (-48%) | active |
+| 64 | L5. Bounce after a 8% drop · 5m · limit buys | 5 min | $488.61 | -2.3% | 35 | 0.39 | 40.0% | 0.93 | -12.9% | 1.57% | -3.79% | 41.2% | 47.1% | 37.1% / 34.3% / 22.9% | 39.0% (-23%) | active |
+| 65 | MD2. Short: contest rules upside down, down market only | 15 min | $484.38 | -3.1% | 76 | 0.84 | 44.7% | 0.93 | -15.1% | 0.0% | -3.12% | — | — | — / — / — | 42.4% (-20%) | active |
+| 66 | D120801. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m | 5 min | $478.29 | -4.3% | 108 | 1.2 | 45.4% | 0.88 | -12.0% | -6.37% | 2.16% | — | — | — / — / — | 36.6% (-20%) | active |
+| 67 | G2. Grok: bounce after an 8% drop, 2.5x target, Alpaca fees | 5 min | $477.86 | -4.4% | 33 | 0.37 | 30.3% | 0.87 | -19.0% | 3.31% | -7.49% | 40.6% | 40.6% | 38.2% / 32.4% / 23.5% | 31.4% (-29%) | active |
+| 68 | G1. Grok: bounce after an 8% drop, 2.5x target, futures fees | 5 min | $477.86 | -4.4% | 33 | 0.37 | 30.3% | 0.87 | -19.0% | 3.31% | -7.49% | 40.6% | 40.6% | 38.2% / 32.4% / 23.5% | 31.4% (-29%) | active |
+| 69 | Q. Momentum burst | 5 min | $471.02 | -5.8% | 313 | 3.48 | 41.9% | 0.96 | -31.9% | 10.79% | -14.97% | 37.9% | 41.2% | 33.3% / 6.7% / 38.1% | 14.3% (-58%) | active |
+| 70 | SC. Short: volume dump | 5 min | $467.48 | -6.5% | 123 | 1.37 | 45.5% | 0.9 | -15.4% | -9.62% | 3.44% | — | — | — / — / — | 36.7% (-29%) | active |
+| 71 | E. Looser breakout, every 5 min | 5 min | $466.95 | -6.6% | 193 | 2.14 | 36.8% | 0.95 | -35.3% | 24.47% | -24.97% | 30.4% | 32.5% | 24.7% / 5.2% / 19.1% | 12.1% (-53%) | active |
+| 72 | K. Current entries, wide exits | 15 min | $466.60 | -6.7% | 124 | 1.38 | 34.7% | 0.94 | -39.0% | 23.38% | -24.36% | 23.0% | 40.2% | 21.4% / 2.4% / 27.0% | 18.8% (-52%) | active |
+| 73 | U. Bounce after a drop | 5 min | $466.02 | -6.8% | 165 | 1.83 | 40.0% | 0.93 | -28.5% | -2.54% | -4.37% | 45.4% | 38.7% | 34.3% / 26.5% / 25.3% | 32.4% (-43%) | active |
+| 74 | A. Current bot | 15 min | $464.62 | -7.1% | 133 | 1.48 | 36.1% | 0.92 | -26.6% | -3.45% | -3.75% | 36.8% | 36.8% | 27.8% / 10.5% / 23.3% | 23.6% (-45%) | active |
+| 75 | PF3. Contest rules, futures fees | 15 min | $464.06 | -7.2% | 171 | 1.9 | 36.3% | 0.94 | -36.2% | 23.45% | -24.82% | 31.4% | 39.1% | 26.0% / 4.6% / 22.0% | 11.4% (-51%) | active |
+| 76 | I. Volume spike | 5 min | $462.91 | -7.4% | 60 | 0.67 | 38.3% | 0.87 | -15.8% | 3.62% | -10.65% | 39.0% | 45.8% | 44.3% / 41.0% / 4.9% | 27.9% (-33%) | active |
+| 77 | L6. Bounce after a 8% drop · 5m · limit buys lower | 5 min | $460.36 | -7.9% | 25 | 0.28 | 32.0% | 0.67 | -20.2% | 4.64% | -12.01% | 54.2% | 37.5% | 32.0% / 24.0% / 32.0% | 19.8% (-23%) | active |
+| 78 | D120802. Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the · 5m | 5 min | $459.61 | -8.1% | 115 | 1.28 | 40.9% | 0.8 | -16.7% | -11.05% | 3.34% | — | — | — / — / — | 20.6% (-25%) | active |
+| 79 | L4. Momentum +4.8% in 6 candles · 15m · limit buys lower | 15 min | $447.92 | -10.4% | 88 | 0.98 | 30.7% | 0.85 | -26.9% | -0.29% | -10.16% | 48.8% | 43.0% | 40.4% / 29.2% / 15.7% | 19.3% (-38%) | active |
+| 80 | SA. Short: contest rules upside down | 15 min | $446.17 | -10.8% | 166 | 1.84 | 44.0% | 0.85 | -20.8% | -16.84% | 7.31% | — | — | — / — / — | 30.8% (-33%) | active |
+| 81 | B. Current bot, looks every 5 min | 5 min | $446.15 | -10.8% | 190 | 2.11 | 32.6% | 0.91 | -39.2% | 15.94% | -23.04% | 34.6% | 35.1% | 25.1% / 5.8% / 21.5% | 7.2% (-56%) | active |
+| 82 | CF2. Short: crowded longs | 15 min | $434.53 | -13.1% | 131 | 1.46 | 46.6% | 0.81 | -29.8% | -14.01% | 1.07% | — | — | — / — / — | 25.5% (-34%) | active |
+| 83 | ST2. Short: weakest coins (bottom 15% by 7 days) | 15 min | $433.90 | -13.2% | 173 | 1.92 | 46.2% | 0.85 | -31.7% | -23.09% | 12.83% | — | — | — / — / — | 34.6% (-36%) | active |
+| 84 | L3. Momentum +4.8% in 6 candles · 15m · limit buys | 15 min | $426.96 | -14.6% | 95 | 1.06 | 28.4% | 0.79 | -31.5% | -8.19% | -6.99% | 48.4% | 40.9% | 41.2% / 41.2% / 10.3% | 11.3% (-44%) | active |
+| 85 | SR. Short: random entries (control) | 5 min | $424.68 | -15.1% | 322 | 3.58 | 49.4% | 0.86 | -32.4% | -25.27% | 13.65% | — | — | — / — / — | 35.0% (-37%) | active |
+| 86 | F. Breakout, no filters | 15 min | $409.91 | -18.0% | 188 | 2.09 | 38.3% | 0.82 | -36.9% | 9.73% | -25.29% | 26.3% | 32.8% | 20.6% / 3.7% / 19.6% | 7.1% (-54%) | active |
+| 87 | PF2. Momentum (+4.8%/6 candles), futures fees | 15 min | $400.53 | -19.9% | 98 | 1.09 | 26.5% | 0.73 | -35.5% | -13.31% | -7.59% | 47.9% | 39.6% | 41.0% / 43.0% / 8.0% | 4.7% (-47%) | active |
+| 88 | S120728. Momentum +4.8% in 6 candles · 15m | 15 min | $400.53 | -19.9% | 98 | 1.09 | 26.5% | 0.73 | -35.5% | -13.31% | -7.59% | 47.9% | 39.6% | 41.0% / 43.0% / 8.0% | 4.7% (-47%) | active |
+| 89 | T120702. Momentum +4.8% in 6 candles · 15m · limit buys · looser exits | 15 min | $398.45 | -20.3% | 89 | 0.99 | 27.0% | 0.67 | -34.7% | -14.28% | -7.03% | 48.3% | 39.3% | 39.6% / 36.3% / 14.3% | 2.8% (-50%) | active |
+| 90 | S120825. Bounce after a 4% drop, Bitcoin-up only · 15m | 15 min | $393.92 | -21.2% | 35 | 0.39 | 20.0% | 0.28 | -21.2% | -14.13% | -8.25% | 37.1% | 42.9% | 31.4% / 31.4% / 20.0% | 0.0% (-29%) | active |
+| 91 | N. Volume spike, tight exits | 5 min | $390.02 | -22.0% | 71 | 0.79 | 40.8% | 0.55 | -24.2% | -5.16% | -17.75% | 57.1% | 34.3% | 43.1% / 44.4% / 4.2% | 1.1% (-39%) | active |
+| 92 | SK1. Follow stocks: Nasdaq up, coin lagging | 5 min | $386.88 | -22.6% | 30 | 0.33 | 16.7% | 0.19 | -23.4% | -5.7% | -17.95% | 26.7% | 20.0% | 3.3% / 0.0% / 30.0% | 0.0% (-30%) | active |
+| 93 | SK2. Follow stocks, futures fees | 5 min | $386.88 | -22.6% | 30 | 0.33 | 16.7% | 0.19 | -23.4% | -5.7% | -17.95% | 26.7% | 20.0% | 3.3% / 0.0% / 30.0% | 0.0% (-30%) | active |
+| 94 | S120838. Buy the dip, RSI under 23, any trend · 15m | 15 min | $378.52 | -24.3% | 46 | 0.51 | 37.0% | 0.55 | -35.6% | -7.55% | -18.11% | 22.2% | 33.3% | 13.0% / 2.2% / 28.3% | 2.0% (-43%) | active |
+| 95 | FG1. Buy extreme fear (Fear & Greed under 20) | 15 min | $362.88 | -27.4% | 69 | 0.77 | 29.0% | 0.51 | -31.7% | 0.0% | -27.42% | 42.0% | 44.9% | 27.8% / 2.8% / 45.8% | 1.8% (-43%) | active |
+| 96 | SB. Short: breakdowns, any trend, every 5 min | 5 min | $356.28 | -28.7% | 294 | 3.27 | 41.5% | 0.69 | -40.9% | -33.81% | 7.65% | — | — | — / — / — | 7.9% (-47%) | active |
+| 97 | W. Buy the dip, any trend | 5 min | $348.32 | -30.3% | 300 | 3.33 | 38.0% | 0.72 | -44.2% | -3.69% | -27.67% | 26.5% | 30.5% | 19.9% / 0.7% / 18.5% | 0.3% (-64%) | active |
+| 98 | H. Moving-average cross | 15 min | $344.21 | -31.2% | 168 | 1.87 | 30.4% | 0.66 | -45.1% | -5.18% | -27.4% | 28.9% | 27.7% | 19.4% / 2.9% / 21.8% | 0.4% (-64%) | active |
+| 99 | X. Moving-average cross, any trend | 5 min | $339.72 | -32.1% | 306 | 3.4 | 36.6% | 0.71 | -44.5% | -4.18% | -29.1% | 28.8% | 32.5% | 15.5% / 2.9% / 20.7% | 0.0% (-68%) | active |
+| 100 | CF1. Short squeeze: crowded shorts | 15 min | $319.39 | -36.1% | 242 | 2.69 | 38.8% | 0.65 | -47.8% | 0.28% | -36.3% | 33.9% | 33.1% | 18.0% / 0.4% / 24.9% | 0.3% (-63%) | active |
+| 101 | L7. Random entries, limit buys (control) | 5 min | $316.70 | -36.7% | 341 | 3.79 | 40.5% | 0.69 | -48.1% | -4.51% | -33.67% | 26.0% | 33.3% | 21.2% / 0.9% / 25.9% | 0.0% (-70%) | active |
+| 102 | SD. Short: falling momentum | 5 min | $315.11 | -37.0% | 266 | 2.96 | 41.4% | 0.66 | -43.3% | -30.86% | -8.85% | — | — | — / — / — | 1.8% (-61%) | active |
+| 103 | SE. Short: fade a spike | 5 min | $314.88 | -37.0% | 139 | 1.54 | 40.3% | 0.47 | -38.2% | -29.41% | -10.78% | — | — | — / — / — | 0.1% (-53%) | active |
+| 104 | ST1. Strongest coins (top 15% by 7 days) | 15 min | $313.25 | -37.4% | 189 | 2.1 | 30.2% | 0.67 | -46.3% | -11.48% | -29.22% | 39.4% | 40.4% | 34.6% / 1.0% / 40.8% | 0.2% (-73%) | active |
+| 105 | J. Current entries, tight exits | 15 min | $308.55 | -38.3% | 334 | 3.71 | 35.0% | 0.66 | -38.7% | -15.59% | -26.89% | 33.1% | 31.0% | 22.9% / 4.2% / 22.9% | 0.0% (-68%) | active |
+| 106 | Y. Random entries (control) | 5 min | $291.52 | -41.7% | 331 | 3.68 | 37.5% | 0.64 | -49.6% | -13.43% | -32.65% | 26.1% | 30.4% | 20.7% / 0.3% / 26.1% | 0.0% (-73%) | active |
+| 107 | G. Buy the dip | 15 min | $283.39 | -43.3% | 152 | 1.69 | 29.6% | 0.47 | -46.0% | -25.67% | -23.75% | 26.7% | 30.7% | 15.7% / 0.0% / 21.6% | 0.0% (-63%) | active |
+| 108 | P. Fast breakout, no filters, every 5 min | 5 min | $260.73 | -47.9% | 698 | 7.76 | 26.4% | 0.58 | -47.9% | -41.3% | -11.16% | 27.7% | 27.4% | 21.9% / 1.7% / 18.9% | 0.0% (-74%) | active |
+| 109 | Z. Random entries, quick exits (control) | 5 min | $260.67 | -47.9% | 711 | 7.9 | 25.6% | 0.57 | -48.1% | -44.84% | -5.48% | 29.5% | 24.2% | 18.8% / 0.3% / 16.7% | 0.0% (-73%) | active |
 
 Sold too early / good exits: after each sale the price was watched for 24 hours. Too early = it rose one risk unit (the trade's first stop distance) before falling one; good exit = it fell first (holding would have lost or been stopped out anyway). The rest were about right.
 
@@ -113,7 +126,7 @@ Profit factor = money won / money lost (above 1 makes money). A strategy that on
 
 ## Entries and exits, judged separately
 
-Entry quality: how often the price went one risk unit up before one down (24 h) after the entry, whatever the exit did. Random entries (Y, Z) manage 54.1%: an entry needs clearly more to have an edge.
+Entry quality: how often the price went one risk unit up before one down (24 h) after the entry, whatever the exit did. Random entries (Y, Z) manage 47.3%: an entry needs clearly more to have an edge.
 
 Exit menu: every entry replayed with each exit on the prices that followed (same stop, fees, slippage): targets at 1-3x the risk, or holding 1-24 h. Average result per trade on the learn days (first 60) and the unseen check days (last 30). An exit only counts if it also wins on the check days.
 
@@ -123,28 +136,29 @@ Before fees: the average move in the trade's direction 24 h after the entry, wit
 
 | Strategy | Entries | Went up 1R first | Before fees, 24 h (learn / check) | Its own exits (learn / check) | Best menu exit (on learn days) | That exit (learn / check) | Hold 4 h (check) | Stop x1 / x1.5 / x2 (check) |
 |---|---|---|---|---|---|---|---|---|
-| R120802. Short: daily downtrend, new 20-day low · chop market only | 21 | 80.0% | +1.48% / — | +1.71% / — | target 1.5R | -0.10% / — | — | — / — / — |
-| N120806. Short: daily downtrend, new 20-day low · sweep: time limit x | 58 | 68.4% | +2.08% / +5.23% | +0.68% / +5.12% | target 1.5R, stop x1.5 | +0.76% / +2.75% | -0.78% | +0.77% / +2.75% / +3.84% |
-| S120815. Short: Daily trend: new 20-day high · 5m | 132 | 66.0% | +1.66% / +2.77% | -0.97% / +0.11% | target 3R, stop x2 | +0.70% / +1.08% | -2.00% | -0.02% / +0.49% / +1.08% |
-| R120805. Short: early signs of a drop: S&P 500 over the last hour (ma | 43 | 64.9% | +6.61% / +2.54% | +0.44% / -0.18% | hold 24h, stop x2 | +4.45% / +0.81% | -1.19% | +0.21% / +0.80% / +0.81% |
-| K120801. Short: big-swing signs: yesterday's close vs the 20-day low  | 55 | 64.6% | +1.28% / +8.02% | +0.01% / -1.08% | target 3R | +0.77% / +2.05% | +0.32% | +2.05% / +2.64% / +6.54% |
-| N120802. Short: early signs of a drop: S&P 500 over the last hour (ma | 89 | 64.4% | +2.21% / +2.54% | -1.10% / -0.18% | hold 24h | +0.19% / +0.21% | -1.19% | +0.21% / +0.80% / +0.81% |
-| TD2. Short: daily downtrend, new 20-day low | 58 | 63.9% | +1.08% / +4.71% | +0.41% / +4.77% | target 3R, stop x1.5 | -0.05% / +3.07% | -0.70% | +1.57% / +3.07% / +2.61% |
-| X120804. Short: early signs of a drop: S&P 500 over the last hour (ma | 91 | 63.6% | +2.29% / +2.54% | -1.69% / -0.12% | hold 24h, stop x1.5 | +0.22% / +0.15% | -1.15% | +0.39% / +0.15% / +0.37% |
-| K120802. Short: big-swing signs: 10-year Treasury yield today -0.7% t | 28 | 63.2% | +2.68% / +2.58% | -0.22% / +7.98% | target 3R, stop x2 | +1.60% / +6.23% | +0.03% | +6.79% / +4.84% / +6.23% |
-| G3. Grok exit on our best short: down market, 2.5x target | 60 | 62.2% | +2.03% / +2.94% | -1.86% / -0.43% | hold 24h, stop x1.5 | +0.02% / +0.82% | -0.78% | +0.46% / +0.82% / +1.07% |
-| Z. Random entries, quick exits (control) | 254 | 61.2% | +1.43% / — | -1.78% / — | target 3R, stop x2 | +1.16% / — | — | — / — / — |
-| MD2. Short: contest rules upside down, down market only | 104 | 60.5% | -0.12% / +4.10% | -1.75% / -0.19% | target 1R | -1.25% / -1.15% | -1.35% | -1.15% / -0.01% / +1.81% |
-| N120801. Short: daily downtrend, new 20-day low · sweep: stop x0.75 | 71 | 60.0% | +0.77% / +2.90% | -0.20% / +0.91% | target 3R, stop x2 | -0.30% / +0.87% | -1.09% | +0.40% / -0.69% / +0.87% |
-| S120805. Short: Bounce after a 8% drop · 15m | 109 | 60.0% | +2.85% / +7.45% | -0.85% / -1.85% | target 3R, stop x2 | +1.67% / -0.17% | -1.45% | +0.54% / +0.31% / -0.17% |
-| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | 73 | 59.6% | +1.21% / +3.89% | +0.01% / +4.01% | target 1R, stop x2 | +0.51% / +1.23% | -1.08% | +1.17% / -0.02% / +1.23% |
-| N120804. Short: early signs of a drop: S&P 500 over the last hour (ma | 79 | 59.1% | +1.00% / +2.01% | -2.11% / -0.08% | hold 24h, stop x1.5 | -0.81% / -0.29% | -1.47% | -0.03% / -0.29% / -0.23% |
-| ST1. Strongest coins (top 15% by 7 days) | 173 | 58.8% | +0.19% / — | -1.97% / — | target 2R, stop x2 | -1.41% / — | — | — / — / — |
-| P. Fast breakout, no filters, every 5 min | 228 | 58.6% | +1.41% / — | -2.00% / — | target 3R, stop x2 | -0.01% / — | — | — / — / — |
-| X120801. Short: early signs of a drop: S&P 500 over the last hour (ma | 102 | 58.3% | +1.25% / +2.22% | -1.35% / -0.02% | target 1R, stop x2 | -0.62% / +0.52% | -1.33% | +0.17% / -0.06% / +0.52% |
-| MD1. Contest rules, up market only | 105 | 57.0% | +0.34% / — | -1.43% / — | target 3R, stop x2 | -0.93% / — | — | — / — / — |
-| A. Current bot | 134 | 50.9% | +0.36% / — | -0.26% / — | target 3R, stop x1.5 | +0.09% / — | — | — / — / — |
-| Y. Random entries (control) | 196 | 47.0% | +0.29% / — | -2.01% / — | target 3R, stop x2 | -1.21% / — | — | — / — / — |
+| N120910. Short: daily downtrend, new 20-day low · sweep: stop x1.5 | 29 | 81.8% | -0.03% / +3.04% | +1.67% / +4.34% | target 1R, stop x2 | +0.21% / +3.63% | +0.04% | +2.50% / +3.40% / +3.63% |
+| N120806. Short: daily downtrend, new 20-day low · sweep: time limit x | 32 | 75.0% | +0.65% / +2.79% | +1.04% / +2.38% | target 1R, stop x2 | +1.11% / +1.32% | -0.07% | +2.29% / +3.08% / +1.32% |
+| TD2. Short: daily downtrend, new 20-day low | 34 | 72.2% | +0.81% / +2.82% | +0.67% / +3.10% | target 1R, stop x2 | +1.17% / +1.16% | -0.15% | +1.89% / +2.92% / +1.16% |
+| R120803. Grok exit on volume spike (futures fees), 2.5x target · up/c | 29 | 71.4% | +2.62% / — | +1.62% / — | hold 12h | +2.90% / — | — | — / — / — |
+| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | 34 | 68.8% | +0.10% / +3.07% | -0.00% / +4.21% | target 2R, stop x1.5 | +0.79% / +3.41% | +0.14% | +4.05% / +3.41% / +3.14% |
+| N120911. Short: daily downtrend, new 20-day low · sweep: time limit x | 37 | 68.4% | +0.10% / +3.07% | -0.77% / +4.21% | target 1.5R, stop x2 | +0.34% / +3.14% | +0.14% | +3.12% / +1.61% / +3.14% |
+| G4. Grok exit on volume spike (futures fees), 2.5x target | 48 | 68.3% | +2.17% / +0.17% | +1.07% / -0.21% | hold 12h | +2.62% / +0.45% | +0.01% | +0.45% / +0.77% / +0.46% |
+| T120703. Volume spike +2.0% on 5.0x volume · 5m · limit buys · looser | 52 | 65.1% | +2.07% / +0.75% | +1.14% / -0.07% | hold 12h | +2.13% / +0.47% | -0.00% | +0.47% / +0.26% / +0.53% |
+| X120901. Short: early signs of a drop: S&P 500 over the last hour (ma | 86 | 64.5% | +0.33% / +3.36% | +0.36% / +2.03% | target 1R, stop x1.5 | +0.80% / +2.16% | +0.16% | +2.21% / +2.16% / +3.19% |
+| MD2. Short: contest rules upside down, down market only | 78 | 64.3% | +0.07% / +0.67% | -0.46% / +0.08% | target 2R, stop x2 | +0.28% / +0.19% | -0.19% | +0.08% / +0.37% / +0.19% |
+| S120823. Bounce after a 7% drop · 5m | 25 | 63.2% | +4.36% / -2.34% | +1.59% / -2.65% | hold 24h, stop x2 | +3.79% / -0.49% | -1.84% | +1.76% / +0.15% / -0.49% |
+| T120801. Volume spike (5x), futures fees · up/chop market only · loos | 30 | 63.0% | +2.29% / — | +1.40% / — | hold 12h | +2.28% / — | — | — / — / — |
+| H120904. Volume spike +2.0% on 5.0x volume · 5m · London, US morning  | 43 | 62.9% | +2.71% / -0.23% | +2.88% / -1.00% | hold 4h, stop x1.5 | +3.52% / -0.62% | -0.49% | -0.68% / -0.62% / -0.55% |
+| H120905. Volume spike (5x), futures fees · London, US morning only | 43 | 62.9% | +2.71% / -0.23% | +2.88% / -1.00% | hold 4h, stop x1.5 | +3.52% / -0.62% | -0.49% | -0.68% / -0.62% / -0.55% |
+| D120802. Short: early signs of a drop: S&P 500 over the last hour (ma | 117 | 62.5% | +0.18% / +3.31% | -0.25% / -0.07% | target 1.5R, stop x1.5 | +0.59% / +3.40% | +0.13% | +2.46% / +3.40% / +3.26% |
+| X120801. Short: early signs of a drop: S&P 500 over the last hour (ma | 80 | 62.3% | -0.46% / +3.70% | -0.11% / +2.01% | target 1.5R, stop x1.5 | +0.95% / +3.20% | +0.52% | +2.23% / +3.20% / +2.74% |
+| D120801. Short: early signs of a drop: S&P 500 over the last hour (ma | 108 | 62.3% | -0.20% / +2.81% | -0.11% / -0.04% | target 1.5R, stop x1.5 | +0.93% / +3.26% | +0.45% | +2.01% / +3.26% / +3.13% |
+| X120804. Short: early signs of a drop: S&P 500 over the last hour (ma | 71 | 62.2% | -0.29% / +1.64% | -0.81% / +2.77% | target 1.5R, stop x1.5 | +1.20% / +2.46% | +0.78% | +1.99% / +2.46% / +2.08% |
+| N120802. Short: early signs of a drop: S&P 500 over the last hour (ma | 71 | 62.2% | -0.29% / +1.64% | -0.84% / +2.81% | target 1R, stop x2 | +0.88% / +2.11% | +0.78% | +1.49% / +1.59% / +2.11% |
+| L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | 59 | 62.0% | +1.37% / +0.87% | +1.29% / -0.01% | hold 12h | +1.67% / +0.19% | -0.22% | +0.19% / -0.41% / -0.14% |
+| Z. Random entries, quick exits (control) | 711 | 50.9% | +0.33% / — | -0.43% / — | hold 24h, stop x2 | -0.21% / — | — | — / — / — |
+| A. Current bot | 133 | 47.9% | +0.43% / — | -0.28% / — | target 3R, stop x2 | -0.11% / — | — | — / — / — |
+| Y. Random entries (control) | 334 | 43.7% | +0.50% / -1.56% | -0.50% / -1.46% | hold 24h, stop x1.5 | +0.02% / -1.95% | -0.68% | -1.65% / -1.95% / -2.01% |
 
 ## Every sale reviewed: best and worst price while holding
 
@@ -152,28 +166,29 @@ Best while held = the average best price reached while the trade was open; kept 
 
 | Strategy | Trades | Best while held | Kept | Kept of best | Sold too late | Loser was up first | Winner dipped first | Hours to best (median) |
 |---|---|---|---|---|---|---|---|---|
-| N120806. Short: daily downtrend, new 20-day low · sweep: time limit x | 56 | +16.06% | +7.47% | 48.3% | 16.1% | 5.4% | 9.7% | 24.6 |
-| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | 70 | +14.19% | +6.18% | 44.9% | 15.7% | 4.3% | 14.3% | 16.4 |
-| N120803. Short: daily downtrend, new 20-day low · sweep: stop x1.5 | 41 | +19.12% | +9.19% | 49.1% | 12.2% | 7.3% | 10.0% | 33.2 |
-| TD2. Short: daily downtrend, new 20-day low | 56 | +15.74% | +6.98% | 45.9% | 14.3% | 7.1% | 13.8% | 34.7 |
-| R120802. Short: daily downtrend, new 20-day low · chop market only | 21 | +10.73% | +4.91% | 45.9% | 19.0% | 9.5% | 18.2% | 17.7 |
-| K120802. Short: big-swing signs: 10-year Treasury yield today -0.7% t | 26 | +7.42% | +3.46% | 48.8% | 19.2% | 11.5% | 7.1% | 24.4 |
-| H120801. Short: daily downtrend, new 20-day low · Asia, US morning on | 57 | +13.17% | +4.78% | 37.4% | 15.8% | 12.3% | 8.7% | 24.8 |
-| N120801. Short: daily downtrend, new 20-day low · sweep: stop x0.75 | 69 | +12.89% | +4.40% | 36.4% | 20.3% | 11.6% | 20.0% | 16.7 |
-| K120801. Short: big-swing signs: yesterday's close vs the 20-day low  | 53 | +9.25% | +2.60% | 28.9% | 32.1% | 24.5% | 0.0% | 15.7 |
-| R120805. Short: early signs of a drop: S&P 500 over the last hour (ma | 41 | +7.21% | +2.29% | 34.5% | 22.0% | 14.6% | 5.3% | 11.8 |
-| A. Current bot | 134 | +5.37% | +0.24% | 10.3% | 24.6% | 3.7% | 17.2% | 4.2 |
-| S120808. Buy extreme fear (Fear & Greed under 26), limit buys · 15m | 34 | +7.19% | +0.36% | 5.0% | 35.3% | 11.8% | 30.8% | 5.1 |
-| G3. Grok exit on our best short: down market, 2.5x target | 58 | +7.04% | +1.67% | 26.9% | 24.1% | 19.0% | 4.2% | 8.0 |
-| S120815. Short: Daily trend: new 20-day high · 5m | 130 | +7.61% | +2.47% | 34.8% | 16.9% | 15.4% | 16.3% | 7.9 |
-| MD2. Short: contest rules upside down, down market only | 102 | +7.13% | +2.02% | 30.7% | 22.5% | 11.8% | 2.8% | 8.7 |
-| N120802. Short: early signs of a drop: S&P 500 over the last hour (ma | 87 | +6.75% | +1.64% | 25.6% | 25.3% | 19.5% | 11.1% | 15.8 |
-| SK3. Short: stocks falling, coin turning down | 40 | +4.39% | +0.22% | 10.5% | 7.5% | 5.0% | 10.0% | 4.2 |
-| N120816. Short: early signs of a drop: S&P 500 over the last hour (ma | 92 | +5.11% | +1.46% | 31.2% | 10.9% | 8.7% | 18.6% | 8.8 |
-| X120801. Short: early signs of a drop: S&P 500 over the last hour (ma | 100 | +4.96% | +1.39% | 30.4% | 14.0% | 9.0% | 12.8% | 9.3 |
-| S120830. Moving-average cross · 5m · chop market · Asia, London, US e | 59 | +4.86% | -0.57% | -5.9% | 23.7% | 6.8% | 18.2% | 7.1 |
-| Y. Random entries (control) | 196 | +3.65% | -0.23% | -3.3% | 14.3% | 10.2% | 6.0% | 5.2 |
-| Z. Random entries, quick exits (control) | 254 | +2.01% | +0.05% | 7.0% | 2.8% | 1.2% | 2.5% | 1.7 |
+| H120903. Volume spike +2.4% on 3.2x volume · 5m · London, US morning, | 69 | +7.53% | +1.40% | 20.0% | 27.5% | 8.7% | 7.1% | 2.0 |
+| N120905. Contest rules, up market only · sweep: stop x0.75 | 70 | +5.71% | +1.25% | 22.3% | 11.4% | 2.9% | 6.9% | 5.5 |
+| MD1. Contest rules, up market only | 70 | +5.71% | +1.23% | 22.0% | 11.4% | 2.9% | 6.9% | 5.5 |
+| X120901. Short: early signs of a drop: S&P 500 over the last hour (ma | 84 | +4.43% | +1.59% | 39.0% | 11.9% | 3.6% | 9.8% | 16.0 |
+| N120909. Short: daily downtrend, new 20-day low · sweep: stop x0.75 | 38 | +10.43% | +2.95% | 29.3% | 23.7% | 10.5% | 0.0% | 31.5 |
+| N120910. Short: daily downtrend, new 20-day low · sweep: stop x1.5 | 27 | +13.27% | +4.40% | 33.2% | 22.2% | 7.4% | 6.7% | 37.1 |
+| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | 34 | +11.35% | +3.28% | 30.1% | 26.5% | 14.7% | 5.9% | 37.1 |
+| N120908. Contest rules, up market only · sweep: time limit x2 | 57 | +6.10% | +1.25% | 21.6% | 10.5% | 3.5% | 12.0% | 6.6 |
+| N120906. Contest rules, up market only · sweep: stop x1.5 | 67 | +5.40% | +1.02% | 19.4% | 11.9% | 4.5% | 3.6% | 5.6 |
+| N120816. Short: early signs of a drop: S&P 500 over the last hour (ma | 64 | +5.25% | +1.83% | 36.0% | 12.5% | 9.4% | 18.2% | 15.0 |
+| N120913. Short: early signs of a drop: S&P 500 over the last hour (ma | 64 | +5.25% | +1.83% | 36.0% | 12.5% | 9.4% | 18.2% | 15.0 |
+| TD2. Short: daily downtrend, new 20-day low | 34 | +10.94% | +3.03% | 27.7% | 17.6% | 8.8% | 0.0% | 32.0 |
+| H120904. Volume spike +2.0% on 5.0x volume · 5m · London, US morning  | 43 | +6.46% | +1.75% | 28.6% | 23.3% | 4.7% | 13.6% | 3.1 |
+| H120905. Volume spike (5x), futures fees · London, US morning only | 43 | +6.46% | +1.75% | 28.6% | 23.3% | 4.7% | 13.6% | 3.1 |
+| N120914. Short: early signs of a drop: S&P 500 over the last hour (ma | 63 | +5.40% | +1.75% | 33.6% | 14.3% | 11.1% | 18.8% | 17.7 |
+| R120801. Volume spike (5x), futures fees · up/chop market only | 35 | +6.83% | +1.86% | 30.5% | 25.7% | 2.9% | 15.8% | 4.8 |
+| N120911. Short: daily downtrend, new 20-day low · sweep: time limit x | 37 | +10.60% | +2.70% | 26.6% | 27.0% | 16.2% | 0.0% | 31.5 |
+| S120720. Volume spike +2.4% on 3.2x volume · 5m | 88 | +6.48% | +0.70% | 12.8% | 26.1% | 9.1% | 11.8% | 1.7 |
+| N120806. Short: daily downtrend, new 20-day low · sweep: time limit x | 32 | +10.95% | +2.85% | 26.0% | 21.9% | 9.4% | 5.9% | 28.1 |
+| N120916. Short: early signs of a drop: S&P 500 over the last hour (ma | 58 | +5.32% | +1.85% | 36.0% | 12.1% | 10.3% | 20.7% | 17.7 |
+| A. Current bot | 133 | +4.80% | +0.22% | 9.2% | 16.5% | 5.3% | 12.5% | 5.5 |
+| Y. Random entries (control) | 331 | +2.95% | -0.47% | -10.9% | 11.8% | 3.3% | 12.9% | 6.8 |
+| Z. Random entries, quick exits (control) | 711 | +1.52% | -0.07% | 2.1% | 1.1% | 0.0% | 0.5% | 1.8 |
 
 ## Settings sweep
 
@@ -181,7 +196,9 @@ The best strategies, each with one setting changed at a time (entry trigger lowe
 
 | Strategy | Its return | Changed versions making money | Robust | Best change |
 |---|---|---|---|---|
-| TD2 | +35.9% | 100% of 4 | yes | time limit x2: +47.7% |
+| MD1 | +26.6% | 100% of 8 | yes | breakout_lookback 20 -> 27: +35.2% |
+| N120805 | +23.0% | 100% of 3 | yes | stop x0.75: +23.2% |
+| N120816 | +19.9% | 100% of 3 | yes | stop x0.75: +19.9% |
 
 ## Trading-hours and market-mood tests
 
@@ -189,8 +206,12 @@ Hours picked on the first 60 days; kept only if they beat trading all day on the
 
 | Version | Of | Hours | Last 30 days: this / all day | Kept |
 |---|---|---|---|---|
-| H120801 | TD2 | Asia (7 PM-2 AM ET), US morning (8 AM-12 PM ET) | $+45.55 / $+158.37 | no |
-| H120802 | A | US morning (8 AM-12 PM ET), US evening (4-7 PM ET) | $+0.00 / $+0.00 | no |
-| R120802 | TD2 | market: chop | $+0.00 / $+158.37 | no |
-| R120805 | N120802 | market: down | $-11.10 / $-6.89 | no |
-| R120806 | SK3 | market: chop | $+0.00 / $+2.51 | no |
+| H120901 | MD1 | Asia (7 PM-2 AM ET), London (2-8 AM ET), US evening (4-7 PM ET) | $+0.00 / $+0.00 | no |
+| H120902 | N120816 | US morning (8 AM-12 PM ET) | $+42.92 / $+91.29 | no |
+| H120903 | S120720 | London (2-8 AM ET), US morning (8 AM-12 PM ET), US afternoon (12-4 PM ET) | $-108.26 / $-93.60 | no |
+| H120904 | S120708 | London (2-8 AM ET), US morning (8 AM-12 PM ET) | $-30.35 / $-2.95 | no |
+| H120905 | PF1 | London (2-8 AM ET), US morning (8 AM-12 PM ET) | $-30.35 / $-2.95 | no |
+| R120901 | N120816 | market: chop | $+0.00 / $+91.29 | no |
+| R120902 | S120720 | market: up | $+0.00 / $-93.60 | yes |
+| R120903 | S120708 | market: up | $+0.00 / $-2.95 | yes |
+| R120904 | PF1 | market: up | $+0.00 / $-2.95 | yes |

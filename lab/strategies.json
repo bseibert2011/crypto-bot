@@ -2599,6 +2599,45 @@
     "profit_factor": 1.57,
     "max_drawdown_pct": -18.15
    }
+  },
+  {
+   "id": "X120901",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 1.5,
+    "stop_atr": 3.0,
+    "stop_max": 0.18
+   },
+   "origin": "learned",
+   "parent": "D120802",
+   "added": "2026-12-09",
+   "status": "active",
+   "about": "Same entries as D120802, but sells by 'target 1.5R, stop x1.5'. Replayed on D120802's own entries, that exit averaged +0.59% per trade on the learn days and +3.40% on the unseen check days, vs -0.07% with its own exits.",
+   "past_test": {
+    "return_pct": 26.6,
+    "closed": 84,
+    "win_rate": 60.7,
+    "profit_factor": 1.5,
+    "max_drawdown_pct": -17.58
+   }
   }
  ]
 }
