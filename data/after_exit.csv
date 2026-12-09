@@ -1,4 +1,4 @@
 strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours_to_high,watched_hours,done
-,2026-12-08T08:00:00+00:00,PEPE/USD,time,3.6463500000000002e-06,4.0,watching,3.94,-0.17,0.37,10.75,22.0,False
-,2026-12-08T14:47:12+00:00,TRUMP/USD,stop,0.7420572,4.0,sold too early,5.34,-2.49,-2.41,3.21,15.21,False
-,2026-12-08T22:01:15+00:00,TRUMP/USD,stop,0.7374618,4.0,watching,0.71,-1.88,-1.8,1.48,7.98,False
+,2026-12-08T08:00:00+00:00,PEPE/USD,time,3.6463500000000002e-06,4.0,watching,3.94,-0.17,0.92,10.75,22.25,False
+,2026-12-08T14:47:12+00:00,TRUMP/USD,stop,0.7420572,4.0,sold too early,5.34,-2.49,-2.22,3.21,15.46,False
+,2026-12-08T22:01:15+00:00,TRUMP/USD,stop,0.7374618,4.0,watching,0.71,-1.88,-1.61,1.48,8.23,False
