@@ -134,10 +134,11 @@ def _fill_limits(ledger, pending, p, now, market):
     return trades
 
 
-def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=None):
+def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=None, raw=None):
     """market: {symbol: {"b15", "frac", "trend", "atr", "base": new fine candles, "bid", "ask"}}.
     look: True if this strategy may look for new buys now. pending: this strategy's waiting limit buys (dict, kept
-    between calls) when it buys with limit orders ("entry_order": "limit"). Returns the trades made."""
+    between calls) when it buys with limit orders ("entry_order": "limit"). raw: a list to which every signal is
+    added, also on coins the account rules keep it from trading (bot/lab/rawsignals.py). Returns the trades made."""
     trades = []
     if p.get("chart", 15) != 15:
         market = {sym: chart_view(m, p["chart"], now, p) for sym, m in market.items()}
@@ -181,7 +182,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             btc_b15 = flip_bars(btc_b15)
         picks = []
         for sym, m in market.items():
-            if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
+            blocked = sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now)
+            if (blocked and raw is None) or not m.get("ask") or not m.get("b15"):
                 continue
             if p.get("venue") == "cb_futures" and not venue.listed(sym):    # no Coinbase futures contract: can't trade it
                 continue
@@ -198,6 +200,16 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
             else:
                 snap = {**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now, "btc_b15": btc_b15}
             score = fn(snap, p)
+            if score is not None and raw is not None:     # the raw signal test: every signal, whatever the account rules
+                dist = stop_fn(snap, p) if stop_fn else None
+                px_raw = m.get("bid") if short else m.get("ask")
+                if px_raw:
+                    rs = (short_stop(px_raw, m["atr"], _own_stop(p, dist)) if short
+                          else initial_stop(px_raw, m["atr"], _own_stop(p, dist)))
+                    raw.append({"t": now, "sym": sym, "side": "short" if short else "long", "price": px_raw, "stop": rs,
+                                "atr": m.get("atr")})
+            if blocked:
+                continue
             if score is not None:
                 if f is None and p.get("record_features", True):
                     f = _feats(m, btc_4h)

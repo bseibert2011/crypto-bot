@@ -20,7 +20,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
-from bot.lab import exitlab, review, scorecard, venue
+from bot.lab import exitlab, rawsignals, review, scorecard, venue
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.sessions import check_stats
@@ -168,8 +168,9 @@ class Coin:
         return done + [part], (now - bucket) / timedelta(minutes=15)
 
 
-def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None, candle=STEP):
-    """candle: candle size of bars5 (5 minutes normally; the 2-year check uses 15-minute candles)."""
+def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None, candle=STEP, raw=False):
+    """candle: candle size of bars5 (5 minutes normally; the 2-year check uses 15-minute candles). raw: also score
+    every signal without the account rules (bot/lab/rawsignals.py; the daily job turns it on)."""
     variants = active() if variants is None else variants
     coins = {s: Coin(b, candle) for s, b in bars5.items() if b}
     if not coins:
@@ -184,6 +185,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
     trades = {v["id"]: [] for v in tested}
     curve = {v["id"]: [] for v in tested}
     pend = {v["id"]: {} for v in tested}          # waiting limit buys
+    raws = {v["id"]: [] for v in tested} if raw else {}
     btc = coins.get("BTC/USD")
     hours, btc_hourly = [], []                     # for the big-firm scorecard (daily returns, Bitcoin comparison)
 
@@ -217,7 +219,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                         if s not in win_cache:
                             win_cache[s] = m["_c"].window(now) if not on15 else (m["_c"].b15[max(0, m["_c"].k15 - 60):m["_c"].k15], 1.0)
                         m["b15"], m["frac"] = win_cache[s]
-                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look, btc_trend, pend[vid])
+                trades[vid] += step(books[vid], v, p, now, market, btc_4h, look, btc_trend, pend[vid], raws.get(vid))
                 if on15 and now.minute == 0:
                     prices = {s: m["bid"] for s, m in market.items()}
                     curve[vid].append(books[vid].equity(prices))
@@ -251,6 +253,9 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         actual = [(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)), t["pnl_pct"])
                   for t in trades[vid] if t["side"] in ("sell", "cover") and t.get("pnl_pct") is not None]
         st["entry_exit"] = exitlab.summarize(judged_e, actual, cut)
+        if raw:
+            st["raw"] = rawsignals.summarize(rawsignals.run(raws[vid], coins, pars[vid], candle), [r for _, r in actual],
+                                             st["return_pct"], cut)
         st["check"] = check_stats(trades[vid], cut)          # trades opened on the last 30 days (unseen by learning)
         sells = [t for t in trades[vid] if t["side"] in ("sell", "cover") and t["symbol"] in coins]
         st["review"] = review.summarize([review.one(t) for t in sells], [
@@ -262,6 +267,8 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
     scorecard.deflate([r["score"] for r in results])
+    if raw:
+        rawsignals.mark(results)
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
             "results": results, "trades": trades}
 
@@ -275,10 +282,11 @@ def _shard(i, n):
     if not part:
         return None
     return run_backtest(sh["bars5"], sh["base_p"], variants=part, timeline=sh["timeline"], candle=sh["candle"],
-                        warmup_days=sh["warmup_days"], progress=sh["progress"] if i == 0 else None)
+                        warmup_days=sh["warmup_days"], progress=sh["progress"] if i == 0 else None, raw=sh["raw"])
 
 
-def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=STEP, warmup_days=WARMUP_DAYS, progress=None):
+def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=STEP, warmup_days=WARMUP_DAYS, progress=None,
+                 raw=False):
     """run_backtest split across the computer's processors (GitHub's runners have 4). Every strategy is tested on its
     own book, so splitting them changes nothing in the results, only the time."""
     import multiprocessing as mp
@@ -286,9 +294,9 @@ def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=ST
     workers = workers or min(4, os.cpu_count() or 1)
     if workers <= 1 or len(variants) < 2 * workers:
         return run_backtest(bars5, base_p, variants=variants, timeline=timeline, candle=candle, warmup_days=warmup_days,
-                            progress=progress)
+                            progress=progress, raw=raw)
     _SHARED.update(bars5=bars5, base_p=base_p, variants=variants, timeline=timeline, candle=candle,
-                   warmup_days=warmup_days, progress=progress)
+                   warmup_days=warmup_days, progress=progress, raw=raw)
     with mp.get_context("fork").Pool(workers) as pool:
         parts = [r for r in pool.starmap(_shard, [(i, workers) for i in range(workers)]) if r]
     _SHARED.clear()
@@ -296,6 +304,8 @@ def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=ST
     out["results"] = sorted((r for pt in parts for r in pt["results"]), key=lambda r: -r["value"])
     out["trades"] = {k: v for pt in parts for k, v in pt["trades"].items()}
     scorecard.deflate([r["score"] for r in out["results"] if "score" in r])   # luck correction over ALL strategies, not one shard
+    if raw:
+        rawsignals.mark(out["results"])                                        # vs the random control, across shards
     return out
 
 
@@ -403,6 +413,7 @@ def write_report(out, folder):
               "chance it ends in profit, and in brackets the bad case (worst 5% of outcomes).", "",
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
+    lines += rawsignals.section(out["results"])
     lines += entry_exit_section(out["results"])
     lines += review_section(out["results"])
     lines += scorecard.section(out["results"])

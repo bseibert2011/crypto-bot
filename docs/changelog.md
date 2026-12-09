@@ -145,3 +145,7 @@
   strategy that holds up over 2 years. The 2-year check's two rescues (7% drop bounce and an 11 AM short, both with a
   3x target) were stuck outside the full lab; rescues now make room, and making room never retires the random
   controls. Retired 6 clear losers (SK1, S120825, FG1, G, W, SE: -18% to -42% in 90 days). Contest bot unchanged.
+- 2026-12-09: raw signal test (Brandon: don't let our own rules hide a winner). The daily 90-day test now scores every
+  signal a strategy gives on its own, with its own exits and real costs but without the account rules (trades at once,
+  bet size, floor, pauses), next to random signals. A "hidden winner" (signals win, its normal run lost) gets a version
+  with more room to take them (MR ids). Shown in lab/backtest/README.md and on the dashboard. Contest bot unchanged.

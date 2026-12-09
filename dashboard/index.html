@@ -290,6 +290,7 @@ function renderLab(s) {
     if (r.origin === "grok") nameCell.append(el("span", {className: "tag", textContent: "idea from Grok"}));
     if (r.origin === "learned") nameCell.append(el("span", {className: "tag auto", textContent: "learned"}));
     if (r.side === "short") nameCell.append(el("span", {className: "tag new", textContent: "short"}));
+    if (P && P.raw && P.raw.hidden) nameCell.append(el("span", {className: "tag new", textContent: "hidden winner", title: "Its signals make money on their own, but the lab's account rules made it lose"}));
     if (r.joined && Date.now() - new Date(r.joined) < 48 * 3600e3 && live && live.days > 2) nameCell.append(el("span", {className: "tag new", textContent: "new"}));
     tr.onclick = () => { S.lab = S.lab === r.id ? null : r.id; renderLab(S.state); drawMarkers(S.state); drawLines(S.state);
       const o = (r.open || [])[0], t = (lab.trades || []).filter(t => t.strategy === r.id).at(-1);
@@ -321,7 +322,20 @@ function renderLab(s) {
       box("Worst drop: typical / bad", st.median_drawdown_pct + "% / " + st.bad_drawdown_pct + "%", "down"),
       box("Losing streak: typical / bad", st.median_losing_streak + " / " + st.bad_losing_streak + " trades")]));
   }
-  if (S.lab && H && !hs && !st) hb.append(el("div", {className: "sub", textContent: "No 90-day hours breakdown for this strategy (live-only strategies have none)."}));
+  const rw = S.lab && pastBy[S.lab] && pastBy[S.lab].raw;
+  if (rw && rw.trades) {
+    const box = (label, val, cl) => el("div", {className: "kpi"}, [el("div", {className: "l", textContent: label}), el("div", {className: "v " + (cl || ""), textContent: val, style: "font-size:19px"})]);
+    const pc = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
+    hb.append(el("div", {className: "sub", style: "margin-top:12px", textContent: "Every signal, no account rules (90-day test): each of its signals traded on its own, with its own stop, exits and real costs, but no limit on trades at once, no cash floor and no pauses. Shows whether the idea or the lab's rules decide the result." + (rw.hidden ? " Hidden winner: its signals make money, its normal run lost, so a version with more room is being tried." : "")}));
+    hb.append(el("div", {className: "kpis", style: "grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin:6px 0 0"}, [
+      box("Signals traded / taken", rw.trades + " / " + rw.taken_pct + "%"),
+      box("Before costs, a trade", pc(rw.gross), cls(rw.gross)),
+      box("After costs, a trade", pc(rw.net), cls(rw.net)),
+      box("Last 30 days, a trade", pc(rw.check), cls(rw.check)),
+      box("Random signals, a trade", pc(rw.random_net), cls(rw.random_net)),
+      box("Its own trades, a trade", pc(rw.real), cls(rw.real))]));
+  }
+  if (S.lab && H && !hs && !st && !(rw && rw.trades)) hb.append(el("div", {className: "sub", textContent: "No 90-day hours breakdown for this strategy (live-only strategies have none)."}));
 
   const ret = (live && live.retired) || [];
   $("retiredSum").textContent = "Retired strategies (" + ret.length + ")";

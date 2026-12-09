@@ -229,6 +229,18 @@ each chart size is judged as its own strategy: one that only works on 1-hour can
 each made money on: working on many coins is evidence, one coin can be luck. Winners are re-run next to twins with the
 same exit but random entries (and, for time-of-day rules, other hours) to check the entry is what makes the money.
 
+## Every signal, no account rules (Brandon, 2026-12-09: "I don't want the rules we set to make us miss a winning strategy")
+The account rules (1-3 trades at once, bet size, whole contracts, cash floor, daily pause, 2-hour wait after a loss)
+make a strategy skip signals, and skipped signals were never scored. The daily 90-day test now also scores **every**
+signal on its own (bot/lab/rawsignals.py): its own stop and exits on the prices that followed, one trade per coin at a
+time, market fills at the coin's real costs, shown before and after costs and on the unseen last 30 days. Costs stay in:
+real money pays them. Compared with the random control's raw signals (Y).
+- **Hidden winner**: raw signals make money after costs, beat random by 0.2%+ a trade, win on the last 30 days, but the
+  strategy's normal run lost. The rules, not the idea, are losing. The daily job then tries a "more room" version (ids
+  MR..., up to 6 trades at once at 16%, no wait after a loss), judged like any learned version.
+- Where: lab/backtest/README.md ("Every signal, no account rules"), and on the dashboard (a "hidden winner" tag; click a
+  strategy for its raw numbers). The 2-year check doesn't run it yet.
+
 ## Flush bounce and breakeven stops (Claude review 2026-12-09)
 - **flush_bounce** (bot/lab/signals.py): after a coin fell 8-25% over the last 3 finished days (market context "ret3",
   daily closes, so no peeking), buys the first up candle while the price is still near its 12-hour low, and holds for

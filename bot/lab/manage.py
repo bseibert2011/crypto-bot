@@ -21,7 +21,7 @@ from pathlib import Path
 
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_backtest, run_parallel, write_report
-from bot.lab import moves, sessions
+from bot.lab import moves, rawsignals, sessions
 from bot.lab.engine import aggregate, iso
 from bot.lab.variants import YARDSTICK, params_for
 
@@ -431,6 +431,34 @@ def random_gross(past, h="24h"):
     vals = [((past.get(i) or {}).get("entry_exit") or {}).get("gross", {}).get(h, {}).get("all") for i in ("Y", "Z")]
     vals = [v for v in vals if v is not None]
     return sum(vals) / len(vals) if vals else 0.0
+
+
+ROOM = {"max_positions": 6, "position_pct": 0.16, "cooldown_hours_after_loss": 0}
+
+
+def more_room(active, past, today, taken, top=3):
+    """Hidden winners (bot/lab/rawsignals.py): every signal on its own made money after costs, beat random and won
+    the unseen last 30 days, but the normal run lost, so the account rules are losing, not the idea. Tries a version
+    with more room: up to 6 trades at once at 16% each ($1,600: one whole contract on most coins) and no wait after
+    a loss. It is judged like any version learned from these 90 days (must also win the last 30 days on its own)."""
+    out = []
+    hidden = sorted((s for s in active if (past.get(s["id"], {}).get("raw") or {}).get("hidden")),
+                    key=lambda s: -past[s["id"]]["raw"]["net"])
+    for s in hidden[:top]:
+        x = past[s["id"]]["raw"]
+        if all(s.get("set", {}).get(k) == v for k, v in ROOM.items()):
+            continue
+        sid = _new_id("MR", today, taken)   # not "R...": those ids get the market-mood check
+        taken.add(sid)
+        out.append({"id": sid, "name": s["name"] + " · more room", "family": s["family"], "check_every": s["check_every"],
+                    "set": {**s.get("set", {}), **ROOM}, "origin": "learned", "parent": s["id"], "added": today,
+                    "status": "candidate",
+                    "about": f"Same signals and exits as {s['id']}, with room to take them: up to 6 trades at once at 16% each "
+                             f"and no wait after a loss. In the 90-day test {s['id']} lost "
+                             f"{past[s['id']].get('return_pct', 0):+.1f}% but its signals, each traded on its own, made "
+                             f"{x['net']:+.2f}% a trade after costs over {x['trades']} trades ({x.get('taken_pct')}% of them "
+                             f"taken), vs {x.get('random_net')}% for random signals."})
+    return out
 
 
 def learned_flips(active, past, today, taken, top=3):
@@ -907,7 +935,7 @@ def main():
         print(f"big-move study failed: {e}", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
     out = run_parallel(bars5, base_p, act + cands, progress=lambda t: print("  at", iso(t), flush=True),
-                       timeline=timeline)
+                       timeline=timeline, raw=True)
     past = {r["id"]: r for r in out["results"]}
     cut = datetime.fromisoformat(out["from"].replace("Z", "+00:00")) + timedelta(days=DAYS * 2 / 3)
     reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}
@@ -919,11 +947,13 @@ def main():
                + sweep_neighbors(act, past, base_p, today, used)
                + learned_flips(act, past, today, used)
                + learned_deploy(act, past, out["trades"], cut, today, used)
+               + more_room(act, past, today, used)
                if fingerprint(x) not in known]
     if learned:                       # versions of the best strategies with exits adjusted from their own results
         print(f"testing {len(learned)} learned-exit versions", flush=True)
-        extra = run_parallel(bars5, base_p, learned, timeline=timeline)
+        extra = run_parallel(bars5, base_p, learned, timeline=timeline, raw=True)
         out["results"] += extra["results"]
+        rawsignals.mark(out["results"])                       # learned versions vs the random control too
         out["trades"].update(extra["trades"])
         past.update({r["id"]: r for r in extra["results"]})
         hour_tests = []

@@ -558,5 +558,13 @@
   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
   "reason": "one of today's best new ideas: made money and beat the contest rules by 37.2 points in the 90-day test; live trial (+10.6%, 106 trades, profit factor 1.2; last 30 days on its own: $+1451.67 over 23 trades, profit factor 2.7)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "Raw signal test: every signal scored without the account rules",
+  "reason": "Brandon: don't let the rules we set make us miss a winning strategy. Signals a strategy skipped (slots full, cash floor, pauses, wait after a loss) were never scored. Now every signal is traded on its own in the 90-day test, with the strategy's exits and real costs, next to random signals; strategies whose signals win but whose normal run lost get a version with more room (MR ids)",
+  "by": "Claude (review)"
  }
 ]
