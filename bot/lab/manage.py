@@ -504,7 +504,12 @@ def menu_exits(active, past, today, taken, top=4, base_p=None):
     return out
 
 
-def from_study(res, today, taken, known, top=3, side="long", big=False):
+EXITS_15R = {"day": {"take_profit_r": 1.5, "trail_start_r": 99, "time_stop_hours": 24, "time_stop_min_gain": 1.0},
+             "week": {"take_profit_r": 1.5, "trail_start_r": 99, "time_stop_hours": 168, "time_stop_min_gain": 1.0,
+                      "stop_atr": 8.0, "stop_min": 0.06, "stop_max": 0.25}}
+
+
+def from_study(res, today, taken, known, top=3, side="long", big=False, mode=None):
     """Turn the study's confirmed early signs into new strategies to test (for shorts: signs before drops)."""
     r = random.Random(f"early-{side}-{today}")
     out, taken = [], set(taken)
@@ -516,19 +521,25 @@ def from_study(res, today, taken, known, top=3, side="long", big=False):
             s["side"] = "short"
         elif r.random() < 0.5:
             s.update(entry_order="limit", limit_wait_min=r.choice([15, 30, 60]))
-        if big:                       # built for the big swing: wide stop, sell at 3x the risk or after 4 days
+        if mode:                      # the opportunity screen: sell at +1.5R, stop at -1R, within a day or a week
+            s.update(EXITS_15R[mode])
+            s.pop("entry_order", None), s.pop("limit_wait_min", None)
+        elif big:                     # built for the big swing: wide stop, sell at 3x the risk or after 4 days
             s.update(stop_atr=3.5, stop_max=0.2, take_profit_r=3.0, trail_start_r=99, time_stop_hours=96, time_stop_min_gain=1.0)
         elif r.random() < 0.5:
             s.update(trail_start_r=1.0, trail_atr=[[0.0, 2.5], [0.10, 3.0], [0.25, 3.5]], time_stop_hours=6)
         every = r.choice([5, 15])
         word = "drop" if side == "short" else "jump"
-        cand = {"id": _new_id(("K" if big else "D") if side == "short" else ("B" if big else "M"), today, taken),
+        pre = {"day": ("O", "Q"), "week": ("V", "U")}.get(mode) or (("B", "K") if big else ("M", "D"))
+        cand = {"id": _new_id(pre[1] if side == "short" else pre[0], today, taken),
                 "family": "early_signs", "check_every": every, "set": s,
-                "name": ("Short: " if side == "short" else "") + ("big-swing signs: " if big else ("early signs of a drop: " if side == "short" else "Early signs: "))
+                "name": ("Short: " if side == "short" else "") + ({"day": "1.5R-in-a-day signs: ", "week": "1.5R-in-a-week signs: "}.get(mode) or ("big-swing signs: " if big else ("early signs of a drop: " if side == "short" else "Early signs: ")))
                         + f"{moves.describe(c['conds'], side == 'short')}"[:80] + f" · {every}m",
                 "about": ("Short (bets on a fall), upside-down prices: " if side == "short" else "") +
-                         f"From the big-move study: when {moves.describe(c['conds'], side == 'short')}, a {res['move_pct']:.0f}%+ {word} within {moves._within(res['within_min'])} was "
-                         f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
+                         (f"From the opportunity screen: when {moves.describe(c['conds'], side == 'short')}, a chance at +1.5R "
+                          f"(1.5x the risk) {'within a day' if mode == 'day' else 'within a week'} was " if mode else
+                          f"From the big-move study: when {moves.describe(c['conds'], side == 'short')}, a {res['move_pct']:.0f}%+ {word} within {moves._within(res['within_min'])} was ")
+                         + f"{c['jump_lift_learn']}x as likely as normal on the learn days and {c['jump_lift_check']}x on the "
                          f"30 unseen check days."
                          + (" Buys with a limit order." if s.get("entry_order") else ""),
                 "origin": "study", "added": today, "status": "candidate"}
@@ -701,6 +712,26 @@ def main():
         big = from_study(res_big, today, taken | {c["id"] for c in cands + study_cands}, known, top=2, big=True)
         big += from_study(res_big_down, today, taken | {c["id"] for c in cands + study_cands + big}, known, top=2, side="short", big=True)
         study_cands += big
+        try:                          # the opportunity screen (bot/lab/screen.py): 1.5R chances by day and by week
+            from bot.lab import screen
+            rows = moves.samples_r(b15, timeline)
+            rows_s = moves.samples_r({s: flip_bars(v) for s, v in b15.items()}, moves.Flipped(timeline) if timeline else None)
+            res_d = moves.study_rows(rows, move=0.0, ahead=96)
+            res_ds = moves.study_rows(rows_s, move=0.0, ahead=96)
+            wrows = screen.weekly_rows(b15, timeline)
+            wrows_s = screen.weekly_rows({s: flip_bars(v) for s, v in b15.items()}, moves.Flipped(timeline) if timeline else None)
+            res_w = moves.study_rows(wrows, move=0.0, ahead=96 * 7, keys=moves.CTX_FEATURES, min_learn=150, min_check=40)
+            res_ws = moves.study_rows(wrows_s, move=0.0, ahead=96 * 7, keys=moves.CTX_FEATURES, min_learn=150, min_check=40)
+            screen.write(lab / "screen", screen.daily(rows), screen.weekly(wrows), screen.hours(rows), res_d, res_ds, res_w, res_ws)
+            taken_now = taken | {c["id"] for c in cands + study_cands}
+            opp = from_study(res_d, today, taken_now, known, top=2, mode="day")
+            opp += from_study(res_ds, today, taken_now | {c["id"] for c in opp}, known, top=2, side="short", mode="day")
+            opp += from_study(res_w, today, taken_now | {c["id"] for c in opp}, known, top=2, mode="week")
+            opp += from_study(res_ws, today, taken_now | {c["id"] for c in opp}, known, top=2, side="short", mode="week")
+            study_cands += opp
+            print(f"opportunity screen: {len(rows)} moments, {len(wrows)} coin-days, {len(opp)} new strategies", flush=True)
+        except Exception as e:        # noqa: BLE001 - never stops the daily job
+            print(f"opportunity screen failed: {e}", flush=True)
         cands += study_cands
         print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job

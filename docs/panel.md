@@ -41,6 +41,8 @@ can't be fitted after the fact), builds it, and logs it.
 14. In which markets does each strategy win or lose, and can the bot learn when to switch it on (deploy map)?
 15. Are we aiming at moves big enough that fees don't matter (10%+ swings, multi-day holds)? Profit per trade after
     fees matters more than win rate.
+16. Where were the 1.5R chances (lab/screen): which coins, days, hours, and what showed up before them? Are our
+    strategies catching them, and which signals would have?
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

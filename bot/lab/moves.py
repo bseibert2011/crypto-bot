@@ -113,6 +113,45 @@ def samples(b15_by_coin, timeline=None, move=MOVE, ahead=AHEAD, every=1):
     return out
 
 
+def _first_touch(c, nxt, up, down):
+    """True if the price reached c*(1+up) before c*(1-down) in these candles (a candle touching both counts as down)."""
+    for x in nxt:
+        if x["l"] <= c * (1 - down):
+            return False
+        if x["h"] >= c * (1 + up):
+            return True
+    return False
+
+
+def _atr_pct(w, period=14):
+    trs = [max(w[i]["h"] - w[i]["l"], abs(w[i]["h"] - w[i - 1]["c"]), abs(w[i]["l"] - w[i - 1]["c"])) for i in range(len(w) - period, len(w))]
+    return (sum(trs) / period) / w[-1]["c"] if w[-1]["c"] else None
+
+
+def samples_r(b15_by_coin, timeline=None, target=1.5, ahead=96, every=2, stop_atr=2.0, stop_min=0.04, stop_max=0.12):
+    """Brandon (2026-12-08): was there a chance at 1.5R or better? One row per 15-minute close per coin (every n-th):
+    (time, features, long chance, short chance, coin). A chance = a trade started at that close with the bot's usual
+    stop (2x the 15-minute ATR, 4-12% away; R = that distance) would have reached 1.5R in profit before hitting the stop,
+    within `ahead` candles (96 = 24 hours). Short chance: the same with prices falling."""
+    btc = {b["t"]: b["c"] for b in b15_by_coin.get("BTC/USD", [])}
+    out = []
+    for sym, b in b15_by_coin.items():
+        for i in range(57, len(b) - ahead, every):
+            w = b[i - 56:i + 1]
+            t = b[i]["t"]
+            past = w[-17]["t"]
+            b4 = btc[t] / btc[past] - 1 if t in btc and past in btc and btc[past] else None
+            ctx = timeline.ctx(sym, datetime.fromisoformat(t.replace("Z", "+00:00")) + timedelta(minutes=15)) if timeline else None
+            f = features(w, 1.0, b4, ctx)
+            a = _atr_pct(w)
+            r = min(max((a or 0) * stop_atr, stop_min), stop_max)
+            c, nxt = b[i]["c"], b[i + 1:i + 1 + ahead]
+            out.append((t, f, _first_touch(c, nxt, target * r, r),
+                        _first_touch(1 / c, [{"h": 1 / x["l"], "l": 1 / x["h"]} for x in nxt], target * r, r), sym))
+    out.sort(key=lambda r: r[0])
+    return out
+
+
 def _rates(rows):
     n = len(rows)
     return n, (sum(r[2] for r in rows) / n if n else 0.0), (sum(r[3] for r in rows) / n if n else 0.0)
@@ -134,6 +173,12 @@ def _cell(conds, learn, check, base):
 
 def study(b15_by_coin, learn_share=2 / 3, timeline=None, move=MOVE, ahead=AHEAD, every=1):
     rows = samples(b15_by_coin, timeline, move, ahead, every)
+    return study_rows(rows, learn_share, move, ahead)
+
+
+def study_rows(rows, learn_share=2 / 3, move=MOVE, ahead=AHEAD, keys=None, min_learn=MIN_LEARN, min_check=MIN_CHECK):
+    """The study on ready-made rows (time, features, jumped, dropped, ...). keys: limit the measurements tested."""
+    MIN_LEARN, MIN_CHECK = min_learn, min_check
     if len(rows) < 1000:
         return {"error": "not enough history", "samples": len(rows)}
     cut = rows[int(len(rows) * learn_share)][0]
@@ -143,7 +188,7 @@ def study(b15_by_coin, learn_share=2 / 3, timeline=None, move=MOVE, ahead=AHEAD,
     _, jc, dc = _rates(check)
     base = {"jl": jl, "jc": jc}
     singles = []
-    for k in PLAIN:
+    for k in (keys or PLAIN):
         vals = sorted(r[1][k] for r in learn if r[1].get(k) is not None)
         if len(vals) < MIN_LEARN:
             continue

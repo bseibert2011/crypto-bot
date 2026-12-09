@@ -98,3 +98,7 @@
   US residents: 131 contracts, so the lab watched 140 coins and the daily job took 90 minutes). Now only US
   perpetual-style contracts ("-CDE"), and the lab watches the contest coins plus the 12 busiest US contracts. Price
   and funding history are saved between runs, so only new data is downloaded.
+- 2026-12-08: the opportunity screen (bot/lab/screen.py, lab/screen/README.md; Brandon's idea): every coin, every day,
+  was there a chance at +1.5R (1.5x the distance to the stop) before the stop within 24 h? And within a week, with a
+  wider stop? Plus what came before those chances (learn 60 / check 30 days); confirmed signs become strategies that
+  sell at +1.5R (O/Q daily, V/U weekly).

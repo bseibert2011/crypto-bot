@@ -40,12 +40,12 @@ jobs:
           git config user.name "crypto-bot"
           git config user.email "actions@users.noreply.github.com"
           mkdir -p /tmp/out
-          cp -r lab/backtest lab/moves lab/smart lab/context lab/venue /tmp/out/ 2>/dev/null || true
+          cp -r lab/backtest lab/moves lab/smart lab/context lab/venue lab/screen /tmp/out/ 2>/dev/null || true
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            for d in backtest moves smart context venue; do [ -d /tmp/out/$d ] && rm -rf lab/$d && cp -r /tmp/out/$d lab/$d; done
+            for d in backtest moves smart context venue screen; do [ -d /tmp/out/$d ] && rm -rf lab/$d && cp -r /tmp/out/$d lab/$d; done
             python -m bot.lab.merge /tmp/out/backtest/pending.json
-            git add lab/backtest lab/strategies.json lab/changes.json lab/moves lab/smart lab/context lab/venue
+            git add lab/backtest lab/strategies.json lab/changes.json lab/moves lab/smart lab/context lab/venue lab/screen
             git diff --cached --quiet && exit 0
             git commit -qm "lab daily $(date -u +%Y-%m-%d)"
             git push -q && exit 0
