@@ -1,36 +1,38 @@
 [
  {
-  "id": "S120823~exit",
-  "name": "Bounce after a 7% drop \u00b7 5m \u00b7 exit: target 3R, stop x2",
-  "family": "drop_bounce",
+  "id": "S120720@4h~exit",
+  "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
+  "family": "vol_spike",
   "check_every": 5,
   "set": {
-   "drop_bars": 2,
-   "drop_pct": 0.073,
-   "bounce_vol": 2.3,
-   "stop_atr": 8.0,
-   "stop_max": 0.3,
+   "spike_pct": 0.024,
+   "spike_vol": 3.2,
+   "stop_atr": 5.25,
+   "stop_max": 0.15,
    "trail_start_r": 99,
    "trail_atr": [
     [
      0.0,
-     2.8
+     5.1
     ],
     [
      0.1,
-     3.8
+     6.1
     ],
     [
      0.25,
-     4.8
+     7.1
     ]
    ],
    "time_stop_hours": 48,
    "time_stop_min_gain": 1.0,
+   "position_pct": 0.5,
+   "max_positions": 2,
+   "chart": 240,
    "take_profit_r": 3.0
   },
-  "parent": "S120823",
-  "fix": "exit: target 3R, stop x2"
+  "parent": "S120720@4h",
+  "fix": "exit: target 3R, stop x1.5"
  },
  {
   "id": "UC4~exit",
