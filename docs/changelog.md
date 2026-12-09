@@ -113,3 +113,4 @@
   placebo hours, rule written down first). The big-move study now also tests weekday, day of month, days to month
   end and New York hour. Random daily-trend ideas hold for days again. Retired 4 exact copies (PF1, PF2, G2, SK2)
   and 2 clear losers (J, P).
+- 2026-12-09: 2-year check: a strategy must also make money in 2 of the 3 periods that don't overlap the 90-day test it was picked on (Claude's call; Brandon left it to Claude).

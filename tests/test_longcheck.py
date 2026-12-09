@@ -125,3 +125,14 @@ def test_report_shows_unseen_periods_and_what_it_cant_judge(tmp_path):
     txt = (tmp_path / "README.md").read_text()
     assert "+4.0% / 3 of 3" in txt and "(3)*" in txt and "C (looks every minute" in txt and "DOT 0.42%" in txt
     assert "abc123" in txt
+
+
+def test_must_also_win_in_the_periods_it_was_not_picked_on():
+    per = [{"return_pct": -1, "overlaps_90d": False}, {"return_pct": 5, "overlaps_90d": False},
+           {"return_pct": 4, "overlaps_90d": False}, {"return_pct": 9, "overlaps_90d": True}]
+    assert longcheck.holds(per, 1.3, 80)["holds_up"]
+    per[1]["return_pct"] = -2                       # 3 of 4 profitable? no: only 2 -> fails anyway
+    assert not longcheck.holds(per, 1.3, 80)["holds_up"]
+    per = [{"return_pct": 5, "overlaps_90d": False}, {"return_pct": -1, "overlaps_90d": False},
+           {"return_pct": -2, "overlaps_90d": False}, {"return_pct": 9, "overlaps_90d": True}]
+    assert not longcheck.holds(per, 1.3, 80)["holds_up"]

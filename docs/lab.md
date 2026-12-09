@@ -214,7 +214,8 @@ All of these, then Claude proposes it to Brandon with the numbers (a pull reques
 - Beats strategy A in the 90-day test **in both halves**, profit factor 1.3+, 30+ trades.
 - Beats strategy A live over 2+ weeks and 15+ closed live trades, with a worst drop no more than 1.5x A's.
 - **Holds up in the 2-year check** (lab/longcheck/README.md): made money in 3 of the 4 six-month periods, profit
-  factor 1.1+, 50+ trades. 90 days can be one kind of market; Grok's 3-year tests show most short-term winners fade.
+  factor 1.1+, 50+ trades, and made money in at least 2 of the 3 periods that don't overlap the 90-day test it was
+  picked on (added 2026-12-09). 90 days can be one kind of market; Grok's 3-year tests show most short-term winners fade.
 
 ## Honest limits
 

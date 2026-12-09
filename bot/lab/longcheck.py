@@ -135,9 +135,19 @@ def verdict(per, pf, closed):
     return {"periods_profitable": good, "holds_up": good >= PERIODS - 1 and (pf or 0) >= 1.1 and closed >= 50}
 
 
+def holds(per, pf, closed):
+    """The full rule (Claude's decision 2026-12-09, Brandon left it to Claude): profit in 3 of the 4 periods, profit
+    factor 1.1+, 50+ trades, AND profit in at least 2 of the 3 periods that don't overlap the 90-day test the
+    strategy was picked on (so a strategy can't pass just by fitting the recent market)."""
+    v, u = verdict(per, pf, closed), unseen(per)
+    need = max(1, u["unseen_periods"] - 1)
+    v["holds_up"] = v["holds_up"] and u["unseen_profitable"] >= need
+    return {**v, **u}
+
+
 def unseen(per):
-    """Only the periods that don't overlap the 90-day test: average return and how many made money (information
-    only; the holds-up rule above is unchanged)."""
+    """Only the periods that don't overlap the 90-day test: average return and how many made money. Part of the
+    holds-up rule since 2026-12-09 (see holds())."""
     rest = [c for c in per if not c.get("overlaps_90d")]
     if not rest:
         return {"unseen_periods": 0, "unseen_avg_pct": None, "unseen_profitable": 0}
@@ -243,7 +253,7 @@ def main():
         pf, n = pooled([pr["trades"][v["id"]] for pr in per_res])
         rows.append({"id": v["id"], "name": v["name"], "return_90d": ret90.get(v["id"]),
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
-                     "closed": n, "profit_factor": pf, "periods": per, **verdict(per, pf, n), **unseen(per)})
+                     "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),
