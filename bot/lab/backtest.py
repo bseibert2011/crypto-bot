@@ -20,7 +20,7 @@ from pathlib import Path
 from bot import afterexit, entrycheck
 from bot.data import AlpacaData, market_data
 from bot.indicators import atr
-from bot.lab import exitlab, review, venue
+from bot.lab import exitlab, review, scorecard, venue
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.sessions import check_stats
@@ -164,6 +164,7 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
     curve = {v["id"]: [] for v in tested}
     pend = {v["id"]: {} for v in tested}          # waiting limit buys
     btc = coins.get("BTC/USD")
+    hours, btc_hourly = [], []                     # for the big-firm scorecard (daily returns, Bitcoin comparison)
 
     now, steps = first, 0
     while now <= last:
@@ -184,6 +185,9 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                              "base": [new[s]] if new[s] else [], "b15": None, "frac": 1.0, "_c": c,
                              "ctx": timeline.ctx(s, now) if timeline else None}
             win_cache = {}
+            if on15 and now.minute == 0:
+                hours.append(now)
+                btc_hourly.append((market.get("BTC/USD") or {}).get("bid"))
             for v in tested:
                 vid, p = v["id"], pars[v["id"]]
                 look = look_any[vid]
@@ -232,8 +236,11 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             review.hours_to_peak(t, *coins[t["symbol"]].around(parse(t["ts"]) - timedelta(hours=float(t.get("held_hours") or 0)),
                                                                timedelta(0), timedelta(hours=float(t.get("held_hours") or 0)), times=True))
             for t in sells])
+        st["score"] = scorecard.one(curve[vid], hours, btc_hourly if all(btc_hourly) else None,
+                                    [t.get("pnl_pct") for t in trades[vid] if t["side"] in ("sell", "cover")], cash0)
         results.append({"id": vid, "name": v["name"], "check_every": v["check_every"], "about": v.get("about", ""), **st})
     results.sort(key=lambda r: -r["value"])
+    scorecard.deflate([r["score"] for r in results])
     return {"from": iso(trade_from), "to": iso(last), "days": round(days, 1), "coins": len(coins),
             "results": results, "trades": trades}
 
@@ -267,6 +274,7 @@ def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=ST
     out = dict(parts[0])
     out["results"] = sorted((r for pt in parts for r in pt["results"]), key=lambda r: -r["value"])
     out["trades"] = {k: v for pt in parts for k, v in pt["trades"].items()}
+    scorecard.deflate([r["score"] for r in out["results"] if "score" in r])   # luck correction over ALL strategies, not one shard
     return out
 
 
@@ -376,6 +384,7 @@ def write_report(out, folder):
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]
     lines += entry_exit_section(out["results"])
     lines += review_section(out["results"])
+    lines += scorecard.section(out["results"])
     if out.get("sweeps"):
         lines += ["## Settings sweep", "",
                   "The best strategies, each with one setting changed at a time (entry trigger lower/higher, stop tighter/wider, "
