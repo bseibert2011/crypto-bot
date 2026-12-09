@@ -2,7 +2,7 @@
 
 Every coin, every day: was there a chance at **+1.5R or better** (R = the distance to the bot's usual stop: 2x the 15-minute ATR, 4-12%), reached before the stop, within 24 hours? And every week, holding up to 7 days with a wider stop (2x the daily ATR, 6-25%)? Then: what showed up before those chances, found on the first 60 days and kept only if it still worked on the last 30 unseen days.
 
-**Daily:** 44.6% of coin-days had a long chance, 49.1% a short chance. **Weekly:** 14.3% of coin-weeks had a long chance, 44.4% a short chance.
+**Daily:** 44.6% of coin-days had a long chance, 49.0% a short chance. **Weekly:** 14.3% of coin-weeks had a long chance, 44.4% a short chance.
 
 Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 16.3% / 19.8%, 16:00 15.6% / 20.0%, 14:00 15.3% / 19.8%, 5:00 15.6% / 19.3%.
 
@@ -56,12 +56,12 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | ENA | 98 | 74% | 77% |
 | NEAR | 98 | 77% | 72% |
 | ZEC | 98 | 71% | 76% |
-| ARB | 98 | 65% | 72% |
+| ARB | 98 | 65% | 71% |
 | PEPE | 98 | 69% | 63% |
 | BAT | 98 | 62% | 64% |
 | FIL | 98 | 57% | 67% |
-| UNI | 98 | 55% | 63% |
 | LDO | 98 | 54% | 63% |
+| UNI | 98 | 55% | 62% |
 | BONK | 98 | 54% | 61% |
 | RENDER | 98 | 57% | 58% |
 | CRV | 98 | 51% | 63% |
@@ -75,7 +75,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| daily swings, last 3 days vs last 30 1.34x or more | 1.34x / 1.33x | 15.45% vs 13.86% | 17603 |
+| daily swings, last 3 days vs last 30 1.34x or more | 1.34x / 1.34x | 15.5% vs 13.88% | 17583 |
 
 ## What came before a daily short chance
 
@@ -87,7 +87,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.12x / 1.96x | 47.44% vs 2.63% | 1638 |
 | S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.88x / 2.12x | 51.28% vs 1.54% | 195 |
 | S&P 500 today -0.4% to +0.3% and funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.69x / 1.73x | 41.94% vs 11.29% | 62 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.39x / 1.55x | 37.36% vs 2.93% | 273 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.39x / 1.54x | 37.36% vs 2.93% | 273 |
 | day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 today -0.4% to +0.3% | 2.31x / 1.42x | 34.29% vs 2.64% | 2730 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
