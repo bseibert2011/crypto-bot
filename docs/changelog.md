@@ -149,3 +149,8 @@
   signal a strategy gives on its own, with its own exits and real costs but without the account rules (trades at once,
   bet size, floor, pauses), next to random signals. A "hidden winner" (signals win, its normal run lost) gets a version
   with more room to take them (MR ids). Shown in lab/backtest/README.md and on the dashboard. Contest bot unchanged.
+- 2026-12-09 (evening): first 2-year results on all chart sizes. Average per 6 months: 15-minute charts -12.4% (2 of 22
+  strategies profitable), 1-hour -5.9% (3 of 10), 4-hour +2.4% (4 of 10). Entry beats random entries with the same exit:
+  UC4 with the rescue exit (+0.96% a trade, 3 of 4 periods, only 1 of 5 other hours also works, not riding Bitcoin) and
+  Grok's flush bounce on 4-hour candles (+3.32% a trade, 4 of 4 periods). Chart versions that hold up with a real entry
+  now join the lab like rescues. Fixed: two 2-year runs finishing close together collided when saving.

@@ -37,11 +37,16 @@ jobs:
         run: |
           git config user.name "crypto-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add lab/longcheck
-          git diff --cached --quiet && exit 0
-          git commit -qm "lab 2-year check $(date -u +%Y-%m-%d)"
+          # the results are rebuilt from scratch each run, so on top of the newest main our files simply win
+          # (two runs finishing close together used to collide here and lose the second run's results)
+          rm -rf /tmp/longcheck && cp -r lab/longcheck /tmp/longcheck
           for i in 1 2 3 4 5; do
-            git pull --rebase -q && git push -q && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf lab/longcheck && cp -r /tmp/longcheck lab/longcheck
+            git add lab/longcheck
+            git diff --cached --quiet && exit 0
+            git commit -qm "lab 2-year check $(date -u +%Y-%m-%d)"
+            git push -q && exit 0
             sleep $((i * 5))
           done
           exit 1

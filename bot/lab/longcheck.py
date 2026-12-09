@@ -588,7 +588,15 @@ def main():
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
            "rescue": rescued_rows, "edge_check": edge_rows}
     write(out, lab / "longcheck")
-    (lab / "longcheck" / "rescued.json").write_text(json.dumps([x["strategy"] for x in rescued_rows if x["rescued"]], indent=1))
+    joins = [x["strategy"] for x in rescued_rows if x["rescued"]]
+    # a strategy that only works on a bigger chart joins the lab too, when it holds up and its entry beats random
+    # entries with the same exit (Brandon, 2026-12-09)
+    real = {e["id"] for e in edge_rows if "the entry adds" in e["verdict"]}
+    for r in rows:
+        if r["holds_up"] and r["id"] in real and by_id[r["id"]].get("chart_of"):
+            v = by_id[r["id"]]
+            joins.append({**v, "parent": v["chart_of"], "fix": f"{v['set']['chart'] // 60}-hour chart"})
+    (lab / "longcheck" / "rescued.json").write_text(json.dumps(joins, indent=1))
     for r in rows:
         print(f"  {r['id']}: {r['avg_period_return_pct']:+.1f}% per 6 months, {r['closed']} trades, PF {r['profit_factor']}, "
               f"profitable in {r['periods_profitable']}/{r.get('periods_active', PERIODS)} periods traded -> {r['status']}", flush=True)
