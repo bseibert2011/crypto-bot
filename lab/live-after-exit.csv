@@ -1,6 +1,7 @@
 strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours_to_high,watched_hours,done
-O,2026-12-09T15:31:00+00:00,NEAR/USD,trail,2.9333942628571426,4.0,watching,0.0,-2.27,-1.73,0.0,1.28,False
-O,2026-12-09T15:55:43+00:00,AAVE/USD,trail,92.57588,4.0,watching,0.21,-1.17,-1.01,0.07,0.87,False
-V,2026-12-09T15:55:43+00:00,AAVE/USD,trail,92.57588,4.0,watching,0.21,-1.17,-1.01,0.07,0.87,False
-R,2026-12-09T16:22:00+00:00,ETH/USD,trail,1515.1610295714288,4.0,watching,0.16,-0.35,-0.19,0.13,0.43,False
-V,2026-12-09T16:22:00+00:00,ETH/USD,trail,1515.1610295714288,4.0,watching,0.16,-0.35,-0.19,0.13,0.43,False
+O,2026-12-09T15:31:00+00:00,NEAR/USD,trail,2.9333942628571426,4.0,watching,0.0,-2.74,-2.6,0.0,1.53,False
+O,2026-12-09T15:55:43+00:00,AAVE/USD,trail,92.57588,4.0,watching,0.21,-1.4,-1.36,0.07,1.12,False
+V,2026-12-09T15:55:43+00:00,AAVE/USD,trail,92.57588,4.0,watching,0.21,-1.4,-1.36,0.07,1.12,False
+R,2026-12-09T16:22:00+00:00,ETH/USD,trail,1515.1610295714288,4.0,watching,0.16,-0.54,-0.51,0.13,0.68,False
+V,2026-12-09T16:22:00+00:00,ETH/USD,trail,1515.1610295714288,4.0,watching,0.16,-0.54,-0.51,0.13,0.68,False
+O,2026-12-09T16:52:55+00:00,AVAX/USD,trail,5.8623064,4.0,watching,0.0,0.0,0.0,0.0,0.17,False
