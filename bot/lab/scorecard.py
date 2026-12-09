@@ -44,6 +44,23 @@ def _moments(xs):
     return m, sd, skew, kurt
 
 
+def t_stat(returns):
+    """How sure we are the average trade isn't zero: average / spread * sqrt(trades). None under 5 trades."""
+    tr = [x for x in returns if x is not None]
+    if len(tr) < 5:
+        return None
+    m, sd, _, _ = _moments(tr)
+    return round(m / sd * math.sqrt(len(tr)), 2) if sd else None
+
+
+def evidence(t):
+    """A grade, not a pass/fail line (2026-12-09, after Grok's pushback and a check of our sample sizes: a hard t-stat 3
+    or deflated Sharpe 0.95 on 90 days fails even a strategy with a real Sharpe of 3, every time)."""
+    if t is None:
+        return "too few trades"
+    return "strong" if t >= 3 else "fair" if t >= 2 else "weak" if t > 0 else "none"
+
+
 def one(values, times, btc_values, trade_returns, start):
     """Scorecard of one strategy. values/btc_values: hourly account value / Bitcoin price at `times`."""
     out = {}
@@ -73,10 +90,7 @@ def one(values, times, btc_values, trade_returns, start):
             since += 1
         longest = max(longest, since)
     out["longest_dd_days"] = round(longest / 24, 1)
-    tr = [x for x in trade_returns if x is not None]
-    if len(tr) >= 5:
-        tm, tsd, _, _ = _moments(tr)
-        out["t_stat"] = round(tm / tsd * math.sqrt(len(tr)), 2) if tsd else None
+    out["t_stat"] = t_stat(trade_returns)
     if btc_values and len(btc_values) == len(values):
         _, b = _daily([btc_values[0]] + btc_values, [times[0] - timedelta(days=1)] + times)
         k = min(len(b), len(r))
@@ -121,7 +135,9 @@ def section(results, top=20):
     rows.sort(key=lambda r: -(r["score"].get("deflated_sharpe") or 0))
     f = lambda v, s="": "—" if v is None else f"{v}{s}"
     out = ["## Big-firm scorecard", "",
-           "What professional desks check before real money (bot/lab/scorecard.py). Sharpe: return per unit of swings per "
+           "What professional desks check before real money (bot/lab/scorecard.py). These are evidence grades, not pass/fail "
+           "lines: on 90 days even a genuinely good strategy can't reach the firms' bars, so the hard tests are the unseen "
+           "periods of the 2-year check (where this t-stat is graded again on far more trades). Sharpe: return per unit of swings per "
            "year, after costs (above ~2 in a past test is suspicious). t-stat: how sure the average trade isn't zero "
            "(firms want 3+). Real after luck: the chance the Sharpe is real after correcting for how many strategies were "
            f"tried today ({rows[0]['score'].get('tries', '?')}); 0.95+ counts. Beta: how much it just follows Bitcoin "

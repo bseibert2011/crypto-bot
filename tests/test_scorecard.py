@@ -61,3 +61,10 @@ def test_drawdown_duration():
     vals = _curve([0.01] * 5 + [-0.01] * 10 + [0.0] * 20 + [0.03] * 10)
     s = scorecard.one(vals, _hours(len(vals)), None, [], 10000.0)
     assert 25 <= s["longest_dd_days"] <= 40
+
+
+def test_evidence_grades():
+    assert scorecard.t_stat([0.01] * 3) is None
+    assert scorecard.evidence(None) == "too few trades"
+    assert scorecard.evidence(3.2) == "strong" and scorecard.evidence(2.1) == "fair"
+    assert scorecard.evidence(1.0) == "weak" and scorecard.evidence(-0.5) == "none"

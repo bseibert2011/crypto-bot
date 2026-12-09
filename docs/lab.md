@@ -231,11 +231,13 @@ All of these, then Claude proposes it to Brandon with the numbers (a pull reques
 - **Holds up in the 2-year check** (lab/longcheck/README.md): made money in 3 of the 4 six-month periods, profit
   factor 1.1+, 50+ trades, and over the 3 periods that don't overlap the 90-day test it was picked on: profit in 2
   of them and a profit on average (added 2026-12-09). 90 days can be one kind of market; Grok's 3-year tests show most short-term winners fade.
-- **Passes the big-firm scorecard** (lab/backtest/README.md, added 2026-12-09 from Brandon's "how would a big firm
-  test this" checklist): per-trade t-stat 3+; "real after luck" (deflated Sharpe, correcting for the ~200 strategies
-  tested each day) 0.95+; and not just riding Bitcoin: its profit not explained by Bitcoin's moves (alpha) is positive,
-  and if beta to Bitcoin is beyond ±0.5 it must also have made money in the 2-year periods where Bitcoin went the
-  "wrong" way for it. A Sharpe above 3 in the past test is treated as a warning sign of overfitting, not a reason to switch.
+- **Big-firm scorecard, as evidence grades, not pass/fail** (added 2026-12-09 from Brandon's "how would a big firm
+  test this" checklist; changed the same day after Grok's pushback and a check of our sample sizes). A hard t-stat 3
+  or deflated Sharpe 0.95 on 90 days fails even a strategy with a genuinely excellent Sharpe of 3, every time, so
+  those would only block real edges. The hard tests stay the unseen data above. The proposal to Brandon shows: the
+  evidence grade from the 2-year check's unseen trades (t-stat: strong 3+, fair 2-3, weak under 2), its alpha and beta
+  against Bitcoin (a strategy that mostly follows Bitcoin has to say so), and a warning if its 90-day Sharpe is above 3
+  (likely fit to old prices). A "weak" grade is allowed to switch only with Brandon told plainly that it's weak.
 
 ## Honest limits
 

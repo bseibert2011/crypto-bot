@@ -32,6 +32,7 @@ from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
 from bot.lab.manage import _rounded
 from bot.lab.variants import load
+from bot.lab import scorecard
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PERIODS = 4
@@ -304,13 +305,16 @@ def write(out, folder):
              "Unseen = only the periods that don't overlap the 90-day test the strategies were picked on (marked *): the "
              "fairest view of how they do on prices they were never chosen for. Shown for information; the holds-up rule "
              "is unchanged.", "",
-             "| Strategy | 90-day test | Average per 6 months | Unseen periods: average / made money | Trades | Profit factor | "
-             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (7 + PERIODS) + "|"]
+             "Evidence = the per-trade t-stat over the unseen periods' trades (how sure we are the average trade isn't "
+             "zero): strong 3+ (what big firms want), fair 2-3, weak under 2. A grade for Brandon, not a pass/fail line.", "",
+             "| Strategy | 90-day test | Average per 6 months | Unseen periods: average / made money | Evidence (unseen t-stat) | Trades | Profit factor | "
+             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (8 + PERIODS) + "|"]
     for r in rows:
         r90 = "—" if r.get("return_90d") is None else f"{r['return_90d']:+.1f}%"
         per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){'*' if c.get('overlaps_90d') else ''}" for c in r["periods"])
         un = "—" if r.get("unseen_avg_pct") is None else f"{r['unseen_avg_pct']:+.1f}% / {r['unseen_profitable']} of {r['unseen_periods']}"
-        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {un} | {r['closed']} | "
+        ev = f"{r.get('evidence', '—')} ({r['unseen_t']})" if r.get("unseen_t") is not None else r.get("evidence", "—")
+        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {un} | {ev} | {r['closed']} | "
                      f"{r.get('profit_factor')} | {per} | {'**holds up**' if r['holds_up'] else r.get('status', 'no')} |")
     if rows:
         lines += ["", "Periods: " + ", ".join(f"{k + 1} = {c['from'][:10]} to {c['to'][:10]}{' (overlaps the 90-day test)' if c.get('overlaps_90d') else ''}"
@@ -403,7 +407,10 @@ def main():
         for c, o in zip(per, overlaps(per, window)):
             c["overlaps_90d"] = o
         pf, n = pooled([pr["trades"][v["id"]] for pr in per_res])
+        ut = scorecard.t_stat([t.get("pnl_pct") for pr, c in zip(per_res, per) if not c.get("overlaps_90d")
+                               for t in pr["trades"][v["id"]] if t.get("side") in ("sell", "cover")])
         rows.append({"id": v["id"], "name": v["name"], "return_90d": ret90.get(v["id"]),
+                     "unseen_t": ut, "evidence": scorecard.evidence(ut),
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                      "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
