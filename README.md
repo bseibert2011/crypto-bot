@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 09, 10:00 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 09, 10:15 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$481.75** (-3.6% vs $500.00 start) |
+| **Total value** | **$480.35** (-3.9% vs $500.00 start) |
 | Vault (locked profit) | $0.00 |
-| Trading money | $481.75 (stops opening trades at $250.00) |
+| Trading money | $480.35 (stops opening trades at $250.00) |
 | Cash | $94.67 |
 | Closed trades | 4 (0 wins, 0% win rate), net -$26.00 |
 
@@ -14,8 +14,8 @@ _Paper money. Updated every 15 minutes. Last update: Dec 09, 10:00 AM ET_
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| SHIB/USD | 3.3033e-06 | 3.41e-06 | +3.2% | 3.17117e-06 | Dec 09 02:15 AM |
-| ONDO/USD | 0.234324 | 0.23752 | +1.4% | 0.224951 | Dec 09 03:30 AM |
+| SHIB/USD | 3.3033e-06 | 3.395e-06 | +2.8% | 3.17117e-06 | Dec 09 02:15 AM |
+| ONDO/USD | 0.234324 | 0.23685 | +1.1% | 0.224951 | Dec 09 03:30 AM |
 
 ## Last 15 closed trades
 
