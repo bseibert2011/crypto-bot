@@ -79,6 +79,15 @@ def check_pnl(trades, cut, hours=None):
     return round(total, 2)
 
 
+def check_stats(trades, cut):
+    """The unseen check days in one line: trades opened from `cut` on, the money they made and their profit factor
+    (None if none lost)."""
+    rows = [t["pnl"] for t in trades if t.get("side") in ("sell", "cover") and t.get("pnl") is not None
+            and _entry_time(t) >= cut]
+    won, lost = sum(x for x in rows if x > 0), -sum(x for x in rows if x < 0)
+    return {"n": len(rows), "pnl": round(sum(rows), 2), "pf": round(won / lost, 2) if lost else None}
+
+
 def describe(hours):
     return ", ".join(NAMES[h] for h in hours)
 

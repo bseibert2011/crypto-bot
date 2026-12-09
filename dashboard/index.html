@@ -414,7 +414,7 @@ function renderLab(s) {
     : [el("tr", {}, [el("td", {colSpan: 4, className: "empty", textContent: E ? "No sign has held up on unseen days yet." : "The first study runs with the next daily lab job."})])]));
 
   $("changes").replaceChildren(...(lab.changes || []).slice().reverse().map(c => el("div", {className: "change"}, [
-    el("b", {className: c.action === "added" ? "add" : "ret", textContent: c.action === "added" ? "Added " : "Retired "}),
+    el("b", {className: c.action === "added" ? "add" : c.action === "retired" ? "ret" : "", textContent: c.action === "added" ? "Added " : c.action === "retired" ? "Retired " : "Changed "}),
     el("span", {textContent: c.id + ". " + c.name}), el("div", {className: "muted", textContent: c.at + " · " + c.reason + " (" + c.by + ")"})])));
   if (!(lab.changes || []).length) $("changes").append(el("div", {className: "empty", textContent: "Nothing yet."}));
 }

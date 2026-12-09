@@ -45,7 +45,7 @@ any new idea. Files: `data/after_exit.csv` (contest bot), `lab/live-after-exit.c
 
 ## More data (Brandon, 2026-12-07: "try a little of everything")
 
-The lab now runs up to 40 strategies, including fast and loose ones that look for buys every minute, new entry ideas
+The lab now runs up to 90 strategies, including fast and loose ones that look for buys every minute, new entry ideas
 (momentum bursts, bounces after a drop) and two **random-entry controls** (Y, Z). The controls answer the most
 important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
 good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
@@ -174,9 +174,13 @@ Every number uses finished days only, so the past test never peeks ahead. How it
 - **Add** (up to 3 a day): a new idea with 30+ trades, profit factor 1.2+, a profit overall **and in both halves**
   of the 90 days, worst drop smaller than 30%.
 - **Live trial** (when nothing passes): up to 4 of the best new ideas that beat strategy A by 5+ points with 15+
-  trades and profit factor 0.8+. Keeps fresh ideas rotating in.
+  trades, **made money** and have a profit factor of 1.0+ (idea panel 2026-12-09: A stops trading mid-test after its
+  cash floor, so "beat A" alone let in losers). Keeps fresh ideas rotating in.
+- **Learned versions must also win on unseen days** (idea panel 2026-12-09): versions built from the same 90 days
+  (big-move study signs, learned exits/entries/hours/moods/flips/deploy, settings sweeps; origins study, learned,
+  sweep) must also make money on the last 30 days on their own: 10+ trades there, profit factor 1.2+.
 - **Retire**: down 50% live; or, after 7+ days live and 8+ live trades, more than 3 points behind strategy A live
-  and also losing in the 90-day test (profit factor under 1). At 40 strategies, the weakest one 3+ days old makes
+  and also losing in the 90-day test (profit factor under 1). At 90 strategies (MAX_ACTIVE), the weakest one 3+ days old makes
   room for a better newcomer.
 
 Claude can also add or retire strategies by hand (edit `lab/strategies.json`, note it in `lab/changes.json` with
@@ -193,6 +197,14 @@ Random new ideas (40 a day, random settings) and the exit menu with stop widths 
 bot/lab/longcheck.py, weekly on GitHub (Sundays) and on demand: the contest rules, the random controls and the 12
 best strategies of the daily job, replayed on 2 years of 15-minute prices with market context. Four 6-month periods;
 "holds up" = profit in 3 of 4, profit factor 1.1+, 50+ trades. Results: lab/longcheck/README.md.
+
+## US-close fade and placebo hours (idea panel 2026-12-09)
+Family us_close_fade (bot/lab/signals.py): on NYSE days, at the close of the candle ending 4 PM New York time, buys
+BTC/ETH/SOL/XRP after a 1%+ fall in that hour while Bitcoin fell 0.4%+ (short version: after a rise), stop 1.5x the
+hour's move (1.5-4%), sells at 1x the risk or after 4 hours. Why: ETF market makers trade at the 3-4 PM benchmark
+rate, which can push prices away from fair value. UC1/UC2 trade it; UC3-UC6 run the same rule at 11 AM and 2 AM as
+placebos: if they do as well, the US close isn't the reason. Strategies marked "long_check" are always in the 2-year
+check, since they trade too rarely for the 90-day test.
 
 ## When a strategy is good enough for the contest bot
 

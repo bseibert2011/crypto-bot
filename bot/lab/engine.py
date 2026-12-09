@@ -26,7 +26,7 @@ def _feats(m, btc_4h):
 from bot.lab.context import regime as regime_of
 from bot.lab.sessions import hours_ok
 from bot.lab.shorts import LabLedger, flip_bars, mirror, short_stop
-from bot.lab.signals import FAMILIES
+from bot.lab.signals import FAMILIES, NEEDS_BTC, STOPS
 from bot.strategy import initial_stop
 
 
@@ -70,6 +70,11 @@ def split_forming(agg, minutes, now):
 MAKER_FEE = 0.0015        # Alpaca's fee for limit orders that wait on the book (market orders: 0.25%)
 
 
+def _own_stop(p, dist):
+    """Settings that put the stop exactly `dist` away (a family that sets each trade's stop, signals.STOPS)."""
+    return p if dist is None else {**p, "stop_atr": 0.0, "stop_min": dist, "stop_max": dist}
+
+
 def _fill_limits(ledger, pending, p, now, market):
     """Limit buys waiting on the book: filled at the limit price once the price trades below it (not just touches,
     since other orders at that price may be ahead of ours); cancelled when their time runs out."""
@@ -82,7 +87,7 @@ def _fill_limits(ledger, pending, p, now, market):
             pending.pop(sym)
             dollars = min(o["dollars"], ledger.cash)
             if dollars >= 10:
-                stop = initial_stop(o["limit"], m.get("atr") or o["atr"], p)
+                stop = initial_stop(o["limit"], m.get("atr") or o["atr"], _own_stop(p, o.get("stop_pct")))
                 pv = venue.params(p, sym, o["limit"])
                 fee = pv["fee"] if p.get("venue") == "cb_futures" else p.get("maker_fee", MAKER_FEE)
                 t = ledger.buy(sym, o["limit"], dollars, stop, now, {**pv, "slippage": 0.0, "fee": fee},
@@ -133,11 +138,17 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         look = False
     if look:
         fn = FAMILIES[variant["family"]]
+        stop_fn = STOPS.get(variant["family"])
+        btc_b15 = (market.get("BTC/USD") or {}).get("b15") if variant["family"] in NEEDS_BTC else None
+        if btc_b15 and sig_short:
+            btc_b15 = flip_bars(btc_b15)
         picks = []
         for sym, m in market.items():
             if sym in ledger.positions or sym in pending or ledger.in_cooldown(sym, now) or not m.get("ask") or not m.get("b15"):
                 continue
             if p.get("venue") == "cb_futures" and not venue.listed(sym):    # no Coinbase futures contract: can't trade it
+                continue
+            if p.get("coins") and sym not in p["coins"]:                   # a strategy limited to some coins
                 continue
             f = None
             if p.get("when"):                    # only trade in the conditions this version learned (deploy map)
@@ -146,14 +157,15 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                     continue
             if sig_short:
                 mm, b4, bt = mirror(m, btc_4h, btc_trend)
-                score = fn({**mm, "btc_4h": b4, "btc_trend": bt, "symbol": sym, "now": now}, p)
+                snap = {**mm, "btc_4h": b4, "btc_trend": bt, "symbol": sym, "now": now, "btc_b15": btc_b15}
             else:
-                score = fn({**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now}, p)
+                snap = {**m, "btc_4h": btc_4h, "btc_trend": btc_trend, "symbol": sym, "now": now, "btc_b15": btc_b15}
+            score = fn(snap, p)
             if score is not None:
                 if f is None and p.get("record_features", True):
                     f = _feats(m, btc_4h)
-                picks.append((score, sym, f))
-        for score, sym, f in sorted(picks, key=lambda x: (x[0], x[1]), reverse=True):
+                picks.append((score, sym, f, stop_fn(snap, p) if stop_fn else None))
+        for score, sym, f, dist in sorted(picks, key=lambda x: (x[0], x[1]), reverse=True):
             fi = {k: round(f[k], 5) for k in DEPLOY_KEYS if f and f.get(k) is not None}
             if not ledger.can_open(prices, now, p) or len(ledger.positions) + len(pending) >= p["max_positions"]:
                 break
@@ -166,7 +178,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                 if not m.get("bid"):
                     continue
                 pv = venue.params(p, sym, m["bid"])
-                stop = short_stop(m["bid"] * (1 - pv["slippage"]), m["atr"], p)
+                stop = short_stop(m["bid"] * (1 - pv["slippage"]), m["atr"], _own_stop(p, dist))
                 trades.append(ledger.open_short(sym, m["bid"], dollars, stop, now, pv, info={"score": round(score, 4), "regime": mood, "f": fi}))
                 last = m["base"][-1]["t"] if m.get("base") else None
                 ledger.positions[sym]["last_bar"] = ledger.positions[sym]["inv"]["last_bar"] = last
@@ -176,11 +188,11 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                 last = m["base"][-1]["t"] if m.get("base") else iso(now)
                 nxt = iso(parse(last) + timedelta(minutes=1)) if m.get("base") else iso(now)
                 pending[sym] = {"limit": px * (1 - p.get("limit_offset", 0.0)), "dollars": dollars, "atr": m["atr"],
-                                "score": round(score, 4), "placed": iso(now), "placed_bar": nxt,
+                                "score": round(score, 4), "placed": iso(now), "placed_bar": nxt, "stop_pct": dist,
                                 "expires": iso(now + timedelta(minutes=p.get("limit_wait_min", 15)))}
                 continue
             pv = venue.params(p, sym, m["ask"])
-            stop = initial_stop(m["ask"] * (1 + pv["slippage"]), m["atr"], p)
+            stop = initial_stop(m["ask"] * (1 + pv["slippage"]), m["atr"], _own_stop(p, dist))
             trades.append(ledger.buy(sym, m["ask"], dollars, stop, now, pv, info={"score": round(score, 4), "regime": mood, "f": fi}))
             ledger.positions[sym]["last_bar"] = m["base"][-1]["t"] if m.get("base") else None
     ledger.can_open(prices, now, p)         # keeps the day's starting balance current

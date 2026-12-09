@@ -4,7 +4,8 @@ or None.
 snapshot keys: b15 (recent 15-min candles, oldest first; the last one may still be forming),
 frac (how much of that last candle has happened, 1.0 = finished), trend (hourly close above its 50-hour
 average; None = not enough history), btc_4h (Bitcoin's change over 4 hours, or None), btc_trend (Bitcoin's
-hourly close above its 200-hour average; None = not enough history).
+hourly close above its 200-hour average; None = not enough history), symbol, now (the moment, UTC),
+btc_b15 (Bitcoin's recent 15-min candles, only for families in NEEDS_BTC; upside down for shorts).
 """
 import hashlib
 
@@ -232,7 +233,95 @@ def stocks_follow(m, p):
     return nd + s1
 
 
+# NYSE full-day closures 2024-2027 (published years ahead, so using them is no peek at the future)
+NYSE_HOLIDAYS = frozenset("""
+2024-01-01 2024-01-15 2024-02-19 2024-03-29 2024-05-27 2024-06-19 2024-07-04 2024-09-02 2024-11-28 2024-12-25
+2025-01-01 2025-01-09 2025-01-20 2025-02-17 2025-04-18 2025-05-26 2025-06-19 2025-07-04 2025-09-01 2025-11-27 2025-12-25
+2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25
+2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24
+""".split())
+
+
+def nyse_open_day(d):
+    """d: a date in New York. Weekdays except NYSE holidays (half days count as trading days)."""
+    return d.weekday() < 5 and d.isoformat() not in NYSE_HOLIDAYS
+
+
+def _close_at(b15, end):
+    """Close of the 15-minute candle that ends at `end` (UTC datetime), or None if it's missing."""
+    from datetime import datetime, timedelta
+    want = end - timedelta(minutes=15)
+    for b in reversed(b15[-12:]):
+        t = datetime.fromisoformat(str(b["t"]).replace("Z", "+00:00"))
+        if t == want:
+            return b["c"]
+        if t < want:
+            return None
+    return None
+
+
+def us_close_move(m, p):
+    """For us_close_fade: (coin's real move, Bitcoin's real move) over the hour to at_hour_et:00 New York time, measured
+    at the close of the candle ending then, or None if it isn't that moment, not an NYSE day or a candle is missing.
+    Shorts see upside-down prices: the moves are turned back into real-price terms here."""
+    from datetime import datetime, time, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    now, b, bb = m.get("now"), m.get("b15") or [], m.get("btc_b15") or []
+    if now is None or now.minute or len(b) < 5 or len(bb) < 5:
+        return None
+    et = ZoneInfo("America/New_York")
+    day = now.astimezone(et).date()
+    end = datetime.combine(day, time(int(p.get("at_hour_et", 16))), tzinfo=et).astimezone(timezone.utc)
+    if now != end or not nyse_open_day(day):
+        return None
+    # the candle ending at `end` must be finished: either a later candle has started (the live lab may already hold
+    # the first seconds of the next one) or it is the last candle and fully closed
+    last = datetime.fromisoformat(str(b[-1]["t"]).replace("Z", "+00:00"))
+    if last < end - timedelta(minutes=15) or (last == end - timedelta(minutes=15) and m.get("frac", 1.0) < 1.0):
+        return None
+    c1, c0 = _close_at(b, end), _close_at(b, end - timedelta(hours=1))
+    k1, k0 = _close_at(bb, end), _close_at(bb, end - timedelta(hours=1))
+    if not (c1 and c0 and k1 and k0):
+        return None
+    w, wb = c1 / c0 - 1, k1 / k0 - 1
+    if (p.get("side") == "short") != bool(p.get("flip")):          # upside-down prices: back to real moves
+        w, wb = 1 / (1 + w) - 1, 1 / (1 + wb) - 1
+    return w, wb
+
+
+def us_close_fade(m, p):
+    """Panel idea 2026-12-09 (rule frozen before testing): US-hours selling or buying (ETF flows, desks squaring up
+    before the US close) pushes the big coins away from fair value in the last hour, and it partly comes back after.
+    At the close of the candle ending at_hour_et:00 New York time (16 = the US close; 11 and 2 are placebos) on NYSE
+    days, for the coins in p["coins"]: buys when the coin fell w_min+ in that hour and Bitcoin fell b_min+; as a short,
+    sells when both rose that much. Stop: stop_move_x x the hour's move, within stop_min-stop_max (see stop_pct)."""
+    if p.get("coins") and m.get("symbol") not in p["coins"]:
+        return None
+    mv = us_close_move(m, p)
+    if mv is None:
+        return None
+    w, wb = mv
+    wmin, bmin = p.get("w_min", 0.01), p.get("b_min", 0.004)
+    if (p.get("side") == "short") != bool(p.get("flip")):
+        hit = w >= wmin and wb >= bmin
+    else:
+        hit = w <= -wmin and wb <= -bmin
+    return abs(w) * 100 if hit else None
+
+
+def us_close_stop(m, p):
+    """us_close_fade's stop distance for this trade: stop_move_x x the hour's move, within stop_min-stop_max."""
+    mv = us_close_move(m, p)
+    if mv is None:
+        return None
+    return min(max(p.get("stop_move_x", 1.5) * abs(mv[0]), p["stop_min"]), p["stop_max"])
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
-            "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow}
+            "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow,
+            "us_close_fade": us_close_fade}
+# families that set each trade's own stop distance (engine.step), and that need Bitcoin's candles in the snapshot
+STOPS = {"us_close_fade": us_close_stop}
+NEEDS_BTC = {"us_close_fade"}

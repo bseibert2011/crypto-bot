@@ -106,3 +106,10 @@
   bot/lab/oi.py): 2-hour and 24-hour open-interest changes per coin (Binance USDT perps), saved daily so our history
   keeps growing; the big-move study and the opportunity screen now test them. Live: the same numbers from Hyperliquid.
   Liquidations stay Grok's area.
+- 2026-12-09: idea panel (lab/panel/2026-12-09.md). The 2-year check works again: it had stopped saving, and the
+  last saved result used the wrong costs. The corrected run (in the job's log) shows no strategy holds up over 2
+  years, X120804 included, so ideas.json now says so. Stricter add rules: live trials must make money; versions
+  learned from the same 90 days must also win the unseen last 30 days. New test idea: US-close fade (UC1-UC6, with
+  placebo hours, rule written down first). The big-move study now also tests weekday, day of month, days to month
+  end and New York hour. Random daily-trend ideas hold for days again. Retired 4 exact copies (PF1, PF2, G2, SK2)
+  and 2 clear losers (J, P).

@@ -326,5 +326,133 @@
   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5",
   "reason": "made money in both halves of the 90-day test (+26.6%, 84 trades, profit factor 1.5)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "J",
+  "name": "Current entries, tight exits",
+  "reason": "contest entries with tight exits: -38.3% in the 90-day test (profit factor 0.65), -4.6% live; made room",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "P",
+  "name": "Fast breakout, no filters, every 5 min",
+  "reason": "fast breakout every 5 min: -47.7% in the 90-day test (profit factor 0.58), -8.6% live; made room",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "PF1",
+  "name": "Volume spike (5x), futures fees",
+  "reason": "exact copy of S120708 (the fee setting is overridden by futures costs): identical results",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "PF2",
+  "name": "Momentum (+4.8%/6 candles), futures fees",
+  "reason": "exact copy of S120728 (the fee setting is overridden by futures costs): identical results",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "G2",
+  "name": "Grok: bounce after an 8% drop, 2.5x target, Alpaca fees",
+  "reason": "exact copy of G1 (the fee setting is overridden by futures costs): identical results",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "SK2",
+  "name": "Follow stocks, futures fees",
+  "reason": "exact copy of SK1 (the fee setting is overridden by futures costs): identical results",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC1",
+  "name": "US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC2",
+  "name": "Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% rise",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC3",
+  "name": "Placebo 11 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC4",
+  "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC5",
+  "name": "Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "UC6",
+  "name": "Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+  "reason": "idea panel: US-close fade, rule written down before testing (with placebo hours)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "2-year check fixed",
+  "reason": "It stopped saving (it refreshed the Coinbase contract file, which the save step never stages) and its last saved result used wrong international-contract costs. Now uses the committed contract list, records coins/costs/commit, tests one version per entry idea (9 of 12 slots were clones), lists coins costing over 0.3% a side, and shows periods 1-3 apart from period 4 (which overlaps the 90-day test). The official holds-up rule is unchanged.",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "Stricter add rules",
+  "reason": "Live trials must now make money with profit factor 1.0+ (12 of 13 trials added by 'beat the contest rules by 5 points' lost money, because the contest rules stop trading mid-test). Versions learned from the same 90 days (study, learned, sweep) must also make money on the unseen last 30 days: 10+ trades, profit factor 1.2+.",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "Calendar signs in the big-move study",
+  "reason": "weekday, day of month, days to month end and New York hour (daylight-saving aware) are now tested by the big-move, drops and screen studies",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "Daily-trend ideas hold for days again",
+  "reason": "random daily-trend ideas had their 7-14 day holds and wide stops overwritten by the shared random exits (6-72 hours), so the idea was never really tested",
+  "by": "Claude (idea panel)"
  }
 ]

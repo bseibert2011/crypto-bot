@@ -12,7 +12,9 @@ The same features() function drives the "early_signs" strategies, so what the st
 """
 import json
 from datetime import datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from bot.lab.signals import rsi
 
@@ -31,6 +33,11 @@ PLAIN = {
     "green_run": ("up candles in a row", ""),
     "btc_4h": ("Bitcoin's change over the last 4 hours", "%"),
     "hour": ("hour of the day (UTC)", "h"),
+    # calendar (panel 2026-12-09): known in advance, so never a peek ahead
+    "weekday": ("day of the week (0 = Monday, UTC)", ""),
+    "dom": ("day of the month (UTC)", ""),
+    "days_to_month_end": ("days left in the month (0 = last day, UTC)", ""),
+    "et_hour": ("hour of the day in New York (daylight saving included)", "h"),
     # market context (bot/lab/context.py)
     "funding": ("funding rate per hour (+ = longs crowded)", "bp"),
     "premium": ("futures price vs spot", "%"),
@@ -59,11 +66,25 @@ PLAIN = {
 }
 STOCK_FEATURES = ["spx_day", "ndx_day", "dow_day", "small_day", "spx_1h", "vix_day", "dxy_day", "tnx_day", "coin_day",
                   "mstr_day", "ibit_day"]
+CAL_FEATURES = ["weekday", "dom", "days_to_month_end", "et_hour"]
+# fixed bins for measurements whose natural groups aren't quantiles (bins are [low, high))
+EDGES = {"hour": [6, 12, 18], "weekday": [1, 2, 3, 4, 5], "dom": [4, 11, 18, 25], "days_to_month_end": [1, 3, 8],
+         "et_hour": [4, 9, 12, 16, 20]}
+ET = ZoneInfo("America/New_York")
 CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"] + STOCK_FEATURES + ["oi_2h", "oi_24h"]
 
 
 def _tr(b, prev_c):
     return max(b["h"] - b["l"], abs(b["h"] - prev_c), abs(b["l"] - prev_c))
+
+
+@lru_cache(maxsize=20000)
+def calendar(t):
+    """Calendar measurements of a candle's start time ("YYYY-MM-DDTHH:MM:SSZ", UTC)."""
+    dt = datetime.fromisoformat(t.replace("Z", "+00:00"))
+    nxt = (dt.replace(day=28) + timedelta(days=4)).replace(day=1)          # the 1st of next month
+    return {"weekday": float(dt.weekday()), "dom": float(dt.day), "days_to_month_end": float((nxt.date() - dt.date()).days - 1),
+            "et_hour": float(dt.astimezone(ET).hour)}
 
 
 def features(b15, frac=1.0, btc_4h=None, ctx=None):
@@ -93,6 +114,7 @@ def features(b15, frac=1.0, btc_4h=None, ctx=None):
         "green_run": float(green),
         "btc_4h": btc_4h if btc_4h is not None else 0.0,
         "hour": float(int(last["t"][11:13])),
+        **calendar(last["t"]),
         **{k: (ctx or {}).get(k) for k in CTX_FEATURES},
     }
 
@@ -194,7 +216,7 @@ def study_rows(rows, learn_share=2 / 3, move=MOVE, ahead=AHEAD, keys=None, min_l
         vals = sorted(r[1][k] for r in learn if r[1].get(k) is not None)
         if len(vals) < MIN_LEARN:
             continue
-        edges = [vals[int(len(vals) * q)] for q in (0.2, 0.4, 0.6, 0.8)] if k != "hour" else [6, 12, 18]
+        edges = EDGES.get(k) or [vals[int(len(vals) * q)] for q in (0.2, 0.4, 0.6, 0.8)]
         bounds = [-1e18] + sorted(set(edges)) + [1e18]
         for lo, hi in zip(bounds, bounds[1:]):
             cell = _cell([(k, lo, hi)], learn, check, base)

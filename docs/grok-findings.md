@@ -84,13 +84,13 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
   +4.1% -> +4.5% per trade on unseen days), not on random ones. Wider stops are tried daily now; no blanket change.
 - **Drop bounce: labs disagree.** Grok's 3-year test passes it at Coinbase futures costs; our 2-year check fails G1
   (-11% per 6 months). Different stops/exits and coin lists; worth a closer look by the panel.
-- Our only 2-year survivor so far: X120804 (short coins falling while stocks rise, sell at 3x the risk).
+- ~~Our only 2-year survivor so far: X120804~~ Corrected 2026-12-09 (idea panel): that run used the old cost model. With US-only Coinbase futures costs X120804 makes -10.7% per 6 months (PF 0.88, 2 of 4 periods). No strategy of ours holds up over 2 years yet; best is N120816, +3.9% per 6 months, PF 1.04.
 
 ## Feed check 2026-12-08 night (9:15 PM ET)
 - **Both labs: the bounce lives on crash weeks.** Grok's new stop study (its live bounce, 298 unseen trades 2024-25):
   profit factor 1.60, but the 5 best weeks make 104% of the profit; without them it loses. Matches our side: G1 is
   -4.0% in 90 days (PF 0.87, 33 trades) and -51% per 6 months over 2 years. Our latest 2-year run passes nothing
-  (15 of 15 fail, X120804 included). Grok: wider stops (4.5-5.5 ATR) look a bit better, not significant; re-buying
+  (15 of 15 fail, X120804 included; that run used wrong international-contract costs, but the corrected run also passes nothing). Grok: wider stops (4.5-5.5 ATR) look a bit better, not significant; re-buying
   after a stop and 7-day holds hurt.
 - **Candle patterns don't find bottoms.** Hammers, divergence, RSI<=25 at a new low are 3-4x likelier at a swing low,
   but 85-90% are false alarms and they lose when traded (PF 0.76-0.88 unseen). Only big, fast flushes pay: 3-day drop

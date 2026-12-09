@@ -82,8 +82,10 @@ def refresh(path=None, session=None):
     path = Path(path or PATH)
     data = fetch(session)
     if data:
+        from datetime import datetime, timezone
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"source": PRODUCTS_URL, "contracts": data}, indent=1))
+        path.write_text(json.dumps({"source": PRODUCTS_URL, "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                    "contracts": data}, indent=1))
     _cache["data"] = None
     return data
 
@@ -95,6 +97,15 @@ def contracts(path=None):
         except (OSError, ValueError, KeyError):
             _cache["data"] = {b: {} for b in FALLBACK}
     return _cache["data"]
+
+
+def info(path=None):
+    """Where the contract list came from: {"from": "saved file" or "built-in list", "updated", "contracts"}."""
+    try:
+        d = json.loads(Path(path or PATH).read_text())
+        return {"from": "saved file", "updated": d.get("updated"), "contracts": len(d["contracts"])}
+    except (OSError, ValueError, KeyError):
+        return {"from": "built-in list", "updated": None, "contracts": len(FALLBACK)}
 
 
 def base(symbol):

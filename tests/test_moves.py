@@ -82,3 +82,31 @@ def test_drop_signs_are_described_in_real_price_terms():
     assert moves.describe([["rsi", 64, 1e18]], flipped=True).endswith("under 36")
     assert moves.describe([["green_run", 2, 1e18]], flipped=True) == "down candles in a row 2 or more"
     assert moves.describe([["vol_ratio", 1.5, 1e18]], flipped=True) == moves.describe([["vol_ratio", 1.5, 1e18]])
+
+
+def test_calendar_measurements_know_month_ends_and_new_york_time():
+    c = moves.calendar("2026-12-31T20:45:00Z")
+    assert c == {"weekday": 3.0, "dom": 31.0, "days_to_month_end": 0.0, "et_hour": 15.0}         # Thursday, 3:45 PM EST
+    assert moves.calendar("2026-07-14T20:00:00Z")["et_hour"] == 16.0                               # 4 PM EDT
+    assert moves.calendar("2026-02-27T00:00:00Z")["days_to_month_end"] == 1.0
+    assert moves.calendar("2028-02-28T00:00:00Z")["days_to_month_end"] == 1.0                      # leap year
+    f = moves.features(coin(5)[100:157])
+    assert set(moves.CAL_FEATURES) <= set(f)
+
+
+def test_study_tests_calendar_measurements_in_fixed_groups():
+    r = random.Random(7)
+    rows = []
+    for i in range(6000):
+        t = T0 + timedelta(minutes=15 * i)
+        d = moves.calendar(engine_iso(t))
+        jump = r.random() < (0.3 if d["weekday"] == 4 else 0.05)                   # Fridays jump more
+        rows.append((engine_iso(t), d, jump, r.random() < 0.05))
+    res = moves.study_rows(rows, keys=moves.CAL_FEATURES)
+    assert [["weekday", 4, 5]] in [c["conds"] for c in res["confirmed"]]
+    assert all(c["conds"][0][1] in (-1e18, 1, 2, 3, 4, 5) for c in res["singles"] if c["conds"][0][0] == "weekday")
+    assert moves.describe([["days_to_month_end", -1e18, 1]]) == "days left in the month (0 = last day, UTC) under 1"
+
+
+def engine_iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")

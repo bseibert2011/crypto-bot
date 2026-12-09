@@ -43,6 +43,11 @@ can't be fitted after the fact), builds it, and logs it.
     fees matters more than win rate.
 16. Where were the 1.5R chances (lab/screen): which coins, days, hours, and what showed up before them? Are our
     strategies catching them, and which signals would have?
+17. Are the runs we compare really comparable? Did the cost model, coin list, step size or code change between them,
+    and did the run that "proved" something actually finish and save (panel 2026-12-09: a 2-year "pass" and a
+    "15 of 15 fail" were both made on outdated costs)?
+18. Was a strategy picked and judged on the same days, and how many ideas did we try before this one passed? A bar
+    that one random strategy clears 1 time in 20 is no bar when we try hundreds a day.
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

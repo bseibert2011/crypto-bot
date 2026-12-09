@@ -146,7 +146,9 @@
    "about": "Same buys; takes profit sooner with a closer trailing stop and gives up after 8 hours.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "contest entries with tight exits: -38.3% in the 90-day test (profit factor 0.65), -4.6% live; made room"
   },
   {
    "id": "K",
@@ -363,7 +365,9 @@
    "about": "Same as O but looks every 5 minutes (so it can also be tested on past prices).",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "fast breakout every 5 min: -47.7% in the 90-day test (profit factor 0.58), -8.6% live; made room"
   },
   {
    "id": "Q",
@@ -1530,7 +1534,9 @@
    "about": "Same as S120708 but traded as a futures long at 0.05% fees instead of Alpaca's 0.25%: how much do cheaper fees help?",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "exact copy of S120708 (the fee setting is overridden by futures costs): identical results"
   },
   {
    "id": "PF2",
@@ -1567,7 +1573,9 @@
    "about": "Same as S120728 but at futures fees (0.05%).",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "exact copy of S120728 (the fee setting is overridden by futures costs): identical results"
   },
   {
    "id": "PF3",
@@ -1914,7 +1922,9 @@
    "about": "G1 at Alpaca's 0.25% fees. Grok found the same idea only breaks even at these costs; checks that here.",
    "origin": "grok",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "exact copy of G1 (the fee setting is overridden by futures costs): identical results"
   },
   {
    "id": "G3",
@@ -2071,7 +2081,9 @@
    "about": "SK1 at futures fees (0.05%) instead of Alpaca's 0.25%.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "exact copy of SK1 (the fee setting is overridden by futures costs): identical results"
   },
   {
    "id": "SK3",
@@ -2638,6 +2650,195 @@
     "profit_factor": 1.5,
     "max_drawdown_pct": -17.58
    }
+  },
+  {
+   "id": "UC1",
+   "name": "US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 16,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 16:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "UC2",
+   "name": "Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% rise",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 16,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
+    "side": "short"
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 16:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "UC3",
+   "name": "Placebo 11 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 11,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "UC4",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 11,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
+    "side": "short"
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "UC5",
+   "name": "Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 2,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 2:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "UC6",
+   "name": "Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 2,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 1.5,
+    "stop_min": 0.015,
+    "stop_max": 0.04,
+    "take_profit_r": 1.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
+    "side": "short"
+   },
+   "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 2:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+   "origin": "claude",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
   }
  ]
 }

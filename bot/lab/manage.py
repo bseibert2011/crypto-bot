@@ -33,11 +33,17 @@ RETIRED_KEPT = 150
 
 # a strategy is added straight away if its 90-day test shows all of these
 PROMOTE = {"closed": 30, "profit_factor": 1.2, "max_drawdown_pct": -30.0}
-# otherwise the best new ideas still get a live trial if they beat strategy A by this many points
+# otherwise the best new ideas still get a live trial if they beat strategy A by this many points and made money
+# (panel 2026-12-09: A stops trading after its cash floor, so "beat A" alone let in losers: 12 of 13 trials lost)
 EXPLORE_BEAT_A = 5.0
-EXPLORE_MIN_PF = 0.8
+EXPLORE_MIN_PF = 1.0
 EXPLORE_MIN_TRADES = 15
 EXPLORE_PER_DAY = 4
+# versions learned from the same 90 days (big-move study, learned exits/entries/hours/moods/flips/deploy, sweeps) must
+# also hold up on the last 30 days on their own: trades opened there made money, profit factor 1.2+, 10+ trades
+DERIVED = ("study", "learned", "sweep")
+CHECK_MIN_PF = 1.2
+CHECK_MIN_TRADES = 10
 # live retirement
 RETIRE_MIN_DAYS = 7
 RETIRE_MIN_TRADES = 8
@@ -70,8 +76,8 @@ def random_strategy(r, sid, today):
 
 def _random_strategy(r, sid, today):
     fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce",
-                     "trend_daily", "strength", "crowded_fade", "fear_buy", "stocks_follow"],
-                    [0.16, 0.11, 0.08, 0.07, 0.11, 0.08, 0.10, 0.09, 0.07, 0.07, 0.06])[0]
+                     "trend_daily", "strength", "crowded_fade", "fear_buy", "stocks_follow", "us_close_fade"],
+                    [0.16, 0.11, 0.08, 0.07, 0.11, 0.08, 0.10, 0.09, 0.07, 0.07, 0.06, 0.06])[0]
     every = r.choice([5, 15])
     s, words = {}, []
     btc_up = r.random() < 0.4
@@ -100,6 +106,7 @@ def _random_strategy(r, sid, today):
         k = round(r.uniform(6, 12), 1)
         s["trail_atr"] = [[0.0, k], [0.10, k + 2], [0.25, k + 4]]
         s["time_stop_hours"] = r.choice([168, 240, 336])
+        td = {x: s[x] for x in ("stop_atr", "stop_max", "trail_start_r", "trail_atr", "time_stop_hours")}
         title = "Daily trend: new 20-day high"
         words.append("Buys a coin that closed at a new 20-day high above its 50-day average"
                      + (", with Bitcoin not in a downtrend" if s["need_btc_up"] else "") + "; holds for days")
@@ -140,6 +147,15 @@ def _random_strategy(r, sid, today):
         title = f"Bounce after a {s['drop_pct'] * 100:.0f}% drop"
         words.append(f"After a {s['drop_pct'] * 100:.0f}%+ drop over {s['drop_bars']} candles, buys the first up candle "
                      f"on {s['bounce_vol']}x volume")
+    elif fam == "us_close_fade":
+        s["at_hour_et"] = 16
+        s["w_min"] = round(r.uniform(0.006, 0.02), 3)
+        s["b_min"] = round(r.uniform(0.0, 0.008), 4)
+        if r.random() < 0.5:
+            s["coins"] = ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD"]
+        title = f"US-close fade: coin -{s['w_min'] * 100:.1f}% in the last hour"
+        words.append(f"At the 4 PM New York close on NYSE days, buys a coin that fell {s['w_min'] * 100:.1f}%+ in the last "
+                     f"hour while Bitcoin fell {s['b_min'] * 100:.2f}%+" + (" (BTC, ETH, SOL, XRP only)" if s.get("coins") else ""))
     else:
         title = "Moving-average cross"
         words.append("Buys when the 9 average crosses above the 21 on 15-minute candles")
@@ -157,6 +173,12 @@ def _random_strategy(r, sid, today):
     s["trail_atr"] = [[0.0, k], [0.10, round(k + 1, 1)], [0.25, round(k + 2, 1)]]
     s["time_stop_hours"] = r.choice([6, 8, 12, 24, 48, 72])
     s["time_stop_min_gain"] = round(r.uniform(0.0, 0.04), 3)
+    if fam == "trend_daily":                   # keep its own multi-day exits (panel 2026-12-09: they were overwritten
+        s.update(td)                           # above, so random daily-trend ideas never held for days)
+        k = td["trail_atr"][0][1]
+    if fam == "us_close_fade":                 # its own exits: stop 1.5x the hour's move (1.5-4%), sell at 1R or after 4 h
+        s.update(stop_move_x=1.5, stop_min=0.015, stop_max=0.04, take_profit_r=1.0, trail_start_r=99,
+                 time_stop_hours=4, time_stop_min_gain=1.0)
     if r.random() < 0.4:                       # buy with a limit order: lower fee, no spread, but may not fill
         s["entry_order"] = "limit"
         s["limit_offset"] = r.choice([0.0, 0.0, 0.0025, 0.005, 0.01])
@@ -169,8 +191,11 @@ def _random_strategy(r, sid, today):
         if s["max_positions"] * s["position_pct"] > 1:
             s["position_pct"] = round(1 / s["max_positions"], 2)
         words.append(f"bets {s['position_pct'] * 100:.0f}% a trade, up to {s['max_positions']} at once")
-    words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), trails from {s['trail_start_r']}x risk at "
-                 f"{k} ATR, gives up after {s['time_stop_hours']}h under +{s['time_stop_min_gain'] * 100:.1f}%")
+    if fam == "us_close_fade":
+        words.append("stop 1.5x the hour's move (1.5-4%), sells at 1x the risk or after 4 hours")
+    else:
+        words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), trails from {s['trail_start_r']}x risk at "
+                     f"{k} ATR, gives up after {s['time_stop_hours']}h under +{s['time_stop_min_gain'] * 100:.1f}%")
     return {"id": sid, "name": f"{title} · {every}m", "family": fam, "check_every": every, "set": s,
             "about": "; ".join(words) + ".", "origin": "search", "added": today, "status": "candidate"}
 
@@ -593,10 +618,29 @@ def learned_moods(active, past, trades, cut, today, taken, top=5):
     return out
 
 
+def _pf(pf, made_money):
+    """A missing profit factor means nothing lost: counts as passing if it made money."""
+    return float("inf") if pf is None and made_money else (pf or 0)
+
+
 def _passes(r):
     return (r["closed"] >= PROMOTE["closed"] and (r.get("profit_factor") or 0) >= PROMOTE["profit_factor"]
             and r["return_pct"] > 0 and (r.get("first_half_pct") or 0) > 0 and (r.get("second_half_pct") or 0) > 0
             and r["max_drawdown_pct"] > PROMOTE["max_drawdown_pct"])
+
+
+def _check_ok(c, r):
+    """Derived versions only: they must also make money on the unseen last 30 days (r["check"], from the backtest)."""
+    if c.get("origin") not in DERIVED:
+        return True
+    k = r.get("check") or {}
+    return (k.get("n", 0) >= CHECK_MIN_TRADES and k.get("pnl", 0) > 0
+            and _pf(k.get("pf"), k.get("pnl", 0) > 0) >= CHECK_MIN_PF)
+
+
+def _explore_ok(r, a_past):
+    return (r["closed"] >= EXPLORE_MIN_TRADES and r["return_pct"] >= a_past + EXPLORE_BEAT_A and r["return_pct"] > 0
+            and _pf(r.get("profit_factor"), r["return_pct"] > 0) >= EXPLORE_MIN_PF)
 
 
 def decide(doc, past, live, today):
@@ -628,16 +672,16 @@ def decide(doc, past, live, today):
 
     # add new winners
     act = [s for s in strategies if s.get("status", "active") == "active"]
-    cands = sorted((c for c in doc.get("_candidates", []) if c["id"] in past), key=lambda c: -past[c["id"]]["return_pct"])
+    cands = sorted((c for c in doc.get("_candidates", []) if c["id"] in past and _check_ok(c, past[c["id"]])),
+                   key=lambda c: -past[c["id"]]["return_pct"])
     strong = [c for c in cands if _passes(past[c["id"]])][:3]
     picks = [(c, "made money in both halves of the 90-day test") for c in strong]
     if not picks and a_past is not None:
         for c in cands:
             r = past[c["id"]]
-            if (r["closed"] >= EXPLORE_MIN_TRADES and r["return_pct"] >= a_past + EXPLORE_BEAT_A
-                    and (r.get("profit_factor") or 0) >= EXPLORE_MIN_PF):
-                picks.append((c, f"one of today's best new ideas: beat the contest rules by {r['return_pct'] - a_past:.1f} "
-                                 f"points in the 90-day test; live trial"))
+            if _explore_ok(r, a_past):
+                picks.append((c, f"one of today's best new ideas: made money and beat the contest rules by "
+                                 f"{r['return_pct'] - a_past:.1f} points in the 90-day test; live trial"))
             if len(picks) == EXPLORE_PER_DAY:
                 break
     for c, why in picks:
@@ -651,8 +695,11 @@ def decide(doc, past, live, today):
         r = past[c["id"]]
         c = {**c, "status": "active", "past_test": {k: r.get(k) for k in ("return_pct", "closed", "win_rate", "profit_factor", "max_drawdown_pct")}}
         strategies.append(c)
+        k = r.get("check") or {}
+        tail = (f"; last 30 days on its own: ${k['pnl']:+.2f} over {k['n']} trades, profit factor {k.get('pf')}"
+                if c.get("origin") in DERIVED and k else "")
         changes.append({"at": today, "action": "added", "id": c["id"], "name": c["name"],
-                        "reason": f"{why} ({r['return_pct']:+.1f}%, {r['closed']} trades, profit factor {r.get('profit_factor')})",
+                        "reason": f"{why} ({r['return_pct']:+.1f}%, {r['closed']} trades, profit factor {r.get('profit_factor')}{tail})",
                         "by": "daily lab job"})
 
     retired = [s for s in strategies if s.get("status") == "retired"]

@@ -281,13 +281,13 @@ def test_live_lab_adds_and_retires_from_the_file(tmp_path, monkeypatch):
 def test_trial_skips_ideas_with_too_few_trades_and_has_a_daily_cap():
     mk = lambda i: {"id": f"S12080{i}", "name": f"c{i}", "status": "candidate", "added": "2026-12-08", "family": "breakout", "check_every": 5, "set": {}}
     cands = [mk(i) for i in range(4)]
-    past = {"A": _res(-30, pf=0.6), "S120800": _res(-2, closed=10, pf=0.9),       # best, but only 10 trades
-            "S120801": _res(-12, pf=0.85, h1=6, h2=-18), "S120802": _res(-14, pf=0.81, h1=-1, h2=-13),
-            "S120803": _res(-15, pf=0.83, h1=-1, h2=-14)}
+    past = {"A": _res(-30, pf=0.6), "S120800": _res(9, closed=10, pf=1.4),       # best, but only 10 trades
+            "S120801": _res(5, pf=1.1, h1=9, h2=-4), "S120802": _res(4, pf=1.05, h1=-1, h2=5),
+            "S120803": _res(3, pf=1.02, h1=-1, h2=4)}
     doc, ch = manage.decide({**_doc(), "_candidates": cands}, past, None, "2026-12-08")
     assert [c["id"] for c in ch] == ["S120801", "S120802", "S120803"][:manage.EXPLORE_PER_DAY]
     many = [mk(i) for i in range(1, 9)]
-    past.update({c["id"]: _res(-15, pf=0.82, h1=-1, h2=-14) for c in many[3:]})
+    past.update({c["id"]: _res(2, pf=1.01, h1=-1, h2=3) for c in many[3:]})
     doc, ch = manage.decide({**_doc(), "_candidates": many}, past, None, "2026-12-08")
     assert len(ch) == manage.EXPLORE_PER_DAY
 
@@ -308,6 +308,18 @@ def test_random_bet_sizes_never_exceed_the_account():
         s = c["set"]
         if "max_positions" in s:
             assert s["max_positions"] * s["position_pct"] <= 1.0001
+
+
+def test_random_daily_trend_ideas_keep_their_multi_day_exits():
+    """Panel 2026-12-09: the shared random exits used to overwrite daily-trend ideas' wide stops and 7-14 day holds."""
+    seen = 0
+    for c in manage.make_candidates("2026-12-10", set(), n=400):
+        if c["family"] == "trend_daily" and not c["set"].get("side"):
+            s = c["set"]
+            assert s["time_stop_hours"] in (168, 240, 336) and s["stop_atr"] >= 4 and s["stop_max"] >= 0.12
+            assert s["trail_atr"][0][1] >= 6
+            seen += 1
+    assert seen
 
 
 def test_learned_exit_versions_follow_the_exit_report():
@@ -486,3 +498,40 @@ def test_learned_entry_versions_follow_buy_timing():
 def test_past_test_reports_buy_timing(market):
     a = next(r for r in backtest.run_backtest(market, P)["results"] if r["id"] == "A")
     assert a["entries"]["judged"] > 0 and abs(sum(a["entries"][k] for k in ("good_pct", "late_pct", "wait_pct", "flat_pct")) - 100) < 0.5
+
+
+def test_trial_needs_a_profit_not_just_beating_the_contest_rules():
+    mk = lambda i: {"id": f"S12090{i}", "name": f"c{i}", "status": "candidate", "added": "2026-12-09", "family": "breakout", "check_every": 5, "set": {}}
+    past = {"A": _res(-30, pf=0.6), "S120901": _res(-12, pf=0.85, h1=6, h2=-18),    # 18 points better than A, still lost
+            "S120902": _res(1, pf=0.95, h1=3, h2=-2)}                                # made money, but lost more than it won
+    _, ch = manage.decide({**_doc(), "_candidates": [mk(1), mk(2)]}, past, None, "2026-12-09")
+    assert ch == []
+    past["S120902"] = _res(1, pf=1.0, h1=3, h2=-2)
+    _, ch = manage.decide({**_doc(), "_candidates": [mk(1), mk(2)]}, past, None, "2026-12-09")
+    assert [c["id"] for c in ch] == ["S120902"]
+
+
+def test_versions_learned_on_the_same_days_must_also_win_the_last_30_days():
+    c = {"id": "N120901", "name": "sweep", "status": "candidate", "added": "2026-12-09", "family": "breakout",
+         "check_every": 5, "set": {}, "origin": "sweep", "parent": "B"}
+    past = {"A": _res(-30, pf=0.6), "N120901": {**_res(12), "check": {"n": 14, "pnl": -3.0, "pf": 0.8}}}
+    _, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-09")
+    assert ch == []                                                   # great 90 days, lost on the last 30
+    past["N120901"]["check"] = {"n": 6, "pnl": 20.0, "pf": 3.0}         # too few trades there
+    assert manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-09")[1] == []
+    past["N120901"]["check"] = {"n": 12, "pnl": 9.0, "pf": 1.3}
+    _, ch = manage.decide({**_doc(), "_candidates": [c]}, past, None, "2026-12-09")
+    assert [x["id"] for x in ch] == ["N120901"] and "last 30 days on its own" in ch[0]["reason"]
+    rnd = {**c, "id": "S120901", "origin": "search"}                   # random new ideas aren't learned: old rule only
+    past["S120901"] = {**_res(12), "check": {"n": 3, "pnl": -1.0, "pf": 0.5}}
+    _, ch = manage.decide({**_doc(), "_candidates": [rnd]}, past, None, "2026-12-09")
+    assert [x["id"] for x in ch] == ["S120901"]
+
+
+def test_backtest_reports_the_unseen_last_30_days(market):
+    from bot.lab import sessions
+    out = backtest.run_backtest(market, P)
+    cut = engine.parse(out["to"]) - timedelta(days=backtest.CHECK_DAYS)
+    for r in out["results"]:
+        assert r["check"] == sessions.check_stats(out["trades"][r["id"]], cut)
+        assert r["check"]["n"] <= r["closed"]
