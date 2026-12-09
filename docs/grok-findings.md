@@ -109,4 +109,20 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
   separate windows yet. Panel note: G1 and G2 now give identical results, so G1's futures-fee setting may be ignored.
 - Borrowed nothing: no new idea passes both Grok's gate and its held-back year, and the 3-day flush needs code.
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-09T02:12:06Z (2026-12-08 9:15 PM ET).
+## Feed check 2026-12-09 morning (8:15 AM ET)
+- **Grok's tape, 3,098 closed trades in ~40 hours (1,431 new overnight): still losing.** Overnight: longs -1.4% per
+  trade (PF 0.44, 527), shorts -1.5% (PF 0.31, 904). Shorts were crushed as prices rose after midnight UTC (PF 0.02-0.10,
+  1-9% winners); longs nearly broke even then (PF 0.84-0.88). At US futures costs the whole tape scores PF 0.24
+  (longs 0.49, shorts 0.07 on 1,035 tradable trades). Mostly one mood (quiet chop), overlapping variants: no pattern yet.
+- **Exits leak in both labs, in opposite ways (Grok's exit-capture study, not noted before).** On 945 tape longs, 26%
+  were up 1R+ at some point, yet 44% of those closed at breakeven or worse; 15% of stopped trades had been up 1R first.
+  Ours: our trailing stops "sell too early" on ~40% of contest-style trades. Hypothesis for the inventor panel: a stop
+  moved to breakeven after +1R (our lab has no such setting yet, so it needs code).
+- Nothing new to trust elsewhere: no new 3-year PASS (Grok's newest frozen ideas, deep bounce and 3-day flush, have 0
+  signals so far); order-flow rules have 387 events but in only 4-5 separate hours (none near 30 windows); 4 new top-
+  trader entries; Grok's live paper bot $500 -> $485 (5 volatility-squeeze trades, 2 stopped out, 2 open).
+- Our side: G3 +8.1% (PF 1.21) and G4 +8.7% (PF 1.22) in 90 days; G1 now -6.8% (PF 0.84, 34 trades), worse than our
+  own exit (S120731, -1.6%). No live G-trades closed yet (~1 day).
+- Borrowed nothing: no new idea passes Grok's gate, and the lab is at its 90-strategy cap.
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-09T12:56:46Z (2026-12-09 7:56 AM ET).
