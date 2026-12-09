@@ -102,3 +102,7 @@
   was there a chance at +1.5R (1.5x the distance to the stop) before the stop within 24 h? And within a week, with a
   wider stop? Plus what came before those chances (learn 60 / check 30 days); confirmed signs become strategies that
   sell at +1.5R (O/Q daily, V/U weekly).
+- 2026-12-08: open-interest history from Coinalyze (Brandon's account; key as the COINALYZE_API_KEY GitHub secret,
+  bot/lab/oi.py): 2-hour and 24-hour open-interest changes per coin (Binance USDT perps), saved daily so our history
+  keeps growing; the big-move study and the opportunity screen now test them. Live: the same numbers from Hyperliquid.
+  Liquidations stay Grok's area.

@@ -5,6 +5,8 @@ For every coin and moment, ctx() gives (None where unknown):
   funding     Hyperliquid funding rate per hour (+ = longs pay shorts: longs crowded; - = shorts crowded)
   premium     futures price vs the index price (+ = futures richer: eager longs)
   oi_chg      change in open interest (leveraged money in the coin) over the last hour, % (live only: no history)
+  oi_2h, oi_24h  open interest change over 2 / 24 hours (Coinalyze history in the daily job, bot/lab/oi.py;
+              live: from Hyperliquid snapshots)
   fng         Fear & Greed index for the day (0 = extreme fear, 100 = extreme greed)
   ret7, ret30 the coin's change over the last 7 / 30 days
   rank7       where the coin ranks among ours by 7-day change (1 = strongest, 0 = weakest)
@@ -44,9 +46,10 @@ FNG_URL = "https://api.alternative.me/fng/"
 STOCKS = {"spx": "SPY", "ndx": "QQQ", "dow": "DIA", "small": "IWM", "vix": "^VIX", "dxy": "DX-Y.NYB", "tnx": "^TNX",
           "coin": "COIN", "mstr": "MSTR", "ibit": "IBIT"}
 STOCK_KEYS = [k + "_day" for k in STOCKS] + ["spx_1h"]
+OI_KEYS = ["oi_2h", "oi_24h"]   # open interest change over 2 h / 24 h (Coinalyze history, or live Hyperliquid snapshots)
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
 KEYS = ["funding", "premium", "oi_chg", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "dlow20",
-        "vol_d"] + STOCK_KEYS
+        "vol_d"] + STOCK_KEYS + OI_KEYS
 REGIME_BAND = 0.03          # Bitcoin within 3% of its 50-day average = choppy
 
 
@@ -198,8 +201,10 @@ class Stocks:
 class Timeline:
     """Answers ctx(symbol, moment) from stored history. Build once, ask many times."""
 
-    def __init__(self, funding=None, fng=None, daily=None, oi=None, stocks=None):
+    def __init__(self, funding=None, fng=None, daily=None, oi=None, stocks=None, oih=None):
         self.stocks = Stocks(stocks)
+        self.oih = {s: v for s, v in (oih or {}).items() if v}
+        self.oiht = {s: [r[0] for r in v] for s, v in self.oih.items()}
         self.funding = {s: v for s, v in (funding or {}).items() if v}
         self.ft = {s: [r[0] for r in v] for s, v in self.funding.items()}
         self.fng = fng or []
@@ -265,6 +270,14 @@ class Timeline:
             j = bisect.bisect_right(self.oit[s], now - timedelta(hours=1)) - 1
             if i >= 0 and j >= 0 and i != j and self.oi[s][j][1]:
                 out["oi_chg"] = self.oi[s][i][1] / self.oi[s][j][1] - 1
+        hist, times = (self.oih.get(s), self.oiht.get(s)) if s in self.oih else (self.oi.get(s), self.oit.get(s))
+        if hist:
+            i = bisect.bisect_right(times, now) - 1
+            if i >= 0 and now - times[i] <= timedelta(hours=3) and hist[i][1]:
+                for k, h in (("oi_2h", 2), ("oi_24h", 24)):
+                    j = bisect.bisect_right(times, now - timedelta(hours=h)) - 1
+                    if j >= 0 and j != i and hist[j][1] and times[i] - times[j] <= timedelta(hours=h + 3):
+                        out[k] = hist[i][1] / hist[j][1] - 1
         if self.fng:
             i = bisect.bisect_right(self.fng_d, now.date().isoformat()) - 1
             if i >= 0:
@@ -302,10 +315,16 @@ def build(symbols, market, src=None, days=99, now=None, log=print, stock_period=
     fng = src.fear_greed()
     daily = market.bars(symbols, "1Day", now - timedelta(days=days + 310), now)
     stocks = src.stocks(stock_period)
+    oih = {}
+    try:
+        from bot.lab import oi
+        oih = oi.fetch(symbols, now - timedelta(days=days), now, log=log)
+    except Exception as e:                  # noqa: BLE001 - the lab runs without it
+        log(f"context: open-interest history failed: {e}")
     log(f"context: funding for {sum(1 for v in funding.values() if v)} coins, {len(fng)} Fear & Greed days, "
         f"daily candles for {sum(1 for v in daily.values() if v)} coins, "
         f"stock market: {', '.join(f'{k} {len(v)}h' for k, v in stocks.items()) or 'none'}")
-    return Timeline(funding, fng, daily, stocks=stocks)
+    return Timeline(funding, fng, daily, stocks=stocks, oih=oih)
 
 
 def snapshot(tl, symbols, now, live=None):

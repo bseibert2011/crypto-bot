@@ -54,10 +54,12 @@ PLAIN = {
     "coin_day": ("Coinbase stock today", "%"),
     "mstr_day": ("MicroStrategy stock today", "%"),
     "ibit_day": ("Bitcoin ETF (IBIT) today", "%"),
+    "oi_2h": ("open interest (borrowed money in the coin) over the last 2 hours", "%"),
+    "oi_24h": ("open interest (borrowed money in the coin) over the last 24 hours", "%"),
 }
 STOCK_FEATURES = ["spx_day", "ndx_day", "dow_day", "small_day", "spx_1h", "vix_day", "dxy_day", "tnx_day", "coin_day",
                   "mstr_day", "ibit_day"]
-CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"] + STOCK_FEATURES
+CTX_FEATURES = ["funding", "premium", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "vol_d"] + STOCK_FEATURES + ["oi_2h", "oi_24h"]
 
 
 def _tr(b, prev_c):

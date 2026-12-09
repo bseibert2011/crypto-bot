@@ -33,6 +33,8 @@ jobs:
           key: lab-cache-${{ github.run_id }}
           restore-keys: lab-cache-
       - run: python -m bot.lab.manage
+        env:
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
       - name: Save results
         # Re-apply today's decisions on top of the newest files, so changes made by other jobs while this one ran
         # (idea panel, Grok feed check, reviews) are kept and today's results are never lost (bot/lab/merge.py).

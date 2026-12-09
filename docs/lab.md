@@ -147,7 +147,7 @@ Exits stay market orders (stops have to be sure to fill).
 Price charts alone miss the *why*. The lab now also tracks, for every coin and moment (bot/lab/context.py):
 - **Funding** (Hyperliquid futures): who is paying to hold their bet. Big positive = longs crowded, big negative =
   shorts crowded. Crowds tend to get squeezed.
-- **Open interest**: how much leveraged money is in the coin, and how fast it's changing (live only, no history).
+- **Open interest**: how much leveraged money is in the coin, and how fast it's changing: live from Hyperliquid, and 2-hour / 24-hour history from Coinalyze (bot/lab/oi.py) for the daily studies.
 - **Fear & Greed** (alternative.me): the market's daily mood, 0 = extreme fear, 100 = extreme greed.
 - **Daily trend**: the coin vs its 50-day average, new 20-day highs/lows, 7- and 30-day change, its rank among our
   coins (1 = strongest), and how wild its daily swings are vs normal.

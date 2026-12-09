@@ -9,7 +9,7 @@ from bot.ledger import manage_position
 from bot.lab import venue
 
 DEPLOY_KEYS = ["mom_1h", "mom_4h", "vol_ratio", "squeeze", "rsi", "btc_4h", "hour", "fng", "ret7", "rank7", "btc_regime",
-               "ma50", "vol_d", "funding", "spx_day", "vix_day"]
+               "ma50", "vol_d", "funding", "spx_day", "vix_day", "oi_24h"]
 
 
 def moves_features(*a):
