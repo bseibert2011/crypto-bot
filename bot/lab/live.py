@@ -1,4 +1,4 @@
-"""Live strategy lab: every active strategy in lab/strategies.json trades its own $500 of play money on live
+"""Live strategy lab: every active strategy in lab/strategies.json trades its own play money ($10,000 lab, $500 for A) on live
 Alpaca prices.
 
 Runs as its own service on the server (claude-crypto-bot-lab), separate from the contest bot, so a problem here
@@ -80,7 +80,7 @@ class Lab:
         self.started = d.get("started") or iso(datetime.now(timezone.utc))
         self.books = {vid: Ledger(b) for vid, b in d.get("books", {}).items()}
         self.curve = d.get("curve", {})
-        self.joined = d.get("joined", {})          # when each strategy got its $500 here
+        self.joined = d.get("joined", {})          # when each strategy got its account here
         self.retired = d.get("retired", {})        # id -> final report card
         self.pending = d.get("pending", {})        # id -> waiting limit buys
         self.strategies = [x for x in d.get("strategies", []) if x.get("id") in self.books]   # last good list
@@ -161,7 +161,7 @@ class Lab:
         since = parse(self.joined.get(vid, self.started))
         days = max((now - since).total_seconds() / 86400, 1 / 1440)
         pts = [e for _, e in self.curve.get(vid, [])] + [led.equity(prices)]
-        st = stats([{"side": t["side"], "pnl": t["pnl"] or 0} for t in mine], pts, base_params()["start_cash"], days)
+        st = stats([{"side": t["side"], "pnl": t["pnl"] or 0} for t in mine], pts, V.params_for(s, base_params())["start_cash"], days)
         return {"id": vid, "name": s.get("name", vid), "check_every": s.get("check_every"), "about": s.get("about", ""),
                 "family": s.get("family"), "origin": s.get("origin", "claude"), "added": s.get("added"),
                 "joined": self.joined.get(vid), "days": round(days, 2), **st,

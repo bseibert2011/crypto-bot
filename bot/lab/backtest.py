@@ -206,11 +206,12 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
     results = []
     for v in tested:
         vid = v["id"]
-        st = stats(trades[vid], curve[vid], base_p["start_cash"], days)
+        cash0 = pars[vid]["start_cash"]                # lab strategies $10,000, A the contest's $500
+        st = stats(trades[vid], curve[vid], cash0, days)
         c = curve[vid]
         if len(c) >= 4:
             mid = c[len(c) // 2]
-            st["first_half_pct"] = round((mid / base_p["start_cash"] - 1) * 100, 2)
+            st["first_half_pct"] = round((mid / cash0 - 1) * 100, 2)
             st["second_half_pct"] = round((c[-1] / mid - 1) * 100, 2)
         judged = [afterexit.judge(t, coins[t["symbol"]].after(parse(t["ts"])), last)
                   for t in trades[vid] if t["side"] == "sell" and t["symbol"] in coins]
@@ -352,7 +353,8 @@ def write_report(out, folder):
     lines = [
         "# Strategy lab: past-price test", "",
         f"Replayed {out['days']} days of real Coinbase prices ({out['from'][:10]} to {out['to'][:10]}) on {out['coins']} coins. "
-        "Every strategy started with $500 of play money under the contest bot's house rules, fees and slippage.", "",
+        "Every lab strategy started with $10,000 of play money like a Coinbase futures account (whole contracts, Coinbase "
+        "fees, slippage and funding); A, the contest rules, with the contest's $500. Returns are in percent.", "",
         "| Rank | Strategy | Looks every | End value | Return | Closed trades | Per day | Win rate | Profit factor | Worst drop | 1st half | 2nd half | Sold too early | Good exits | Buy timing good / late / could wait | Stress test: chance of profit (bad case) | Status |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
@@ -368,7 +370,7 @@ def write_report(out, folder):
               "Buy timing: in the 4 hours after each buy, good = the price rose half a risk unit before falling half a unit; "
               "late = it fell first after the coin had already run up a full unit in the hour before (chasing); could wait = "
               "it fell first without that run-up (a cheaper price came soon after).", "",
-              "Stress test: the strategy's own trades redrawn at random 1,000 times and replayed on $500 with its bet size: the "
+              "Stress test: the strategy's own trades redrawn at random 1,000 times and replayed with its bet size: the "
               "chance it ends in profit, and in brackets the bad case (worst 5% of outcomes).", "",
               "Profit factor = money won / money lost (above 1 makes money). A strategy that only wins in one half "
               "probably got lucky. Past results are a filter, not a promise: winners still have to prove themselves in the live lab.", ""]

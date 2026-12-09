@@ -89,3 +89,15 @@ def test_lab_accounts_start_with_ten_thousand():
     doc = load()
     other = next(s for s in doc["strategies"] if s["id"] != "A")
     assert params_for(other, P)["start_cash"] == 10000 and params_for(other, P)["floor"] == 2000
+
+
+def test_returns_are_measured_against_each_strategys_own_account():
+    from datetime import timedelta as td
+    from bot.lab.backtest import run_backtest
+    bars = {"BTC/USD": [{"t": (T0 + td(minutes=5 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 100, "h": 100.1, "l": 99.9,
+                         "c": 100.0, "v": 1.0} for i in range(288 * 11)]}
+    v = [{"id": "Q", "name": "q", "family": "random", "check_every": 15, "set": {"rand_pct": 0.0}},
+         {"id": "A", "name": "a", "family": "breakout", "check_every": 15, "set": {}}]
+    out = run_backtest(bars, P, variants=v)
+    r = {x["id"]: x for x in out["results"]}
+    assert r["Q"]["value"] == 10000 and r["Q"]["return_pct"] == 0 and r["A"]["value"] == 500

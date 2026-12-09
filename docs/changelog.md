@@ -123,3 +123,4 @@
 - 2026-12-09: lab account like a real futures account (Brandon: the $500 is the contest's): lab strategies start with
   $10,000 (floor $2,000) and trade whole Coinbase contracts only; A keeps the contest's $500. The live lab archived its
   $500 books (lab/live/archive-account500-...) and started fresh.
+- 2026-12-09: fix: returns are measured against each strategy's own account ($10,000 lab, $500 A), in the past test and the live lab.
