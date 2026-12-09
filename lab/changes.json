@@ -302,5 +302,21 @@
   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
   "reason": "made money in both halves of the 90-day test (+39.0%, 75 trades, profit factor 1.79)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "N120806",
+  "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x2",
+  "reason": "made money in both halves of the 90-day test (+47.7%, 56 trades, profit factor 1.92)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-08",
+  "action": "added",
+  "id": "N120805",
+  "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x0.5",
+  "reason": "made money in both halves of the 90-day test (+39.2%, 70 trades, profit factor 1.57)",
+  "by": "daily lab job"
  }
 ]

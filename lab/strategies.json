@@ -2515,6 +2515,90 @@
     "profit_factor": 1.79,
     "max_drawdown_pct": -13.69
    }
+  },
+  {
+   "id": "N120806",
+   "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x2",
+   "family": "trend_daily",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "stop_atr": 6.0,
+    "stop_max": 0.2,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      8.0
+     ],
+     [
+      0.1,
+      10.0
+     ],
+     [
+      0.25,
+      12.0
+     ]
+    ],
+    "time_stop_hours": 672,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "origin": "sweep",
+   "parent": "TD2",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Settings sweep of TD2: the same strategy with time limit x2.",
+   "past_test": {
+    "return_pct": 47.7,
+    "closed": 56,
+    "win_rate": 55.4,
+    "profit_factor": 1.92,
+    "max_drawdown_pct": -12.87
+   }
+  },
+  {
+   "id": "N120805",
+   "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x0.5",
+   "family": "trend_daily",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "stop_atr": 6.0,
+    "stop_max": 0.2,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      8.0
+     ],
+     [
+      0.1,
+      10.0
+     ],
+     [
+      0.25,
+      12.0
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33
+   },
+   "origin": "sweep",
+   "parent": "TD2",
+   "added": "2026-12-08",
+   "status": "active",
+   "about": "Settings sweep of TD2: the same strategy with time limit x0.5.",
+   "past_test": {
+    "return_pct": 39.18,
+    "closed": 70,
+    "win_rate": 50.0,
+    "profit_factor": 1.57,
+    "max_drawdown_pct": -18.15
+   }
   }
  ]
 }
