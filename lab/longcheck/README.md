@@ -1,34 +1,82 @@
 # The 2-year check
 
-730 days of 15-minute Coinbase prices (2024-12-09 to 2026-12-09), 40 coins, same engine, fees and slippage as the daily 90-day test, split into four 6-month periods. Each period starts fresh with $500 (otherwise the house rules end a strategy for good after one bad stretch). A strategy holds up only if it made money in 3 of the 4 periods, with a profit factor of 1.1+ over all of them and 50+ trades. Nothing goes to the contest bot without passing this.
+730 days of 15-minute Coinbase prices (2024-12-09 to 2026-12-09), 40 coins, same engine, fees and slippage as the daily 90-day test, split into four 6-month periods. Each period starts fresh with $500 (otherwise the house rules end a strategy for good after one bad stretch). A strategy holds up if, among the periods it traded in (5+ trades; a strategy for one kind of market may sit some out without penalty), it made money in all but at most one, with a profit factor of 1.1+ over the 2 years and 50+ trades (fewer: too few to judge yet, not a fail), and it also made money on average in the periods it wasn't picked on. Nothing goes to the contest bot without passing this.
 
 Unseen = only the periods that don't overlap the 90-day test the strategies were picked on (marked *): the fairest view of how they do on prices they were never chosen for. Shown for information; the holds-up rule is unchanged.
 
 | Strategy | 90-day test | Average per 6 months | Unseen periods: average / made money | Trades | Profit factor | Period 1 | Period 2 | Period 3 | Period 4 | Holds up |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S120734. Momentum +2.7% in 2 candles · 5m | +12.8% | +8.5% | +5.1% / 2 of 3 | 364 | 1.15 | -23.2% (102) | +20.1% (99) | +18.6% (79) | +18.8% (84)* | **yes** |
-| S120823. Bounce after a 7% drop · 5m | +7.3% | +5.6% | +13.0% / 2 of 3 | 112 | 1.18 | -22.5% (41) | +14.6% (31) | +47.0% (15) | -16.6% (25)* | no |
-| N120816. Short: early signs of a drop: S&P 500 over the last hour (ma | +19.2% | +2.9% | -2.7% / 1 of 3 | 519 | 1.03 | -24.4% (169) | -17.2% (127) | +33.4% (113) | +19.7% (110)* | no |
-| R120801. Volume spike (5x), futures fees · up/chop market only | +17.1% | +0.9% | -3.9% / 1 of 3 | 236 | 1.03 | -23.7% (73) | +13.4% (59) | -1.3% (43) | +15.3% (61)* | no |
-| UC4. Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise | — | -1.1% | -1.5% / 1 of 3 | 249 | 0.89 | +4.7% (70) | -4.8% (49) | -4.3% (67) | -0.0% (63)* | no |
-| UC6. Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise | — | -1.6% | -1.5% / 1 of 3 | 57 | 0.39 | -2.0% (18) | +0.2% (14) | -2.8% (17) | -1.7% (8)* | no |
-| UC1. US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall | — | -1.8% | -2.8% / 1 of 3 | 103 | 0.65 | +2.2% (44) | -5.0% (32) | -5.5% (16) | +1.3% (11)* | no |
-| UC2. Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% ris | — | -1.9% | -1.9% / 0 of 3 | 93 | 0.58 | -1.4% (41) | -0.9% (19) | -3.2% (28) | -1.9% (5)* | no |
-| UC5. Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall | — | -1.9% | -2.9% / 0 of 3 | 87 | 0.58 | -3.4% (37) | -3.1% (7) | -2.0% (34) | +0.9% (9)* | no |
-| G3. Grok exit on our best short: down market, 2.5x target | +7.8% | -2.7% | +0.5% / 1 of 3 | 300 | 0.96 | -11.4% (73) | -16.9% (73) | +29.8% (80) | -12.4% (74)* | no |
-| S120708. Volume spike +2.0% on 5.0x volume · 5m | +15.0% | -7.1% | -13.9% / 1 of 3 | 393 | 0.87 | -20.0% (104) | +1.2% (103) | -23.0% (90) | +13.4% (96)* | no |
-| L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | +14.7% | -7.9% | -13.4% / 0 of 3 | 381 | 0.86 | -11.6% (101) | -5.4% (102) | -23.2% (87) | +8.8% (91)* | no |
-| UC3. Placebo 11 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall | — | -9.8% | -10.7% / 0 of 3 | 299 | 0.46 | -9.3% (78) | -8.6% (101) | -14.1% (55) | -7.2% (65)* | no |
-| MD1. Contest rules, up market only | +29.8% | -12.1% | -22.8% / 0 of 3 | 473 | 0.82 | -39.2% (167) | -0.6% (89) | -28.6% (93) | +20.1% (124)* | no |
-| M. Big breakouts | +15.6% | -12.1% | -20.4% / 1 of 3 | 505 | 0.86 | -50.5% (151) | +17.5% (126) | -28.3% (107) | +13.0% (121)* | no |
-| X120901. Short: early signs of a drop: S&P 500 over the last hour (ma | +25.8% | -14.7% | -23.1% / 0 of 3 | 657 | 0.85 | -42.2% (182) | -24.5% (162) | -2.5% (158) | +10.4% (155)* | no |
-| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | +23.0% | -14.7% | -20.3% / 1 of 3 | 252 | 0.73 | -34.9% (53) | -30.9% (61) | +4.8% (77) | +2.1% (61)* | no |
-| A. Current bot | -6.2% | -27.2% | -28.1% / 0 of 3 | 474 | 0.63 | -24.7% (107) | -23.8% (121) | -35.8% (102) | -24.7% (144)* | no |
-| S120720. Volume spike +2.4% on 3.2x volume · 5m | +13.9% | -30.4% | -34.0% / 0 of 3 | 534 | 0.69 | -43.7% (147) | -29.7% (144) | -28.6% (110) | -19.7% (133)* | no |
-| Y. Random entries (control) | -40.2% | -35.5% | -39.3% / 0 of 3 | 1654 | 0.72 | -36.5% (321) | -28.9% (457) | -52.6% (358) | -24.1% (518)* | no |
-| Z. Random entries, quick exits (control) | -47.9% | -53.8% | -53.8% / 0 of 3 | 2622 | 0.5 | -49.0% (541) | -50.0% (735) | -62.5% (588) | -53.5% (758)* | no |
+| S120734. Momentum +2.7% in 2 candles · 5m | +12.6% | +8.4% | +4.7% / 2 of 3 | 365 | 1.14 | -23.2% (102) | +20.3% (99) | +17.1% (80) | +19.5% (84)* | **holds up** |
+| S120823. Bounce after a 7% drop · 5m | +7.3% | +5.6% | +13.0% / 2 of 3 | 112 | 1.18 | -22.5% (41) | +14.6% (31) | +47.0% (15) | -16.6% (25)* | fails |
+| N120816. Short: early signs of a drop: S&P 500 over the last hour (ma | +21.2% | +2.5% | -2.9% / 1 of 3 | 521 | 1.03 | -24.4% (169) | -17.7% (128) | +33.4% (113) | +18.6% (111)* | fails |
+| R120801. Volume spike (5x), futures fees · up/chop market only | +17.1% | +0.9% | -3.9% / 1 of 3 | 236 | 1.03 | -23.7% (73) | +13.4% (59) | -1.3% (43) | +15.3% (61)* | fails |
+| UC4. Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise | +3.3% | -1.1% | -1.5% / 1 of 3 | 249 | 0.89 | +4.7% (70) | -4.8% (49) | -4.3% (67) | -0.0% (63)* | fails |
+| UC6. Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise | -1.1% | -1.6% | -1.5% / 1 of 3 | 57 | 0.39 | -2.0% (18) | +0.2% (14) | -2.8% (17) | -1.7% (8)* | fails |
+| UC1. US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall | +0.3% | -1.8% | -2.8% / 1 of 3 | 103 | 0.65 | +2.2% (44) | -5.0% (32) | -5.5% (16) | +1.3% (11)* | fails |
+| UC2. Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% ris | -1.9% | -1.9% | -1.9% / 0 of 3 | 93 | 0.58 | -1.4% (41) | -0.9% (19) | -3.2% (28) | -1.9% (5)* | fails |
+| UC5. Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall | +0.8% | -1.9% | -2.9% / 0 of 3 | 87 | 0.58 | -3.4% (37) | -3.1% (7) | -2.0% (34) | +0.9% (9)* | fails |
+| G3. Grok exit on our best short: down market, 2.5x target | +8.1% | -3.0% | +0.4% / 1 of 3 | 300 | 0.96 | -11.4% (73) | -17.0% (73) | +29.7% (80) | -13.3% (74)* | fails |
+| S120708. Volume spike +2.0% on 5.0x volume · 5m | +14.8% | -7.0% | -14.1% / 1 of 3 | 393 | 0.87 | -20.0% (104) | +1.5% (103) | -23.8% (90) | +14.1% (96)* | fails |
+| L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | +14.5% | -8.0% | -13.9% / 0 of 3 | 381 | 0.85 | -11.6% (101) | -5.1% (102) | -24.9% (87) | +9.5% (91)* | fails |
+| UC3. Placebo 11 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall | -7.6% | -9.8% | -10.7% / 0 of 3 | 299 | 0.46 | -9.3% (78) | -8.6% (101) | -14.1% (55) | -7.2% (65)* | fails |
+| M. Big breakouts | +15.6% | -12.0% | -20.3% / 1 of 3 | 504 | 0.86 | -50.4% (151) | +17.4% (127) | -28.0% (105) | +13.0% (121)* | fails |
+| MD1. Contest rules, up market only | +29.8% | -12.3% | -23.2% / 0 of 3 | 474 | 0.81 | -39.1% (167) | -1.8% (90) | -28.6% (93) | +20.1% (124)* | fails |
+| N120805. Short: daily downtrend, new 20-day low · sweep: time limit x | +23.0% | -14.9% | -20.5% / 1 of 3 | 252 | 0.73 | -34.9% (53) | -31.5% (61) | +4.8% (77) | +1.9% (61)* | fails |
+| X120901. Short: early signs of a drop: S&P 500 over the last hour (ma | +29.8% | -15.0% | -23.3% / 0 of 3 | 658 | 0.85 | -42.2% (182) | -24.9% (162) | -3.0% (158) | +10.0% (156)* | fails |
+| A. Current bot | -6.2% | -27.8% | -28.8% / 0 of 3 | 470 | 0.62 | -24.7% (107) | -26.5% (118) | -35.2% (101) | -24.7% (144)* | fails |
+| S120720. Volume spike +2.4% on 3.2x volume · 5m | +14.0% | -30.4% | -34.1% / 0 of 3 | 533 | 0.69 | -43.7% (147) | -29.5% (144) | -29.1% (109) | -19.1% (133)* | fails |
+| Y. Random entries (control) | -40.2% | -35.5% | -39.3% / 0 of 3 | 1654 | 0.72 | -36.5% (321) | -28.9% (457) | -52.6% (358) | -24.1% (518)* | fails |
+| Z. Random entries, quick exits (control) | -47.8% | -53.8% | -53.9% / 0 of 3 | 2622 | 0.49 | -49.0% (541) | -50.3% (735) | -62.5% (588) | -53.5% (758)* | fails |
 
 Periods: 1 = 2024-12-09 to 2025-06-10, 2 = 2025-06-10 to 2025-12-09, 3 = 2025-12-09 to 2026-06-10, 4 = 2026-06-10 to 2026-12-09 (overlaps the 90-day test)
+
+## Why it doesn't work
+
+Before a strategy is given up on: does it pick the wrong side, have no edge before costs, or pick the right side but give it back (exits)? And in which market does it win or lose (mood at entry, all 4 periods)?
+
+- **S120823**: picks the right side before costs (+2.14% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 60% of the time (random entries 47%); by market: down markets $+272 (42 trades, PF 2.73), up markets $-204 (53 trades, PF 0.51); exit: 'target 3R, stop x2' would have averaged +2.41% a trade vs -0.33% with its own exits (periods 1-2).
+- **N120816**: no real edge before costs (+0.29% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 53% of the time (random entries 47%); by market: down markets $+82 (204 trades, PF 1.11), up markets $+81 (173 trades, PF 1.14), choppy markets $-109 (144 trades, PF 0.81); exit: 'target 2R, stop x1.5' would have averaged -0.27% a trade vs -0.45% with its own exits (periods 1-2).
+- **R120801**: picks the right side before costs (+0.58% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 51% of the time (random entries 47%); by market: up markets $+52 (116 trades, PF 1.16), choppy markets $-33 (120 trades, PF 0.90); exit: 'hold 24h' would have averaged +0.16% a trade vs -0.69% with its own exits (periods 1-2).
+- **UC4**: picks the right side before costs (+0.90% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 65% of the time (random entries 47%); by market: down markets $+12 (110 trades, PF 1.17), up markets $-8 (72 trades, PF 0.85), choppy markets $-26 (67 trades, PF 0.64); exit: 'target 3R, stop x2' would have averaged +1.37% a trade vs +0.20% with its own exits (periods 1-2).
+- **UC6**: picks the right side before costs (+0.46% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 47%); by market: down markets $-27 (36 trades, PF 0.29); exit: 'hold 12h' would have averaged +0.37% a trade vs -0.22% with its own exits (periods 1-2).
+- **UC1**: picks the wrong side: before costs its trades moved -0.40% its way after 24 h, random entries +0.02%; entries: the price went one risk unit its way before one against 40% of the time (random entries 47%): entry timing looks no better than random; by market: choppy markets $+8 (23 trades, PF 1.50), down markets $-10 (40 trades, PF 0.74), up markets $-33 (40 trades, PF 0.32); exit: 'target 1R' would have averaged -0.12% a trade vs -0.53% with its own exits (periods 1-2).
+- **UC2**: picks the right side before costs (+0.50% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 46% of the time (random entries 47%): entry timing looks no better than random; by market: down markets $-3 (32 trades, PF 0.89), choppy markets $-14 (34 trades, PF 0.57), up markets $-20 (27 trades, PF 0.24); exit: 'hold 1h, stop x1.5' would have averaged -0.19% a trade vs -0.41% with its own exits (periods 1-2).
+- **UC5**: no real edge before costs (+0.14% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 45% of the time (random entries 47%): entry timing looks no better than random; by market: choppy markets $+6 (33 trades, PF 1.24), down markets $-21 (38 trades, PF 0.49); exit: 'target 3R, stop x2' would have averaged -0.08% a trade vs -1.21% with its own exits (periods 1-2).
+- **G3**: no real edge before costs (-0.23% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 47%); by market: down markets $-58 (300 trades, PF 0.96); exit: 'target 2R, 12h' would have averaged -0.24% a trade vs -0.35% with its own exits (periods 1-2).
+- **S120708**: picks the right side before costs (+0.34% its way after 24 h vs +0.02% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 50% of the time (random entries 47%); by market: up markets $+45 (116 trades, PF 1.14), choppy markets $-40 (119 trades, PF 0.88), down markets $-148 (158 trades, PF 0.67); exit: 'hold 12h, stop x2' would have averaged +0.16% a trade vs -1.17% with its own exits (periods 1-2).
+- **L1**: no real edge before costs (+0.10% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 47%); exit: 'target 2R, 12h, stop x1.5' would have averaged +0.14% a trade vs -1.20% with its own exits (periods 1-2).
+- **UC3**: no real edge before costs (-0.11% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 38% of the time (random entries 47%): entry timing looks no better than random; by market: choppy markets $-26 (68 trades, PF 0.61), up markets $-45 (100 trades, PF 0.55), down markets $-125 (131 trades, PF 0.36); exit: 'target 3R' would have averaged +0.04% a trade vs -0.84% with its own exits (periods 1-2).
+- **M**: no real edge before costs (-0.16% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 50% of the time (random entries 47%); by market: choppy markets $+89 (150 trades, PF 1.18), up markets $-44 (221 trades, PF 0.94), down markets $-284 (133 trades, PF 0.39); exit: 'hold 1h' would have averaged -0.33% a trade vs -1.25% with its own exits (periods 1-2).
+- **MD1**: no real edge before costs (+0.26% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 47%): entry timing looks no better than random; by market: up markets $-256 (474 trades, PF 0.81); exit: 'target 3R, stop x2' would have averaged -0.23% a trade vs -0.68% with its own exits (periods 1-2).
+- **N120805**: picks the wrong side: before costs its trades moved -0.34% its way after 24 h, random entries +0.02%; entries: the price went one risk unit its way before one against 45% of the time (random entries 47%): entry timing looks no better than random; by market: choppy markets $-107 (82 trades, PF 0.72), down markets $-206 (170 trades, PF 0.74); exit: 'hold 1h, stop x1.5' would have averaged -0.50% a trade vs -2.99% with its own exits (periods 1-2).
+- **X120901**: no real edge before costs (-0.09% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 51% of the time (random entries 47%); by market: down markets $-72 (262 trades, PF 0.91), up markets $-87 (207 trades, PF 0.86), choppy markets $-144 (189 trades, PF 0.76).
+- **A**: no real edge before costs (+0.23% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 51% of the time (random entries 47%); by market: down markets $-139 (136 trades, PF 0.68), choppy markets $-144 (183 trades, PF 0.69), up markets $-273 (151 trades, PF 0.53); exit: 'target 3R, stop x2' would have averaged +0.17% a trade vs -0.73% with its own exits (periods 1-2).
+- **S120720**: no real edge before costs (-0.05% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 47%); by market: choppy markets $-14 (124 trades, PF 0.96), down markets $-285 (210 trades, PF 0.63), up markets $-309 (199 trades, PF 0.62); exit: 'hold 4h, stop x1.5' would have averaged +0.05% a trade vs -1.49% with its own exits (periods 1-2).
+- **Y**: no real edge before costs (+0.02% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 47% of the time (random entries 47%): entry timing looks no better than random; by market: down markets $-168 (502 trades, PF 0.76), choppy markets $-177 (641 trades, PF 0.78), up markets $-366 (511 trades, PF 0.63); exit: 'target 1.5R, stop x1.5' would have averaged -0.40% a trade vs -0.50% with its own exits (periods 1-2).
+- **Z**: no real edge before costs (+0.06% its way after 24 h vs +0.02% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 47%): entry timing looks no better than random; by market: down markets $-352 (690 trades, PF 0.49), choppy markets $-357 (1086 trades, PF 0.48), up markets $-368 (846 trades, PF 0.51); exit: 'target 3R, stop x1.5' would have averaged -0.35% a trade vs -0.45% with its own exits (periods 1-2).
+
+## Rescue attempts
+
+One fix per strategy, chosen on periods 1-2 only (market filter, exit or flip). Rescued only if the fixed version passes the full rule above AND makes money on average in periods 3-4, which the fix wasn't chosen on. Rescued versions join the lab.
+
+| Strategy | Fix | Average per 6 months | Trades | Profit factor | Period 1 | Period 2 | Period 3 | Period 4 | Rescued |
+|---|---|---|---|---|---|---|---|---|
+| S120823 | only in down markets | +14.8% | 42 | 2.63 | +10.8% (12) | +13.5% (13) | +45.1% (9) | -10.2% (8) | no |
+| S120823 | exit: target 3R, stop x2 | +9.1% | 95 | 1.24 | -0.1% (33) | +29.7% (26) | +18.1% (15) | -11.1% (21) | no |
+| N120816 | only in up markets | +3.9% | 176 | 1.1 | -3.8% (71) | +2.0% (32) | +20.7% (33) | -3.4% (40) | no |
+| N120816 | flipped | -11.4% | 531 | 0.89 | -12.7% (154) | -3.7% (128) | -9.3% (121) | -19.8% (128) | no |
+| R120801 | only in chop markets | -1.8% | 120 | 0.9 | -4.5% (30) | +5.8% (39) | -5.5% (26) | -3.0% (25) | no |
+| R120801 | exit: hold 24h | +3.8% | 205 | 1.11 | -9.7% (60) | +17.1% (52) | +3.3% (39) | +4.6% (54) | **yes** |
+| UC4 | only in up markets | -0.5% | 72 | 0.84 | -0.1% (29) | +2.2% (15) | -1.9% (10) | -2.1% (18) | no |
+| UC4 | exit: target 3R, stop x2 | +12.1% | 229 | 1.7 | +9.7% (68) | +16.8% (47) | +4.4% (54) | +17.7% (60) | **yes** |
+| UC6 | exit: hold 12h | -0.9% | 57 | 0.77 | +0.1% (18) | +0.9% (14) | -2.4% (17) | -2.1% (8) | no |
+| UC1 | only in down markets | -0.5% | 40 | 0.75 | +2.9% (12) | +0.3% (10) | -5.3% (14) | +0.3% (4) | no |
+| UC1 | entry: wait for a 0.5% cheaper price (up to 1 h) | -1.8% | 56 | 0.55 | +0.1% (23) | -7.5% (19) | -0.6% (11) | +0.9% (3) | no |
+| UC2 | only in chop markets | -0.7% | 34 | 0.57 | +0.4% (9) | +0.3% (14) | -3.5% (11) | +0.0% (0) | no |
+| UC5 | only in chop markets | +0.3% | 33 | 1.25 | +3.4% (16) | -2.8% (4) | -0.6% (6) | +1.2% (7) | no |
+| UC5 | entry: wait for a 0.5% cheaper price (up to 1 h) | -0.7% | 39 | 0.66 | -4.0% (18) | -1.3% (6) | +2.4% (15) | +0.0% (0) | no |
+| G3 | flipped | -5.8% | 279 | 0.9 | -14.2% (65) | -29.1% (80) | +9.8% (75) | +10.3% (59) | no |
+| S120708 | only in chop markets | -1.8% | 120 | 0.9 | -4.5% (30) | +5.8% (39) | -5.5% (26) | -3.0% (25) | no |
 
 Can't be checked here (not failed): C (looks every minute (live lab only)); O (looks every minute (live lab only)); R (looks every minute (live lab only)); V (looks every minute (live lab only)); SM1 (looks every minute (live lab only)); SM2 (looks every minute (live lab only)); SM3 (looks every minute (live lab only)); SM4 (looks every minute (live lab only)); SF (looks every minute (live lab only)); SG (looks every minute (live lab only)).
 
@@ -36,4 +84,4 @@ Costly coins (Coinbase futures cost per side above 0.3% at today's prices; still
 
 Each period: return on $500 and (closed trades). Today's coin list is used for the whole 2 years, so coins that died earlier are missing, which flatters buying strategies.
 
-Coins: AAVE, ADA, ARB, AVAX, BAT, BCH, BNB, BONK, BTC, CRV, DOGE, DOT, ENA, ETH, FIL, GRT, HBAR, HYPE, LDO, LINK, LTC, NEAR, ONDO, PAXG, PEPE, POL, RENDER, SHIB, SKY, SOL, SUI, SUSHI, TRUMP, UNI, WIF, XLM, XRP, XTZ, YFI, ZEC. Contract list: saved file, 29 contracts, updated unknown. Code: 8bf424529c9e.
+Coins: AAVE, ADA, ARB, AVAX, BAT, BCH, BNB, BONK, BTC, CRV, DOGE, DOT, ENA, ETH, FIL, GRT, HBAR, HYPE, LDO, LINK, LTC, NEAR, ONDO, PAXG, PEPE, POL, RENDER, SHIB, SKY, SOL, SUI, SUSHI, TRUMP, UNI, WIF, XLM, XRP, XTZ, YFI, ZEC. Contract list: saved file, 29 contracts, updated 2026-12-09T12:27:22Z. Code: f1a124ab7e37.

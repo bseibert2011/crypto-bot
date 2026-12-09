@@ -1,0 +1,70 @@
+[
+ {
+  "id": "R120801~exit",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 exit: hold 24h",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 1.6,
+   "stop_max": 0.1,
+   "trail_start_r": 99,
+   "trail_atr": [
+    [
+     0.0,
+     3.9
+    ],
+    [
+     0.1,
+     4.9
+    ],
+    [
+     0.25,
+     5.9
+    ]
+   ],
+   "time_stop_hours": 24,
+   "time_stop_min_gain": 1.0,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "regime": [
+    "up",
+    "chop"
+   ]
+  },
+  "parent": "R120801",
+  "fix": "exit: hold 24h"
+ },
+ {
+  "id": "UC4~exit",
+  "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
+  "family": "us_close_fade",
+  "check_every": 15,
+  "set": {
+   "at_hour_et": 11,
+   "w_min": 0.01,
+   "b_min": 0.004,
+   "coins": [
+    "BTC/USD",
+    "ETH/USD",
+    "SOL/USD",
+    "XRP/USD"
+   ],
+   "stop_move_x": 1.5,
+   "stop_min": 0.015,
+   "stop_max": 0.08,
+   "take_profit_r": 3.0,
+   "trail_start_r": 99,
+   "time_stop_hours": 48,
+   "time_stop_min_gain": 1.0,
+   "position_pct": 0.25,
+   "max_positions": 4,
+   "side": "short",
+   "stop_atr": 4.0
+  },
+  "parent": "UC4",
+  "fix": "exit: target 3R, stop x2"
+ }
+]
