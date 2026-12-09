@@ -129,3 +129,7 @@
   many strategies were tested), beta/alpha against Bitcoin, % of profitable days and weeks, worst day and week, and the
   longest time below a peak. Added to the contest-switch rules in docs/lab.md. Fixed: lab returns are measured against
   each strategy's own account size ($10,000 lab, $500 contest). Contest bot unchanged.
+- 2026-12-09: contest bot floor rule (Brandon's yes): the $250 floor now counts the vault (total value), re-checked every
+  cycle. Before, it counted trading money only, so banking half of each win could stop the bot for good while it was
+  still ahead (Grok found and fixed the same problem in its bot today). Applies to strategy A in the lab too. Strategy
+  settings unchanged.

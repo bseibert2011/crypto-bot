@@ -35,7 +35,9 @@ class Ledger:
         key = now.astimezone(ET).date().isoformat()
         if self.day != key:
             self.day, self.day_start = key, t
-        if t <= p["floor"] or len(self.positions) >= p["max_positions"]:
+        # floor on TOTAL value, vault included, re-checked every cycle (Brandon, 2026-12-09): on trading money alone,
+        # banking half of each win into the vault could stop the bot for good while it was still ahead
+        if t + self.vault <= p["floor"] or len(self.positions) >= p["max_positions"]:
             return False
         return t >= self.day_start * (1 - p["daily_halt_pct"])
 

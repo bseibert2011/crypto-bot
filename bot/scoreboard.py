@@ -34,7 +34,7 @@ def write_scoreboard(root, ledger, prices, p, now, view):
         "|---|---|",
         f"| **Total value** | **{_money(eq)}** ({(eq / start - 1) * 100:+.1f}% vs {_money(start)} start) |",
         f"| Vault (locked profit) | {_money(ledger.vault)} |",
-        f"| Trading money | {_money(tradable)} (stops opening trades at {_money(p['floor'])}) |",
+        f"| Trading money | {_money(tradable)} (stops opening trades if total value falls to {_money(p['floor'])}) |",
         f"| Cash | {_money(ledger.cash)} |",
         f"| Closed trades | {len(sells)} ({len(wins)} wins, "
         f"{(len(wins) / len(sells) * 100 if sells else 0):.0f}% win rate), net {_money(pnl_total)} |",

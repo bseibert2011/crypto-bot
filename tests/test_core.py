@@ -110,8 +110,19 @@ def test_tradable_excludes_vault_and_floor_blocks_entries():
     L.vault = 100.0
     L.cash = 340.0
     assert L.tradable({}) == pytest.approx(340.0)
-    L.cash = 250.0
-    assert not L.can_open({}, now=T0, p=P)
+    L.cash = 150.0                               # total 250: at the floor
+    assert not L.can_open({}, now=T0 + timedelta(days=1), p=P)
+
+
+def test_floor_counts_the_vault_so_banked_profit_cannot_stop_a_bot_that_is_ahead():
+    L = new_ledger()
+    L.vault = 200.0                              # banked from earlier wins
+    L.cash = 250.0                               # trading money at the old floor, but total $450
+    assert L.can_open({}, now=T0, p=P)
+    L.cash = 40.0                                # total $240: below the floor
+    assert not L.can_open({}, now=T0 + timedelta(days=1), p=P)
+    L.cash = 120.0                               # recovered above it: trades again (no latch)
+    assert L.can_open({}, now=T0 + timedelta(days=2), p=P)
 
 
 def test_daily_halt_blocks_after_10pct_drop():
