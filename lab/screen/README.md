@@ -4,7 +4,7 @@ Every coin, every day: was there a chance at **+1.5R or better** (R = the distan
 
 **Daily:** 43.6% of coin-days had a long chance, 48.4% a short chance. **Weekly:** 14.0% of coin-weeks had a long chance, 45.0% a short chance.
 
-Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.9% / 19.6%, 16:00 15.3% / 19.9%, 14:00 15.1% / 19.6%, 13:00 15.7% / 18.7%.
+Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.9% / 19.6%, 16:00 15.3% / 19.9%, 14:00 15.1% / 19.6%, 13:00 15.6% / 18.7%.
 
 ## Daily screen, last 21 days
 
@@ -30,7 +30,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | 2026-12-05 | 40 | 39 (98%) | 39 (98%) |
 | 2026-12-06 | 40 | 38 (95%) | 9 (22%) |
 | 2026-12-07 | 40 | 13 (32%) | 10 (25%) |
-| 2026-12-08 | 40 | 3 (8%) | 10 (25%) |
+| 2026-12-08 | 40 | 4 (10%) | 11 (28%) |
 
 ## Weekly screen
 
@@ -53,7 +53,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | Coin | Periods | Long chance | Short chance |
 |---|---|---|---|
-| ENA | 98 | 74% | 77% |
+| ENA | 98 | 74% | 78% |
 | NEAR | 98 | 77% | 72% |
 | ZEC | 98 | 70% | 77% |
 | ARB | 98 | 65% | 72% |
@@ -88,7 +88,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.77x / 1.73x | 41.43% vs 2.14% | 280 |
 | Nasdaq 100 today -1.1% to -0.0% and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.14x / 1.55x | 37.14% vs 2.86% | 280 |
 | day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 today -0.4% to +0.3% | 2.31x / 1.42x | 34.04% vs 2.57% | 2800 |
-| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +36.0% or more | 2.57x / 1.45x | 34.69% vs 22.45% | 147 |
+| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +36.0% or more | 2.57x / 1.44x | 34.46% vs 22.3% | 148 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 

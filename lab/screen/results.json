@@ -15570,7 +15570,7 @@
   ],
   "ENA/USD|2026-12-08": [
    true,
-   false
+   true
   ],
   "ETH/USD|2026-12-08": [
    false,
@@ -15589,7 +15589,7 @@
    true
   ],
   "HYPE/USD|2026-12-08": [
-   false,
+   true,
    false
   ],
   "LDO/USD|2026-12-08": [
@@ -17657,7 +17657,7 @@
    18.5
   ],
   "13": [
-   15.7,
+   15.6,
    18.7
   ],
   "14": [
@@ -17865,11 +17865,11 @@
      ]
     ],
     "n_learn": 3787,
-    "n_check": 147,
+    "n_check": 148,
     "jump_lift_learn": 2.57,
-    "jump_lift_check": 1.45,
-    "jump_pct_check": 34.69,
-    "drop_pct_check": 22.45,
+    "jump_lift_check": 1.44,
+    "jump_pct_check": 34.46,
+    "drop_pct_check": 22.3,
     "up_vs_down_check": 1.55
    },
    {
@@ -17880,12 +17880,12 @@
       -0.26470898912010143
      ]
     ],
-    "n_learn": 24924,
-    "n_check": 410,
+    "n_learn": 24912,
+    "n_check": 411,
     "jump_lift_learn": 1.49,
     "jump_lift_check": 1.82,
-    "jump_pct_check": 43.66,
-    "drop_pct_check": 15.37,
+    "jump_pct_check": 43.55,
+    "drop_pct_check": 15.33,
     "up_vs_down_check": 2.84
    },
    {
@@ -17899,7 +17899,7 @@
     "n_learn": 23600,
     "n_check": 5680,
     "jump_lift_learn": 1.53,
-    "jump_lift_check": 1.44,
+    "jump_lift_check": 1.43,
     "jump_pct_check": 34.38,
     "drop_pct_check": 2.1,
     "up_vs_down_check": 16.41
@@ -17913,11 +17913,11 @@
      ]
     ],
     "n_learn": 6214,
-    "n_check": 133,
+    "n_check": 132,
     "jump_lift_learn": 1.4,
-    "jump_lift_check": 1.41,
-    "jump_pct_check": 33.83,
-    "drop_pct_check": 17.29,
+    "jump_lift_check": 1.42,
+    "jump_pct_check": 34.09,
+    "drop_pct_check": 17.42,
     "up_vs_down_check": 1.96
    },
    {
