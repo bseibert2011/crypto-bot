@@ -17,11 +17,11 @@
    "idea": "Coins falling while stocks rise keep falling (short)",
    "why": "crypto-specific selling despite a calm stock market",
    "data": "Yahoo hourly stocks + 15m candles",
-   "status": "passed 2-year check (one version)",
+   "status": "failed 2-year check",
    "rule": "D120801/D120802/X120801: short when S&P rose last hour and the coin fell 1.1%+ in 4h",
-   "result": "X120804 (same entry, sell at 3x the risk): profit in 3 of 4 six-month periods over 2 years (+21%, -5%, +1%, +28%), profit factor 1.12, 568 trades; the original trailing-exit version D120801 fails (-7% per period). Needs live trades next.",
+   "result": "Corrected 2-year run (2026-12-09 00:50Z, US-only contracts, ~40 coins; results printed in the log, file not saved): X120804 -10.7% per 6 months, PF 0.88, profit in 2 of 4 periods; best clone N120816 +3.9%, PF 1.04, 2 of 4. The earlier 'passed' run (Dec 8 19:06Z) used the old cost model; the Dec 8 22:30Z '15 of 15 fail' run used wrong international-contract costs. Neither counts.",
    "added": "2026-12-08",
-   "updated": "2026-12-08"
+   "updated": "2026-12-09"
   },
   {
    "id": "P12080103",
@@ -143,6 +143,105 @@
    "result": "Grok's domain; use its results, don't duplicate",
    "added": "2026-12-08",
    "updated": "2026-12-08"
+  },
+  {
+   "id": "P12090101",
+   "idea": "US-close fade: big coins that move hard into the 4 PM New York close drift back after it",
+   "why": "ETF market makers and desks trade at the 3-4 PM ET benchmark (CF Benchmarks NY rate; ~6-7% of BTC volume in that hour per Kaiko), pushing price away from fair value; FX fixes show the same run-up-then-reverse. Never raised by us, Brandon or Grok.",
+   "data": "our 15-minute Coinbase candles (no new data)",
+   "status": "testing",
+   "rule": "Frozen 2026-12-09 before any result: NYSE days only (weekday, not a full holiday). At the close of the 15-min candle ending 16:00 America/New_York (DST-aware), w = coin close 16:00 / close 15:00 - 1, b = BTC's same move. Coins BTC, ETH, SOL, XRP. UC1 long if w <= -1.0% and b <= -0.4%; UC2 short if w >= +1.0% and b >= +0.4%. Stop 1.5 x |w| kept within 1.5%-4%; sell at +1R or after 4 hours. 25% of the book a trade, up to 4 at once, futures costs. Placebos, same rule at other hours: UC3/UC4 at 11:00 ET, UC5/UC6 at 02:00 ET. Passes only if UC1 or UC2 holds up in the 2-year check (profit in 3 of 4 periods, PF 1.1+, 50+ trades) AND beats its own placebo hours there; judged per day, since trades cluster on a few days.",
+   "result": "",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090102",
+   "idea": "Calendar signs: weekday, day of month, days to month end, New York hour (daylight-saving aware)",
+   "why": "month-end flows (rebalancing, payroll buying, fund reporting) and US-hours flows happen at fixed calendar times; our studies only knew the UTC hour",
+   "data": "candle timestamps (no new data)",
+   "status": "collecting",
+   "rule": "Added 2026-12-09 to bot/lab/moves.py features: the big-move, drops and screen studies test them with their normal rules (learn on 60 days, must still work on the unseen 30). A calendar sign counts only if it passes there and then holds in the 2-year check.",
+   "result": "",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090103",
+   "idea": "Month-end window: hold BTC/ETH/SOL/XRP from 5 days before month end to the 2nd",
+   "why": "month-end buying flows; one Substack study (2021-24)",
+   "data": "daily candles",
+   "status": "parked",
+   "rule": "Long at 00:00 UTC on the 5th-to-last day of the month, sell 00:00 UTC on the 2nd; stop 2x daily ATR, max 15%.",
+   "result": "Skeptic: ~3 independent events per 90 days, 24 in 2 years, one source. Tested through the calendar signs (P12090102) instead.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090104",
+   "idea": "Korean premium per coin: short coins Korean buyers bid far above the world price, buy deep discounts",
+   "why": "capital controls stop arbitrage, so the gap measures local retail froth",
+   "data": "Upbit public KRW candles (no key) vs Coinbase",
+   "status": "parked",
+   "rule": "Hourly: prem = (Upbit KRW-X / KRW-USDT) / Coinbase X - 1; short if prem is 3+ points above its 168-hour median and the coin rose 5%+ in 24h; mirror long. Stop lab default, 24h or 1.5R.",
+   "result": "Next step: check Upbit is reachable from the server and GitHub, then collect as a feature. Well-known signal (crowded risk).",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090105",
+   "idea": "Wikipedia attention spike: short coins whose page views jump 3x after a big week",
+   "why": "attention-driven late buyers (Da, Engelberg & Gao 2011: attention spikes reverse)",
+   "data": "Wikimedia pageviews API (no key, history to 2015)",
+   "status": "parked",
+   "rule": "views on day X / median of the prior 28 days >= 3 and 7-day change >= +15%, usable 12:00 UTC on X+1: short, 72h or 2R, stop 2x 14-day ATR max 15%.",
+   "result": "Skeptic: 3-10 trades per 90 days, ambiguous article names. Collect as a feature later.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090106",
+   "idea": "Short coins after their first perpetual-futures listing",
+   "why": "pessimists can finally short; listing hype fades",
+   "data": "OKX instruments listTime, Coinbase US contract list",
+   "status": "parked",
+   "rule": "short 24h after the first perp listing, 7 days or 2R, stop 2x daily ATR max 20%",
+   "result": "Skeptic: 1-5 trades per 90 days on our venue; OKX listings aren't where we'd trade. Too few to test.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090107",
+   "idea": "Stablecoin supply growth as a whole-market buy signal",
+   "why": "new dollars waiting to buy",
+   "data": "DefiLlama stablecoins (no key)",
+   "status": "parked",
+   "rule": "long BTC/ETH when total stablecoin supply rose 1%+ in 7 days and BTC turns up; hold 3 days",
+   "result": "Skeptic: crowded and the evidence says new supply follows price rather than leading it. Not built.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090108",
+   "idea": "A coin's own move after removing Bitcoin's (coin 4h change minus BTC 4h change)",
+   "why": "moves the market doesn't share may continue or reverse",
+   "data": "candles",
+   "status": "parked",
+   "rule": "short when coin-minus-BTC 4h <= -3% while BTC 4h >= 0; 24h or 1.5R",
+   "result": "Skeptic: close to X120804's entry, which just failed the corrected 2-year check; the move study already tests coin momentum together with BTC's 4h change.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "P12090109",
+   "idea": "Confirm step: before a 90-day winner counts, replay it on the older history it was never picked on, with a bar that rises with the number of ideas tried",
+   "why": "we tried ~1,000 new ideas in 3 days; our best result today (t 1.98 per trade, 1.49 per day) is what the luckiest of ~30 random strategies would show",
+   "data": "cached 15-minute candles before the 90-day window",
+   "status": "proposed",
+   "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days).",
+   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued.",
+   "added": "2026-12-09",
+   "updated": "2026-12-09"
   }
  ]
 }
