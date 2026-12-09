@@ -221,6 +221,14 @@ rate, which can push prices away from fair value. UC1/UC2 trade it; UC3-UC6 run 
 placebos: if they do as well, the US close isn't the reason. Strategies marked "long_check" are always in the 2-year
 check, since they trade too rarely for the 90-day test.
 
+## Chart sizes and coins (2026-12-09)
+
+A strategy reads 15-minute candles unless its "chart" setting says 60 (1-hour) or 240 (4-hour); its signal, stop size
+and trailing stop are then measured on those candles. The 2-year check runs every strategy it checks on all three, and
+each chart size is judged as its own strategy: one that only works on 1-hour candles is fine. It also counts the coins
+each made money on: working on many coins is evidence, one coin can be luck. Winners are re-run next to twins with the
+same exit but random entries (and, for time-of-day rules, other hours) to check the entry is what makes the money.
+
 ## When a strategy is good enough for the contest bot
 
 (Also required: stress test 80%+ chance of profit, bad case no worse than -15%.)

@@ -188,3 +188,20 @@ def test_random_entries_respect_the_coin_list():
 def test_edge_verdict_for_a_loser():
     from bot.lab.longcheck import edge_verdict
     assert edge_verdict(-1.0, 0.2, [-1.0] * 4, [0.2] * 4, []).startswith("loses")
+
+
+def test_every_checked_strategy_gets_1h_and_4h_versions_judged_on_their_own():
+    from bot.lab.longcheck import chart_versions
+    vs = [{"id": "S1", "name": "bounce", "family": "drop_bounce", "set": {"drop_pct": 0.07}},
+          {"id": "Y", "name": "random", "family": "random", "set": {}},
+          {"id": "UC4", "name": "fade", "family": "us_close_fade", "set": {}}]
+    out = chart_versions(vs)
+    assert [(v["id"], v["set"]["chart"]) for v in out] == [("S1@1h", 60), ("S1@4h", 240)]
+    assert out[0]["set"]["drop_pct"] == 0.07 and vs[0]["set"] == {"drop_pct": 0.07}
+
+
+def test_coins_it_made_money_on():
+    from bot.lab.longcheck import coins_won
+    t = lambda s, pnl: {"symbol": s, "side": "sell", "pnl": pnl}
+    period1 = [t("BTC", 5), t("BTC", -1), t("BTC", 2), t("ETH", -3), t("ETH", -1), t("ETH", 1), t("DOGE", 9)]
+    assert coins_won([period1]) == (1, 2)          # DOGE traded once: not counted

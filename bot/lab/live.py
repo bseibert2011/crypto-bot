@@ -226,6 +226,7 @@ class Lab:
             market[s] = {"bid": q.get("bp"), "ask": q.get("ap"), "atr": atr(done15[-15:], base["atr_period"]),
                          "trend": (closes1h[-1] > ema(closes1h[-96:], 50)) if len(closes1h) >= 50 else None,
                          "base": (b1.get(s) or [])[-40:], "_done": done15, "_forming": forming, "_frac": frac,
+                         "_1h": [b for b in cache["b1h"].get(s) or [] if not done15 or b["t"] < done15[-1]["t"][:14] + "00:00Z"],
                          "_long": (closes1h[-1] > ema(closes1h, 200)) if len(closes1h) >= 200 else None}
         smart = self.smart.snapshot() if self.smart else []
         cut = iso(now - timedelta(hours=4)).replace("Z", "+00:00")

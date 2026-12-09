@@ -5,6 +5,7 @@ strategies are the ones listed in variants.py.
 """
 from datetime import datetime, timedelta, timezone
 
+from bot.indicators import atr
 from bot.ledger import manage_position
 from bot.lab import venue
 
@@ -44,7 +45,10 @@ def aggregate(bars, minutes):
     out = []
     for b in bars:
         t = parse(b["t"])
-        start = t.replace(minute=t.minute - t.minute % minutes if minutes < 60 else 0, second=0, microsecond=0)
+        if minutes < 60:
+            start = t.replace(minute=t.minute - t.minute % minutes, second=0, microsecond=0)
+        else:                                  # 60 = hourly, 240 = 4-hour candles (00, 04, 08 ... UTC)
+            start = t.replace(hour=t.hour - t.hour % (minutes // 60), minute=0, second=0, microsecond=0)
         key = iso(start)
         if out and out[-1]["t"] == key:
             o = out[-1]
@@ -65,6 +69,37 @@ def split_forming(agg, minutes, now):
         return clean, None, 1.0
     frac = max((now - last_start).total_seconds() / (minutes * 60), 1 / minutes)
     return clean[:-1], clean[-1], min(frac, 1.0)
+
+
+CHARTS = (15, 60, 240)        # chart sizes a strategy can read (setting "chart", minutes; default 15)
+
+
+def chart_view(m, minutes, now, p):
+    """The snapshot as seen on a `minutes`-wide chart (Brandon, 2026-12-09: a strategy may only work on one chart size,
+    on many coins): its signal, stop size (ATR) and trailing stop use these candles; stops are still checked on the
+    fine candles. Past tests get the candles from the coin's history (m["_c"].chart); the live lab builds them from its
+    1-hour and 15-minute candles."""
+    cache = m.setdefault("_cv", {})
+    if (minutes, now) in cache:
+        return cache[(minutes, now)]
+    c = m.get("_c")
+    if c is not None and hasattr(c, "chart"):
+        bars, frac = c.chart(now, minutes)
+    else:
+        done15 = m.get("_done") or m.get("b15") or []
+        h1 = m.get("_1h") or []
+        cut = (parse(h1[-1]["t"]) + timedelta(hours=1)) if h1 else None
+        src = list(h1) + [b for b in done15 if cut is None or parse(b["t"]) >= cut]
+        if m.get("_forming"):
+            src.append(m["_forming"])
+        done, forming, frac = split_forming(aggregate(src, minutes), minutes, now)
+        bars = done[-60:] + ([forming] if forming else [])
+    fin = bars[:-1] if frac < 1 else bars
+    a = atr(fin[-15:], p["atr_period"]) if len(fin) >= 3 else None
+    view = {**m, "b15": bars, "frac": frac, "atr": a or m.get("atr")}
+    view.pop("_cv", None)
+    cache[(minutes, now)] = view
+    return view
 
 
 MAKER_FEE = 0.0015        # Alpaca's fee for limit orders that wait on the book (market orders: 0.25%)
@@ -104,6 +139,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
     look: True if this strategy may look for new buys now. pending: this strategy's waiting limit buys (dict, kept
     between calls) when it buys with limit orders ("entry_order": "limit"). Returns the trades made."""
     trades = []
+    if p.get("chart", 15) != 15:
+        market = {sym: chart_view(m, p["chart"], now, p) for sym, m in market.items()}
     short = p.get("side") == "short"
     sig_short = short != bool(p.get("flip"))                    # flip: short at a long signal (or buy at a short signal)
     limit = p.get("entry_order") == "limit" and not short      # shorts use market orders

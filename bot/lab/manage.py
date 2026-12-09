@@ -51,6 +51,9 @@ RETIRE_BEHIND_A = 3.0
 RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its money is cut for that alone
 
 
+NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily"}   # chart size means nothing to these
+
+
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
     if r.random() < 0.2:                       # only trade in some market moods (Bitcoin up / down / choppy)
@@ -64,6 +67,13 @@ def random_strategy(r, sid, today):
         s["set"]["hours"] = hours
         s["name"] += " · " + ", ".join(sessions.NAMES[h].split(" (")[0] for h in hours) + " only"
         s["about"] += f" Only opens trades in {sessions.describe(hours)}."
+    rc = random.Random(f"chart|{sid}|{today}")   # its own dice, so the other choices stay as they were
+    if s["family"] not in NO_CHART and rc.random() < 0.3:   # read 1-hour or 4-hour candles (Brandon, 2026-12-09)
+        ch = rc.choice((60, 240))
+        s["set"]["chart"] = ch
+        s["name"] += f" · {'1-hour' if ch == 60 else '4-hour'} chart"
+        s["about"] += (f" Reads {'1-hour' if ch == 60 else '4-hour'} candles instead of 15-minute ones (its signal, stop "
+                       "and trailing stop are measured on them).")
     if r.random() < 0.35:                      # bet on the price falling (a short, as a futures position)
         s["set"]["side"] = "short"
         for k in ("entry_order", "limit_offset", "limit_wait_min"):    # shorts use market orders

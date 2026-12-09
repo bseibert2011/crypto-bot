@@ -133,3 +133,9 @@
   cycle. Before, it counted trading money only, so banking half of each win could stop the bot for good while it was
   still ahead (Grok found and fixed the same problem in its bot today). Applies to strategy A in the lab too. Strategy
   settings unchanged.
+- 2026-12-09: chart sizes (Brandon: a strategy may only work on 15-minute, 1-hour or 4-hour candles, but on many coins).
+  New lab setting "chart" (15/60/240): the signal, stop size and trailing stop are measured on that chart's candles
+  (stops still checked on the fine candles). The 2-year check now runs every checked strategy on all three chart sizes,
+  each judged on its own, and shows how many coins each made money on. About 3 in 10 new random ideas now use 1-hour or
+  4-hour charts. The 2-year check also re-runs every winner next to random-entry and other-hour twins with the same
+  exit, to tell a real entry edge from riding the market. Contest bot unchanged.

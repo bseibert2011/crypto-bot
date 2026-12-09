@@ -169,6 +169,33 @@ def unseen(per):
             "unseen_profitable": sum(1 for c in rest if c["return_pct"] > 0)}
 
 
+# ---------- every chart size, and on how many coins (Brandon, 2026-12-09): a strategy may only work on 15-minute
+# candles, or only on 1-hour or 4-hour ones, but on many coins. Each chart size is judged as its own strategy; working
+# on many coins is evidence, since one coin can be luck.
+def chart_versions(variants):
+    from bot.lab.manage import NO_CHART
+    out = []
+    for v in variants:
+        if v["id"] in CONTROLS or v.get("family") in NO_CHART or v.get("set", {}).get("chart", 15) != 15:
+            continue
+        for ch, label in ((60, "1-hour"), (240, "4-hour")):
+            out.append({**v, "id": f"{v['id']}@{label[0]}h", "name": f"{v['name']} · {label} chart", "chart_of": v["id"],
+                        "set": {**v.get("set", {}), "chart": ch}})
+    return out
+
+
+def coins_won(trade_lists, min_trades=3):
+    """(coins it made money on, coins it traded min_trades+ times) over all periods."""
+    by = {}
+    for trs in trade_lists:
+        for t in trs:
+            if t.get("side") in ("sell", "cover") and t.get("pnl") is not None:
+                n, pnl = by.get(t["symbol"], (0, 0.0))
+                by[t["symbol"]] = (n + 1, pnl + t["pnl"])
+    traded = [pnl for n, pnl in by.values() if n >= min_trades]
+    return sum(1 for x in traded if x > 0), len(traded)
+
+
 # ---------- is it the entry, or just the exit and the market? (Brandon, 2026-12-09: "let's find winning strategies")
 # A strategy that passes is re-run next to twins with the same coins, side and exit: random entries at about the same
 # rate, and (for a time-of-day rule) the same rule at other hours. If the twins make money too, the profit comes from
@@ -353,14 +380,18 @@ def write(out, folder):
              "is unchanged.", "",
              "Evidence = the per-trade t-stat over the unseen periods' trades (how sure we are the average trade isn't "
              "zero): strong 3+ (what big firms want), fair 2-3, weak under 2. A grade for Brandon, not a pass/fail line.", "",
-             "| Strategy | 90-day test | Average per 6 months | Unseen periods: average / made money | Evidence (unseen t-stat) | Trades | Profit factor | "
-             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (8 + PERIODS) + "|"]
+             "Chart: every checked strategy also runs on 1-hour and 4-hour candles (marked @1h, @4h), each judged as its own "
+             "strategy; a strategy only needs to work on one chart size. Coins = coins it made money on, of those it traded 3+ "
+             "times over the 2 years: working on many coins is much harder to get by luck than working on one.", "",
+             "| Strategy | 90-day test | Average per 6 months | Unseen periods: average / made money | Evidence (unseen t-stat) | Coins | Trades | Profit factor | "
+             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (9 + PERIODS) + "|"]
     for r in rows:
         r90 = "—" if r.get("return_90d") is None else f"{r['return_90d']:+.1f}%"
         per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){'*' if c.get('overlaps_90d') else ''}" for c in r["periods"])
         un = "—" if r.get("unseen_avg_pct") is None else f"{r['unseen_avg_pct']:+.1f}% / {r['unseen_profitable']} of {r['unseen_periods']}"
         ev = f"{r.get('evidence', '—')} ({r['unseen_t']})" if r.get("unseen_t") is not None else r.get("evidence", "—")
-        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {un} | {ev} | {r['closed']} | "
+        cw = f"{r['coins_won']} of {r['coins_traded']}" if r.get("coins_traded") else "—"
+        lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {un} | {ev} | {cw} | {r['closed']} | "
                      f"{r.get('profit_factor')} | {per} | {'**holds up**' if r['holds_up'] else r.get('status', 'no')} |")
     if rows:
         lines += ["", "Periods: " + ", ".join(f"{k + 1} = {c['from'][:10]} to {c['to'][:10]}{' (overlaps the 90-day test)' if c.get('overlaps_90d') else ''}"
@@ -428,6 +459,7 @@ def main():
     except (OSError, ValueError):
         window = None
     variants, skipped = pick(doc, past, a.top)
+    variants += chart_versions(variants)
     ret90 = {r["id"]: r.get("return_pct") for r in past}
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
     from bot.lab import venue
@@ -467,10 +499,11 @@ def main():
         for c, o in zip(per, overlaps(per, window)):
             c["overlaps_90d"] = o
         pf, n = pooled([pr["trades"][v["id"]] for pr in per_res])
+        cw, ct = coins_won([pr["trades"][v["id"]] for pr in per_res])
         ut = scorecard.t_stat([t.get("pnl_pct") for pr, c in zip(per_res, per) if not c.get("overlaps_90d")
                                for t in pr["trades"][v["id"]] if t.get("side") in ("sell", "cover")])
         rows.append({"id": v["id"], "name": v["name"], "return_90d": ret90.get(v["id"]),
-                     "unseen_t": ut, "evidence": scorecard.evidence(ut),
+                     "unseen_t": ut, "evidence": scorecard.evidence(ut), "coins_won": cw, "coins_traded": ct,
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                      "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))

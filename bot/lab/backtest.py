@@ -84,6 +84,7 @@ class Coin:
         self.ema1h = _ema_series(self.c1h, 50)
         self.ema200 = _ema_series(self.c1h, 200)
         self.i5 = self.k15 = self.k1h = 0
+        self._charts = {}
         self.atr_k, self.atr_v = -1, None
 
     def advance(self, now):
@@ -113,6 +114,26 @@ class Coin:
 
     def last_close(self):
         return self.b5[self.i5 - 1]["c"] if self.i5 else None
+
+    def chart(self, now, minutes):
+        """Finished `minutes`-wide candles (last 60) plus the one forming, built from the 15-min candles known at `now`.
+        Returns (candles, frac of the forming one; 1.0 if none is forming)."""
+        if minutes not in self._charts:
+            agg = [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(self.b15, minutes)]
+            self._charts[minutes] = (agg, [parse(b["t"]) for b in agg])
+        bars, starts = self._charts[minutes]
+        if not self.k15:
+            return [], 1.0
+        upto = self.t15[self.k15 - 1] + timedelta(minutes=15)          # end of the last finished 15-min candle
+        j = bisect.bisect_right(starts, upto - timedelta(minutes=minutes))
+        done = bars[max(0, j - 60):j]
+        if j < len(starts) and starts[j] < upto:
+            part = self.b15[bisect.bisect_left(self.t15, starts[j]):self.k15]
+            if part:
+                f = {"t": bars[j]["t"], "o": part[0]["o"], "h": max(b["h"] for b in part), "l": min(b["l"] for b in part),
+                     "c": part[-1]["c"], "v": sum(b["v"] for b in part)}
+                return done + [f], min(1.0, max((now - starts[j]).total_seconds() / (minutes * 60), 1e-3))
+        return done, 1.0
 
     def atr15(self, p):
         if self.atr_k != self.k15:
