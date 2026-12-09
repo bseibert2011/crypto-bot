@@ -194,9 +194,17 @@ may a changed version join, and only if it beats its parent by 3+ points. Ids N.
 Random new ideas (40 a day, random settings) and the exit menu with stop widths (1x, 1.5x, 2x) cover the rest.
 
 ## The 2-year check
-bot/lab/longcheck.py, weekly on GitHub (Sundays) and on demand: the contest rules, the random controls and the 12
-best strategies of the daily job, replayed on 2 years of 15-minute prices with market context. Four 6-month periods;
-"holds up" = profit in 3 of 4, profit factor 1.1+, 50+ trades. Results: lab/longcheck/README.md.
+bot/lab/longcheck.py, weekly on GitHub (Sundays) and on demand: the contest rules, the random controls and the
+best strategies of the daily job, replayed on 2 years of 15-minute prices with market context, in four 6-month
+periods that each start fresh with $500. Fair to every strategy (Brandon, 2026-12-09):
+- periods a strategy sat out (under 5 trades, e.g. one built for falling markets) don't count against it;
+- under 50 trades over the 2 years = "too few trades to judge yet", not a fail;
+- holds up = profit in all but one of the periods it traded, profit factor 1.1+, and a profit on average in the
+  periods that don't overlap the 90-day test it was picked on.
+Before giving up on a strategy it says **why it doesn't work**: wrong side, no edge before costs, entries no better
+than random, exits giving the gains back, or the wrong market. Then it tries one fix per strategy, chosen on the
+first year only (market filter, a better exit, waiting for a cheaper entry, or flipped); a fix that also makes
+money on the second year **rescues** it into the lab (RS ids). Results: lab/longcheck/README.md.
 
 ## US-close fade and placebo hours (idea panel 2026-12-09)
 Family us_close_fade (bot/lab/signals.py): on NYSE days, at the close of the candle ending 4 PM New York time, buys

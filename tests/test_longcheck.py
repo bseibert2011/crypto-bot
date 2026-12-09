@@ -16,10 +16,17 @@ def test_pooled_profit_factor_and_slicing():
 
 
 def test_verdict_needs_3_of_4_periods_and_enough_trades():
-    per = [{"return_pct": 5}, {"return_pct": 3}, {"return_pct": -1}, {"return_pct": 2}]
+    per = [{"return_pct": 5, "n": 30}, {"return_pct": 3, "n": 30}, {"return_pct": -1, "n": 30}, {"return_pct": 2, "n": 30}]
     assert longcheck.verdict(per, 1.3, 80)["holds_up"]
-    assert not longcheck.verdict(per, 1.3, 30)["holds_up"]
-    assert not longcheck.verdict(per[:2] + [{"return_pct": -1}, {"return_pct": -2}], 1.3, 80)["holds_up"]
+    few = longcheck.verdict(per, 1.3, 30)
+    assert not few["holds_up"] and few["status"] == "too few trades to judge yet"
+    assert not longcheck.verdict(per[:2] + [{"return_pct": -1, "n": 30}, {"return_pct": -2, "n": 30}], 1.3, 80)["holds_up"]
+
+
+def test_periods_a_strategy_sat_out_dont_count_against_it():
+    per = [{"return_pct": 0.0, "n": 0}, {"return_pct": 6, "n": 40}, {"return_pct": 0.1, "n": 2}, {"return_pct": 4, "n": 35}]
+    v = longcheck.verdict(per, 1.4, 77)
+    assert v["holds_up"] and v["periods_active"] == 2
 
 
 def test_engine_runs_on_15_minute_candles():
@@ -40,7 +47,7 @@ def test_report_is_written(tmp_path):
            "results": [{"id": "Q", "name": "q", "return_90d": None, "avg_period_return_pct": 4.0, "closed": 60,
                         "profit_factor": 1.2, "periods": per, "holds_up": True}]}
     longcheck.write(out, tmp_path)
-    assert "**yes**" in (tmp_path / "README.md").read_text()
+    assert "**holds up**" in (tmp_path / "README.md").read_text()
 
 
 def test_parallel_run_gives_the_same_results_as_one_run():
@@ -113,7 +120,7 @@ def test_check_never_rewrites_the_contract_list():
 
 
 def test_report_shows_unseen_periods_and_what_it_cant_judge(tmp_path):
-    per = [{"from": f"202{5 + k // 2}-0{1 + k}-01", "to": "2026-12-01", "n": 3, "return_pct": 4.0, "pf": 2.0,
+    per = [{"from": f"202{5 + k // 2}-0{1 + k}-01", "to": "2026-12-01", "n": 30, "return_pct": 4.0, "pf": 2.0,
             "overlaps_90d": k == 3} for k in range(4)]
     out = {"days": 730, "from": "2025-01-01T00:00:00Z", "to": "2026-12-01T00:00:00Z", "coins": 3, "n_coins": 3,
            "coin_list": ["BTC/USD", "DOT/USD", "ETH/USD"], "costly_coins": {"DOT/USD": 0.42}, "commit": "abc123",
@@ -123,12 +130,30 @@ def test_report_shows_unseen_periods_and_what_it_cant_judge(tmp_path):
                         "profit_factor": 1.2, "periods": per, "holds_up": True, **longcheck.unseen(per)}]}
     longcheck.write(out, tmp_path)
     txt = (tmp_path / "README.md").read_text()
-    assert "+4.0% / 3 of 3" in txt and "(3)*" in txt and "C (looks every minute" in txt and "DOT 0.42%" in txt
+    assert "+4.0% / 3 of 3" in txt and "(30)*" in txt and "C (looks every minute" in txt and "DOT 0.42%" in txt
     assert "abc123" in txt
 
 
 def test_must_also_win_on_average_in_the_periods_it_was_not_picked_on():
-    mk = lambda *r: [{"return_pct": x, "overlaps_90d": i == 3} for i, x in enumerate(r)]
+    mk = lambda *r: [{"return_pct": x, "n": 30, "overlaps_90d": i == 3} for i, x in enumerate(r)]
     assert longcheck.holds(mk(-1, 5, 4, 9), 1.3, 80)["holds_up"]
-    assert not longcheck.holds(mk(1, 1, -20, 30), 1.3, 80)["holds_up"]      # 3 of 4 profitable, but the unseen ones lose
+    h = longcheck.holds(mk(1, 1, -20, 30), 1.3, 80)
+    assert not h["holds_up"] and h["status"] == "fails on the periods it wasn't picked on"
     assert not longcheck.holds(mk(5, -1, -2, 9), 1.3, 80)["holds_up"]
+
+
+def test_diagnosis_and_fixes_are_chosen_on_the_first_periods():
+    def res(g, up, own, best):
+        menu = {n: {"all": -0.5} for n, _ in __import__("bot.lab.exitlab", fromlist=["MENU"]).MENU}
+        menu["target 2R"] = {"all": best}
+        return {"entry_exit": {"entries": 100, "up_first_pct": up, "gross": {"24h": {"all": g}}, "menu": menu,
+                               "actual": {"learn": own, "check": own}}}
+    trades = lambda pnl_down, pnl_up: [{"side": "short", "symbol": f"S{i}", "regime": "down" if i % 2 else "up"} for i in range(60)] + \
+        [{"side": "cover", "symbol": f"S{i}", "pnl": pnl_down if i % 2 else pnl_up} for i in range(60)]
+    per = [res(0.8, 45, -0.3, 0.4)] * 4
+    why, fixes = longcheck.diagnose("Q", per, [trades(2.0, -3.0)] * 4, base_gross=0.0, base_up=48, side="short")
+    assert "right side" in why and "down markets" in why and "exit" in why
+    kinds = [k for k, _, _ in fixes]
+    assert kinds[:2] == ["market", "exit"] and fixes[0][1] == {"regime": ["down"]}
+    _, fixes = longcheck.diagnose("W", [res(-0.9, 40, -0.6, -0.7)] * 4, [[]] * 4, base_gross=0.0, base_up=48)
+    assert [k for k, _, _ in fixes] == ["flip", "entry"]

@@ -114,3 +114,9 @@
   end and New York hour. Random daily-trend ideas hold for days again. Retired 4 exact copies (PF1, PF2, G2, SK2)
   and 2 clear losers (J, P).
 - 2026-12-09: 2-year check: over the 3 periods that don't overlap the 90-day test, a strategy must also make money on average (Claude's call; Brandon left it to Claude).
+- 2026-12-09: fairer 2-year check (Brandon): periods a strategy sat out (under 5 trades, e.g. a down-market-only
+  strategy) don't count against it; under 50 trades over 2 years = "too few trades to judge yet", not a fail. Before
+  a strategy is given up on, the check says why it fails (wrong side, no edge before costs, entries no better than
+  random, exits giving it back, which market it wins in) and tries one fix chosen on the first year (market filter,
+  exit, entry timing or flip); a fix that also makes money in the second year rescues it into the lab (RS ids).
+  Daily retirements now record why too.

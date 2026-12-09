@@ -643,6 +643,54 @@ def _explore_ok(r, a_past):
             and _pf(r.get("profit_factor"), r["return_pct"] > 0) >= EXPLORE_MIN_PF)
 
 
+def autopsy(r, past):
+    """One line on why a strategy loses, from its 90-day results: direction before costs vs random entries, entry
+    timing vs random, and whether another exit on the same entries would have done better (bot/lab/exitlab.py)."""
+    e = (r or {}).get("entry_exit") or {}
+    if not e.get("entries"):
+        return ""
+    words = []
+    g = ((e.get("gross") or {}).get("24h") or {}).get("all")
+    base = random_gross(past)
+    if g is not None:
+        if g < base - FLIP_MARGIN:
+            words.append(f"picks the wrong side ({g:+.2f}% its way after 24 h before costs, random {base:+.2f}%)")
+        elif g > base + FLIP_MARGIN:
+            words.append(f"picks the right side ({g:+.2f}% vs random {base:+.2f}%) but its exits or costs give it back")
+        else:
+            words.append(f"no edge before costs ({g:+.2f}% vs random {base:+.2f}%): costs decide")
+    ups = [((past.get(i) or {}).get("entry_exit") or {}).get("up_first_pct") for i in ("Y", "Z")]
+    ups = [u for u in ups if u is not None]
+    if e.get("up_first_pct") is not None and ups:
+        words.append(f"entries went its way first {e['up_first_pct']:.0f}% of the time (random {sum(ups) / len(ups):.0f}%)")
+    b = e.get("best_learn")
+    own = (e.get("actual") or {}).get("check")
+    if b and own is not None and (e["menu"].get(b) or {}).get("check") is not None and e["menu"][b]["check"] > own + 0.1:
+        words.append(f"exit '{b}' would have done {e['menu'][b]['check']:+.2f}% a trade vs {own:+.2f}% on unseen days")
+    return "; ".join(words)
+
+
+def rescued_from_longcheck(doc, today, taken):
+    """Strategies the 2-year check rescued (a fix chosen on its first year that also held up on the second): they
+    join the lab as new strategies."""
+    try:
+        got = json.loads((ROOT / "lab" / "longcheck" / "rescued.json").read_text())
+    except (OSError, ValueError):
+        return []
+    known = {fingerprint(s) for s in doc["strategies"]}
+    out = []
+    for s in got:
+        if fingerprint(s) in known:
+            continue
+        sid = _new_id("RS", today, taken)
+        taken.add(sid)
+        out.append({"id": sid, "name": s["name"], "family": s["family"], "check_every": s["check_every"], "set": s["set"],
+                    "origin": "rescue", "parent": s.get("parent"), "added": today, "status": "active",
+                    "about": f"Rescued by the 2-year check: {s.get('parent')} with one fix ({s.get('fix')}), chosen on its first "
+                             "year of prices, that also made money on the second year it wasn't chosen on."})
+    return out
+
+
 def decide(doc, past, live, today):
     """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None.
     Returns (new doc, list of changes)."""
@@ -654,6 +702,9 @@ def decide(doc, past, live, today):
     a_live = live_by.get(YARDSTICK, {}).get("return_pct")
 
     def retire(s, why):
+        d = autopsy(past.get(s["id"]), past)          # Brandon: before giving up on a strategy, say why it failed
+        if d:
+            why = f"{why}. Why: {d}"
         s["status"], s["retired_at"], s["reason"] = "retired", today, why
         changes.append({"at": today, "action": "retired", "id": s["id"], "name": s["name"], "reason": why, "by": "daily lab job"})
 
@@ -837,6 +888,11 @@ def main():
     except (OSError, ValueError):
         live = None
     new_doc, changes = decide({**doc, "_candidates": cands}, past, live, today)
+    for s in rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}):
+        if sum(1 for x in new_doc["strategies"] if x.get("status", "active") == "active") < MAX_ACTIVE:
+            new_doc["strategies"].append(s)
+            changes.append({"at": today, "action": "added", "id": s["id"], "name": s["name"], "reason": s["about"],
+                            "by": "daily lab job (2-year rescue)"})
 
     # report: active strategies plus the 10 best new ideas; trades only for active ones
     active_ids = {s["id"] for s in new_doc["strategies"] if s.get("status", "active") == "active"}

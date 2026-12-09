@@ -53,3 +53,24 @@ def test_gross_moves_and_big_swing_study_settings():
     j = exitlab.judge({"ts": T0.isoformat(), "side": "buy", "price": 100.0, "stop": 95.0}, bars, cost=0.0)
     assert j["move_4h"] > 0 and j["move_24h"] > j["move_4h"]
     assert moves._within(1440) == "24 hours" and moves._within(60) == "60 minutes"
+
+
+def test_retirement_says_why(tmp_path, monkeypatch):
+    menu = {n: {"learn": 0.1, "check": -0.4, "all": 0} for n, _ in exitlab.MENU}
+    menu["target 2R"] = {"learn": 0.6, "check": 0.5, "all": 0.5}
+    ee = lambda g, up: {"entries": 50, "up_first_pct": up, "gross": {"24h": {"all": g}}, "menu": menu,
+                        "best_learn": "target 2R", "actual": {"learn": -0.2, "check": -0.3}}
+    past = {"Y": {"entry_exit": ee(0.0, 47)}, "Z": {"entry_exit": ee(0.0, 49)}, "Q": {"entry_exit": ee(0.9, 55)}}
+    txt = manage.autopsy(past["Q"], past)
+    assert "right side" in txt and "55%" in txt and "target 2R" in txt
+
+
+def test_rescued_strategies_join_the_lab(tmp_path, monkeypatch):
+    import json
+    (tmp_path / "lab" / "longcheck").mkdir(parents=True)
+    (tmp_path / "lab" / "longcheck" / "rescued.json").write_text(json.dumps(
+        [{"id": "TD2~market", "name": "TD2 · only in down markets", "family": "trend_daily", "check_every": 15,
+          "set": {"side": "short", "regime": ["down"]}, "parent": "TD2", "fix": "only in down markets"}]))
+    monkeypatch.setattr(manage, "ROOT", tmp_path)
+    out = manage.rescued_from_longcheck({"strategies": []}, "2026-12-09", set())
+    assert out[0]["origin"] == "rescue" and out[0]["status"] == "active" and out[0]["id"].startswith("RS")

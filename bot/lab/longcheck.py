@@ -130,30 +130,162 @@ def pooled(rows):
     return (round(won / lost, 2) if lost else None), n
 
 
+SAT_OUT = 5          # a period with fewer trades than this was sat out (e.g. a strategy for one kind of market)
+MIN_TRADES = 50      # over the whole 2 years; fewer = too few to judge yet (not a fail)
+
+
 def verdict(per, pf, closed):
-    good = sum(1 for c in per if c["return_pct"] > 0)
-    return {"periods_profitable": good, "holds_up": good >= PERIODS - 1 and (pf or 0) >= 1.1 and closed >= 50}
+    """Fair to strategies built for one kind of market (Brandon, 2026-12-09): periods it sat out (under 5 trades)
+    don't count against it. Among the periods it traded: profit in all but at most one, and at least 2 of them;
+    profit factor 1.1+ over the 2 years; 50+ trades (fewer: "too few trades to judge yet", not a fail)."""
+    active = [c for c in per if c.get("n", SAT_OUT) >= SAT_OUT]
+    good = sum(1 for c in active if c["return_pct"] > 0)
+    judged = closed >= MIN_TRADES
+    ok = judged and len(active) >= 2 and good >= len(active) - 1 and (pf or 0) >= 1.1
+    return {"periods_profitable": good, "periods_active": len(active), "judged": judged, "holds_up": ok,
+            "status": "holds up" if ok else ("too few trades to judge yet" if not judged else "fails")}
 
 
 def holds(per, pf, closed):
-    """The full rule (Claude's decision 2026-12-09, Brandon left it to Claude): profit in 3 of the 4 periods, profit
-    factor 1.1+, 50+ trades, AND over the periods that don't overlap the 90-day test the strategy was picked on:
-    profit in at least 2 of the 3 and a profit on average (two tiny wins and one big loss don't pass), so a strategy
-    can't pass just by fitting the recent market."""
+    """The full rule: verdict() AND, over the periods that don't overlap the 90-day test the strategy was picked on
+    (and that it traded in): profit in all but one and a profit on average (two tiny wins and one big loss don't
+    pass), so a strategy can't pass just by fitting the recent market (Claude's decision 2026-12-09)."""
     v, u = verdict(per, pf, closed), unseen(per)
-    need = max(1, u["unseen_periods"] - 1)
-    v["holds_up"] = v["holds_up"] and u["unseen_profitable"] >= need and (u["unseen_avg_pct"] or 0) > 0
+    if v["holds_up"]:
+        if u["unseen_periods"] == 0:
+            v.update(holds_up=False, status="only traded in the period it was picked on")
+        elif not (u["unseen_profitable"] >= max(1, u["unseen_periods"] - 1) and (u["unseen_avg_pct"] or 0) > 0):
+            v.update(holds_up=False, status="fails on the periods it wasn't picked on")
     return {**v, **u}
 
 
 def unseen(per):
-    """Only the periods that don't overlap the 90-day test: average return and how many made money. Part of the
-    holds-up rule since 2026-12-09 (see holds())."""
-    rest = [c for c in per if not c.get("overlaps_90d")]
+    """Only the periods that don't overlap the 90-day test and that the strategy traded in."""
+    rest = [c for c in per if not c.get("overlaps_90d") and c.get("n", SAT_OUT) >= SAT_OUT]
     if not rest:
         return {"unseen_periods": 0, "unseen_avg_pct": None, "unseen_profitable": 0}
     return {"unseen_periods": len(rest), "unseen_avg_pct": round(sum(c["return_pct"] for c in rest) / len(rest), 1),
             "unseen_profitable": sum(1 for c in rest if c["return_pct"] > 0)}
+
+
+# ---------- why a strategy doesn't work, and an honest attempt to fix it (Brandon, 2026-12-09)
+DIRECTION_MARGIN = 0.3       # % per trade (24 h, before costs) vs random entries
+RESCUE_MAX = 16              # rescue versions tried per run
+
+
+def mood_pnl(trades):
+    """Money made per market mood at entry (up / down / choppy): {mood: [pnl, trades, won, lost]}."""
+    last, out = {}, {}
+    for t in trades:
+        if t.get("side") in ("buy", "short"):
+            last[t["symbol"]] = t.get("regime") or "unknown"
+        elif t.get("side") in ("sell", "cover") and t.get("pnl") is not None:
+            m = last.pop(t["symbol"], "unknown")
+            x = out.setdefault(m, [0.0, 0, 0.0, 0.0])
+            x[0] += t["pnl"]
+            x[1] += 1
+            x[2 if t["pnl"] > 0 else 3] += abs(t["pnl"])
+    return out
+
+
+def _gross(results):
+    """Average move in the trade's direction 24 h after entry, before costs (entry-weighted), over these results."""
+    tot = n = 0.0
+    for r in results:
+        e = (r.get("entry_exit") or {})
+        g = ((e.get("gross") or {}).get("24h") or {}).get("all")
+        if g is not None and e.get("entries"):
+            tot += g * e["entries"]
+            n += e["entries"]
+    return tot / n if n else None
+
+
+def _menu(results):
+    """Average result per trade of each exit on the menu, and of the strategy's own exits (entry-weighted)."""
+    from bot.lab import exitlab
+    acc, own = {}, [0.0, 0]
+    for r in results:
+        e = r.get("entry_exit") or {}
+        k = e.get("entries") or 0
+        for name, _ in exitlab.MENU:
+            v = ((e.get("menu") or {}).get(name) or {}).get("all")
+            if v is not None and k:
+                a = acc.setdefault(name, [0.0, 0])
+                a[0] += v * k
+                a[1] += k
+        a = (e.get("actual") or {})
+        vals = [v for v in (a.get("learn"), a.get("check")) if v is not None]
+        if vals and k:
+            own[0] += sum(vals) / len(vals) * k
+            own[1] += k
+    return {n: a[0] / a[1] for n, a in acc.items() if a[1]}, (own[0] / own[1] if own[1] else None)
+
+
+def diagnose(sid, per_results, per_trades, base_gross, learn=(0, 1), base_up=None, side="long"):
+    """Why it doesn't work: costs vs direction, exits, and which market. Returns (plain text, fixes chosen on the
+    learn periods only)."""
+    all_r = [r for r in per_results if r]
+    g_all = _gross(all_r)
+    g_learn = _gross([per_results[i] for i in learn if per_results[i]])
+    menu, own = _menu([per_results[i] for i in learn if per_results[i]])
+    moods = {}
+    for i in learn:
+        for m, x in mood_pnl(per_trades[i]).items():
+            y = moods.setdefault(m, [0.0, 0, 0.0, 0.0])
+            for j in range(4):
+                y[j] += x[j]
+    moods_all = {}
+    for tr in per_trades:
+        for m, x in mood_pnl(tr).items():
+            y = moods_all.setdefault(m, [0.0, 0, 0.0, 0.0])
+            for j in range(4):
+                y[j] += x[j]
+    words, fixes = [], []
+    up = [(r.get("entry_exit") or {}).get("up_first_pct") for r in all_r]
+    up = [x for x in up if x is not None]
+    up_avg = sum(up) / len(up) if up else None
+    if g_all is not None and base_gross is not None:
+        if g_all < base_gross - DIRECTION_MARGIN:
+            words.append(f"picks the wrong side: before costs its trades moved {g_all:+.2f}% its way after 24 h, random "
+                         f"entries {base_gross:+.2f}%")
+        elif g_all > base_gross + DIRECTION_MARGIN:
+            words.append(f"picks the right side before costs ({g_all:+.2f}% its way after 24 h vs {base_gross:+.2f}% random) "
+                         "but doesn't keep enough of it: exits or costs")
+        else:
+            words.append(f"no real edge before costs ({g_all:+.2f}% its way after 24 h vs {base_gross:+.2f}% random), so "
+                         "fees and slippage decide: mostly a cost problem")
+    if up_avg is not None and base_up is not None:
+        words.append(f"entries: the price went one risk unit its way before one against {up_avg:.0f}% of the time "
+                     f"(random entries {base_up:.0f}%)" + (": entry timing looks no better than random" if up_avg <= base_up + 2 else ""))
+    good = sorted(((m, x) for m, x in moods_all.items() if m != "unknown" and x[1] >= 20), key=lambda kv: -kv[1][0])
+    if good:
+        name = {"up": "up", "down": "down", "chop": "choppy"}
+        pf_txt = lambda x: f"PF {x[2] / x[3]:.2f}" if x[3] else "no losses"
+        txt = ", ".join(f"{name.get(m, m)} markets ${x[0]:+.0f} ({x[1]} trades, {pf_txt(x)})" for m, x in good)
+        words.append("by market: " + txt)
+    if menu and own is not None:
+        best = max(menu, key=menu.get)
+        if menu[best] > own + 0.1:
+            words.append(f"exit: '{best}' would have averaged {menu[best]:+.2f}% a trade vs {own:+.2f}% with its own exits "
+                         "(periods 1-2)")
+    # fixes, chosen on the learn periods only
+    lm = sorted(((m, x) for m, x in moods.items() if m in ("up", "down", "chop") and x[1] >= 20 and x[0] > 0),
+                key=lambda kv: -kv[1][0])
+    tot = sum(x[0] for x in moods.values())
+    if lm and lm[0][1][0] > tot:
+        fixes.append(("market", {"regime": [m for m, _ in lm]}, "only in " + " / ".join(m for m, _ in lm) + " markets"))
+    if menu and own is not None:
+        best = max(menu, key=menu.get)
+        if menu[best] > own + 0.1 and menu[best] > 0:
+            fixes.append(("exit", best, f"exit: {best}"))
+    if g_learn is not None and base_gross is not None and g_learn < base_gross - DIRECTION_MARGIN:
+        fixes.append(("flip", {"flip": True}, "flipped"))
+    up_l = [(per_results[i].get("entry_exit") or {}).get("up_first_pct") for i in learn if per_results[i]]
+    up_l = [x for x in up_l if x is not None]
+    if side != "short" and up_l and base_up is not None and sum(up_l) / len(up_l) <= base_up + 2:
+        fixes.append(("entry", {"entry_order": "limit", "limit_offset": 0.005, "limit_wait_min": 60},
+                      "entry: wait for a 0.5% cheaper price (up to 1 h)"))
+    return "; ".join(words) or "not enough data", fixes
 
 
 def write(out, folder):
@@ -165,8 +297,10 @@ def write(out, folder):
              f"{out['days']} days of 15-minute Coinbase prices ({out['from'][:10]} to {out['to'][:10]}), {nc} coins, "
              "same engine, fees and slippage as the daily 90-day test, split into four 6-month periods. Each period starts "
              "fresh with $500 (otherwise the house rules end a strategy for good after one bad stretch). A strategy holds "
-             "up only if it made money in 3 of the 4 periods, with a profit factor of 1.1+ over all of them and 50+ trades. "
-             "Nothing goes to the contest bot without passing this.", "",
+             "up if, among the periods it traded in (5+ trades; a strategy for one kind of market may sit some out "
+             "without penalty), it made money in all but at most one, with a profit factor of 1.1+ over the 2 years and "
+             "50+ trades (fewer: too few to judge yet, not a fail), and it also made money on average in the periods it "
+             "wasn't picked on. Nothing goes to the contest bot without passing this.", "",
              "Unseen = only the periods that don't overlap the 90-day test the strategies were picked on (marked *): the "
              "fairest view of how they do on prices they were never chosen for. Shown for information; the holds-up rule "
              "is unchanged.", "",
@@ -177,10 +311,27 @@ def write(out, folder):
         per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){'*' if c.get('overlaps_90d') else ''}" for c in r["periods"])
         un = "—" if r.get("unseen_avg_pct") is None else f"{r['unseen_avg_pct']:+.1f}% / {r['unseen_profitable']} of {r['unseen_periods']}"
         lines.append(f"| {r['id']}. {r['name'][:60]} | {r90} | {r['avg_period_return_pct']:+.1f}% | {un} | {r['closed']} | "
-                     f"{r.get('profit_factor')} | {per} | {'**yes**' if r['holds_up'] else 'no'} |")
+                     f"{r.get('profit_factor')} | {per} | {'**holds up**' if r['holds_up'] else r.get('status', 'no')} |")
     if rows:
         lines += ["", "Periods: " + ", ".join(f"{k + 1} = {c['from'][:10]} to {c['to'][:10]}{' (overlaps the 90-day test)' if c.get('overlaps_90d') else ''}"
                                             for k, c in enumerate(rows[0]["periods"]))]
+    why = [r for r in rows if r.get("why") and not r["holds_up"]]
+    if why:
+        lines += ["", "## Why it doesn't work", "",
+                  "Before a strategy is given up on: does it pick the wrong side, have no edge before costs, or pick the right "
+                  "side but give it back (exits)? And in which market does it win or lose (mood at entry, all 4 periods)?", ""]
+        lines += [f"- **{r['id']}**: {r['why']}." for r in why]
+    if out.get("rescue"):
+        lines += ["", "## Rescue attempts", "",
+                  "One fix per strategy, chosen on periods 1-2 only (market filter, exit or flip). Rescued only if the fixed "
+                  "version passes the full rule above AND makes money on average in periods 3-4, which the fix wasn't "
+                  "chosen on. Rescued versions join the lab.", "",
+                  "| Strategy | Fix | Average per 6 months | Trades | Profit factor | "
+                  + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Rescued |", "|---" * (5 + PERIODS) + "|"]
+        for x in out["rescue"]:
+            per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']})" for c in x["periods"])
+            lines.append(f"| {x['parent']} | {x['fix']} | {x['avg_period_return_pct']:+.1f}% | {x['closed']} | "
+                         f"{x.get('profit_factor')} | {per} | {'**yes**' if x['rescued'] else 'no'} |")
     if out.get("not_checked"):
         lines += ["", "Can't be checked here (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
     if out.get("costly_coins"):
@@ -256,14 +407,65 @@ def main():
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                      "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
+    # why the failures fail, and one honest rescue attempt each: the fix is chosen on periods 1-2 only, then the
+    # fixed version must pass the full rule AND make money on average in periods 3-4, which it wasn't fixed on
+    ys = [{r["id"]: r for r in pr["results"]}.get("Y") for pr in per_res if any(r["id"] == "Y" for r in pr["results"])]
+    base = _gross(ys)
+    ups = [(y.get("entry_exit") or {}).get("up_first_pct") for y in ys if y]
+    ups = [u for u in ups if u is not None]
+    base_up = sum(ups) / len(ups) if ups else None
+    by_id = {v["id"]: v for v in variants}
+    rescue = []
+    for r in rows:
+        res_v = [{x["id"]: x for x in pr["results"]}.get(r["id"]) for pr in per_res]
+        r["why"], fixes = diagnose(r["id"], res_v, [pr["trades"].get(r["id"], []) for pr in per_res], base, base_up=base_up,
+                                   side=by_id[r["id"]].get("set", {}).get("side", "long"))
+        if r["holds_up"] or r["id"] in CONTROLS or r["status"] != "fails":
+            continue
+        for kind, fix, label in fixes[:2]:
+            s0 = by_id[r["id"]]
+            if kind == "exit":
+                from bot.lab import exitlab
+                from bot.lab.variants import params_for
+                extra = exitlab.settings_for(fix, params_for(s0, base_p))
+            else:
+                extra = fix
+            rescue.append({**s0, "id": f"{s0['id']}~{kind}", "name": f"{s0['name']} · {label}", "parent": s0["id"],
+                           "fix": label, "set": {**s0.get("set", {}), **extra}})
+    rescue = rescue[:RESCUE_MAX]
+    rescued_rows = []
+    if rescue:
+        print(f"rescue attempts: {len(rescue)}", flush=True)
+        rp = []
+        for k in range(PERIODS):
+            p0, p1 = first + span * k, first + span * (k + 1)
+            rp.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, rescue, timeline=timeline,
+                                   candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+        for v in rescue:
+            rs = [{r["id"]: r for r in pr["results"]}.get(v["id"]) for pr in rp]
+            if not all(rs):
+                continue
+            per = [{"from": pr["from"], "to": pr["to"], "return_pct": r["return_pct"], "n": r["closed"],
+                    "pf": r.get("profit_factor")} for pr, r in zip(rp, rs)]
+            for c, o in zip(per, overlaps(per, window)):
+                c["overlaps_90d"] = o
+            pf, n = pooled([pr["trades"][v["id"]] for pr in rp])
+            h = holds(per, pf, n)
+            later = [c["return_pct"] for c in per[2:] if c["n"] >= SAT_OUT]
+            ok = h["holds_up"] and bool(later) and sum(later) / len(later) > 0
+            rescued_rows.append({"id": v["id"], "parent": v["parent"], "fix": v["fix"], "periods": per, "closed": n,
+                                 "profit_factor": pf, "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
+                                 **h, "rescued": ok, "strategy": {k: v[k] for k in ("id", "name", "family", "check_every", "set", "parent", "fix")}})
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),
            "costly_coins": costly(sorted(bars)), "commit": code_commit(), "window_90d": list(window) if window else None,
-           "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows}
+           "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
+           "rescue": rescued_rows}
     write(out, lab / "longcheck")
+    (lab / "longcheck" / "rescued.json").write_text(json.dumps([x["strategy"] for x in rescued_rows if x["rescued"]], indent=1))
     for r in rows:
         print(f"  {r['id']}: {r['avg_period_return_pct']:+.1f}% per 6 months, {r['closed']} trades, PF {r['profit_factor']}, "
-              f"profitable in {r['periods_profitable']}/{PERIODS} periods -> {'HOLDS UP' if r['holds_up'] else 'no'}", flush=True)
+              f"profitable in {r['periods_profitable']}/{r.get('periods_active', PERIODS)} periods traded -> {r['status']}", flush=True)
     return 0
 
 
