@@ -1,6 +1,6 @@
 # What comes before big falls (10%+ within a day)
 
-Every 15-minute close of every coin over the last 90 days (93,520 moments). A drop = trading 10%+ lower within 24 hours; the opposite = 10%+ higher. Normally a drop follows 11.41% of the time and a jump 2.83% (last 30 days).
+Every 15-minute close of every coin over the last 90 days (93,520 moments). A drop = trading 10%+ lower within 24 hours; the opposite = 10%+ higher. Normally a drop follows 11.33% of the time and a jump 2.81% (last 30 days).
 
 Signs were found on the days before 2026-11-06 and checked on the 30 days after, which the search never saw. Only signs that still worked there, and made a drop likelier than a jump, are listed as confirmed.
 
@@ -8,50 +8,50 @@ Signs were found on the days before 2026-11-06 and checked on the 30 days after,
 
 | When... | Drop this much likelier (learn / check) | Drop vs jump (check) | Times seen (check) |
 |---|---|---|---|
-| yesterday's close vs the 20-day low +36.0% or more and distance above the 5-hour low +2.3% or more | 2.55x / 3.97x | 45.35% vs 3.49% | 86 |
-| day of the week (0 = Monday, UTC) 3 to 4 and distance above the 5-hour low +2.3% or more | 2.12x / 1.77x | 20.21% vs 4.4% | 841 |
-| day of the week (0 = Monday, UTC) 3 to 4 and Nasdaq 100 today +0.5% to +0.9% | 10.68x / 1.75x | 20.0% vs 1.0% | 200 |
-| yesterday's close vs the 20-day low +36.0% or more | 1.82x / 3.56x | 40.58% vs 2.9% | 207 |
-| funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.63x / 1.89x | 21.54% vs 3.08% | 65 |
-| daily swings, last 3 days vs last 30 under 0.51x | 1.54x / 1.55x | 17.64% vs 0.78% | 4644 |
-| futures price vs spot +0.0% or more | 1.47x / 1.57x | 17.89% vs 6.97% | 531 |
-| small-cap stocks (Russell 2000) today +0.3% to +0.5% | 1.45x / 1.65x | 18.81% vs 4.43% | 1760 |
-| 10-year Treasury yield today -0.7% to +0.2% | 1.43x / 1.41x | 16.06% vs 1.32% | 7960 |
-| price change over the last hour under -0.6% | 1.38x / 1.43x | 16.32% vs 4.46% | 7469 |
-| VIX fear gauge today -1.7% to +1.5% | 1.37x / 2.59x | 29.59% vs 1.27% | 2200 |
-| coin's change over 7 days +9.0% or more | 1.36x / 2.4x | 27.33% vs 7.33% | 600 |
+| day of the week (0 = Monday, UTC) 3 to 4 and Nasdaq 100 today +0.5% to +0.9% | 10.62x / 2.12x | 24.0% vs 1.0% | 200 |
+| yesterday's close vs the 20-day low +36.0% or more | 1.83x / 3.82x | 43.27% vs 3.37% | 208 |
+| funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.72x / 2.24x | 25.4% vs 4.76% | 63 |
+| Nasdaq 100 today +0.5% to +0.9% | 1.83x / 1.58x | 17.86% vs 0.71% | 280 |
+| daily swings, last 3 days vs last 30 under 0.51x | 1.52x / 1.53x | 17.32% vs 0.75% | 4648 |
+| S&P 500 over the last hour (market open) -0.1% to -0.0% | 1.5x / 1.72x | 19.47% vs 1.71% | 760 |
+| small-cap stocks (Russell 2000) today +0.3% to +0.5% | 1.49x / 1.64x | 18.58% vs 4.77% | 1760 |
+| futures price vs spot +0.0% or more | 1.46x / 1.57x | 17.77% vs 7.18% | 529 |
+| price change over the last hour under -0.6% | 1.42x / 1.44x | 16.26% vs 4.34% | 7256 |
+| 10-year Treasury yield today -0.7% to +0.2% | 1.44x / 1.41x | 15.98% vs 1.28% | 7960 |
+| VIX fear gauge today -1.7% to +1.5% | 1.39x / 2.51x | 28.45% vs 1.18% | 2200 |
+| coin's change over 7 days +9.0% or more | 1.38x / 2.55x | 28.83% vs 7.5% | 600 |
 
 ## All signs tested (single)
 
 | When... | Learn | Check | Drop vs jump (check) |
 |---|---|---|---|
-| yesterday's close vs the 20-day low +36.0% or more | 1.82x | 3.56x | 40.58% vs 2.9% |
-| funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.63x | 1.89x | 21.54% vs 3.08% |
-| daily swings, last 3 days vs last 30 under 0.51x | 1.54x | 1.55x | 17.64% vs 0.78% |
-| futures price vs spot +0.0% or more | 1.47x | 1.57x | 17.89% vs 6.97% |
-| small-cap stocks (Russell 2000) today +0.3% to +0.5% | 1.45x | 1.65x | 18.81% vs 4.43% |
-| 10-year Treasury yield today -0.7% to +0.2% | 1.43x | 1.41x | 16.06% vs 1.32% |
-| price change over the last hour under -0.6% | 1.38x | 1.43x | 16.32% vs 4.46% |
-| VIX fear gauge today -1.7% to +1.5% | 1.37x | 2.59x | 29.59% vs 1.27% |
-| coin's change over 7 days +9.0% or more | 1.36x | 2.4x | 27.33% vs 7.33% |
-| S&P 500 over the last hour (market open) +0.0% to +0.1% | 1.34x | 2.05x | 23.37% vs 1.63% |
-| Nasdaq 100 today +0.5% to +0.9% | 1.82x | 1.31x | 15.0% vs 1.07% |
-| open interest (borrowed money in the coin) over the last 2 hours under -1.1% | 1.31x | 1.45x | 16.54% vs 4.74% |
-| price change over the last 4 hours under -1.1% | 1.27x | 1.65x | 18.8% vs 3.96% |
-| Bitcoin's change over the last 4 hours under -0.4% | 1.26x | 1.41x | 16.05% vs 3.5% |
-| S&P 500 today -0.4% to +0.3% | 1.48x | 1.26x | 14.35% vs 1.73% |
-| VIX fear gauge today -5.1% to -1.7% | 1.49x | 1.24x | 14.16% vs 2.75% |
-| Dow today -0.4% to +0.1% | 1.21x | 2.16x | 24.67% vs 1.33% |
-| day of the week (0 = Monday, UTC) 3 to 4 | 2.07x | 1.2x | 13.67% vs 2.06% |
-| S&P 500 over the last hour (market open) -0.1% to -0.0% | 1.17x | 1.5x | 17.12% vs 1.5% |
-| rank vs our other coins by 7-day change (1 = strongest) 0.79 or more | 1.5x | 1.15x | 13.09% vs 3.16% |
-| how quiet the price has been (last 2 h range vs last 12 h) 1.03x to 1.30x | 1.14x | 1.27x | 14.49% vs 2.76% |
-| day of the week (0 = Monday, UTC) 2 to 3 | 1.93x | 1.1x | 12.58% vs 2.19% |
-| futures price vs spot -0.0% to -0.0% | 1.1x | 1.16x | 13.19% vs 2.82% |
-| open interest (borrowed money in the coin) over the last 2 hours +1.0% or more | 1.4x | 1.1x | 12.52% vs 3.52% |
-| day of the month (UTC) 4 to 11 | 1.4x | 1.09x | 12.39% vs 3.87% |
-| distance above the 5-hour low +1.4% to +2.3% | 1.08x | 1.07x | 12.19% vs 2.31% |
-| RSI (0-100: low = oversold, high = overbought) under 35 | 1.07x | 1.11x | 12.7% vs 2.85% |
-| down candles in a row 1 to 2 | 1.06x | 1.07x | 12.19% vs 2.84% |
-| funding rate per hour (+ = longs crowded) +0.08 bp to +0.12 bp | 1.06x | 1.09x | 12.4% vs 2.66% |
-| Dow today +0.1% to +0.8% | 1.06x | 1.33x | 15.2% vs 1.95% |
+| yesterday's close vs the 20-day low +36.0% or more | 1.83x | 3.82x | 43.27% vs 3.37% |
+| funding rate per hour (+ = longs crowded) +0.12 bp or more | 1.72x | 2.24x | 25.4% vs 4.76% |
+| Nasdaq 100 today +0.5% to +0.9% | 1.83x | 1.58x | 17.86% vs 0.71% |
+| daily swings, last 3 days vs last 30 under 0.51x | 1.52x | 1.53x | 17.32% vs 0.75% |
+| S&P 500 over the last hour (market open) -0.1% to -0.0% | 1.5x | 1.72x | 19.47% vs 1.71% |
+| small-cap stocks (Russell 2000) today +0.3% to +0.5% | 1.49x | 1.64x | 18.58% vs 4.77% |
+| futures price vs spot +0.0% or more | 1.46x | 1.57x | 17.77% vs 7.18% |
+| price change over the last hour under -0.6% | 1.42x | 1.44x | 16.26% vs 4.34% |
+| 10-year Treasury yield today -0.7% to +0.2% | 1.44x | 1.41x | 15.98% vs 1.28% |
+| VIX fear gauge today -1.7% to +1.5% | 1.39x | 2.51x | 28.45% vs 1.18% |
+| coin's change over 7 days +9.0% or more | 1.38x | 2.55x | 28.83% vs 7.5% |
+| open interest (borrowed money in the coin) over the last 2 hours under -1.1% | 1.37x | 1.43x | 16.15% vs 4.8% |
+| price change over the last 4 hours under -1.1% | 1.32x | 1.56x | 17.64% vs 3.97% |
+| S&P 500 today -0.4% to +0.3% | 1.49x | 1.27x | 14.39% vs 1.83% |
+| VIX fear gauge today -5.1% to -1.7% | 1.47x | 1.26x | 14.29% vs 2.75% |
+| Bitcoin's change over the last 4 hours under -0.4% | 1.21x | 1.33x | 15.06% vs 3.65% |
+| Dow today -0.4% to +0.1% | 1.18x | 2.23x | 25.3% vs 1.14% |
+| how quiet the price has been (last 2 h range vs last 12 h) 1.02x to 1.29x | 1.17x | 1.24x | 14.07% vs 3.19% |
+| S&P 500 over the last hour (market open) +0.0% to +0.1% | 1.17x | 2.06x | 23.38% vs 1.75% |
+| S&P 500 over the last hour (market open) +0.1% or more | 1.16x | 1.5x | 17.03% vs 2.21% |
+| rank vs our other coins by 7-day change (1 = strongest) 0.79 or more | 1.52x | 1.15x | 13.06% vs 3.04% |
+| day of the week (0 = Monday, UTC) 2 to 3 | 1.89x | 1.12x | 12.68% vs 1.88% |
+| futures price vs spot -0.0% to -0.0% | 1.12x | 1.17x | 13.29% vs 2.71% |
+| day of the month (UTC) 4 to 11 | 1.4x | 1.11x | 12.62% vs 3.98% |
+| open interest (borrowed money in the coin) over the last 2 hours +1.0% or more | 1.34x | 1.1x | 12.42% vs 3.42% |
+| day of the week (0 = Monday, UTC) 3 to 4 | 2.11x | 1.09x | 12.34% vs 2.29% |
+| Dow today +0.1% to +0.8% | 1.07x | 1.32x | 14.93% vs 2.05% |
+| VIX fear gauge today +1.5% to +5.4% | 1.06x | 1.92x | 21.75% vs 0.38% |
+| funding rate per hour (+ = longs crowded) +0.08 bp to +0.12 bp | 1.05x | 1.08x | 12.29% vs 2.62% |
+| volume over the last 45 min vs normal 1.48x or more | 1.07x | 1.04x | 11.81% vs 3.63% |
