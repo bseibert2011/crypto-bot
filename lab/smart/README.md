@@ -1,6 +1,6 @@
 # Top traders (Hyperliquid)
 
-Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 5,159 of their trades on our coins in the last 90 days.
+Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 5,164 of their trades on our coins in the last 90 days.
 
 What the price did on Coinbase after their trades, starting 2 minutes later (we can't copy instantly). A copy only pays if the move beats about 0.7% in costs.
 
@@ -9,12 +9,12 @@ What the price did on Coinbase after their trades, starting 2 minutes later (we 
 | they bought (opened a long) | 448 | +0.20% (53.3% up) | +0.16% (56.2% up) | -0.25% (48.9% up) |
 | they bought $250k or more | 167 | +0.21% (55.1% up) | +0.10% (56.3% up) | -1.15% (43.4% up) |
 | they sold (opened a short) | 2375 | -0.07% (47.5% up) | -0.15% (47.3% up) | -1.04% (40.2% up) |
-| any moment (normal) | 23760 | +0.00% (47.7% up) | -0.05% (47.2% up) | -0.28% (45.3% up) |
+| any moment (normal) | 23760 | -0.05% (44.7% up) | -0.05% (47.5% up) | -0.28% (45.3% up) |
 
 ## How they time it
 
 - **Their buys (448):** 29.0% good timing (rose first), 4.2% late (chased a run-up, then dipped), 17.6% could have waited. Typical run-up in the hour before their buy: 0.84%. (Risk unit taken as 5%.)
-- **Their exits (399):** 15.0% too early (price kept rising), 36.8% good (price fell), 48.1% about right; when early, it rose another 10.37% on average.
+- **Their exits (398):** 15.1% too early (price kept rising), 36.9% good (price fell), 48.0% about right; when early, it rose another 10.37% on average.
 - **How long they hold:** median 3.06 hours over 266 round trips; 45.9% closed higher than they bought; median move -0.05%.
 - **Them vs our contest bot:** on 0.0% of our 6 buys, a top trader had bought the same coin in the 24 h before, a median of None minutes ahead. On 1 of our 4 sells, one of them had already got out.
 - **Them vs our lab:** on 13.8% of our 232 buys, a top trader had bought the same coin in the 24 h before, a median of 23.3 minutes ahead, and we paid +0.30% vs their price. On 16 of our 155 sells, one of them had already got out.
