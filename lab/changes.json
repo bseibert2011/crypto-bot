@@ -526,5 +526,37 @@
   "name": "2-year rescues make room; controls protected",
   "reason": "The 2-year check rescued 2 strategies (7% drop bounce with a 3x target; 11 AM short of BTC/ETH/SOL/XRP with a 3x target) but they never joined because the lab was full. Rescues now retire the weakest strategy to get in. Making room now never retires A, Y or Z, and judges live results only after 8+ live trades (the live lab restarted today)",
   "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "N120912",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 55.5 points in the 90-day test; live trial (+29.0%, 83 trades, profit factor 1.58; last 30 days on its own: $+1817.90 over 31 trades, profit factor 1.98)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "W120901",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 46.6 points in the 90-day test; live trial (+20.0%, 28 trades, profit factor 2.09; last 30 days on its own: $+640.52 over 12 trades, profit factor 1.74)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "S120929",
+  "name": "Short: Daily trend: new 20-day high \u00b7 15m",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 38.4 points in the 90-day test; live trial (+11.8%, 28 trades, profit factor 1.37)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "W120903",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 37.2 points in the 90-day test; live trial (+10.6%, 106 trades, profit factor 1.2; last 30 days on its own: $+1451.67 over 23 trades, profit factor 2.7)",
+  "by": "daily lab job"
  }
 ]
