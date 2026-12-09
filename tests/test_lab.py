@@ -62,7 +62,7 @@ def test_breakout_matches_contest_bot_on_finished_candles(market):
 def test_backtest_runs_all_past_data_strategies(market):
     out = backtest.run_backtest(market, P)
     ids = {r["id"] for r in out["results"]}
-    assert "C" not in ids and {"A", "B", "G", "K"} <= ids        # 1-minute strategy is live-only
+    assert "C" not in ids and {"A", "B", "D", "K"} <= ids        # 1-minute strategy is live-only
     a = next(r for r in out["results"] if r["id"] == "A")
     assert a["closed"] + sum(1 for t in out["trades"]["A"] if t["side"] == "buy") > 0
     for vid, ts in out["trades"].items():
@@ -184,7 +184,8 @@ def test_new_ideas_are_varied_valid_and_repeatable():
     a = manage.make_candidates("2026-12-08", set())
     b = manage.make_candidates("2026-12-08", set())
     assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
-    assert {c["family"] for c in a} == set(signals.FAMILIES) - {"random", "early_signs", "smart_money"}   # made elsewhere
+    two_days = a + manage.make_candidates("2026-12-09", set())        # 13 families: two days' draws cover them all
+    assert {c["family"] for c in two_days} == set(signals.FAMILIES) - {"random", "early_signs", "smart_money"}   # made elsewhere
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]
     assert manage.make_candidates("2026-12-09", set())[0]["set"] != a[0]["set"]

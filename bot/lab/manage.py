@@ -74,6 +74,13 @@ def random_strategy(r, sid, today):
         s["name"] += f" · {'1-hour' if ch == 60 else '4-hour'} chart"
         s["about"] += (f" Reads {'1-hour' if ch == 60 else '4-hour'} candles instead of 15-minute ones (its signal, stop "
                        "and trailing stop are measured on them).")
+    rb = random.Random(f"breakeven|{sid}|{today}")   # its own dice too
+    if rb.random() < 0.2:                      # stop moves to breakeven once the trade is up this many risk units
+        be = rb.choice((0.75, 1.0, 1.5))       # (Claude review 2026-12-09: Grok's tape gave back 44% of its 1R-up trades)
+        s["set"]["breakeven_r"] = be
+        s["name"] += f" · breakeven after {be}R"
+        s["about"] += (f" Once it is up {be}x its risk, the stop moves to the buy price (+0.3% for costs), so a "
+                       "winner can't turn into a real loss.")
     if r.random() < 0.35:                      # bet on the price falling (a short, as a futures position)
         s["set"]["side"] = "short"
         for k in ("entry_order", "limit_offset", "limit_wait_min"):    # shorts use market orders
@@ -86,8 +93,9 @@ def random_strategy(r, sid, today):
 
 def _random_strategy(r, sid, today):
     fam = r.choices(["breakout", "vol_spike", "rsi_dip", "ema_cross", "momentum", "drop_bounce",
-                     "trend_daily", "strength", "crowded_fade", "fear_buy", "stocks_follow", "us_close_fade"],
-                    [0.16, 0.11, 0.08, 0.07, 0.11, 0.08, 0.10, 0.09, 0.07, 0.07, 0.06, 0.06])[0]
+                     "trend_daily", "strength", "crowded_fade", "fear_buy", "stocks_follow", "us_close_fade",
+                     "flush_bounce"],
+                    [0.16, 0.11, 0.08, 0.07, 0.11, 0.08, 0.10, 0.09, 0.07, 0.07, 0.06, 0.06, 0.08])[0]
     every = r.choice([5, 15])
     s, words = {}, []
     btc_up = r.random() < 0.4
@@ -166,6 +174,16 @@ def _random_strategy(r, sid, today):
         title = f"US-close fade: coin -{s['w_min'] * 100:.1f}% in the last hour"
         words.append(f"At the 4 PM New York close on NYSE days, buys a coin that fell {s['w_min'] * 100:.1f}%+ in the last "
                      f"hour while Bitcoin fell {s['b_min'] * 100:.2f}%+" + (" (BTC, ETH, SOL, XRP only)" if s.get("coins") else ""))
+    elif fam == "flush_bounce":
+        s["flush_pct"] = round(r.uniform(0.08, 0.25), 3)
+        s["max_rebound"] = r.choice([0.03, 0.06, 0.10])
+        s["fb_vol"] = round(r.uniform(0.8, 2.5), 1)
+        fb = {"stop_atr": round(r.uniform(4, 8), 1), "stop_min": 0.03, "stop_max": round(r.uniform(0.12, 0.25), 2),
+              "take_profit_r": r.choice([1.5, 2.0, 2.5, 3.0]), "trail_start_r": 99,
+              "time_stop_hours": r.choice([48, 96, 168]), "time_stop_min_gain": 1.0}
+        title = f"Flush bounce: -{s['flush_pct'] * 100:.0f}% in 3 days"
+        words.append(f"After a {s['flush_pct'] * 100:.0f}%+ fall over the last 3 days, buys the first up candle on "
+                     f"{s['fb_vol']}x volume while still within {s['max_rebound'] * 100:.0f}% of its 12-hour low")
     else:
         title = "Moving-average cross"
         words.append("Buys when the 9 average crosses above the 21 on 15-minute candles")
@@ -186,6 +204,8 @@ def _random_strategy(r, sid, today):
     if fam == "trend_daily":                   # keep its own multi-day exits (panel 2026-12-09: they were overwritten
         s.update(td)                           # above, so random daily-trend ideas never held for days)
         k = td["trail_atr"][0][1]
+    if fam == "flush_bounce":                  # its own exits: wide stop, fixed target, held for days
+        s.update(fb)
     if fam == "us_close_fade":                 # its own exits: stop 1.5x the hour's move (1.5-4%), sell at 1R or after 4 h
         s.update(stop_move_x=1.5, stop_min=0.015, stop_max=0.04, take_profit_r=1.0, trail_start_r=99,
                  time_stop_hours=4, time_stop_min_gain=1.0)
@@ -203,6 +223,9 @@ def _random_strategy(r, sid, today):
         words.append(f"bets {s['position_pct'] * 100:.0f}% a trade, up to {s['max_positions']} at once")
     if fam == "us_close_fade":
         words.append("stop 1.5x the hour's move (1.5-4%), sells at 1x the risk or after 4 hours")
+    elif fam == "flush_bounce":
+        words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), sells at {s['take_profit_r']}x the risk "
+                     f"or after {s['time_stop_hours']}h")
     else:
         words.append(f"stop {s['stop_atr']} ATR (max {s['stop_max'] * 100:.0f}%), trails from {s['trail_start_r']}x risk at "
                      f"{k} ATR, gives up after {s['time_stop_hours']}h under +{s['time_stop_min_gain'] * 100:.1f}%")
@@ -701,6 +724,46 @@ def rescued_from_longcheck(doc, today, taken):
     return out
 
 
+CONTROLS = ("A", "Y", "Z")       # the contest rules and the random-entry controls: never retired to make room
+
+
+def weakest(strategies, live_by, past, today):
+    """The active strategy to retire when the lab is full: 3+ days old, never a control, judged on its live return
+    once it has RETIRE_MIN_TRADES+ live trades, else on its 90-day test (Claude review 2026-12-09: the live lab restarts
+    from scratch at times, and a few hours of live noise used to decide, which could even retire a random control)."""
+    now = datetime.fromisoformat(today)
+
+    def score(s):
+        L = live_by.get(s["id"]) or {}
+        if (L.get("closed") or 0) >= RETIRE_MIN_TRADES:
+            return L.get("return_pct", 0)
+        return (past.get(s["id"]) or {}).get("return_pct", 0)
+    pool = [s for s in strategies if s.get("status", "active") == "active" and s["id"] not in CONTROLS
+            and (now - datetime.fromisoformat(s.get("added", today))).days >= 3]
+    return min(pool, key=score) if pool else None
+
+
+def add_rescued(doc, rescued, past, live, today):
+    """Adds the 2-year check's rescues to doc (in place). A rescue passed the hardest test we have (2 years, fix
+    chosen on year 1, held up on year 2), so when the lab is full it retires the weakest strategy to get in
+    (Claude review 2026-12-09: two rescues sat outside the full lab). Returns the change log lines."""
+    live_by = {r["id"]: r for r in (live or {}).get("results", [])}
+    changes = []
+    for s in rescued:
+        if sum(1 for x in doc["strategies"] if x.get("status", "active") == "active") >= MAX_ACTIVE:
+            worst = weakest(doc["strategies"], live_by, past, today)
+            if not worst:
+                continue
+            why = "made room for a strategy the 2-year check rescued"
+            worst.update(status="retired", retired_at=today, reason=why)
+            changes.append({"at": today, "action": "retired", "id": worst["id"], "name": worst["name"], "reason": why,
+                            "by": "daily lab job"})
+        doc["strategies"].append(s)
+        changes.append({"at": today, "action": "added", "id": s["id"], "name": s["name"], "reason": s["about"],
+                        "by": "daily lab job (2-year rescue)"})
+    return changes
+
+
 def decide(doc, past, live, today):
     """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None.
     Returns (new doc, list of changes)."""
@@ -747,12 +810,10 @@ def decide(doc, past, live, today):
                 break
     for c, why in picks:
         if len([s for s in strategies if s.get("status", "active") == "active"]) >= MAX_ACTIVE:
-            worst = sorted((s for s in strategies if s.get("status", "active") == "active" and s["id"] != YARDSTICK
-                            and (now - datetime.fromisoformat(s.get("added", today))).days >= 3),
-                           key=lambda s: live_by.get(s["id"], {}).get("return_pct", past.get(s["id"], {}).get("return_pct", 0)))
+            worst = weakest(strategies, live_by, past, today)
             if not worst:
                 break
-            retire(worst[0], "made room for a stronger new strategy")
+            retire(worst, "made room for a stronger new strategy")
         r = past[c["id"]]
         c = {**c, "status": "active", "past_test": {k: r.get(k) for k in ("return_pct", "closed", "win_rate", "profit_factor", "max_drawdown_pct")}}
         strategies.append(c)
@@ -898,11 +959,8 @@ def main():
     except (OSError, ValueError):
         live = None
     new_doc, changes = decide({**doc, "_candidates": cands}, past, live, today)
-    for s in rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}):
-        if sum(1 for x in new_doc["strategies"] if x.get("status", "active") == "active") < MAX_ACTIVE:
-            new_doc["strategies"].append(s)
-            changes.append({"at": today, "action": "added", "id": s["id"], "name": s["name"], "reason": s["about"],
-                            "by": "daily lab job (2-year rescue)"})
+    changes += add_rescued(new_doc, rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}),
+                           past, live, today)
 
     # report: active strategies plus the 10 best new ideas; trades only for active ones
     active_ids = {s["id"] for s in new_doc["strategies"] if s.get("status", "active") == "active"}

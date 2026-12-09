@@ -42,7 +42,7 @@ def flip_ctx(c):
     neg = lambda v: None if v is None else -v
     return {**c, "funding": neg(c.get("funding")), "premium": neg(c.get("premium")),
             "fng": None if c.get("fng") is None else 100 - c["fng"],
-            "ret7": inv(c.get("ret7")), "ret30": inv(c.get("ret30")), "ma50": inv(c.get("ma50")),
+            "ret3": inv(c.get("ret3")), "ret7": inv(c.get("ret7")), "ret30": inv(c.get("ret30")), "ma50": inv(c.get("ma50")),
             "btc_regime": inv(c.get("btc_regime")), "rank7": None if c.get("rank7") is None else 1 - c["rank7"],
             "dhigh20": inv(c.get("dlow20")), "dlow20": inv(c.get("dhigh20")),
             **{k: inv(c.get(k)) for k in STOCK_KEYS if k in c}}

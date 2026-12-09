@@ -229,6 +229,16 @@ each chart size is judged as its own strategy: one that only works on 1-hour can
 each made money on: working on many coins is evidence, one coin can be luck. Winners are re-run next to twins with the
 same exit but random entries (and, for time-of-day rules, other hours) to check the entry is what makes the money.
 
+## Flush bounce and breakeven stops (Claude review 2026-12-09)
+- **flush_bounce** (bot/lab/signals.py): after a coin fell 8-25% over the last 3 finished days (market context "ret3",
+  daily closes, so no peeking), buys the first up candle while the price is still near its 12-hour low, and holds for
+  days with a wide stop and a fixed target. From Grok's 3-year flush study and our 2-year check (bounce entries beat
+  random ones). The short mirror shorts a 3-day rip that turns down. G5 is the hand-made version; random ideas explore it.
+- **breakeven_r** setting: once a trade is up that many risk units, its stop moves to the buy price +0.3% (costs).
+  Lab only (the contest rules don't have it). BE1 tests it on S120734 beside its twin; 1 in 5 new random ideas try it.
+- **2-year rescues** now retire the weakest strategy to get into a full lab; making room never retires A, Y or Z and
+  only trusts live results after 8+ live trades.
+
 ## When a strategy is good enough for the contest bot
 
 (Also required: stress test 80%+ chance of profit, bad case no worse than -15%.)

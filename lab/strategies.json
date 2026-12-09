@@ -94,7 +94,9 @@
    "about": "Hourly trend up, but the 15-minute chart is oversold (RSI under 30) and starting to bounce.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless: -42.0% in the 90-day test, profit factor 0.45, 145 trades, lost in both halves; RSI dips are what Grok's 3-year study calls false bottoms (85-90% false alarms)"
   },
   {
    "id": "H",
@@ -486,7 +488,9 @@
    "about": "Oversold (RSI under 30) and starting to bounce, even in a downtrend.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless: -41.1% in the 90-day test, profit factor 0.62, 315 trades: worse than random entries (Y, -38.3%). RSI dips with no trend filter"
   },
   {
    "id": "X",
@@ -1296,14 +1300,16 @@
    "about": "After a 4%+ drop over 6 candles, buys the first up candle on 2.7x volume; only while Bitcoin is above its 200-hour average; bets 27% a trade, up to 2 at once; stop 2.2 ATR (max 18%), trails from 3.0x risk at 3.3 ATR, gives up after 72h under +2.8%.",
    "origin": "search",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": -4.44,
     "closed": 43,
     "win_rate": 37.2,
     "profit_factor": 0.86,
     "max_drawdown_pct": -13.97
-   }
+   },
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless: -17.6% in the 90-day test, profit factor 0.30, 34 trades, lost in both halves. Drop bounces only work on big, fast drops (the 7%+ versions); a 4% dip in an uptrend isn't one"
   },
   {
    "id": "S120838",
@@ -1446,7 +1452,9 @@
    "about": "After a 6%+ spike within an hour, bets on the first down candle (the mirror of buying a bounce). Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless: -33.5% in the 90-day test, profit factor 0.47, 133 trades, lost in both halves: shorting after a spike gets run over"
   },
   {
    "id": "SF",
@@ -1783,7 +1791,9 @@
    "about": "Buys when the market's Fear & Greed index is 20 or lower and the price turns up.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless: -28.7% in the 90-day test, profit factor 0.51, 85 trades, all of it lost in the second half as fear kept getting worse. Replaced by the flush-bounce idea (G5), which waits for a 15% 3-day fall instead of a fear reading"
   },
   {
    "id": "FG2",
@@ -2066,7 +2076,9 @@
    "about": "While the stock market is open: the Nasdaq is up 0.8%+ today, the S&P 500 rose 0.2%+ in the last hour, and the coin turns up but has lagged the stocks. Tests whether crypto catches up to stocks.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-09",
+   "reason": "Claude review: hopeless after 90 days: -25.8%, profit factor 0.12, 2 wins in 30 trades; far below random-entry control Y's per-trade result. Buying coins that lag a rising Nasdaq picks the wrong side"
   },
   {
    "id": "SK2",
@@ -2840,6 +2852,70 @@
    "added": "2026-12-09",
    "status": "active",
    "long_check": true
+  },
+  {
+   "id": "G5",
+   "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
+   "family": "flush_bounce",
+   "check_every": 15,
+   "set": {
+    "flush_pct": 0.15,
+    "max_rebound": 0.06,
+    "fb_vol": 1.0,
+    "stop_atr": 6.0,
+    "stop_min": 0.04,
+    "stop_max": 0.2,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 3
+   },
+   "about": "From Grok's 3-year test (big, fast flushes: a 3-day fall of 15%+ held for days, profit factor 1.88 on 277 unseen trades, but only break-even in its held-back year), written as our own rule. After a coin fell 15%+ over the last 3 finished days, buys the first up 15-minute candle while it is still within 6% of its 12-hour low. Stop 6 ATR (4-20%), sells at 2.5x the risk or after 4 days. Our 2-year check agrees bounce entries have a real edge, mostly in falling markets.",
+   "origin": "grok",
+   "added": "2026-12-09",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "BE1",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
+   "family": "momentum",
+   "check_every": 5,
+   "set": {
+    "mom_bars": 2,
+    "mom_pct": 0.027,
+    "mom_vol": 2.3,
+    "stop_atr": 3.4,
+    "stop_max": 0.12,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      5.9
+     ],
+     [
+      0.1,
+      6.9
+     ],
+     [
+      0.25,
+      7.9
+     ]
+    ],
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.27,
+    "max_positions": 1,
+    "breakeven_r": 1.0,
+    "breakeven_lock": 0.003
+   },
+   "about": "S120734 (the only strategy that holds up in the 2-year check) with one change: once a trade is up 1x its risk, the stop moves to the buy price +0.3%. Tests Grok's exit finding (44% of its trades that were up 1R closed at break-even or worse) and our own (18% of S120734's losers had been up 1R first). Runs beside S120734, its twin.",
+   "origin": "claude",
+   "parent": "S120734",
+   "added": "2026-12-09",
+   "status": "active"
   }
  ]
 }

@@ -9,6 +9,7 @@ For every coin and moment, ctx() gives (None where unknown):
               live: from Hyperliquid snapshots)
   fng         Fear & Greed index for the day (0 = extreme fear, 100 = extreme greed)
   ret7, ret30 the coin's change over the last 7 / 30 days
+  ret3        the coin's change over the last 3 finished days (a fast flush or rip; Claude review 2026-12-09)
   rank7       where the coin ranks among ours by 7-day change (1 = strongest, 0 = weakest)
   btc_regime  Bitcoin vs its 50-day average (+5% = clear uptrend, -5% = clear downtrend)
   ma50        the coin vs its own 50-day average
@@ -48,7 +49,7 @@ STOCKS = {"spx": "SPY", "ndx": "QQQ", "dow": "DIA", "small": "IWM", "vix": "^VIX
 STOCK_KEYS = [k + "_day" for k in STOCKS] + ["spx_1h"]
 OI_KEYS = ["oi_2h", "oi_24h"]   # open interest change over 2 h / 24 h (Coinalyze history, or live Hyperliquid snapshots)
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
-KEYS = ["funding", "premium", "oi_chg", "fng", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "dlow20",
+KEYS = ["funding", "premium", "oi_chg", "fng", "ret3", "ret7", "ret30", "rank7", "btc_regime", "ma50", "dhigh20", "dlow20",
         "vol_d"] + STOCK_KEYS + OI_KEYS
 REGIME_BAND = 0.03          # Bitcoin within 3% of its 50-day average = choppy
 
@@ -219,6 +220,8 @@ class Timeline:
             der = []
             for i in range(len(bars)):
                 d = {}
+                if i >= 3 and c[i - 3]:
+                    d["ret3"] = c[i] / c[i - 3] - 1
                 if i >= 7 and c[i - 7]:
                     d["ret7"] = c[i] / c[i - 7] - 1
                 if i >= 30 and c[i - 30]:
@@ -283,7 +286,7 @@ class Timeline:
             if i >= 0:
                 out["fng"] = float(self.fng[i][1])
         day, d = self._day(s, now)
-        for k in ("ret7", "ret30", "ma50", "dhigh20", "dlow20", "vol_d"):
+        for k in ("ret3", "ret7", "ret30", "ma50", "dhigh20", "dlow20", "vol_d"):
             out[k] = d.get(k)
         if day is not None:
             out["rank7"] = self.rank.get((s, day))

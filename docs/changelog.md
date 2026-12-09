@@ -139,3 +139,9 @@
   each judged on its own, and shows how many coins each made money on. About 3 in 10 new random ideas now use 1-hour or
   4-hour charts. The 2-year check also re-runs every winner next to random-entry and other-hour twins with the same
   exit, to tell a real entry edge from riding the market. Contest bot unchanged.
+- 2026-12-09: Claude review. New entry idea "flush bounce" (buy the first up candle after a 15%+ fall over 3 days,
+  hold for days with a fixed target; from Grok's 3-year flush study, written as our own rule): G5. New lab setting
+  "breakeven stop" (stop moves to the buy price once a trade is up 1x its risk): BE1, a twin of S120734, the only
+  strategy that holds up over 2 years. The 2-year check's two rescues (7% drop bounce and an 11 AM short, both with a
+  3x target) were stuck outside the full lab; rescues now make room, and making room never retires the random
+  controls. Retired 6 clear losers (SK1, S120825, FG1, G, W, SE: -18% to -42% in 90 days). Contest bot unchanged.

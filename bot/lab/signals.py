@@ -233,6 +233,27 @@ def stocks_follow(m, p):
     return nd + s1
 
 
+def flush_bounce(m, p):
+    """Claude review 2026-12-09, from Grok's 3-year finding (only big, fast flushes pay: a 3-day drop of 15%+ held
+    for days) and our 2-year check (drop bounces have a real entry edge, mostly in falling markets). Our own rule:
+    the coin fell flush_pct+ over the last 3 finished days (daily closes, so no peeking), and now a candle turns up
+    on fb_vol x normal volume while the price is still within max_rebound of its 12-hour low (not chasing a bounce
+    that already ran). Meant to be held for days with a fixed target. As a short: a 3-day rip turning down."""
+    r3 = _ctx(m).get("ret3")
+    if r3 is None or r3 > -p.get("flush_pct", 0.15):
+        return None
+    b = m["b15"]
+    if len(b) < 21 or not _turning_up(m):
+        return None
+    low = min(x["l"] for x in b[-48:])
+    if low <= 0 or b[-1]["c"] / low - 1 > p.get("max_rebound", 0.06):
+        return None
+    avg = sum(x["v"] for x in b[-21:-1]) / 20
+    if avg <= 0 or b[-1]["v"] < p.get("fb_vol", 1.0) * avg * m["frac"]:
+        return None
+    return -r3 * 100
+
+
 # NYSE full-day closures 2024-2027 (published years ahead, so using them is no peek at the future)
 NYSE_HOLIDAYS = frozenset("""
 2024-01-01 2024-01-15 2024-02-19 2024-03-29 2024-05-27 2024-06-19 2024-07-04 2024-09-02 2024-11-28 2024-12-25
@@ -321,7 +342,7 @@ FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "v
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
             "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow,
-            "us_close_fade": us_close_fade}
+            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce}
 # families that set each trade's own stop distance (engine.step), and that need Bitcoin's candles in the snapshot
 STOPS = {"us_close_fade": us_close_stop}
 NEEDS_BTC = {"us_close_fade"}

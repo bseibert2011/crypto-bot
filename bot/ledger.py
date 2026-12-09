@@ -94,6 +94,8 @@ def manage_position(pos, new_bars, atr_value, now, p):
         if gain >= p["trail_start_r"] * pos["risk_pct"] and atr_value:
             pos["trailing"] = True
             pos["stop"] = max(pos["stop"], pos["high"] - trail_multiple(gain, p) * atr_value)
+        if p.get("breakeven_r") and gain >= p["breakeven_r"] * pos["risk_pct"]:   # lab only; the contest bot has none
+            pos["stop"] = max(pos["stop"], pos["entry"] * (1 + p.get("breakeven_lock", 0.003)))
     if bars:
         held = now - datetime.fromisoformat(pos["opened"])
         last = bars[-1]["c"]

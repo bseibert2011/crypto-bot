@@ -454,5 +454,77 @@
   "name": "Daily-trend ideas hold for days again",
   "reason": "random daily-trend ideas had their 7-14 day holds and wide stops overwritten by the shared random exits (6-72 hours), so the idea was never really tested",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "SK1",
+  "name": "Follow stocks: Nasdaq up, coin lagging",
+  "reason": "hopeless after 90 days: -25.8%, profit factor 0.12, 2 wins in 30 trades; far below random-entry control Y's per-trade result. Buying coins that lag a rising Nasdaq picks the wrong side",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "S120825",
+  "name": "Bounce after a 4% drop, Bitcoin-up only \u00b7 15m",
+  "reason": "hopeless: -17.6% in the 90-day test, profit factor 0.30, 34 trades, lost in both halves. Drop bounces only work on big, fast drops (the 7%+ versions); a 4% dip in an uptrend isn't one",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "FG1",
+  "name": "Buy extreme fear (Fear & Greed under 20)",
+  "reason": "hopeless: -28.7% in the 90-day test, profit factor 0.51, 85 trades, all of it lost in the second half as fear kept getting worse. Replaced by the flush-bounce idea (G5), which waits for a 15% 3-day fall instead of a fear reading",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "G",
+  "name": "Buy the dip",
+  "reason": "hopeless: -42.0% in the 90-day test, profit factor 0.45, 145 trades, lost in both halves; RSI dips are what Grok's 3-year study calls false bottoms (85-90% false alarms)",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "W",
+  "name": "Buy the dip, any trend",
+  "reason": "hopeless: -41.1% in the 90-day test, profit factor 0.62, 315 trades: worse than random entries (Y, -38.3%). RSI dips with no trend filter",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "retired",
+  "id": "SE",
+  "name": "Short: fade a spike",
+  "reason": "hopeless: -33.5% in the 90-day test, profit factor 0.47, 133 trades, lost in both halves: shorting after a spike gets run over",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "G5",
+  "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
+  "reason": "New entry family flush_bounce (3-day fall of 15%+, then the first up candle). Idea from Grok's 3-year flush study, our own code and rule; our 2-year check also finds bounce entries beat random ones (+1.8% a trade). The market is in a sell-off now (Fear & Greed 5), so it should trade soon",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "added",
+  "id": "BE1",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
+  "reason": "New lab setting breakeven_r (stop moves to the buy price once a trade is up that many risk units), tested on S120734, the only 2-year survivor, beside its twin. Both labs see winners turning into losers",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-09",
+  "action": "changed",
+  "id": "lab",
+  "name": "2-year rescues make room; controls protected",
+  "reason": "The 2-year check rescued 2 strategies (7% drop bounce with a 3x target; 11 AM short of BTC/ETH/SOL/XRP with a 3x target) but they never joined because the lab was full. Rescues now retire the weakest strategy to get in. Making room now never retires A, Y or Z, and judges live results only after 8+ live trades (the live lab restarted today)",
+  "by": "Claude (review)"
  }
 ]

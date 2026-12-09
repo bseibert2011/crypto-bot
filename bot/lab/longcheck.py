@@ -41,7 +41,7 @@ COST_WARN = 0.003            # per side: above this, short-term trades on the co
 # settings that only change how a trade ends or how big it is: strategies differing only in these share one entry idea
 EXIT_KEYS = {"stop_atr", "stop_min", "stop_max", "trail_start_r", "trail_atr", "time_stop_hours", "time_stop_min_gain",
              "take_profit_r", "fee", "slippage", "funding_per_hour", "venue", "position_pct", "max_positions",
-             "cooldown_hours_after_loss", "record_features"}
+             "cooldown_hours_after_loss", "record_features", "breakeven_r", "breakeven_lock"}
 NO_HISTORY = {"oi_chg", "oi_2h", "oi_24h"}     # open interest: no 2-year history here (Coinalyze key is daily-job only)
 
 
