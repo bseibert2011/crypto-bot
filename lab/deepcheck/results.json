@@ -1,0 +1,182 @@
+{
+ "at": "2026-12-10T02:58:33Z",
+ "from": "2020-01-10T00:00:00Z",
+ "to": "2026-12-10T02:00:00Z",
+ "coins": [
+  "AAVE/USD",
+  "ADA/USD",
+  "AVAX/USD",
+  "BCH/USD",
+  "BTC/USD",
+  "DOGE/USD",
+  "DOT/USD",
+  "ETH/USD",
+  "LINK/USD",
+  "LTC/USD",
+  "SOL/USD",
+  "UNI/USD",
+  "XRP/USD",
+  "XTZ/USD"
+ ],
+ "years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "btc": [
+  270.0,
+  60.4,
+  -64.3,
+  156.1,
+  119.7,
+  -6.4,
+  -44.2
+ ],
+ "rows": [
+  {
+   "id": "G5@4h",
+   "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days \u00b7 4-hour chart",
+   "years": [
+    {
+     "year": 2020,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": 1.45,
+     "btc": 270.0
+    },
+    {
+     "year": 2021,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": -0.98,
+     "btc": 60.4
+    },
+    {
+     "year": 2022,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": -2.3,
+     "btc": -64.3
+    },
+    {
+     "year": 2023,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": 1.49,
+     "btc": 156.1
+    },
+    {
+     "year": 2024,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": 1.01,
+     "btc": 119.7
+    },
+    {
+     "year": 2025,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": 1.93,
+     "btc": -6.4
+    },
+    {
+     "year": 2026,
+     "ret": 0.0,
+     "n": 0,
+     "pf": null,
+     "own": null,
+     "rand": -0.56,
+     "btc": -44.2
+    }
+   ],
+   "verdict": "too few years with trades to judge"
+  },
+  {
+   "id": "UC4~exit",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
+   "years": [
+    {
+     "year": 2020,
+     "ret": -20.6,
+     "n": 62,
+     "pf": 0.42,
+     "own": -1.53,
+     "rand": -1.08,
+     "btc": 270.0
+    },
+    {
+     "year": 2021,
+     "ret": -31.8,
+     "n": 89,
+     "pf": 0.28,
+     "own": -1.95,
+     "rand": -0.56,
+     "btc": 60.4
+    },
+    {
+     "year": 2022,
+     "ret": -16.2,
+     "n": 124,
+     "pf": 0.68,
+     "own": -0.62,
+     "rand": 0.15,
+     "btc": -64.3
+    },
+    {
+     "year": 2023,
+     "ret": -6.6,
+     "n": 48,
+     "pf": 0.62,
+     "own": -0.61,
+     "rand": -1.83,
+     "btc": 156.1
+    },
+    {
+     "year": 2024,
+     "ret": -21.7,
+     "n": 138,
+     "pf": 0.54,
+     "own": -0.79,
+     "rand": -0.45,
+     "btc": 119.7
+    },
+    {
+     "year": 2025,
+     "ret": 22.1,
+     "n": 113,
+     "pf": 1.73,
+     "own": 0.99,
+     "rand": -0.19,
+     "btc": -6.4
+    },
+    {
+     "year": 2026,
+     "ret": 17.9,
+     "n": 112,
+     "pf": 1.65,
+     "own": 0.74,
+     "rand": 0.1,
+     "btc": -44.2
+    }
+   ],
+   "verdict": "doesn't last: made money in only 2 of 7 years, beat random entries in 3; made money in 0 of 4 years Bitcoin rose and 2 of 3 years it fell"
+  }
+ ],
+ "commit": "6fb7696"
+}
