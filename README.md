@@ -1,26 +1,26 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 10, 02:00 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 10, 02:15 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$473.06** (-5.4% vs $500.00 start) |
-| Vault (locked profit) | $2.68 |
-| Trading money | $470.37 (stops opening trades if total value falls to $250.00) |
-| Cash | $90.82 |
-| Closed trades | 6 (1 wins, 17% win rate), net -$29.35 |
+| **Total value** | **$472.18** (-5.6% vs $500.00 start) |
+| Vault (locked profit) | $2.88 |
+| Trading money | $469.31 (stops opening trades if total value falls to $250.00) |
+| Cash | $281.13 |
+| Closed trades | 7 (2 wins, 29% win rate), net -$28.96 |
 
 ## Open trades
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| SHIB/USD | 3.3033e-06 | 3.325e-06 | +0.7% | 3.17117e-06 | Dec 09 02:15 AM |
-| AAVE/USD | 93.2932 | 94.345 | +1.1% | 89.5615 | Dec 10 01:15 AM |
+| AAVE/USD | 93.2932 | 94.1 | +0.9% | 89.5615 | Dec 10 01:15 AM |
 
 ## Last 15 closed trades
 
 | Closed | Coin | Result | Why it closed | Held |
 |---|---|---|---|---|
+| Dec 10 02:15 AM | SHIB/USD | $0.39 (+0.2%) | time | 24.0h |
 | Dec 10 12:48 AM | SUSHI/USD | $5.36 (+2.9%) | trail | 8.6h |
 | Dec 09 02:08 PM | ONDO/USD | -$8.71 (-4.6%) | stop | 10.6h |
 | Dec 09 03:00 AM | BCH/USD | -$3.33 (-1.7%) | time | 24.0h |
