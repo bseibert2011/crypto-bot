@@ -81,7 +81,9 @@
    "about": "Breakout on volume without the hourly-trend or Bitcoin checks.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.01% vs random -0.13%): costs decide; entries went its way first 49% of the time (random 42%)"
   },
   {
    "id": "G",
@@ -638,14 +640,16 @@
    "about": "Buys a coin up 4.8%+ over the last 6 candles and still rising, on 1.5x volume; bets 32% a trade, up to 3 at once; stop 2.3 ATR (max 15%), trails from 2.2x risk at 2.8 ATR, gives up after 72h under +2.9%.",
    "origin": "search",
    "added": "2026-12-07",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": -3.81,
     "closed": 109,
     "win_rate": 33.9,
     "profit_factor": 0.95,
     "max_drawdown_pct": -23.54
-   }
+   },
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.13%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.65% on unseen days"
   },
   {
    "id": "S120731",
@@ -876,7 +880,9 @@
    "origin": "claude",
    "parent": "S120728",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.25% vs random -0.13%) but its exits or costs give it back; entries went its way first 48% of the time (random 42%)"
   },
   {
    "id": "L4",
@@ -916,7 +922,9 @@
    "origin": "claude",
    "parent": "S120728",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "L5",
@@ -1093,7 +1101,7 @@
    "origin": "learned",
    "parent": "L3",
    "added": "2026-12-07",
-   "status": "active",
+   "status": "retired",
    "about": "Same buys as L3. After its sales in the 90-day test, 44.0% were too early (missing 11.83% on those) and 43.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "past_test": {
     "return_pct": -8.25,
@@ -1101,7 +1109,9 @@
     "win_rate": 33.3,
     "profit_factor": 0.89,
     "max_drawdown_pct": -21.23
-   }
+   },
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.23% vs random -0.13%) but its exits or costs give it back; entries went its way first 50% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done +0.19% a trade vs -0.26% on unseen days"
   },
   {
    "id": "SM1",
@@ -3219,6 +3229,197 @@
    "added": "2026-12-10",
    "status": "active",
    "about": "Rescued by the 2-year check: G5 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "X121001",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0
+   },
+   "origin": "learned",
+   "parent": "D120802",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Same entries as D120802, but sells by 'target 3R'. Replayed on D120802's own entries, that exit averaged +0.69% per trade on the learn days and +3.44% on the unseen check days, vs +0.08% with its own exits.",
+   "past_test": {
+    "return_pct": 25.87,
+    "closed": 75,
+    "win_rate": 53.3,
+    "profit_factor": 1.49,
+    "max_drawdown_pct": -18.86
+   }
+  },
+  {
+   "id": "S121036",
+   "name": "Short: Bounce after a 10% drop \u00b7 5m \u00b7 down market \u00b7 1-hour chart \u00b7 breakeven after 0.75R",
+   "family": "drop_bounce",
+   "check_every": 5,
+   "set": {
+    "drop_bars": 5,
+    "drop_pct": 0.097,
+    "bounce_vol": 1.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.17,
+    "trail_start_r": 1.4,
+    "trail_atr": [
+     [
+      0.0,
+      2.2
+     ],
+     [
+      0.1,
+      3.2
+     ],
+     [
+      0.25,
+      4.2
+     ]
+    ],
+    "time_stop_hours": 24,
+    "time_stop_min_gain": 0.023,
+    "regime": [
+     "down"
+    ],
+    "chart": 60,
+    "breakeven_r": 0.75,
+    "side": "short"
+   },
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. After a 10%+ drop over 5 candles, buys the first up candle on 1.0x volume; stop 3.0 ATR (max 17%), trails from 1.4x risk at 2.2 ATR, gives up after 24h under +2.3%. Only opens trades when the market is down (Bitcoin vs its 50-day average). Reads 1-hour candles instead of 15-minute ones (its signal, stop and trailing stop are measured on them). Once it is up 0.75x its risk, the stop moves to the buy price (+0.3% for costs), so a winner can't turn into a real loss.",
+   "origin": "search",
+   "added": "2026-12-10",
+   "status": "active",
+   "past_test": {
+    "return_pct": 15.39,
+    "closed": 20,
+    "win_rate": 60.0,
+    "profit_factor": 1.42,
+    "max_drawdown_pct": -10.33
+   }
+  },
+  {
+   "id": "X121003",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 2.85,
+    "stop_max": 0.165,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "side": "short",
+    "take_profit_r": 3.0
+   },
+   "origin": "learned",
+   "parent": "S121015",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Same entries as S121015, but sells by 'target 3R, stop x1.5'. Replayed on S121015's own entries, that exit averaged +2.23% per trade on the learn days and +2.74% on the unseen check days, vs +0.73% with its own exits.",
+   "past_test": {
+    "return_pct": 14.8,
+    "closed": 97,
+    "win_rate": 46.4,
+    "profit_factor": 1.22,
+    "max_drawdown_pct": -16.34
+   }
+  },
+  {
+   "id": "S121029",
+   "name": "Short: Daily trend: new 20-day high, Bitcoin-up only \u00b7 5m \u00b7 US morning, US evening only",
+   "family": "trend_daily",
+   "check_every": 5,
+   "set": {
+    "need_btc_up": true,
+    "stop_atr": 7.3,
+    "stop_max": 0.22,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      11.6
+     ],
+     [
+      0.1,
+      13.6
+     ],
+     [
+      0.25,
+      15.6
+     ]
+    ],
+    "time_stop_hours": 240,
+    "btc_daily": true,
+    "time_stop_min_gain": 0.01,
+    "hours": [
+     "us_am",
+     "late"
+    ],
+    "side": "short"
+   },
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; only while Bitcoin is above its 200-hour average; stop 7.3 ATR (max 22%), trails from 1.0x risk at 11.6 ATR, gives up after 240h under +1.0%. Only opens trades in US morning (8 AM-12 PM ET), US evening (4-7 PM ET).",
+   "origin": "search",
+   "added": "2026-12-10",
+   "status": "active",
+   "past_test": {
+    "return_pct": 14.37,
+    "closed": 29,
+    "win_rate": 62.1,
+    "profit_factor": 1.61,
+    "max_drawdown_pct": -10.51
+   }
+  },
+  {
+   "id": "RS121004",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 11,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 3.0,
+    "stop_min": 0.03,
+    "stop_max": 0.08,
+    "take_profit_r": 3.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
+    "side": "short",
+    "stop_atr": 4.0
+   },
+   "origin": "rescue",
+   "parent": "UC4",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
   }
  ]
 }

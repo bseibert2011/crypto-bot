@@ -678,5 +678,85 @@
   "name": "Live S&P numbers: finished bars only",
   "reason": "The live lab could use Yahoo's unfinished hourly bar as final for up to an hour (the past test never sees that). Unfinished bars are dropped and stocks refresh every 5 minutes while the NYSE is open",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "F",
+  "name": "Breakout, no filters",
+  "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.01% vs random -0.13%): costs decide; entries went its way first 49% of the time (random 42%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "X121001",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 49.4 points in the 90-day test; live trial (+25.9%, 75 trades, profit factor 1.49; last 30 days on its own: $+2085.16 over 24 trades, profit factor 2.43)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "T120702",
+  "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys \u00b7 looser exits",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.23% vs random -0.13%) but its exits or costs give it back; entries went its way first 50% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done +0.19% a trade vs -0.26% on unseen days",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "S121036",
+  "name": "Short: Bounce after a 10% drop \u00b7 5m \u00b7 down market \u00b7 1-hour chart \u00b7 breakeven after 0.75R",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 38.9 points in the 90-day test; live trial (+15.4%, 20 trades, profit factor 1.42)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "S120728",
+  "name": "Momentum +4.8% in 6 candles \u00b7 15m",
+  "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.13%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.65% on unseen days",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "X121003",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 38.3 points in the 90-day test; live trial (+14.8%, 97 trades, profit factor 1.22; last 30 days on its own: $+2031.55 over 38 trades, profit factor 1.92)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L3",
+  "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.25% vs random -0.13%) but its exits or costs give it back; entries went its way first 48% of the time (random 42%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "S121029",
+  "name": "Short: Daily trend: new 20-day high, Bitcoin-up only \u00b7 5m \u00b7 US morning, US evening only",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 37.9 points in the 90-day test; live trial (+14.4%, 29 trades, profit factor 1.61)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L4",
+  "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys lower",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121004",
+  "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
+  "reason": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]
