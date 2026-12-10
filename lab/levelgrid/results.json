@@ -1,0 +1,6683 @@
+{
+ "at": "2026-12-10T23:11:38Z",
+ "from": "2024-12-10T21:00:00Z",
+ "to": "2026-12-10T21:00:00Z",
+ "rows": [
+  {
+   "id": "G-bottom2-1-hour-0.005-long",
+   "name": "Double bottom, line on 1-hour chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -49.2,
+    -27.1,
+    -39.5,
+    -36.6
+   ],
+   "avg": -38.1,
+   "periods_won": 0,
+   "trades": 951,
+   "per_trade": -0.81,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 295,
+     "avg": -1.24
+    },
+    "bear": {
+     "n": 289,
+     "avg": -0.84
+    },
+    "sideways": {
+     "n": 367,
+     "avg": -0.44
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-bottom2-1-hour-0.005-short",
+   "name": "Short: Double bottom, line on 1-hour chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -23.4,
+    -24.4,
+    -13.9,
+    -35.8
+   ],
+   "avg": -24.4,
+   "periods_won": 0,
+   "trades": 969,
+   "per_trade": -0.42,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 291,
+     "avg": -0.28
+    },
+    "bear": {
+     "n": 319,
+     "avg": -0.37
+    },
+    "sideways": {
+     "n": 359,
+     "avg": -0.58
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-1-hour-0.01-long",
+   "name": "Double bottom, line on 1-hour chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -45.6,
+    -20.3,
+    -50.5,
+    -42.3
+   ],
+   "avg": -39.7,
+   "periods_won": 0,
+   "trades": 1024,
+   "per_trade": -0.82,
+   "coins_won": 2,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 315,
+     "avg": -0.86
+    },
+    "bear": {
+     "n": 320,
+     "avg": -1.15
+    },
+    "sideways": {
+     "n": 389,
+     "avg": -0.5
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-bottom2-1-hour-0.01-short",
+   "name": "Short: Double bottom, line on 1-hour chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -15.8,
+    -20.6,
+    -20.8,
+    -25.1
+   ],
+   "avg": -20.6,
+   "periods_won": 0,
+   "trades": 997,
+   "per_trade": -0.36,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 288,
+     "avg": -0.5
+    },
+    "bear": {
+     "n": 316,
+     "avg": -0.29
+    },
+    "sideways": {
+     "n": 393,
+     "avg": -0.31
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-1-hour-0.02-long",
+   "name": "Double bottom, line on 1-hour chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -40.8,
+    -38.5,
+    -51.5,
+    -16.7
+   ],
+   "avg": -36.9,
+   "periods_won": 0,
+   "trades": 1119,
+   "per_trade": -0.81,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 327,
+     "avg": -0.98
+    },
+    "bear": {
+     "n": 368,
+     "avg": -0.85
+    },
+    "sideways": {
+     "n": 424,
+     "avg": -0.65
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-bottom2-1-hour-0.02-short",
+   "name": "Short: Double bottom, line on 1-hour chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -19.1,
+    -18.2,
+    -10.5,
+    -23.8
+   ],
+   "avg": -17.9,
+   "periods_won": 0,
+   "trades": 1059,
+   "per_trade": -0.24,
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 325,
+     "avg": -0.42
+    },
+    "bear": {
+     "n": 315,
+     "avg": -0.23
+    },
+    "sideways": {
+     "n": 419,
+     "avg": -0.1
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.005-long",
+   "name": "Double bottom, line on 4-hour chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -58.2,
+    -18.9,
+    -43.1,
+    -21.8
+   ],
+   "avg": -35.5,
+   "periods_won": 0,
+   "trades": 948,
+   "per_trade": -0.88,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 295,
+     "avg": -0.98
+    },
+    "bear": {
+     "n": 299,
+     "avg": -1.17
+    },
+    "sideways": {
+     "n": 354,
+     "avg": -0.55
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.005-short",
+   "name": "Short: Double bottom, line on 4-hour chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -22.8,
+    -0.8,
+    -7.7,
+    -11.1
+   ],
+   "avg": -10.6,
+   "periods_won": 0,
+   "trades": 888,
+   "per_trade": -0.1,
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 261,
+     "avg": -0.02
+    },
+    "bear": {
+     "n": 266,
+     "avg": -0.01
+    },
+    "sideways": {
+     "n": 361,
+     "avg": -0.22
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.01-long",
+   "name": "Double bottom, line on 4-hour chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -55.0,
+    -25.9,
+    -42.7,
+    -17.0
+   ],
+   "avg": -35.2,
+   "periods_won": 0,
+   "trades": 1015,
+   "per_trade": -0.83,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 300,
+     "avg": -0.95
+    },
+    "bear": {
+     "n": 329,
+     "avg": -0.98
+    },
+    "sideways": {
+     "n": 386,
+     "avg": -0.62
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.01-short",
+   "name": "Short: Double bottom, line on 4-hour chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -15.7,
+    -3.5,
+    -8.1,
+    -10.9
+   ],
+   "avg": -9.5,
+   "periods_won": 0,
+   "trades": 974,
+   "per_trade": -0.08,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 301,
+     "avg": -0.17
+    },
+    "bear": {
+     "n": 280,
+     "avg": 0.16
+    },
+    "sideways": {
+     "n": 393,
+     "avg": -0.19
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.02-long",
+   "name": "Double bottom, line on 4-hour chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -44.2,
+    -36.2,
+    -41.6,
+    -24.0
+   ],
+   "avg": -36.5,
+   "periods_won": 0,
+   "trades": 1078,
+   "per_trade": -0.8,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 333,
+     "avg": -0.88
+    },
+    "bear": {
+     "n": 338,
+     "avg": -0.97
+    },
+    "sideways": {
+     "n": 407,
+     "avg": -0.6
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom2-4-hour-0.02-short",
+   "name": "Short: Double bottom, line on 4-hour chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    1.6,
+    -6.0,
+    -6.7,
+    -22.3
+   ],
+   "avg": -8.4,
+   "periods_won": 1,
+   "trades": 1006,
+   "per_trade": -0.05,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 303,
+     "avg": 0.1
+    },
+    "bear": {
+     "n": 311,
+     "avg": 0.02
+    },
+    "sideways": {
+     "n": 392,
+     "avg": -0.23
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.005-long",
+   "name": "Double bottom, line on daily chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -29.3,
+    -30.9,
+    -37.3,
+    -37.9
+   ],
+   "avg": -33.9,
+   "periods_won": 0,
+   "trades": 642,
+   "per_trade": -0.86,
+   "coins_won": 1,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 159,
+     "avg": -1.3
+    },
+    "bear": {
+     "n": 215,
+     "avg": -0.85
+    },
+    "sideways": {
+     "n": 268,
+     "avg": -0.61
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.005-short",
+   "name": "Short: Double bottom, line on daily chart, 0.5% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -24.7,
+    -20.2,
+    5.9,
+    -6.3
+   ],
+   "avg": -11.3,
+   "periods_won": 1,
+   "trades": 532,
+   "per_trade": -0.31,
+   "coins_won": 7,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 192,
+     "avg": -0.29
+    },
+    "bear": {
+     "n": 104,
+     "avg": 0.19
+    },
+    "sideways": {
+     "n": 236,
+     "avg": -0.56
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.01-long",
+   "name": "Double bottom, line on daily chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -18.9,
+    -37.2,
+    -38.5,
+    -33.6
+   ],
+   "avg": -32.0,
+   "periods_won": 0,
+   "trades": 744,
+   "per_trade": -0.81,
+   "coins_won": 4,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 180,
+     "avg": -1.06
+    },
+    "bear": {
+     "n": 260,
+     "avg": -0.83
+    },
+    "sideways": {
+     "n": 304,
+     "avg": -0.63
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.01-short",
+   "name": "Short: Double bottom, line on daily chart, 1% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -27.6,
+    -21.8,
+    -6.9,
+    -23.2
+   ],
+   "avg": -19.9,
+   "periods_won": 0,
+   "trades": 607,
+   "per_trade": -0.47,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 222,
+     "avg": -0.5
+    },
+    "bear": {
+     "n": 114,
+     "avg": 0.01
+    },
+    "sideways": {
+     "n": 271,
+     "avg": -0.64
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.02-long",
+   "name": "Double bottom, line on daily chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -29.8,
+    -37.2,
+    -44.3,
+    -31.8
+   ],
+   "avg": -35.8,
+   "periods_won": 0,
+   "trades": 868,
+   "per_trade": -0.83,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 233,
+     "avg": -0.88
+    },
+    "bear": {
+     "n": 280,
+     "avg": -0.82
+    },
+    "sideways": {
+     "n": 355,
+     "avg": -0.81
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom2-daily-0.02-short",
+   "name": "Short: Double bottom, line on daily chart, 2% touch",
+   "pattern": "Double bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -17.4,
+    -18.8,
+    -23.3,
+    -30.8
+   ],
+   "avg": -22.6,
+   "periods_won": 0,
+   "trades": 718,
+   "per_trade": -0.44,
+   "coins_won": 9,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 256,
+     "avg": -0.66
+    },
+    "bear": {
+     "n": 152,
+     "avg": -0.27
+    },
+    "sideways": {
+     "n": 310,
+     "avg": -0.33
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.005-long",
+   "name": "Triple bottom, line on 1-hour chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -41.3,
+    -37.0,
+    -43.2,
+    -37.8
+   ],
+   "avg": -39.8,
+   "periods_won": 0,
+   "trades": 899,
+   "per_trade": -0.82,
+   "coins_won": 2,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 293,
+     "avg": -0.94
+    },
+    "bear": {
+     "n": 269,
+     "avg": -0.84
+    },
+    "sideways": {
+     "n": 337,
+     "avg": -0.7
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.005-short",
+   "name": "Short: Triple bottom, line on 1-hour chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -22.6,
+    -22.4,
+    -7.0,
+    -35.6
+   ],
+   "avg": -21.9,
+   "periods_won": 0,
+   "trades": 911,
+   "per_trade": -0.37,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 280,
+     "avg": -0.57
+    },
+    "bear": {
+     "n": 293,
+     "avg": -0.27
+    },
+    "sideways": {
+     "n": 338,
+     "avg": -0.28
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.01-long",
+   "name": "Triple bottom, line on 1-hour chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -40.1,
+    -24.3,
+    -47.6,
+    -40.6
+   ],
+   "avg": -38.1,
+   "periods_won": 0,
+   "trades": 1021,
+   "per_trade": -0.81,
+   "coins_won": 3,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 311,
+     "avg": -0.76
+    },
+    "bear": {
+     "n": 317,
+     "avg": -1.27
+    },
+    "sideways": {
+     "n": 393,
+     "avg": -0.48
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.01-short",
+   "name": "Short: Triple bottom, line on 1-hour chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -24.1,
+    -18.3,
+    -20.4,
+    -12.8
+   ],
+   "avg": -18.9,
+   "periods_won": 0,
+   "trades": 980,
+   "per_trade": -0.31,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 287,
+     "avg": -0.53
+    },
+    "bear": {
+     "n": 305,
+     "avg": -0.2
+    },
+    "sideways": {
+     "n": 388,
+     "avg": -0.23
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.02-long",
+   "name": "Triple bottom, line on 1-hour chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -43.8,
+    -35.2,
+    -49.5,
+    -17.8
+   ],
+   "avg": -36.6,
+   "periods_won": 0,
+   "trades": 1105,
+   "per_trade": -0.82,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 318,
+     "avg": -0.98
+    },
+    "bear": {
+     "n": 364,
+     "avg": -0.87
+    },
+    "sideways": {
+     "n": 423,
+     "avg": -0.64
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-bottom3-1-hour-0.02-short",
+   "name": "Short: Triple bottom, line on 1-hour chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -21.7,
+    -14.6,
+    -3.0,
+    -23.2
+   ],
+   "avg": -15.6,
+   "periods_won": 0,
+   "trades": 1059,
+   "per_trade": -0.18,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 323,
+     "avg": -0.47
+    },
+    "bear": {
+     "n": 311,
+     "avg": -0.08
+    },
+    "sideways": {
+     "n": 425,
+     "avg": -0.03
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.005-long",
+   "name": "Triple bottom, line on 4-hour chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -35.1,
+    -27.4,
+    -23.3,
+    -43.2
+   ],
+   "avg": -32.2,
+   "periods_won": 0,
+   "trades": 805,
+   "per_trade": -0.76,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 230,
+     "avg": -0.94
+    },
+    "bear": {
+     "n": 264,
+     "avg": -0.96
+    },
+    "sideways": {
+     "n": 311,
+     "avg": -0.47
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.005-short",
+   "name": "Short: Triple bottom, line on 4-hour chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -12.5,
+    21.4,
+    -11.9,
+    -9.4
+   ],
+   "avg": -3.1,
+   "periods_won": 1,
+   "trades": 745,
+   "per_trade": 0.01,
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 225,
+     "avg": 0.2
+    },
+    "bear": {
+     "n": 216,
+     "avg": 0.05
+    },
+    "sideways": {
+     "n": 304,
+     "avg": -0.17
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.01-long",
+   "name": "Triple bottom, line on 4-hour chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -53.1,
+    -30.1,
+    -29.3,
+    -30.5
+   ],
+   "avg": -35.8,
+   "periods_won": 0,
+   "trades": 963,
+   "per_trade": -0.81,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 274,
+     "avg": -1.01
+    },
+    "bear": {
+     "n": 306,
+     "avg": -0.82
+    },
+    "sideways": {
+     "n": 383,
+     "avg": -0.65
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.01-short",
+   "name": "Short: Triple bottom, line on 4-hour chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -7.2,
+    1.1,
+    -18.3,
+    -13.1
+   ],
+   "avg": -9.4,
+   "periods_won": 1,
+   "trades": 917,
+   "per_trade": -0.13,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 289,
+     "avg": -0.09
+    },
+    "bear": {
+     "n": 244,
+     "avg": 0.06
+    },
+    "sideways": {
+     "n": 384,
+     "avg": -0.28
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.02-long",
+   "name": "Triple bottom, line on 4-hour chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -46.2,
+    -22.8,
+    -35.3,
+    -30.3
+   ],
+   "avg": -33.6,
+   "periods_won": 0,
+   "trades": 1074,
+   "per_trade": -0.69,
+   "coins_won": 4,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 327,
+     "avg": -0.88
+    },
+    "bear": {
+     "n": 328,
+     "avg": -0.62
+    },
+    "sideways": {
+     "n": 419,
+     "avg": -0.6
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-bottom3-4-hour-0.02-short",
+   "name": "Short: Triple bottom, line on 4-hour chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -3.0,
+    -13.5,
+    -2.2,
+    -24.2
+   ],
+   "avg": -10.7,
+   "periods_won": 0,
+   "trades": 999,
+   "per_trade": -0.1,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 320,
+     "avg": -0.13
+    },
+    "bear": {
+     "n": 294,
+     "avg": 0.18
+    },
+    "sideways": {
+     "n": 385,
+     "avg": -0.3
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.005-long",
+   "name": "Triple bottom, line on daily chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -10.6,
+    -11.5,
+    -27.1,
+    -12.2
+   ],
+   "avg": -15.4,
+   "periods_won": 0,
+   "trades": 335,
+   "per_trade": -0.62,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 63,
+     "avg": -0.42
+    },
+    "bear": {
+     "n": 110,
+     "avg": -1.01
+    },
+    "sideways": {
+     "n": 162,
+     "avg": -0.43
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.005-short",
+   "name": "Short: Triple bottom, line on daily chart, 0.5% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -29.3,
+    0.3,
+    -0.5,
+    -18.9
+   ],
+   "avg": -12.1,
+   "periods_won": 1,
+   "trades": 220,
+   "per_trade": -0.76,
+   "coins_won": 5,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 79,
+     "avg": -1.5
+    },
+    "bear": {
+     "n": 29,
+     "avg": -0.25
+    },
+    "sideways": {
+     "n": 112,
+     "avg": -0.36
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.01-long",
+   "name": "Triple bottom, line on daily chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -9.3,
+    -29.1,
+    -34.7,
+    -6.0
+   ],
+   "avg": -19.8,
+   "periods_won": 0,
+   "trades": 507,
+   "per_trade": -0.69,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 108,
+     "avg": -0.67
+    },
+    "bear": {
+     "n": 174,
+     "avg": -0.93
+    },
+    "sideways": {
+     "n": 225,
+     "avg": -0.51
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.01-short",
+   "name": "Short: Triple bottom, line on daily chart, 1% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -28.5,
+    -19.1,
+    -7.5,
+    -22.1
+   ],
+   "avg": -19.3,
+   "periods_won": 0,
+   "trades": 403,
+   "per_trade": -0.63,
+   "coins_won": 4,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 132,
+     "avg": -1.02
+    },
+    "bear": {
+     "n": 57,
+     "avg": 0.17
+    },
+    "sideways": {
+     "n": 214,
+     "avg": -0.6
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.02-long",
+   "name": "Triple bottom, line on daily chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -35.6,
+    -40.8,
+    -40.3,
+    -22.5
+   ],
+   "avg": -34.8,
+   "periods_won": 0,
+   "trades": 736,
+   "per_trade": -0.92,
+   "coins_won": 0,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 178,
+     "avg": -1.03
+    },
+    "bear": {
+     "n": 234,
+     "avg": -1.0
+    },
+    "sideways": {
+     "n": 324,
+     "avg": -0.81
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-bottom3-daily-0.02-short",
+   "name": "Short: Triple bottom, line on daily chart, 2% touch",
+   "pattern": "Triple bottom",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -20.4,
+    -21.1,
+    -18.5,
+    -28.1
+   ],
+   "avg": -22.0,
+   "periods_won": 0,
+   "trades": 573,
+   "per_trade": -0.58,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 204,
+     "avg": -0.79
+    },
+    "bear": {
+     "n": 105,
+     "avg": -0.68
+    },
+    "sideways": {
+     "n": 264,
+     "avg": -0.37
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.005-long",
+   "name": "Neckline break, line on 1-hour chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -55.7,
+    18.2,
+    -52.6,
+    15.5
+   ],
+   "avg": -18.6,
+   "periods_won": 2,
+   "trades": 847,
+   "per_trade": -0.56,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 261,
+     "avg": -0.26
+    },
+    "bear": {
+     "n": 269,
+     "avg": -0.46
+    },
+    "sideways": {
+     "n": 317,
+     "avg": -0.88
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.005-short",
+   "name": "Short: Neckline break, line on 1-hour chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -28.6,
+    -10.1,
+    -1.4,
+    -31.2
+   ],
+   "avg": -17.8,
+   "periods_won": 0,
+   "trades": 781,
+   "per_trade": -0.34,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 230,
+     "avg": -0.27
+    },
+    "bear": {
+     "n": 258,
+     "avg": -0.59
+    },
+    "sideways": {
+     "n": 293,
+     "avg": -0.18
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.01-long",
+   "name": "Neckline break, line on 1-hour chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -45.6,
+    2.9,
+    -47.8,
+    18.6
+   ],
+   "avg": -18.0,
+   "periods_won": 2,
+   "trades": 882,
+   "per_trade": -0.36,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 288,
+     "avg": -0.11
+    },
+    "bear": {
+     "n": 287,
+     "avg": -0.33
+    },
+    "sideways": {
+     "n": 307,
+     "avg": -0.62
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.01-short",
+   "name": "Short: Neckline break, line on 1-hour chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -37.7,
+    -6.2,
+    -5.2,
+    -22.6
+   ],
+   "avg": -17.9,
+   "periods_won": 0,
+   "trades": 809,
+   "per_trade": -0.35,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 237,
+     "avg": -0.32
+    },
+    "bear": {
+     "n": 254,
+     "avg": -0.27
+    },
+    "sideways": {
+     "n": 318,
+     "avg": -0.43
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.02-long",
+   "name": "Neckline break, line on 1-hour chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -56.5,
+    1.4,
+    -21.0,
+    -5.5
+   ],
+   "avg": -20.4,
+   "periods_won": 1,
+   "trades": 890,
+   "per_trade": -0.45,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 289,
+     "avg": -0.84
+    },
+    "bear": {
+     "n": 290,
+     "avg": -0.26
+    },
+    "sideways": {
+     "n": 311,
+     "avg": -0.27
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-neckline2-1-hour-0.02-short",
+   "name": "Short: Neckline break, line on 1-hour chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -43.0,
+    -26.6,
+    5.7,
+    -7.0
+   ],
+   "avg": -17.7,
+   "periods_won": 1,
+   "trades": 817,
+   "per_trade": -0.38,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 238,
+     "avg": -0.52
+    },
+    "bear": {
+     "n": 258,
+     "avg": -0.26
+    },
+    "sideways": {
+     "n": 321,
+     "avg": -0.37
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.005-long",
+   "name": "Neckline break, line on 4-hour chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -38.5,
+    -6.1,
+    -9.7,
+    -27.2
+   ],
+   "avg": -20.4,
+   "periods_won": 0,
+   "trades": 604,
+   "per_trade": -0.59,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 202,
+     "avg": -0.91
+    },
+    "bear": {
+     "n": 151,
+     "avg": -0.03
+    },
+    "sideways": {
+     "n": 251,
+     "avg": -0.66
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.005-short",
+   "name": "Short: Neckline break, line on 4-hour chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -6.1,
+    1.2,
+    -8.7,
+    2.6
+   ],
+   "avg": -2.7,
+   "periods_won": 2,
+   "trades": 615,
+   "per_trade": 0.03,
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 158,
+     "avg": -0.01
+    },
+    "bear": {
+     "n": 206,
+     "avg": 0.12
+    },
+    "sideways": {
+     "n": 251,
+     "avg": -0.01
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.01-long",
+   "name": "Neckline break, line on 4-hour chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -37.3,
+    -21.3,
+    -29.9,
+    -32.2
+   ],
+   "avg": -30.2,
+   "periods_won": 0,
+   "trades": 672,
+   "per_trade": -0.71,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 226,
+     "avg": -0.93
+    },
+    "bear": {
+     "n": 169,
+     "avg": -0.61
+    },
+    "sideways": {
+     "n": 277,
+     "avg": -0.59
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.01-short",
+   "name": "Short: Neckline break, line on 4-hour chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -26.0,
+    -10.4,
+    -3.0,
+    -3.9
+   ],
+   "avg": -10.8,
+   "periods_won": 0,
+   "trades": 706,
+   "per_trade": -0.15,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 189,
+     "avg": -0.26
+    },
+    "bear": {
+     "n": 227,
+     "avg": 0.11
+    },
+    "sideways": {
+     "n": 290,
+     "avg": -0.29
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.02-long",
+   "name": "Neckline break, line on 4-hour chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -38.4,
+    -18.4,
+    -16.6,
+    -35.3
+   ],
+   "avg": -27.2,
+   "periods_won": 0,
+   "trades": 695,
+   "per_trade": -0.72,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 233,
+     "avg": -0.74
+    },
+    "bear": {
+     "n": 191,
+     "avg": -0.78
+    },
+    "sideways": {
+     "n": 271,
+     "avg": -0.66
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-neckline2-4-hour-0.02-short",
+   "name": "Short: Neckline break, line on 4-hour chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -21.0,
+    -16.8,
+    -11.2,
+    -11.2
+   ],
+   "avg": -15.1,
+   "periods_won": 0,
+   "trades": 728,
+   "per_trade": -0.2,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 209,
+     "avg": -0.43
+    },
+    "bear": {
+     "n": 228,
+     "avg": -0.11
+    },
+    "sideways": {
+     "n": 291,
+     "avg": -0.1
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.005-long",
+   "name": "Neckline break, line on daily chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -2.8,
+    -30.5,
+    -17.5,
+    36.8
+   ],
+   "avg": -3.5,
+   "periods_won": 1,
+   "trades": 202,
+   "per_trade": -0.39,
+   "coins_won": 6,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 72,
+     "avg": -0.02
+    },
+    "bear": {
+     "n": 31,
+     "avg": -0.59
+    },
+    "sideways": {
+     "n": 99,
+     "avg": -0.6
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.005-short",
+   "name": "Short: Neckline break, line on daily chart, 0.5% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -9.3,
+    3.6,
+    5.2,
+    -1.4
+   ],
+   "avg": -0.5,
+   "periods_won": 2,
+   "trades": 201,
+   "per_trade": -0.03,
+   "coins_won": 9,
+   "coins_traded": 18,
+   "regimes": {
+    "bull": {
+     "n": 43,
+     "avg": -0.29
+    },
+    "bear": {
+     "n": 80,
+     "avg": 0.15
+    },
+    "sideways": {
+     "n": 78,
+     "avg": -0.08
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.01-long",
+   "name": "Neckline break, line on daily chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -2.1,
+    -28.1,
+    -40.9,
+    19.4
+   ],
+   "avg": -12.9,
+   "periods_won": 1,
+   "trades": 308,
+   "per_trade": -0.7,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 95,
+     "avg": -0.33
+    },
+    "bear": {
+     "n": 64,
+     "avg": -1.57
+    },
+    "sideways": {
+     "n": 149,
+     "avg": -0.56
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.01-short",
+   "name": "Short: Neckline break, line on daily chart, 1% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    3.8,
+    3.0,
+    12.5,
+    -10.3
+   ],
+   "avg": 2.2,
+   "periods_won": 3,
+   "trades": 273,
+   "per_trade": 0.1,
+   "coins_won": 10,
+   "coins_traded": 21,
+   "regimes": {
+    "bull": {
+     "n": 60,
+     "avg": -0.01
+    },
+    "bear": {
+     "n": 97,
+     "avg": 0.28
+    },
+    "sideways": {
+     "n": 116,
+     "avg": -0.0
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.02-long",
+   "name": "Neckline break, line on daily chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -13.9,
+    -25.1,
+    -24.5,
+    7.6
+   ],
+   "avg": -14.0,
+   "periods_won": 1,
+   "trades": 337,
+   "per_trade": -0.61,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 125,
+     "avg": -0.52
+    },
+    "bear": {
+     "n": 70,
+     "avg": -1.05
+    },
+    "sideways": {
+     "n": 142,
+     "avg": -0.49
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-neckline2-daily-0.02-short",
+   "name": "Short: Neckline break, line on daily chart, 2% touch",
+   "pattern": "Neckline break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -10.2,
+    11.8,
+    15.5,
+    -4.0
+   ],
+   "avg": 3.3,
+   "periods_won": 2,
+   "trades": 378,
+   "per_trade": 0.1,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 89,
+     "avg": 0.04
+    },
+    "bear": {
+     "n": 141,
+     "avg": 0.09
+    },
+    "sideways": {
+     "n": 148,
+     "avg": 0.15
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "neckline",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.005-long",
+   "name": "Resistance break, line on 1-hour chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -35.1,
+    2.8,
+    -36.8,
+    -18.0
+   ],
+   "avg": -21.8,
+   "periods_won": 1,
+   "trades": 688,
+   "per_trade": -0.51,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 207,
+     "avg": -0.25
+    },
+    "bear": {
+     "n": 213,
+     "avg": -0.53
+    },
+    "sideways": {
+     "n": 268,
+     "avg": -0.7
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.005-short",
+   "name": "Short: Resistance break, line on 1-hour chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -0.5,
+    -20.7,
+    -3.5,
+    -30.6
+   ],
+   "avg": -13.8,
+   "periods_won": 0,
+   "trades": 695,
+   "per_trade": -0.26,
+   "coins_won": 9,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 217,
+     "avg": -0.61
+    },
+    "bear": {
+     "n": 206,
+     "avg": -0.07
+    },
+    "sideways": {
+     "n": 272,
+     "avg": -0.12
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.01-long",
+   "name": "Resistance break, line on 1-hour chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -41.6,
+    -11.9,
+    -24.0,
+    -12.2
+   ],
+   "avg": -22.4,
+   "periods_won": 0,
+   "trades": 731,
+   "per_trade": -0.53,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 228,
+     "avg": -0.4
+    },
+    "bear": {
+     "n": 223,
+     "avg": -0.4
+    },
+    "sideways": {
+     "n": 280,
+     "avg": -0.73
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.01-short",
+   "name": "Short: Resistance break, line on 1-hour chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -21.5,
+    -18.1,
+    -17.2,
+    -27.0
+   ],
+   "avg": -20.9,
+   "periods_won": 0,
+   "trades": 709,
+   "per_trade": -0.38,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 208,
+     "avg": -0.58
+    },
+    "bear": {
+     "n": 214,
+     "avg": -0.09
+    },
+    "sideways": {
+     "n": 287,
+     "avg": -0.44
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.02-long",
+   "name": "Resistance break, line on 1-hour chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -26.4,
+    -21.3,
+    -27.5,
+    23.4
+   ],
+   "avg": -13.0,
+   "periods_won": 1,
+   "trades": 606,
+   "per_trade": -0.43,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 200,
+     "avg": -0.7
+    },
+    "bear": {
+     "n": 198,
+     "avg": -0.36
+    },
+    "sideways": {
+     "n": 208,
+     "avg": -0.22
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-break3-1-hour-0.02-short",
+   "name": "Short: Resistance break, line on 1-hour chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -23.3,
+    -8.5,
+    -19.2,
+    -31.6
+   ],
+   "avg": -20.6,
+   "periods_won": 0,
+   "trades": 555,
+   "per_trade": -0.48,
+   "coins_won": 4,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 165,
+     "avg": -0.35
+    },
+    "bear": {
+     "n": 170,
+     "avg": -0.32
+    },
+    "sideways": {
+     "n": 220,
+     "avg": -0.7
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.005-long",
+   "name": "Resistance break, line on 4-hour chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    21.1,
+    -7.8,
+    -4.4,
+    1.5
+   ],
+   "avg": 2.6,
+   "periods_won": 2,
+   "trades": 238,
+   "per_trade": 0.09,
+   "coins_won": 11,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 72,
+     "avg": -0.09
+    },
+    "bear": {
+     "n": 64,
+     "avg": 0.79
+    },
+    "sideways": {
+     "n": 102,
+     "avg": -0.21
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.005-short",
+   "name": "Short: Resistance break, line on 4-hour chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -6.0,
+    24.1,
+    -15.8,
+    -4.8
+   ],
+   "avg": -0.6,
+   "periods_won": 1,
+   "trades": 271,
+   "per_trade": -0.02,
+   "coins_won": 12,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 65,
+     "avg": 0.55
+    },
+    "bear": {
+     "n": 86,
+     "avg": -0.13
+    },
+    "sideways": {
+     "n": 120,
+     "avg": -0.26
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.01-long",
+   "name": "Resistance break, line on 4-hour chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    18.0,
+    10.2,
+    -1.2,
+    4.0
+   ],
+   "avg": 7.8,
+   "periods_won": 3,
+   "trades": 298,
+   "per_trade": 0.27,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 89,
+     "avg": -0.46
+    },
+    "bear": {
+     "n": 81,
+     "avg": 0.65
+    },
+    "sideways": {
+     "n": 128,
+     "avg": 0.54
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.01-short",
+   "name": "Short: Resistance break, line on 4-hour chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    1.9,
+    8.7,
+    -5.3,
+    -15.3
+   ],
+   "avg": -2.5,
+   "periods_won": 2,
+   "trades": 372,
+   "per_trade": -0.01,
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 95,
+     "avg": 0.76
+    },
+    "bear": {
+     "n": 125,
+     "avg": 0.01
+    },
+    "sideways": {
+     "n": 152,
+     "avg": -0.52
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.02-long",
+   "name": "Resistance break, line on 4-hour chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -3.6,
+    -3.2,
+    -0.4,
+    -33.9
+   ],
+   "avg": -10.3,
+   "periods_won": 0,
+   "trades": 297,
+   "per_trade": -0.45,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 97,
+     "avg": -0.79
+    },
+    "bear": {
+     "n": 77,
+     "avg": 0.09
+    },
+    "sideways": {
+     "n": 123,
+     "avg": -0.52
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-break3-4-hour-0.02-short",
+   "name": "Short: Resistance break, line on 4-hour chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -6.5,
+    -7.0,
+    -15.2,
+    -6.9
+   ],
+   "avg": -8.9,
+   "periods_won": 0,
+   "trades": 315,
+   "per_trade": -0.33,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 98,
+     "avg": 0.3
+    },
+    "bear": {
+     "n": 89,
+     "avg": -0.26
+    },
+    "sideways": {
+     "n": 128,
+     "avg": -0.87
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-daily-0.005-long",
+   "name": "Resistance break, line on daily chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    3.2,
+    1.1,
+    -4.0,
+    6.9
+   ],
+   "avg": 1.8,
+   "periods_won": 3,
+   "trades": 21,
+   "per_trade": 0.92,
+   "coins_won": 2,
+   "coins_traded": 3,
+   "regimes": {
+    "bull": {
+     "n": 7,
+     "avg": 1.65
+    },
+    "bear": {
+     "n": 3,
+     "avg": 1.84
+    },
+    "sideways": {
+     "n": 11,
+     "avg": 0.2
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-break3-daily-0.005-short",
+   "name": "Short: Resistance break, line on daily chart, 0.5% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    0.5,
+    2.7,
+    -10.0,
+    -1.7
+   ],
+   "avg": -2.1,
+   "periods_won": 2,
+   "trades": 38,
+   "per_trade": -0.5,
+   "coins_won": 1,
+   "coins_traded": 6,
+   "regimes": {
+    "bull": {
+     "n": 4,
+     "avg": 4.06
+    },
+    "bear": {
+     "n": 13,
+     "avg": -1.69
+    },
+    "sideways": {
+     "n": 21,
+     "avg": -0.64
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-daily-0.01-long",
+   "name": "Resistance break, line on daily chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -1.8,
+    -0.7,
+    -8.6,
+    -1.5
+   ],
+   "avg": -3.1,
+   "periods_won": 0,
+   "trades": 33,
+   "per_trade": -0.99,
+   "coins_won": 1,
+   "coins_traded": 6,
+   "regimes": {
+    "bull": {
+     "n": 12,
+     "avg": -1.39
+    },
+    "bear": {
+     "n": 4,
+     "avg": 2.43
+    },
+    "sideways": {
+     "n": 17,
+     "avg": -1.5
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-break3-daily-0.01-short",
+   "name": "Short: Resistance break, line on daily chart, 1% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -4.7,
+    0.0,
+    -2.5,
+    0.3
+   ],
+   "avg": -1.7,
+   "periods_won": 1,
+   "trades": 69,
+   "per_trade": -0.19,
+   "coins_won": 5,
+   "coins_traded": 12,
+   "regimes": {
+    "bull": {
+     "n": 11,
+     "avg": 0.5
+    },
+    "bear": {
+     "n": 17,
+     "avg": -1.52
+    },
+    "sideways": {
+     "n": 41,
+     "avg": 0.18
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-break3-daily-0.02-long",
+   "name": "Resistance break, line on daily chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    15.4,
+    2.1,
+    -0.8,
+    -5.1
+   ],
+   "avg": 2.9,
+   "periods_won": 2,
+   "trades": 56,
+   "per_trade": 0.71,
+   "coins_won": 3,
+   "coins_traded": 10,
+   "regimes": {
+    "bull": {
+     "n": 18,
+     "avg": 0.02
+    },
+    "bear": {
+     "n": 12,
+     "avg": 1.42
+    },
+    "sideways": {
+     "n": 26,
+     "avg": 0.85
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-break3-daily-0.02-short",
+   "name": "Short: Resistance break, line on daily chart, 2% touch",
+   "pattern": "Resistance break",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -1.3,
+    -8.2,
+    4.3,
+    -3.8
+   ],
+   "avg": -2.2,
+   "periods_won": 1,
+   "trades": 93,
+   "per_trade": -0.23,
+   "coins_won": 6,
+   "coins_traded": 18,
+   "regimes": {
+    "bull": {
+     "n": 18,
+     "avg": -0.27
+    },
+    "bear": {
+     "n": 18,
+     "avg": -0.95
+    },
+    "sideways": {
+     "n": 57,
+     "avg": 0.01
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.005-long",
+   "name": "Breakout retest, line on 1-hour chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -44.8,
+    -33.4,
+    -38.4,
+    -15.0
+   ],
+   "avg": -32.9,
+   "periods_won": 0,
+   "trades": 912,
+   "per_trade": -0.72,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 280,
+     "avg": -0.76
+    },
+    "bear": {
+     "n": 283,
+     "avg": -0.43
+    },
+    "sideways": {
+     "n": 349,
+     "avg": -0.93
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.005-short",
+   "name": "Short: Breakout retest, line on 1-hour chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -12.3,
+    -24.1,
+    -13.9,
+    -19.7
+   ],
+   "avg": -17.5,
+   "periods_won": 0,
+   "trades": 899,
+   "per_trade": -0.29,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 281,
+     "avg": -0.2
+    },
+    "bear": {
+     "n": 269,
+     "avg": -0.37
+    },
+    "sideways": {
+     "n": 349,
+     "avg": -0.29
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.01-long",
+   "name": "Breakout retest, line on 1-hour chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -48.8,
+    -34.3,
+    -39.8,
+    -24.9
+   ],
+   "avg": -36.9,
+   "periods_won": 0,
+   "trades": 915,
+   "per_trade": -0.86,
+   "coins_won": 4,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 271,
+     "avg": -1.08
+    },
+    "bear": {
+     "n": 287,
+     "avg": -0.54
+    },
+    "sideways": {
+     "n": 357,
+     "avg": -0.94
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.01-short",
+   "name": "Short: Breakout retest, line on 1-hour chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    0.9,
+    -8.0,
+    -0.7,
+    -23.5
+   ],
+   "avg": -7.8,
+   "periods_won": 1,
+   "trades": 962,
+   "per_trade": -0.11,
+   "coins_won": 9,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 300,
+     "avg": 0.05
+    },
+    "bear": {
+     "n": 283,
+     "avg": 0.01
+    },
+    "sideways": {
+     "n": 379,
+     "avg": -0.33
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.02-long",
+   "name": "Breakout retest, line on 1-hour chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -45.9,
+    21.4,
+    -28.4,
+    -21.6
+   ],
+   "avg": -18.6,
+   "periods_won": 1,
+   "trades": 933,
+   "per_trade": -0.41,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 297,
+     "avg": -0.47
+    },
+    "bear": {
+     "n": 286,
+     "avg": -0.15
+    },
+    "sideways": {
+     "n": 350,
+     "avg": -0.56
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-retest2-1-hour-0.02-short",
+   "name": "Short: Breakout retest, line on 1-hour chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -13.0,
+    -32.0,
+    -9.0,
+    -19.9
+   ],
+   "avg": -18.5,
+   "periods_won": 0,
+   "trades": 925,
+   "per_trade": -0.31,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 286,
+     "avg": -0.47
+    },
+    "bear": {
+     "n": 276,
+     "avg": -0.22
+    },
+    "sideways": {
+     "n": 363,
+     "avg": -0.25
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.005-long",
+   "name": "Breakout retest, line on 4-hour chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -19.1,
+    -16.4,
+    -24.4,
+    -16.6
+   ],
+   "avg": -19.1,
+   "periods_won": 0,
+   "trades": 531,
+   "per_trade": -0.47,
+   "coins_won": 6,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 164,
+     "avg": -0.41
+    },
+    "bear": {
+     "n": 144,
+     "avg": -0.33
+    },
+    "sideways": {
+     "n": 223,
+     "avg": -0.6
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.005-short",
+   "name": "Short: Breakout retest, line on 4-hour chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -21.8,
+    -19.1,
+    -6.1,
+    -7.0
+   ],
+   "avg": -13.5,
+   "periods_won": 0,
+   "trades": 589,
+   "per_trade": -0.27,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 173,
+     "avg": -0.62
+    },
+    "bear": {
+     "n": 187,
+     "avg": 0.1
+    },
+    "sideways": {
+     "n": 229,
+     "avg": -0.32
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.01-long",
+   "name": "Breakout retest, line on 4-hour chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -16.5,
+    -15.7,
+    -35.4,
+    -20.5
+   ],
+   "avg": -22.0,
+   "periods_won": 0,
+   "trades": 653,
+   "per_trade": -0.52,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 216,
+     "avg": -0.44
+    },
+    "bear": {
+     "n": 169,
+     "avg": -0.79
+    },
+    "sideways": {
+     "n": 268,
+     "avg": -0.42
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.01-short",
+   "name": "Short: Breakout retest, line on 4-hour chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -16.7,
+    -16.8,
+    8.7,
+    -17.4
+   ],
+   "avg": -10.6,
+   "periods_won": 1,
+   "trades": 703,
+   "per_trade": -0.2,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 196,
+     "avg": -0.59
+    },
+    "bear": {
+     "n": 247,
+     "avg": -0.11
+    },
+    "sideways": {
+     "n": 260,
+     "avg": 0.0
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.02-long",
+   "name": "Breakout retest, line on 4-hour chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -22.3,
+    -7.1,
+    -36.1,
+    -32.0
+   ],
+   "avg": -24.4,
+   "periods_won": 0,
+   "trades": 695,
+   "per_trade": -0.61,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 223,
+     "avg": -0.41
+    },
+    "bear": {
+     "n": 187,
+     "avg": -0.5
+    },
+    "sideways": {
+     "n": 285,
+     "avg": -0.85
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-retest2-4-hour-0.02-short",
+   "name": "Short: Breakout retest, line on 4-hour chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -20.7,
+    -6.4,
+    -1.8,
+    -10.1
+   ],
+   "avg": -9.8,
+   "periods_won": 0,
+   "trades": 816,
+   "per_trade": -0.17,
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 235,
+     "avg": -0.19
+    },
+    "bear": {
+     "n": 285,
+     "avg": -0.12
+    },
+    "sideways": {
+     "n": 296,
+     "avg": -0.2
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.005-long",
+   "name": "Breakout retest, line on daily chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    4.0,
+    -3.1,
+    -13.1,
+    -2.0
+   ],
+   "avg": -3.5,
+   "periods_won": 1,
+   "trades": 97,
+   "per_trade": -0.4,
+   "coins_won": 6,
+   "coins_traded": 15,
+   "regimes": {
+    "bull": {
+     "n": 40,
+     "avg": 0.35
+    },
+    "bear": {
+     "n": 10,
+     "avg": 0.49
+    },
+    "sideways": {
+     "n": 47,
+     "avg": -1.23
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.005-short",
+   "name": "Short: Breakout retest, line on daily chart, 0.5% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -0.7,
+    5.9,
+    10.0,
+    -3.0
+   ],
+   "avg": 3.0,
+   "periods_won": 2,
+   "trades": 139,
+   "per_trade": 0.26,
+   "coins_won": 10,
+   "coins_traded": 18,
+   "regimes": {
+    "bull": {
+     "n": 22,
+     "avg": -0.88
+    },
+    "bear": {
+     "n": 55,
+     "avg": 0.64
+    },
+    "sideways": {
+     "n": 62,
+     "avg": 0.31
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.01-long",
+   "name": "Breakout retest, line on daily chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    0.3,
+    -1.8,
+    -11.3,
+    0.8
+   ],
+   "avg": -3.0,
+   "periods_won": 2,
+   "trades": 174,
+   "per_trade": -0.2,
+   "coins_won": 6,
+   "coins_traded": 19,
+   "regimes": {
+    "bull": {
+     "n": 74,
+     "avg": 0.16
+    },
+    "bear": {
+     "n": 21,
+     "avg": 0.47
+    },
+    "sideways": {
+     "n": 79,
+     "avg": -0.72
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.01-short",
+   "name": "Short: Breakout retest, line on daily chart, 1% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -4.2,
+    21.5,
+    -8.2,
+    -6.7
+   ],
+   "avg": 0.6,
+   "periods_won": 1,
+   "trades": 240,
+   "per_trade": 0.07,
+   "coins_won": 7,
+   "coins_traded": 21,
+   "regimes": {
+    "bull": {
+     "n": 41,
+     "avg": 0.06
+    },
+    "bear": {
+     "n": 98,
+     "avg": 0.02
+    },
+    "sideways": {
+     "n": 101,
+     "avg": 0.12
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.02-long",
+   "name": "Breakout retest, line on daily chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -9.7,
+    4.0,
+    -19.3,
+    0.8
+   ],
+   "avg": -6.0,
+   "periods_won": 2,
+   "trades": 257,
+   "per_trade": -0.24,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 122,
+     "avg": 0.05
+    },
+    "bear": {
+     "n": 31,
+     "avg": -0.98
+    },
+    "sideways": {
+     "n": 104,
+     "avg": -0.37
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-retest2-daily-0.02-short",
+   "name": "Short: Breakout retest, line on daily chart, 2% touch",
+   "pattern": "Breakout retest",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -1.6,
+    -6.1,
+    -13.7,
+    -3.1
+   ],
+   "avg": -6.1,
+   "periods_won": 0,
+   "trades": 401,
+   "per_trade": -0.16,
+   "coins_won": 7,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 86,
+     "avg": 0.01
+    },
+    "bear": {
+     "n": 139,
+     "avg": -0.01
+    },
+    "sideways": {
+     "n": 176,
+     "avg": -0.35
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.005-long",
+   "name": "Support bounce, line on 1-hour chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -36.4,
+    -25.1,
+    -42.8,
+    -32.5
+   ],
+   "avg": -34.2,
+   "periods_won": 0,
+   "trades": 1003,
+   "per_trade": -0.64,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 316,
+     "avg": -0.71
+    },
+    "bear": {
+     "n": 299,
+     "avg": -0.58
+    },
+    "sideways": {
+     "n": 388,
+     "avg": -0.63
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.005-short",
+   "name": "Short: Support bounce, line on 1-hour chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.005,
+   "periods": [
+    -19.2,
+    -24.1,
+    -6.5,
+    -13.8
+   ],
+   "avg": -15.9,
+   "periods_won": 0,
+   "trades": 1025,
+   "per_trade": -0.21,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 310,
+     "avg": -0.23
+    },
+    "bear": {
+     "n": 302,
+     "avg": -0.25
+    },
+    "sideways": {
+     "n": 413,
+     "avg": -0.16
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.01-long",
+   "name": "Support bounce, line on 1-hour chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -40.1,
+    -32.5,
+    -42.0,
+    -20.5
+   ],
+   "avg": -33.8,
+   "periods_won": 0,
+   "trades": 1091,
+   "per_trade": -0.62,
+   "coins_won": 6,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 339,
+     "avg": -0.58
+    },
+    "bear": {
+     "n": 316,
+     "avg": -0.95
+    },
+    "sideways": {
+     "n": 436,
+     "avg": -0.42
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.01-short",
+   "name": "Short: Support bounce, line on 1-hour chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.01,
+   "periods": [
+    -17.7,
+    -26.0,
+    -2.6,
+    -13.6
+   ],
+   "avg": -15.0,
+   "periods_won": 0,
+   "trades": 1086,
+   "per_trade": -0.16,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 329,
+     "avg": -0.41
+    },
+    "bear": {
+     "n": 330,
+     "avg": 0.13
+    },
+    "sideways": {
+     "n": 427,
+     "avg": -0.19
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.02-long",
+   "name": "Support bounce, line on 1-hour chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -29.6,
+    -18.5,
+    -56.6,
+    -25.7
+   ],
+   "avg": -32.6,
+   "periods_won": 0,
+   "trades": 1094,
+   "per_trade": -0.64,
+   "coins_won": 5,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 321,
+     "avg": -0.45
+    },
+    "bear": {
+     "n": 349,
+     "avg": -0.93
+    },
+    "sideways": {
+     "n": 424,
+     "avg": -0.53
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02
+   }
+  },
+  {
+   "id": "G-support3-1-hour-0.02-short",
+   "name": "Short: Support bounce, line on 1-hour chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "1-hour",
+   "tol": 0.02,
+   "periods": [
+    -32.6,
+    -24.6,
+    -20.7,
+    -31.3
+   ],
+   "avg": -27.3,
+   "periods_won": 0,
+   "trades": 1147,
+   "per_trade": -0.41,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 348,
+     "avg": -0.69
+    },
+    "bear": {
+     "n": 351,
+     "avg": -0.16
+    },
+    "sideways": {
+     "n": 448,
+     "avg": -0.38
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.005-long",
+   "name": "Support bounce, line on 4-hour chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -22.4,
+    -28.5,
+    -36.9,
+    -25.3
+   ],
+   "avg": -28.3,
+   "periods_won": 0,
+   "trades": 705,
+   "per_trade": -0.63,
+   "coins_won": 3,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 216,
+     "avg": -0.64
+    },
+    "bear": {
+     "n": 213,
+     "avg": -0.4
+    },
+    "sideways": {
+     "n": 276,
+     "avg": -0.8
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.005-short",
+   "name": "Short: Support bounce, line on 4-hour chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.005,
+   "periods": [
+    -15.1,
+    -3.6,
+    -10.6,
+    -23.4
+   ],
+   "avg": -13.2,
+   "periods_won": 0,
+   "trades": 711,
+   "per_trade": -0.21,
+   "coins_won": 10,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 212,
+     "avg": -0.15
+    },
+    "bear": {
+     "n": 192,
+     "avg": -0.5
+    },
+    "sideways": {
+     "n": 307,
+     "avg": -0.07
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.01-long",
+   "name": "Support bounce, line on 4-hour chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -32.1,
+    -32.8,
+    -36.9,
+    -26.7
+   ],
+   "avg": -32.1,
+   "periods_won": 0,
+   "trades": 974,
+   "per_trade": -0.63,
+   "coins_won": 4,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 291,
+     "avg": -0.71
+    },
+    "bear": {
+     "n": 297,
+     "avg": -0.69
+    },
+    "sideways": {
+     "n": 386,
+     "avg": -0.54
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.01-short",
+   "name": "Short: Support bounce, line on 4-hour chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.01,
+   "periods": [
+    -10.8,
+    -3.9,
+    -5.9,
+    -3.2
+   ],
+   "avg": -6.0,
+   "periods_won": 0,
+   "trades": 945,
+   "per_trade": -0.02,
+   "coins_won": 11,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 287,
+     "avg": 0.07
+    },
+    "bear": {
+     "n": 286,
+     "avg": 0.1
+    },
+    "sideways": {
+     "n": 372,
+     "avg": -0.18
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.02-long",
+   "name": "Support bounce, line on 4-hour chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -36.1,
+    -27.5,
+    -39.4,
+    -15.8
+   ],
+   "avg": -29.7,
+   "periods_won": 0,
+   "trades": 1040,
+   "per_trade": -0.65,
+   "coins_won": 7,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 319,
+     "avg": -0.91
+    },
+    "bear": {
+     "n": 327,
+     "avg": -0.69
+    },
+    "sideways": {
+     "n": 394,
+     "avg": -0.39
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240
+   }
+  },
+  {
+   "id": "G-support3-4-hour-0.02-short",
+   "name": "Short: Support bounce, line on 4-hour chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "4-hour",
+   "tol": 0.02,
+   "periods": [
+    -12.3,
+    -12.2,
+    8.4,
+    -7.9
+   ],
+   "avg": -6.0,
+   "periods_won": 1,
+   "trades": 1020,
+   "per_trade": -0.0,
+   "coins_won": 11,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 290,
+     "avg": 0.1
+    },
+    "bear": {
+     "n": 318,
+     "avg": 0.07
+    },
+    "sideways": {
+     "n": 412,
+     "avg": -0.13
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 240,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-daily-0.005-long",
+   "name": "Support bounce, line on daily chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    7.0,
+    -8.1,
+    -14.9,
+    -13.5
+   ],
+   "avg": -7.4,
+   "periods_won": 1,
+   "trades": 130,
+   "per_trade": -0.71,
+   "coins_won": 1,
+   "coins_traded": 14,
+   "regimes": {
+    "bull": {
+     "n": 30,
+     "avg": -0.3
+    },
+    "bear": {
+     "n": 30,
+     "avg": -0.66
+    },
+    "sideways": {
+     "n": 70,
+     "avg": -0.91
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-support3-daily-0.005-short",
+   "name": "Short: Support bounce, line on daily chart, 0.5% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.005,
+   "periods": [
+    -1.6,
+    11.4,
+    -12.2,
+    -8.9
+   ],
+   "avg": -2.8,
+   "periods_won": 1,
+   "trades": 125,
+   "per_trade": -0.24,
+   "coins_won": 6,
+   "coins_traded": 14,
+   "regimes": {
+    "bull": {
+     "n": 35,
+     "avg": 0.29
+    },
+    "bear": {
+     "n": 31,
+     "avg": -1.16
+    },
+    "sideways": {
+     "n": 59,
+     "avg": -0.08
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.005,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-daily-0.01-long",
+   "name": "Support bounce, line on daily chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    6.9,
+    -13.2,
+    -22.9,
+    -9.6
+   ],
+   "avg": -9.7,
+   "periods_won": 1,
+   "trades": 296,
+   "per_trade": -0.45,
+   "coins_won": 5,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 78,
+     "avg": -0.04
+    },
+    "bear": {
+     "n": 70,
+     "avg": -0.61
+    },
+    "sideways": {
+     "n": 148,
+     "avg": -0.59
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-support3-daily-0.01-short",
+   "name": "Short: Support bounce, line on daily chart, 1% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.01,
+   "periods": [
+    -16.5,
+    22.1,
+    -10.7,
+    -1.7
+   ],
+   "avg": -1.7,
+   "periods_won": 1,
+   "trades": 297,
+   "per_trade": -0.05,
+   "coins_won": 12,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 78,
+     "avg": -0.03
+    },
+    "bear": {
+     "n": 68,
+     "avg": 0.08
+    },
+    "sideways": {
+     "n": 151,
+     "avg": -0.13
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "G-support3-daily-0.02-long",
+   "name": "Support bounce, line on daily chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "long",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -17.4,
+    -31.9,
+    -37.3,
+    -7.7
+   ],
+   "avg": -23.6,
+   "periods_won": 0,
+   "trades": 581,
+   "per_trade": -0.65,
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 174,
+     "avg": -0.77
+    },
+    "bear": {
+     "n": 133,
+     "avg": -0.34
+    },
+    "sideways": {
+     "n": 274,
+     "avg": -0.71
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   }
+  },
+  {
+   "id": "G-support3-daily-0.02-short",
+   "name": "Short: Support bounce, line on daily chart, 2% touch",
+   "pattern": "Support bounce",
+   "side": "short",
+   "line": "daily",
+   "tol": 0.02,
+   "periods": [
+    -10.6,
+    7.6,
+    -10.7,
+    -17.6
+   ],
+   "avg": -7.8,
+   "periods_won": 1,
+   "trades": 606,
+   "per_trade": -0.16,
+   "coins_won": 9,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 172,
+     "avg": -0.21
+    },
+    "bear": {
+     "n": 138,
+     "avg": -0.04
+    },
+    "sideways": {
+     "n": 296,
+     "avg": -0.18
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_mode": "support",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440,
+    "side": "short"
+   }
+  },
+  {
+   "id": "R-bounce-long",
+   "name": "Random entries, bounce exit, long",
+   "pattern": "random (bounce exit)",
+   "side": "long",
+   "line": "\u2014",
+   "tol": null,
+   "periods": [
+    -26.9,
+    -8.0,
+    -38.5,
+    -27.0
+   ],
+   "avg": -25.1,
+   "periods_won": 0,
+   "trades": 850,
+   "per_trade": -0.57,
+   "coins_won": 8,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 263,
+     "avg": -0.25
+    },
+    "bear": {
+     "n": 273,
+     "avg": -0.72
+    },
+    "sideways": {
+     "n": 314,
+     "avg": -0.7
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "rand_pct": 0.0015,
+    "rand_seed": 11
+   }
+  },
+  {
+   "id": "R-bounce-short",
+   "name": "Random entries, bounce exit, short",
+   "pattern": "random (bounce exit)",
+   "side": "short",
+   "line": "\u2014",
+   "tol": null,
+   "periods": [
+    6.0,
+    -36.5,
+    7.2,
+    -28.6
+   ],
+   "avg": -13.0,
+   "periods_won": 2,
+   "trades": 826,
+   "per_trade": -0.28,
+   "coins_won": 9,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 269,
+     "avg": -0.56
+    },
+    "bear": {
+     "n": 243,
+     "avg": -0.18
+    },
+    "sideways": {
+     "n": 314,
+     "avg": -0.13
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "rand_pct": 0.0015,
+    "rand_seed": 11,
+    "side": "short"
+   }
+  },
+  {
+   "id": "R-runner-long",
+   "name": "Random entries, runner exit, long",
+   "pattern": "random (runner exit)",
+   "side": "long",
+   "line": "\u2014",
+   "tol": null,
+   "periods": [
+    -32.2,
+    1.8,
+    -26.9,
+    -6.6
+   ],
+   "avg": -16.0,
+   "periods_won": 1,
+   "trades": 860,
+   "per_trade": -0.25,
+   "coins_won": 9,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 266,
+     "avg": -0.08
+    },
+    "bear": {
+     "n": 272,
+     "avg": -0.42
+    },
+    "sideways": {
+     "n": 322,
+     "avg": -0.26
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "rand_pct": 0.0015,
+    "rand_seed": 11
+   }
+  },
+  {
+   "id": "R-runner-short",
+   "name": "Random entries, runner exit, short",
+   "pattern": "random (runner exit)",
+   "side": "short",
+   "line": "\u2014",
+   "tol": null,
+   "periods": [
+    -32.2,
+    -27.2,
+    -0.1,
+    -23.6
+   ],
+   "avg": -20.8,
+   "periods_won": 0,
+   "trades": 898,
+   "per_trade": -0.38,
+   "coins_won": 2,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 303,
+     "avg": -0.78
+    },
+    "bear": {
+     "n": 265,
+     "avg": -0.12
+    },
+    "sideways": {
+     "n": 330,
+     "avg": -0.23
+    }
+   },
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "rand_pct": 0.0015,
+    "rand_seed": 11,
+    "side": "short"
+   }
+  }
+ ],
+ "summary": [
+  {
+   "pattern": "Resistance break",
+   "side": "long",
+   "ways": 9,
+   "won": 4,
+   "steady": 2,
+   "median": -3.1,
+   "best": "G-break3-4-hour-0.01-long",
+   "best_avg": 7.8
+  },
+  {
+   "pattern": "Breakout retest",
+   "side": "short",
+   "ways": 9,
+   "won": 2,
+   "steady": 0,
+   "median": -9.8,
+   "best": "G-retest2-daily-0.005-short",
+   "best_avg": 3.0
+  },
+  {
+   "pattern": "Neckline break",
+   "side": "short",
+   "ways": 9,
+   "won": 2,
+   "steady": 1,
+   "median": -10.8,
+   "best": "G-neckline2-daily-0.02-short",
+   "best_avg": 3.3
+  },
+  {
+   "pattern": "Resistance break",
+   "side": "short",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -2.5,
+   "best": "G-break3-4-hour-0.005-short",
+   "best_avg": -0.6
+  },
+  {
+   "pattern": "Support bounce",
+   "side": "short",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -7.8,
+   "best": "G-support3-daily-0.01-short",
+   "best_avg": -1.7
+  },
+  {
+   "pattern": "Triple bottom",
+   "side": "short",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -15.6,
+   "best": "G-bottom3-4-hour-0.005-short",
+   "best_avg": -3.1
+  },
+  {
+   "pattern": "Double bottom",
+   "side": "short",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -17.9,
+   "best": "G-bottom2-4-hour-0.02-short",
+   "best_avg": -8.4
+  },
+  {
+   "pattern": "Neckline break",
+   "side": "long",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -18.6,
+   "best": "G-neckline2-daily-0.005-long",
+   "best_avg": -3.5
+  },
+  {
+   "pattern": "Breakout retest",
+   "side": "long",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -19.1,
+   "best": "G-retest2-daily-0.01-long",
+   "best_avg": -3.0
+  },
+  {
+   "pattern": "Support bounce",
+   "side": "long",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -29.7,
+   "best": "G-support3-daily-0.005-long",
+   "best_avg": -7.4
+  },
+  {
+   "pattern": "Triple bottom",
+   "side": "long",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -34.8,
+   "best": "G-bottom3-daily-0.005-long",
+   "best_avg": -15.4
+  },
+  {
+   "pattern": "Double bottom",
+   "side": "long",
+   "ways": 9,
+   "won": 0,
+   "steady": 0,
+   "median": -35.8,
+   "best": "G-bottom2-daily-0.01-long",
+   "best_avg": -32.0
+  }
+ ]
+}
