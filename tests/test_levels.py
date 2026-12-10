@@ -75,3 +75,29 @@ def test_level_ideas_are_valid_long_and_short():
     cands = sum((manage.make_candidates(f"2026-12-{d:02d}", set()) for d in range(10, 20)), [])
     lv = [c for c in cands if c["family"] == "levels"]
     assert lv and any(c["set"].get("side") == "short" for c in lv) and any(c["set"].get("side") != "short" for c in lv)
+
+
+def test_levels_can_be_drawn_on_a_bigger_chart():
+    # the level comes from the daily candles in m["_lvl"]; the entry candle is the strategy's own chart
+    daily = _bars(_wave([10, 24], n=37))
+    entry = _bars([(101.0, 101.2, 100.6, 101.0)] * 21 + [(101.0, 101.2, 100.3, 100.5), (100.4, 101.5, 100.05, 101.4)])
+    p = {"lvl_mode": "bottom", "lvl_touches": 3, "lvl_swing": 3, "lvl_tol": 0.01, "lvl_rally": 0.03, "lvl_chart": 1440}
+    assert signals.levels({"b15": entry, "frac": 1.0, "_lvl": daily}, p) == 3.0
+    assert signals.levels({"b15": entry, "frac": 1.0, "_lvl": daily[:12]}, p) is None    # not enough daily history
+
+
+def test_live_style_daily_candles_feed_the_daily_chart():
+    from bot.lab import engine
+    days = _bars([(100.0 + i, 101.0 + i, 99.0 + i, 100.5 + i) for i in range(30)])
+    for i, d in enumerate(days):
+        d["t"] = (T0 + timedelta(days=i)).strftime("%Y-%m-%dT00:00:00Z")
+    now = T0 + timedelta(days=30, hours=3)
+    v = engine.chart_view({"_1d": days, "_1h": [], "_done": [], "b15": [], "atr": 1.0}, 1440, now, {"atr_period": 14})
+    assert [b["c"] for b in v["b15"][-3:]] == [b["c"] for b in days[-3:]]
+
+
+def test_shorts_see_the_bigger_chart_upside_down_too():
+    from bot.lab.shorts import mirror
+    daily = _bars(_wave([10, 24], n=37))
+    m, _, _ = mirror({"b15": daily, "base": [], "_lvl": daily}, None, None)
+    assert m["_lvl"] == m["b15"] and m["_lvl"][0]["h"] == 1 / daily[0]["l"]

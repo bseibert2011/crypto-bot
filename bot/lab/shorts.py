@@ -53,6 +53,8 @@ def mirror(m, btc_4h, btc_trend):
     out = dict(m)
     out["b15"] = flip_bars(m.get("b15"))
     out["base"] = flip_bars(m.get("base"))
+    if m.get("_lvl") is not None:            # the bigger chart a level strategy draws its line on
+        out["_lvl"] = flip_bars(m["_lvl"])
     out["trend"] = None if m.get("trend") is None else not m["trend"]
     out["smart"] = flip_events(m.get("smart"))
     out["ctx"] = flip_ctx(m.get("ctx"))

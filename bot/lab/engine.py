@@ -88,8 +88,12 @@ def chart_view(m, minutes, now, p):
     else:
         done15 = m.get("_done") or m.get("b15") or []
         h1 = m.get("_1h") or []
-        cut = (parse(h1[-1]["t"]) + timedelta(hours=1)) if h1 else None
-        src = list(h1) + [b for b in done15 if cut is None or parse(b["t"]) >= cut]
+        d1 = m.get("_1d") if minutes >= 1440 else None      # daily candles (live lab, for daily levels)
+        src = list(d1 or [])
+        cut = (parse(src[-1]["t"]) + timedelta(days=1)) if src else None
+        src += [b for b in h1 if cut is None or parse(b["t"]) >= cut]
+        cut = (parse(src[-1]["t"]) + timedelta(hours=1)) if src else cut
+        src += [b for b in done15 if cut is None or parse(b["t"]) >= cut]
         if m.get("_forming"):
             src.append(m["_forming"])
         done, forming, frac = split_forming(aggregate(src, minutes), minutes, now)
@@ -140,8 +144,15 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
     between calls) when it buys with limit orders ("entry_order": "limit"). raw: a list to which every signal is
     added, also on coins the account rules keep it from trading (bot/lab/rawsignals.py). Returns the trades made."""
     trades = []
+    if p.get("lvl_chart"):              # support/resistance drawn on a bigger chart than the one the strategy trades on
+        lv = {}
+        for sym, m in market.items():
+            v = chart_view(m, p["lvl_chart"], now, p)
+            lv[sym] = v["b15"] if v["frac"] >= 1 else v["b15"][:-1]       # finished candles only
     if p.get("chart", 15) != 15:
         market = {sym: chart_view(m, p["chart"], now, p) for sym, m in market.items()}
+    if p.get("lvl_chart"):
+        market = {sym: {**m, "_lvl": lv.get(sym)} for sym, m in market.items()}
     short = p.get("side") == "short"
     sig_short = short != bool(p.get("flip"))                    # flip: short at a long signal (or buy at a short signal)
     limit = p.get("entry_order") == "limit" and not short      # shorts use market orders

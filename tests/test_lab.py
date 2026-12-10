@@ -158,12 +158,13 @@ def test_live_lab_minute_loop(tmp_path, monkeypatch):
         lab.save(trades)
         sold = lab.stop_check(data, now + timedelta(seconds=30))
         lab.save(sold)
-    assert "C" in first_buy and "A" in first_buy
-    assert first_buy["C"] < first_buy["A"]                    # the 1-minute looker gets in sooner
+    assert "A" in first_buy
+    if any(v["id"] == "C" for v in VARIANTS):                 # while the 1-minute looker is active (the daily job may retire it)
+        assert "C" in first_buy and first_buy["C"] < first_buy["A"]    # it gets in sooner
     s = lab.summary(prices, T0 + timedelta(minutes=n - 60))
     assert len(s["results"]) == len(VARIANTS) and json.dumps(s, allow_nan=False)
     again = live.Lab(tmp_path)                                # restarts pick up the books
-    assert again.books["C"].to_dict() == lab.books["C"].to_dict()
+    assert again.books["A"].to_dict() == lab.books["A"].to_dict()
 
 
 # ---------- Bitcoin trend filter

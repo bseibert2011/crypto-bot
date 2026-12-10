@@ -185,3 +185,9 @@
   swing lows/highs in finished candles only; as shorts the same rules upside down (tops, support breaks). Added LV1-LV10
   (5 patterns, long and short, 1-hour and 4-hour charts), all marked for the 2-year check; about 1 in 7 new random ideas
   is now a level idea with varied settings. Retired the 10 weakest active strategies to make room.
+- 2026-12-10 (afternoon): where is the real line? (Brandon). Level strategies can draw their line on a bigger chart
+  (lvl_chart: 4-hour or daily) than the one they trade on; the daily sweep now moves the line (touch distance, swing
+  width, history) and new level ideas sometimes draw it on the 4-hour or daily chart. New study bot/lab/levelgrid.py
+  (lab-levelgrid.yml): 6 patterns x line on 1-hour/4-hour/daily x touch within 0.5/1/2% x long/short = 108 ways over 2
+  years, next to random entries with the same exits. Fixed: shorts didn't flip the bigger chart. Tests no longer
+  depend on strategies B and C, which the daily job retired today.

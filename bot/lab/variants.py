@@ -25,7 +25,7 @@ EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_
                   "funding_per_hour", "take_profit_r", "ndx_min", "spx_min", "need_lag", "venue", "flip", "when", "record_features",
                   "at_hour_et", "w_min", "b_min", "coins", "stop_move_x", "chart", "cost_x",
                   "flush_pct", "max_rebound", "fb_vol", "breakeven_r", "breakeven_lock", "fixed_stop",
-                  "lvl_mode", "lvl_swing", "lvl_touches", "lvl_tol", "lvl_look", "lvl_rally", "lvl_recent", "lvl_vol"}
+                  "lvl_mode", "lvl_swing", "lvl_touches", "lvl_tol", "lvl_look", "lvl_rally", "lvl_recent", "lvl_vol", "lvl_chart"}
 
 
 def load(path=PATH):

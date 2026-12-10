@@ -297,11 +297,13 @@ def levels(m, p):
     Score: the number of touches."""
     b = m["b15"]
     w, n, tol = p.get("lvl_swing", 3), p.get("lvl_touches", 3), p.get("lvl_tol", 0.012)
-    hist = b[:-1][-p.get("lvl_look", 60):]
-    if len(hist) < 2 * w + 6:
+    # the line can be drawn on a bigger chart (lvl_chart: 4-hour or daily candles, finished ones only) than the one the
+    # strategy trades on, the way chartists mark levels on the daily chart and enter on the hourly one
+    src = m.get("_lvl") if p.get("lvl_chart") else b[:-1]
+    hist = (src or [])[-p.get("lvl_look", 60):]
+    if len(hist) < 2 * w + 6 or len(b) < 22:
         return None
     last, mode = b[-1], p.get("lvl_mode", "bottom")
-    off = len(b) - 1 - len(hist)                       # index of hist[0] in b
     lows = [(i, hist[i]["l"]) for i in _swings(hist, w, True)]
     highs = [(i, hist[i]["h"]) for i in _swings(hist, w, False)]
     if mode in ("bottom", "neckline"):
@@ -327,7 +329,7 @@ def levels(m, p):
         if mode == "break":
             if not (last["c"] > R * (1 + tol / 2) and b[-2]["c"] <= R):
                 return None
-            avg = sum(x["v"] for x in hist[-20:]) / min(20, len(hist))
+            avg = sum(x["v"] for x in b[-21:-1]) / 20      # volume measured on the chart it trades on
             if avg <= 0 or last["v"] < p.get("lvl_vol", 1.0) * avg * m["frac"]:
                 return None
             return float(len(idx))

@@ -91,10 +91,14 @@ def levels_strategy(r, sid, today, mode=None, touches=None, chart=None):
         ex = f"stop {st['stop_atr']} ATR, trails at {k} ATR from {st['trail_start_r']}x the risk, out after {st['time_stop_hours']}h"
     if chart:
         st["chart"] = chart
+    lc = r.choice((None, None, 240, 1440))            # sometimes draw the line on the 4-hour or daily chart
+    if lc and lc > (chart or 15):
+        st["lvl_chart"] = lc
     title, words = LEVEL_WORDS[mode](n)
     cw = {60: " · 1-hour chart", 240: " · 4-hour chart"}.get(chart, "")
     return {"id": sid, "name": f"{title}{cw} · 15m", "family": "levels", "check_every": 15, "set": st,
-            "about": (f"{words[0].upper()}{words[1:]}; levels from swing points over the last {st['lvl_look']} candles, "
+            "about": (f"{words[0].upper()}{words[1:]}; levels from swing points over the last {st['lvl_look']} "
+                      f"{ {240: '4-hour ', 1440: 'daily '}.get(st.get('lvl_chart'), '') }candles, "
                       f"{st['lvl_tol'] * 100:.1f}% apart at most; {ex}. As a short it is the same upside down (a double top, "
                       "a support break)."),
             "origin": "search", "added": today, "status": "candidate"}
@@ -410,7 +414,8 @@ def learned_exits(active, past, base_p, today, taken, top=3):
 SWEEP_KEYS = {"breakout": ["breakout_lookback", "vol_mult"], "vol_spike": ["spike_pct", "spike_vol"],
               "momentum": ["mom_bars", "mom_pct", "mom_vol"], "drop_bounce": ["drop_bars", "drop_pct", "bounce_vol"],
               "rsi_dip": ["rsi_max"], "strength": ["rank_min"], "crowded_fade": ["fund_max"], "fear_buy": ["fng_max"],
-              "stocks_follow": ["ndx_min", "spx_min"]}
+              "stocks_follow": ["ndx_min", "spx_min"],
+              "levels": ["lvl_tol", "lvl_swing", "lvl_look"]}         # where the support/resistance line is drawn
 SWEEP_PARENTS = 3
 ROBUST_SHARE = 0.6           # a setting only counts if at least 60% of its neighbors also make money
 SWEEP_BEAT_PARENT = 3.0      # and a changed version must beat its parent by 3+ points to be worth a slot
