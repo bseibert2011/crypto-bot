@@ -34,7 +34,7 @@
    "added": "2026-12-10",
    "status": "active",
    "past_test": {
-    "return_pct": 16.92,
+    "return_pct": 16.53,
     "closed": 73,
     "win_rate": 49.3,
     "profit_factor": 1.3,
@@ -163,7 +163,7 @@
   {
    "id": "L7",
    "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.29% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)"
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.33% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)"
   }
  ],
  "changes": [
@@ -172,7 +172,7 @@
    "action": "retired",
    "id": "L7",
    "name": "Random entries, limit buys (control)",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.29% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.33% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
@@ -180,7 +180,7 @@
    "action": "added",
    "id": "S121015",
    "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m",
-   "reason": "made money in both halves of the 90-day test (+16.9%, 73 trades, profit factor 1.3)",
+   "reason": "made money in both halves of the 90-day test (+16.5%, 73 trades, profit factor 1.3)",
    "by": "daily lab job"
   },
   {

@@ -13,7 +13,7 @@
    false
   ],
   "AVAX/USD|2026-09-02": [
-   false,
+   true,
    false
   ],
   "BAT/USD|2026-09-02": [
@@ -242,7 +242,7 @@
   ],
   "ONDO/USD|2026-09-03": [
    true,
-   false
+   true
   ],
   "PAXG/USD|2026-09-03": [
    false,
@@ -258,11 +258,11 @@
   ],
   "RENDER/USD|2026-09-03": [
    true,
-   true
+   false
   ],
   "SHIB/USD|2026-09-03": [
-   false,
-   false
+   true,
+   true
   ],
   "SKY/USD|2026-09-03": [
    false,
@@ -405,7 +405,7 @@
    false
   ],
   "PEPE/USD|2026-09-04": [
-   false,
+   true,
    true
   ],
   "POL/USD|2026-09-04": [
@@ -458,7 +458,7 @@
   ],
   "XTZ/USD|2026-09-04": [
    false,
-   false
+   true
   ],
   "YFI/USD|2026-09-04": [
    false,
@@ -502,7 +502,7 @@
   ],
   "CRV/USD|2026-09-05": [
    true,
-   false
+   true
   ],
   "DOGE/USD|2026-09-05": [
    true,
@@ -538,7 +538,7 @@
   ],
   "LDO/USD|2026-09-05": [
    true,
-   false
+   true
   ],
   "LINK/USD|2026-09-05": [
    true,
@@ -802,7 +802,7 @@
   ],
   "BCH/USD|2026-09-07": [
    true,
-   true
+   false
   ],
   "BONK/USD|2026-09-07": [
    false,
@@ -834,7 +834,7 @@
   ],
   "FIL/USD|2026-09-07": [
    true,
-   false
+   true
   ],
   "GRT/USD|2026-09-07": [
    false,
@@ -881,7 +881,7 @@
    false
   ],
   "RENDER/USD|2026-09-07": [
-   false,
+   true,
    false
   ],
   "SHIB/USD|2026-09-07": [
@@ -914,7 +914,7 @@
   ],
   "WIF/USD|2026-09-07": [
    true,
-   false
+   true
   ],
   "XLM/USD|2026-09-07": [
    false,
@@ -925,7 +925,7 @@
    false
   ],
   "XTZ/USD|2026-09-07": [
-   false,
+   true,
    false
   ],
   "YFI/USD|2026-09-07": [
@@ -945,7 +945,7 @@
    true
   ],
   "ARB/USD|2026-09-08": [
-   true,
+   false,
    true
   ],
   "AVAX/USD|2026-09-08": [
@@ -990,7 +990,7 @@
   ],
   "FIL/USD|2026-09-08": [
    false,
-   false
+   true
   ],
   "GRT/USD|2026-09-08": [
    false,
@@ -1106,7 +1106,7 @@
   ],
   "AVAX/USD|2026-09-09": [
    false,
-   false
+   true
   ],
   "BAT/USD|2026-09-09": [
    false,
@@ -1193,7 +1193,7 @@
    true
   ],
   "RENDER/USD|2026-09-09": [
-   false,
+   true,
    true
   ],
   "SHIB/USD|2026-09-09": [
@@ -1301,7 +1301,7 @@
    false
   ],
   "FIL/USD|2026-09-10": [
-   false,
+   true,
    false
   ],
   "GRT/USD|2026-09-10": [
@@ -1350,7 +1350,7 @@
   ],
   "RENDER/USD|2026-09-10": [
    false,
-   true
+   false
   ],
   "SHIB/USD|2026-09-10": [
    true,
@@ -1458,7 +1458,7 @@
   ],
   "FIL/USD|2026-09-11": [
    true,
-   false
+   true
   ],
   "GRT/USD|2026-09-11": [
    true,
@@ -1530,7 +1530,7 @@
   ],
   "TRUMP/USD|2026-09-11": [
    true,
-   false
+   true
   ],
   "UNI/USD|2026-09-11": [
    true,
@@ -1773,11 +1773,11 @@
    true
   ],
   "GRT/USD|2026-09-13": [
-   true,
+   false,
    false
   ],
   "HBAR/USD|2026-09-13": [
-   true,
+   false,
    false
   ],
   "HYPE/USD|2026-09-13": [
@@ -1902,7 +1902,7 @@
   ],
   "BTC/USD|2026-09-14": [
    false,
-   false
+   true
   ],
   "CRV/USD|2026-09-14": [
    false,
@@ -1997,7 +1997,7 @@
    true
   ],
   "TRUMP/USD|2026-09-14": [
-   false,
+   true,
    true
   ],
   "UNI/USD|2026-09-14": [
@@ -2113,7 +2113,7 @@
    true
   ],
   "ONDO/USD|2026-09-15": [
-   false,
+   true,
    true
   ],
   "PAXG/USD|2026-09-15": [
@@ -2197,7 +2197,7 @@
    true
   ],
   "AVAX/USD|2026-09-16": [
-   true,
+   false,
    false
   ],
   "BAT/USD|2026-09-16": [
@@ -2282,7 +2282,7 @@
   ],
   "POL/USD|2026-09-16": [
    true,
-   false
+   true
   ],
   "RENDER/USD|2026-09-16": [
    true,
@@ -2338,7 +2338,7 @@
   ],
   "ZEC/USD|2026-09-16": [
    true,
-   true
+   false
   ],
   "AAVE/USD|2026-09-17": [
    true,
@@ -2538,11 +2538,11 @@
   ],
   "DOT/USD|2026-09-18": [
    true,
-   true
+   false
   ],
   "ENA/USD|2026-09-18": [
    true,
-   false
+   true
   ],
   "ETH/USD|2026-09-18": [
    true,
@@ -2594,7 +2594,7 @@
   ],
   "POL/USD|2026-09-18": [
    true,
-   false
+   true
   ],
   "RENDER/USD|2026-09-18": [
    true,
@@ -2677,8 +2677,8 @@
    false
   ],
   "BONK/USD|2026-09-19": [
-   true,
-   true
+   false,
+   false
   ],
   "BTC/USD|2026-09-19": [
    false,
@@ -2693,7 +2693,7 @@
    true
   ],
   "DOT/USD|2026-09-19": [
-   true,
+   false,
    true
   ],
   "ENA/USD|2026-09-19": [
@@ -2722,11 +2722,11 @@
   ],
   "LDO/USD|2026-09-19": [
    true,
-   true
+   false
   ],
   "LINK/USD|2026-09-19": [
    false,
-   true
+   false
   ],
   "LTC/USD|2026-09-19": [
    false,
@@ -2758,7 +2758,7 @@
   ],
   "SHIB/USD|2026-09-19": [
    false,
-   true
+   false
   ],
   "SKY/USD|2026-09-19": [
    false,
@@ -2773,7 +2773,7 @@
    true
   ],
   "SUSHI/USD|2026-09-19": [
-   true,
+   false,
    true
   ],
   "TRUMP/USD|2026-09-19": [
@@ -2810,7 +2810,7 @@
   ],
   "AAVE/USD|2026-09-20": [
    true,
-   true
+   false
   ],
   "ADA/USD|2026-09-20": [
    true,
@@ -2870,7 +2870,7 @@
   ],
   "HBAR/USD|2026-09-20": [
    true,
-   true
+   false
   ],
   "HYPE/USD|2026-09-20": [
    false,
@@ -3006,19 +3006,19 @@
   ],
   "DOT/USD|2026-09-21": [
    true,
-   true
+   false
   ],
   "ENA/USD|2026-09-21": [
    true,
    true
   ],
   "ETH/USD|2026-09-21": [
-   false,
+   true,
    false
   ],
   "FIL/USD|2026-09-21": [
    true,
-   false
+   true
   ],
   "GRT/USD|2026-09-21": [
    true,
@@ -3042,7 +3042,7 @@
   ],
   "LTC/USD|2026-09-21": [
    true,
-   true
+   false
   ],
   "NEAR/USD|2026-09-21": [
    true,
@@ -3082,7 +3082,7 @@
   ],
   "SUI/USD|2026-09-21": [
    true,
-   true
+   false
   ],
   "SUSHI/USD|2026-09-21": [
    true,
@@ -3094,7 +3094,7 @@
   ],
   "UNI/USD|2026-09-21": [
    true,
-   false
+   true
   ],
   "WIF/USD|2026-09-21": [
    true,
@@ -3185,8 +3185,8 @@
    true
   ],
   "HYPE/USD|2026-09-22": [
-   true,
-   true
+   false,
+   false
   ],
   "LDO/USD|2026-09-22": [
    true,
@@ -3217,7 +3217,7 @@
    true
   ],
   "POL/USD|2026-09-22": [
-   true,
+   false,
    true
   ],
   "RENDER/USD|2026-09-22": [
@@ -3262,7 +3262,7 @@
   ],
   "XRP/USD|2026-09-22": [
    true,
-   false
+   true
   ],
   "XTZ/USD|2026-09-22": [
    false,
@@ -3281,11 +3281,11 @@
    true
   ],
   "ADA/USD|2026-09-23": [
-   false,
+   true,
    true
   ],
   "ARB/USD|2026-09-23": [
-   true,
+   false,
    true
   ],
   "AVAX/USD|2026-09-23": [
@@ -3510,7 +3510,7 @@
   ],
   "LTC/USD|2026-09-24": [
    true,
-   false
+   true
   ],
   "NEAR/USD|2026-09-24": [
    true,
@@ -3605,7 +3605,7 @@
    false
   ],
   "BAT/USD|2026-09-25": [
-   true,
+   false,
    false
   ],
   "BCH/USD|2026-09-25": [
@@ -3614,7 +3614,7 @@
   ],
   "BONK/USD|2026-09-25": [
    false,
-   true
+   false
   ],
   "BTC/USD|2026-09-25": [
    false,
@@ -3701,7 +3701,7 @@
    false
   ],
   "SOL/USD|2026-09-25": [
-   true,
+   false,
    false
   ],
   "SUI/USD|2026-09-25": [
@@ -3742,7 +3742,7 @@
   ],
   "ZEC/USD|2026-09-25": [
    true,
-   true
+   false
   ],
   "AAVE/USD|2026-09-26": [
    false,
@@ -3750,7 +3750,7 @@
   ],
   "ADA/USD|2026-09-26": [
    false,
-   true
+   false
   ],
   "ARB/USD|2026-09-26": [
    true,
@@ -3761,7 +3761,7 @@
    false
   ],
   "BAT/USD|2026-09-26": [
-   false,
+   true,
    false
   ],
   "BCH/USD|2026-09-26": [
@@ -3778,7 +3778,7 @@
   ],
   "CRV/USD|2026-09-26": [
    false,
-   false
+   true
   ],
   "DOGE/USD|2026-09-26": [
    false,
@@ -3786,7 +3786,7 @@
   ],
   "DOT/USD|2026-09-26": [
    true,
-   false
+   true
   ],
   "ENA/USD|2026-09-26": [
    true,
@@ -3813,7 +3813,7 @@
    false
   ],
   "LDO/USD|2026-09-26": [
-   true,
+   false,
    true
   ],
   "LINK/USD|2026-09-26": [
@@ -3830,7 +3830,7 @@
   ],
   "ONDO/USD|2026-09-26": [
    true,
-   false
+   true
   ],
   "PAXG/USD|2026-09-26": [
    false,
@@ -3838,7 +3838,7 @@
   ],
   "PEPE/USD|2026-09-26": [
    false,
-   true
+   false
   ],
   "POL/USD|2026-09-26": [
    true,
@@ -3898,7 +3898,7 @@
   ],
   "ZEC/USD|2026-09-26": [
    true,
-   false
+   true
   ],
   "AAVE/USD|2026-09-27": [
    false,
@@ -3986,7 +3986,7 @@
   ],
   "ONDO/USD|2026-09-27": [
    true,
-   false
+   true
   ],
   "PAXG/USD|2026-09-27": [
    false,
@@ -4010,7 +4010,7 @@
   ],
   "SKY/USD|2026-09-27": [
    true,
-   true
+   false
   ],
   "SOL/USD|2026-09-27": [
    false,
@@ -4038,7 +4038,7 @@
   ],
   "XLM/USD|2026-09-27": [
    true,
-   false
+   true
   ],
   "XRP/USD|2026-09-27": [
    false,
@@ -4073,7 +4073,7 @@
    true
   ],
   "BAT/USD|2026-09-28": [
-   true,
+   false,
    true
   ],
   "BCH/USD|2026-09-28": [
@@ -4094,7 +4094,7 @@
   ],
   "DOGE/USD|2026-09-28": [
    false,
-   false
+   true
   ],
   "DOT/USD|2026-09-28": [
    true,
@@ -4113,7 +4113,7 @@
    true
   ],
   "GRT/USD|2026-09-28": [
-   true,
+   false,
    true
   ],
   "HBAR/USD|2026-09-28": [
@@ -4122,7 +4122,7 @@
   ],
   "HYPE/USD|2026-09-28": [
    false,
-   false
+   true
   ],
   "LDO/USD|2026-09-28": [
    true,
@@ -4202,7 +4202,7 @@
   ],
   "XTZ/USD|2026-09-28": [
    true,
-   false
+   true
   ],
   "YFI/USD|2026-09-28": [
    true,
@@ -4313,7 +4313,7 @@
    true
   ],
   "RENDER/USD|2026-09-29": [
-   false,
+   true,
    false
   ],
   "SHIB/USD|2026-09-29": [
@@ -4330,7 +4330,7 @@
   ],
   "SUI/USD|2026-09-29": [
    true,
-   true
+   false
   ],
   "SUSHI/USD|2026-09-29": [
    true,
@@ -4353,7 +4353,7 @@
    true
   ],
   "XRP/USD|2026-09-29": [
-   false,
+   true,
    false
   ],
   "XTZ/USD|2026-09-29": [
@@ -4373,7 +4373,7 @@
    false
   ],
   "ADA/USD|2026-09-30": [
-   true,
+   false,
    false
   ],
   "ARB/USD|2026-09-30": [
@@ -4409,7 +4409,7 @@
    false
   ],
   "DOT/USD|2026-09-30": [
-   true,
+   false,
    true
   ],
   "ENA/USD|2026-09-30": [
@@ -4453,7 +4453,7 @@
    true
   ],
   "ONDO/USD|2026-09-30": [
-   false,
+   true,
    true
   ],
   "PAXG/USD|2026-09-30": [
@@ -4461,7 +4461,7 @@
    false
   ],
   "PEPE/USD|2026-09-30": [
-   true,
+   false,
    false
   ],
   "POL/USD|2026-09-30": [
@@ -4577,7 +4577,7 @@
    false
   ],
   "FIL/USD|2026-10-01": [
-   false,
+   true,
    true
   ],
   "GRT/USD|2026-10-01": [
@@ -4673,7 +4673,7 @@
    true
   ],
   "YFI/USD|2026-10-01": [
-   false,
+   true,
    false
   ],
   "ZEC/USD|2026-10-01": [
@@ -4737,7 +4737,7 @@
    true
   ],
   "GRT/USD|2026-10-02": [
-   true,
+   false,
    true
   ],
   "HBAR/USD|2026-10-02": [
@@ -4746,7 +4746,7 @@
   ],
   "HYPE/USD|2026-10-02": [
    false,
-   true
+   false
   ],
   "LDO/USD|2026-10-02": [
    true,
@@ -4830,7 +4830,7 @@
   ],
   "YFI/USD|2026-10-02": [
    true,
-   false
+   true
   ],
   "ZEC/USD|2026-10-02": [
    true,
@@ -5102,7 +5102,7 @@
   ],
   "SKY/USD|2026-10-04": [
    true,
-   false
+   true
   ],
   "SOL/USD|2026-10-04": [
    false,
@@ -5266,7 +5266,7 @@
   ],
   "SUI/USD|2026-10-05": [
    false,
-   true
+   false
   ],
   "SUSHI/USD|2026-10-05": [
    false,
@@ -5713,7 +5713,7 @@
    true
   ],
   "POL/USD|2026-10-08": [
-   false,
+   true,
    true
   ],
   "RENDER/USD|2026-10-08": [
@@ -5721,7 +5721,7 @@
    true
   ],
   "SHIB/USD|2026-10-08": [
-   false,
+   true,
    true
   ],
   "SKY/USD|2026-10-08": [
@@ -5761,7 +5761,7 @@
    true
   ],
   "XTZ/USD|2026-10-08": [
-   false,
+   true,
    true
   ],
   "YFI/USD|2026-10-08": [
@@ -5842,7 +5842,7 @@
   ],
   "LDO/USD|2026-10-09": [
    true,
-   false
+   true
   ],
   "LINK/USD|2026-10-09": [
    false,
@@ -5874,7 +5874,7 @@
   ],
   "RENDER/USD|2026-10-09": [
    true,
-   true
+   false
   ],
   "SHIB/USD|2026-10-09": [
    false,
@@ -5893,7 +5893,7 @@
    false
   ],
   "SUSHI/USD|2026-10-09": [
-   true,
+   false,
    false
   ],
   "TRUMP/USD|2026-10-09": [
@@ -6401,7 +6401,7 @@
    false
   ],
   "ADA/USD|2026-10-13": [
-   false,
+   true,
    false
   ],
   "ARB/USD|2026-10-13": [
@@ -6421,7 +6421,7 @@
    false
   ],
   "BONK/USD|2026-10-13": [
-   false,
+   true,
    false
   ],
   "BTC/USD|2026-10-13": [
@@ -6470,7 +6470,7 @@
   ],
   "LINK/USD|2026-10-13": [
    true,
-   true
+   false
   ],
   "LTC/USD|2026-10-13": [
    false,
@@ -6481,7 +6481,7 @@
    true
   ],
   "ONDO/USD|2026-10-13": [
-   false,
+   true,
    true
   ],
   "PAXG/USD|2026-10-13": [
@@ -6545,7 +6545,7 @@
    true
   ],
   "YFI/USD|2026-10-13": [
-   false,
+   true,
    false
   ],
   "ZEC/USD|2026-10-13": [
@@ -6585,7 +6585,7 @@
    false
   ],
   "CRV/USD|2026-10-14": [
-   true,
+   false,
    true
   ],
   "DOGE/USD|2026-10-14": [
@@ -6757,7 +6757,7 @@
    true
   ],
   "ETH/USD|2026-10-15": [
-   false,
+   true,
    false
   ],
   "FIL/USD|2026-10-15": [
@@ -6773,7 +6773,7 @@
    false
   ],
   "HYPE/USD|2026-10-15": [
-   false,
+   true,
    false
   ],
   "LDO/USD|2026-10-15": [
@@ -6805,7 +6805,7 @@
    true
   ],
   "POL/USD|2026-10-15": [
-   false,
+   true,
    false
   ],
   "RENDER/USD|2026-10-15": [
@@ -6854,7 +6854,7 @@
   ],
   "XTZ/USD|2026-10-15": [
    true,
-   true
+   false
   ],
   "YFI/USD|2026-10-15": [
    true,
@@ -6878,7 +6878,7 @@
   ],
   "AVAX/USD|2026-10-16": [
    false,
-   true
+   false
   ],
   "BAT/USD|2026-10-16": [
    true,
@@ -6890,7 +6890,7 @@
   ],
   "BONK/USD|2026-10-16": [
    false,
-   false
+   true
   ],
   "BTC/USD|2026-10-16": [
    false,
@@ -6918,7 +6918,7 @@
   ],
   "FIL/USD|2026-10-16": [
    true,
-   true
+   false
   ],
   "GRT/USD|2026-10-16": [
    false,
@@ -6994,7 +6994,7 @@
   ],
   "UNI/USD|2026-10-16": [
    false,
-   true
+   false
   ],
   "WIF/USD|2026-10-16": [
    false,
@@ -7274,7 +7274,7 @@
   ],
   "POL/USD|2026-10-18": [
    true,
-   true
+   false
   ],
   "RENDER/USD|2026-10-18": [
    true,
@@ -7322,7 +7322,7 @@
   ],
   "XTZ/USD|2026-10-18": [
    true,
-   true
+   false
   ],
   "YFI/USD|2026-10-18": [
    false,
@@ -7386,7 +7386,7 @@
   ],
   "FIL/USD|2026-10-19": [
    true,
-   true
+   false
   ],
   "GRT/USD|2026-10-19": [
    true,
@@ -7449,7 +7449,7 @@
    false
   ],
   "SUI/USD|2026-10-19": [
-   false,
+   true,
    false
   ],
   "SUSHI/USD|2026-10-19": [
@@ -7497,7 +7497,7 @@
    false
   ],
   "ARB/USD|2026-10-20": [
-   true,
+   false,
    true
   ],
   "AVAX/USD|2026-10-20": [
@@ -7605,7 +7605,7 @@
    false
   ],
   "SUI/USD|2026-10-20": [
-   true,
+   false,
    false
   ],
   "SUSHI/USD|2026-10-20": [
@@ -7745,7 +7745,7 @@
    true
   ],
   "RENDER/USD|2026-10-21": [
-   false,
+   true,
    true
   ],
   "SHIB/USD|2026-10-21": [
@@ -7822,7 +7822,7 @@
   ],
   "BCH/USD|2026-10-22": [
    false,
-   false
+   true
   ],
   "BONK/USD|2026-10-22": [
    true,
@@ -8105,7 +8105,7 @@
    true
   ],
   "YFI/USD|2026-10-23": [
-   true,
+   false,
    false
   ],
   "ZEC/USD|2026-10-23": [
@@ -8165,7 +8165,7 @@
    false
   ],
   "FIL/USD|2026-10-24": [
-   true,
+   false,
    false
   ],
   "GRT/USD|2026-10-24": [
@@ -8182,7 +8182,7 @@
   ],
   "LDO/USD|2026-10-24": [
    false,
-   true
+   false
   ],
   "LINK/USD|2026-10-24": [
    false,
@@ -8238,7 +8238,7 @@
   ],
   "TRUMP/USD|2026-10-24": [
    false,
-   true
+   false
   ],
   "UNI/USD|2026-10-24": [
    false,
@@ -8506,10 +8506,10 @@
   ],
   "NEAR/USD|2026-10-26": [
    true,
-   false
+   true
   ],
   "ONDO/USD|2026-10-26": [
-   true,
+   false,
    false
   ],
   "PAXG/USD|2026-10-26": [
@@ -8701,7 +8701,7 @@
    false
   ],
   "SUSHI/USD|2026-10-27": [
-   true,
+   false,
    false
   ],
   "TRUMP/USD|2026-10-27": [
@@ -8789,7 +8789,7 @@
    false
   ],
   "FIL/USD|2026-10-28": [
-   false,
+   true,
    true
   ],
   "GRT/USD|2026-10-28": [
@@ -8834,7 +8834,7 @@
   ],
   "POL/USD|2026-10-28": [
    false,
-   false
+   true
   ],
   "RENDER/USD|2026-10-28": [
    false,
@@ -8933,7 +8933,7 @@
    true
   ],
   "DOT/USD|2026-10-29": [
-   false,
+   true,
    true
   ],
   "ENA/USD|2026-10-29": [
@@ -9053,7 +9053,7 @@
    false
   ],
   "ADA/USD|2026-10-30": [
-   false,
+   true,
    false
   ],
   "ARB/USD|2026-10-30": [
@@ -9074,7 +9074,7 @@
   ],
   "BONK/USD|2026-10-30": [
    true,
-   true
+   false
   ],
   "BTC/USD|2026-10-30": [
    false,
@@ -9102,11 +9102,11 @@
   ],
   "FIL/USD|2026-10-30": [
    true,
-   true
+   false
   ],
   "GRT/USD|2026-10-30": [
    true,
-   true
+   false
   ],
   "HBAR/USD|2026-10-30": [
    true,
@@ -9158,10 +9158,10 @@
   ],
   "SKY/USD|2026-10-30": [
    true,
-   true
+   false
   ],
   "SOL/USD|2026-10-30": [
-   false,
+   true,
    false
   ],
   "SUI/USD|2026-10-30": [
@@ -9182,7 +9182,7 @@
   ],
   "WIF/USD|2026-10-30": [
    true,
-   true
+   false
   ],
   "XLM/USD|2026-10-30": [
    true,
@@ -9273,7 +9273,7 @@
    false
   ],
   "LDO/USD|2026-10-31": [
-   false,
+   true,
    false
   ],
   "LINK/USD|2026-10-31": [
@@ -9286,7 +9286,7 @@
   ],
   "NEAR/USD|2026-10-31": [
    true,
-   false
+   true
   ],
   "ONDO/USD|2026-10-31": [
    false,
@@ -9373,7 +9373,7 @@
    true
   ],
   "AVAX/USD|2026-11-01": [
-   false,
+   true,
    false
   ],
   "BAT/USD|2026-11-01": [
@@ -9470,7 +9470,7 @@
   ],
   "SKY/USD|2026-11-01": [
    false,
-   false
+   true
   ],
   "SOL/USD|2026-11-01": [
    false,
@@ -9581,7 +9581,7 @@
    false
   ],
   "HYPE/USD|2026-11-02": [
-   true,
+   false,
    true
   ],
   "LDO/USD|2026-11-02": [
@@ -9650,7 +9650,7 @@
   ],
   "WIF/USD|2026-11-02": [
    false,
-   true
+   false
   ],
   "XLM/USD|2026-11-02": [
    false,
@@ -9737,7 +9737,7 @@
    false
   ],
   "HYPE/USD|2026-11-03": [
-   false,
+   true,
    true
   ],
   "LDO/USD|2026-11-03": [
@@ -9746,7 +9746,7 @@
   ],
   "LINK/USD|2026-11-03": [
    true,
-   true
+   false
   ],
   "LTC/USD|2026-11-03": [
    false,
@@ -9989,7 +9989,7 @@
    true
   ],
   "ADA/USD|2026-11-05": [
-   true,
+   false,
    true
   ],
   "ARB/USD|2026-11-05": [
@@ -10041,7 +10041,7 @@
    true
   ],
   "GRT/USD|2026-11-05": [
-   true,
+   false,
    true
   ],
   "HBAR/USD|2026-11-05": [
@@ -10053,7 +10053,7 @@
    true
   ],
   "LDO/USD|2026-11-05": [
-   false,
+   true,
    true
   ],
   "LINK/USD|2026-11-05": [
@@ -10105,7 +10105,7 @@
    true
   ],
   "SUSHI/USD|2026-11-05": [
-   true,
+   false,
    true
   ],
   "TRUMP/USD|2026-11-05": [
@@ -10185,7 +10185,7 @@
    false
   ],
   "ENA/USD|2026-11-06": [
-   true,
+   false,
    true
   ],
   "ETH/USD|2026-11-06": [
@@ -10193,8 +10193,8 @@
    false
   ],
   "FIL/USD|2026-11-06": [
-   true,
-   false
+   false,
+   true
   ],
   "GRT/USD|2026-11-06": [
    false,
@@ -10298,11 +10298,11 @@
   ],
   "AAVE/USD|2026-11-07": [
    false,
-   false
+   true
   ],
   "ADA/USD|2026-11-07": [
    false,
-   false
+   true
   ],
   "ARB/USD|2026-11-07": [
    false,
@@ -10457,7 +10457,7 @@
    true
   ],
   "ADA/USD|2026-11-08": [
-   false,
+   true,
    false
   ],
   "ARB/USD|2026-11-08": [
@@ -10513,7 +10513,7 @@
    true
   ],
   "HBAR/USD|2026-11-08": [
-   false,
+   true,
    false
   ],
   "HYPE/USD|2026-11-08": [
@@ -10530,7 +10530,7 @@
   ],
   "LTC/USD|2026-11-08": [
    false,
-   true
+   false
   ],
   "NEAR/USD|2026-11-08": [
    false,
@@ -10549,7 +10549,7 @@
    true
   ],
   "POL/USD|2026-11-08": [
-   false,
+   true,
    false
   ],
   "RENDER/USD|2026-11-08": [
@@ -10581,11 +10581,11 @@
    true
   ],
   "UNI/USD|2026-11-08": [
-   false,
+   true,
    true
   ],
   "WIF/USD|2026-11-08": [
-   false,
+   true,
    true
   ],
   "XLM/USD|2026-11-08": [
@@ -10597,11 +10597,11 @@
    true
   ],
   "XTZ/USD|2026-11-08": [
-   false,
+   true,
    true
   ],
   "YFI/USD|2026-11-08": [
-   false,
+   true,
    true
   ],
   "ZEC/USD|2026-11-08": [
@@ -10609,7 +10609,7 @@
    true
   ],
   "AAVE/USD|2026-11-09": [
-   false,
+   true,
    true
   ],
   "ADA/USD|2026-11-09": [
@@ -10634,7 +10634,7 @@
   ],
   "BONK/USD|2026-11-09": [
    true,
-   false
+   true
   ],
   "BTC/USD|2026-11-09": [
    false,
@@ -10646,7 +10646,7 @@
   ],
   "DOGE/USD|2026-11-09": [
    false,
-   false
+   true
   ],
   "DOT/USD|2026-11-09": [
    false,
@@ -10689,7 +10689,7 @@
    false
   ],
   "NEAR/USD|2026-11-09": [
-   true,
+   false,
    false
   ],
   "ONDO/USD|2026-11-09": [
@@ -10705,7 +10705,7 @@
    false
   ],
   "POL/USD|2026-11-09": [
-   false,
+   true,
    true
   ],
   "RENDER/USD|2026-11-09": [
@@ -10734,7 +10734,7 @@
   ],
   "TRUMP/USD|2026-11-09": [
    false,
-   false
+   true
   ],
   "UNI/USD|2026-11-09": [
    true,
@@ -10746,14 +10746,14 @@
   ],
   "XLM/USD|2026-11-09": [
    false,
-   false
+   true
   ],
   "XRP/USD|2026-11-09": [
    false,
    true
   ],
   "XTZ/USD|2026-11-09": [
-   false,
+   true,
    false
   ],
   "YFI/USD|2026-11-09": [
@@ -10817,7 +10817,7 @@
    true
   ],
   "FIL/USD|2026-11-10": [
-   true,
+   false,
    false
   ],
   "GRT/USD|2026-11-10": [
@@ -10866,7 +10866,7 @@
   ],
   "RENDER/USD|2026-11-10": [
    true,
-   true
+   false
   ],
   "SHIB/USD|2026-11-10": [
    false,
@@ -10882,14 +10882,14 @@
   ],
   "SUI/USD|2026-11-10": [
    false,
-   true
+   false
   ],
   "SUSHI/USD|2026-11-10": [
    false,
    false
   ],
   "TRUMP/USD|2026-11-10": [
-   true,
+   false,
    false
   ],
   "UNI/USD|2026-11-10": [
@@ -10902,7 +10902,7 @@
   ],
   "XLM/USD|2026-11-10": [
    true,
-   true
+   false
   ],
   "XRP/USD|2026-11-10": [
    false,
@@ -11066,7 +11066,7 @@
   ],
   "XTZ/USD|2026-11-11": [
    false,
-   true
+   false
   ],
   "YFI/USD|2026-11-11": [
    false,
@@ -11174,7 +11174,7 @@
   ],
   "POL/USD|2026-11-12": [
    true,
-   false
+   true
   ],
   "RENDER/USD|2026-11-12": [
    true,
@@ -11214,7 +11214,7 @@
   ],
   "XLM/USD|2026-11-12": [
    false,
-   false
+   true
   ],
   "XRP/USD|2026-11-12": [
    false,
@@ -11273,7 +11273,7 @@
    true
   ],
   "DOT/USD|2026-11-13": [
-   true,
+   false,
    true
   ],
   "ENA/USD|2026-11-13": [
@@ -11305,7 +11305,7 @@
    true
   ],
   "LINK/USD|2026-11-13": [
-   true,
+   false,
    true
   ],
   "LTC/USD|2026-11-13": [
@@ -11357,7 +11357,7 @@
    true
   ],
   "TRUMP/USD|2026-11-13": [
-   false,
+   true,
    true
   ],
   "UNI/USD|2026-11-13": [
@@ -11485,15 +11485,15 @@
    true
   ],
   "POL/USD|2026-11-14": [
-   true,
+   false,
    true
   ],
   "RENDER/USD|2026-11-14": [
-   false,
+   true,
    true
   ],
   "SHIB/USD|2026-11-14": [
-   false,
+   true,
    true
   ],
   "SKY/USD|2026-11-14": [
@@ -11573,7 +11573,7 @@
    true
   ],
   "BTC/USD|2026-11-15": [
-   true,
+   false,
    false
   ],
   "CRV/USD|2026-11-15": [
@@ -11598,7 +11598,7 @@
   ],
   "FIL/USD|2026-11-15": [
    true,
-   true
+   false
   ],
   "GRT/USD|2026-11-15": [
    true,
@@ -11641,7 +11641,7 @@
    true
   ],
   "POL/USD|2026-11-15": [
-   true,
+   false,
    false
   ],
   "RENDER/USD|2026-11-15": [
@@ -11669,7 +11669,7 @@
    false
   ],
   "TRUMP/USD|2026-11-15": [
-   true,
+   false,
    false
   ],
   "UNI/USD|2026-11-15": [
@@ -11746,7 +11746,7 @@
   ],
   "ENA/USD|2026-11-16": [
    false,
-   false
+   true
   ],
   "ETH/USD|2026-11-16": [
    false,
@@ -11813,7 +11813,7 @@
    true
   ],
   "SOL/USD|2026-11-16": [
-   true,
+   false,
    false
   ],
   "SUI/USD|2026-11-16": [
@@ -11858,7 +11858,7 @@
   ],
   "AAVE/USD|2026-11-17": [
    false,
-   true
+   false
   ],
   "ADA/USD|2026-11-17": [
    false,
@@ -11918,7 +11918,7 @@
   ],
   "HBAR/USD|2026-11-17": [
    false,
-   false
+   true
   ],
   "HYPE/USD|2026-11-17": [
    false,
@@ -12165,7 +12165,7 @@
    false
   ],
   "ZEC/USD|2026-11-18": [
-   false,
+   true,
    true
   ],
   "AAVE/USD|2026-11-19": [
@@ -12233,7 +12233,7 @@
    true
   ],
   "HYPE/USD|2026-11-19": [
-   true,
+   false,
    true
   ],
   "LDO/USD|2026-11-19": [
@@ -12425,7 +12425,7 @@
    true
   ],
   "RENDER/USD|2026-11-20": [
-   true,
+   false,
    true
   ],
   "SHIB/USD|2026-11-20": [
@@ -12433,7 +12433,7 @@
    true
   ],
   "SKY/USD|2026-11-20": [
-   false,
+   true,
    true
   ],
   "SOL/USD|2026-11-20": [
@@ -12449,7 +12449,7 @@
    true
   ],
   "TRUMP/USD|2026-11-20": [
-   true,
+   false,
    true
   ],
   "UNI/USD|2026-11-20": [
@@ -12465,7 +12465,7 @@
    true
   ],
   "XRP/USD|2026-11-20": [
-   true,
+   false,
    true
   ],
   "XTZ/USD|2026-11-20": [
@@ -12622,11 +12622,11 @@
   ],
   "XRP/USD|2026-11-21": [
    true,
-   false
+   true
   ],
   "XTZ/USD|2026-11-21": [
    true,
-   false
+   true
   ],
   "YFI/USD|2026-11-21": [
    true,
@@ -12890,7 +12890,7 @@
   ],
   "POL/USD|2026-11-23": [
    true,
-   false
+   true
   ],
   "RENDER/USD|2026-11-23": [
    true,
@@ -12962,7 +12962,7 @@
   ],
   "AVAX/USD|2026-11-24": [
    false,
-   true
+   false
   ],
   "BAT/USD|2026-11-24": [
    false,
@@ -13041,7 +13041,7 @@
    false
   ],
   "PEPE/USD|2026-11-24": [
-   true,
+   false,
    true
   ],
   "POL/USD|2026-11-24": [
@@ -13054,7 +13054,7 @@
   ],
   "SHIB/USD|2026-11-24": [
    false,
-   true
+   false
   ],
   "SKY/USD|2026-11-24": [
    true,
@@ -13286,7 +13286,7 @@
   ],
   "BONK/USD|2026-11-26": [
    false,
-   false
+   true
   ],
   "BTC/USD|2026-11-26": [
    false,
@@ -13354,7 +13354,7 @@
   ],
   "PEPE/USD|2026-11-26": [
    true,
-   false
+   true
   ],
   "POL/USD|2026-11-26": [
    false,
@@ -13386,7 +13386,7 @@
   ],
   "TRUMP/USD|2026-11-26": [
    false,
-   true
+   false
   ],
   "UNI/USD|2026-11-26": [
    true,
@@ -13449,7 +13449,7 @@
    false
   ],
   "CRV/USD|2026-11-27": [
-   false,
+   true,
    true
   ],
   "DOGE/USD|2026-11-27": [
@@ -13474,11 +13474,11 @@
   ],
   "GRT/USD|2026-11-27": [
    false,
-   false
+   true
   ],
   "HBAR/USD|2026-11-27": [
    false,
-   true
+   false
   ],
   "HYPE/USD|2026-11-27": [
    true,
@@ -13606,7 +13606,7 @@
   ],
   "CRV/USD|2026-11-28": [
    false,
-   true
+   false
   ],
   "DOGE/USD|2026-11-28": [
    false,
@@ -13642,7 +13642,7 @@
   ],
   "LDO/USD|2026-11-28": [
    true,
-   true
+   false
   ],
   "LINK/USD|2026-11-28": [
    false,
@@ -13665,7 +13665,7 @@
    false
   ],
   "PEPE/USD|2026-11-28": [
-   true,
+   false,
    true
   ],
   "POL/USD|2026-11-28": [
@@ -13774,7 +13774,7 @@
   ],
   "ENA/USD|2026-11-29": [
    true,
-   false
+   true
   ],
   "ETH/USD|2026-11-29": [
    false,
@@ -13813,7 +13813,7 @@
    false
   ],
   "ONDO/USD|2026-11-29": [
-   false,
+   true,
    true
   ],
   "PAXG/USD|2026-11-29": [
@@ -13941,7 +13941,7 @@
    false
   ],
   "GRT/USD|2026-11-30": [
-   false,
+   true,
    false
   ],
   "HBAR/USD|2026-11-30": [
@@ -13994,7 +13994,7 @@
   ],
   "SKY/USD|2026-11-30": [
    true,
-   false
+   true
   ],
   "SOL/USD|2026-11-30": [
    false,
@@ -14429,7 +14429,7 @@
    true
   ],
   "LTC/USD|2026-12-03": [
-   true,
+   false,
    true
   ],
   "NEAR/USD|2026-12-03": [
@@ -14449,7 +14449,7 @@
    true
   ],
   "POL/USD|2026-12-03": [
-   true,
+   false,
    true
   ],
   "RENDER/USD|2026-12-03": [
@@ -14457,7 +14457,7 @@
    true
   ],
   "SHIB/USD|2026-12-03": [
-   true,
+   false,
    true
   ],
   "SKY/USD|2026-12-03": [
@@ -14497,7 +14497,7 @@
    true
   ],
   "XTZ/USD|2026-12-03": [
-   true,
+   false,
    true
   ],
   "YFI/USD|2026-12-03": [
@@ -14553,7 +14553,7 @@
    true
   ],
   "ENA/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "ETH/USD|2026-12-04": [
@@ -14565,7 +14565,7 @@
    true
   ],
   "GRT/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "HBAR/USD|2026-12-04": [
@@ -14601,7 +14601,7 @@
    false
   ],
   "PEPE/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "POL/USD|2026-12-04": [
@@ -14609,7 +14609,7 @@
    true
   ],
   "RENDER/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "SHIB/USD|2026-12-04": [
@@ -14629,7 +14629,7 @@
    true
   ],
   "SUSHI/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "TRUMP/USD|2026-12-04": [
@@ -14649,7 +14649,7 @@
    true
   ],
   "XRP/USD|2026-12-04": [
-   true,
+   false,
    true
   ],
   "XTZ/USD|2026-12-04": [
@@ -14958,7 +14958,7 @@
   ],
   "XLM/USD|2026-12-06": [
    true,
-   true
+   false
   ],
   "XRP/USD|2026-12-06": [
    true,
@@ -15022,7 +15022,7 @@
   ],
   "ENA/USD|2026-12-07": [
    true,
-   false
+   true
   ],
   "ETH/USD|2026-12-07": [
    true,
@@ -15154,7 +15154,7 @@
   ],
   "BCH/USD|2026-12-08": [
    false,
-   false
+   true
   ],
   "BONK/USD|2026-12-08": [
    false,
@@ -15186,7 +15186,7 @@
   ],
   "FIL/USD|2026-12-08": [
    false,
-   false
+   true
   ],
   "GRT/USD|2026-12-08": [
    false,
@@ -15225,8 +15225,8 @@
    false
   ],
   "PEPE/USD|2026-12-08": [
-   false,
-   true
+   true,
+   false
   ],
   "POL/USD|2026-12-08": [
    false,
@@ -15389,7 +15389,7 @@
    false
   ],
   "RENDER/USD|2026-12-09": [
-   false,
+   true,
    false
   ],
   "SHIB/USD|2026-12-09": [
@@ -15413,7 +15413,7 @@
    false
   ],
   "TRUMP/USD|2026-12-09": [
-   false,
+   true,
    false
   ],
   "UNI/USD|2026-12-09": [
@@ -15442,7 +15442,7 @@
   ],
   "ZEC/USD|2026-12-09": [
    false,
-   false
+   true
   ]
  },
  "weekly": {
@@ -17321,100 +17321,100 @@
  },
  "hours": {
   "0": [
-   14.2,
+   15.1,
    19.3
   ],
   "1": [
-   15.9,
-   18.4
-  ],
-  "2": [
-   15.6,
+   16.1,
    17.5
   ],
-  "3": [
+  "2": [
    15.9,
+   17.8
+  ],
+  "3": [
+   16.0,
    18.2
   ],
   "4": [
-   16.0,
-   18.6
+   15.7,
+   18.9
   ],
   "5": [
-   15.6,
-   19.3
+   15.9,
+   19.2
   ],
   "6": [
-   15.3,
-   19.5
-  ],
-  "7": [
-   15.1,
-   19.0
-  ],
-  "8": [
-   14.8,
+   15.0,
    19.3
   ],
+  "7": [
+   15.3,
+   18.9
+  ],
+  "8": [
+   14.4,
+   19.5
+  ],
   "9": [
-   15.2,
-   19.2
+   15.4,
+   18.7
   ],
   "10": [
-   15.7,
-   18.8
+   15.5,
+   18.5
   ],
   "11": [
-   15.5,
-   19.2
+   15.3,
+   19.6
   ],
   "12": [
-   15.2,
-   19.0
+   15.7,
+   19.2
   ],
   "13": [
-   15.9,
-   19.1
+   15.7,
+   19.7
   ],
   "14": [
-   15.2,
-   20.0
+   15.1,
+   19.9
   ],
   "15": [
-   15.9,
-   20.0
-  ],
-  "16": [
-   15.5,
+   15.8,
    20.1
   ],
+  "16": [
+   14.9,
+   20.3
+  ],
   "17": [
-   14.5,
-   19.8
+   14.9,
+   19.9
   ],
   "18": [
    14.6,
-   19.7
+   19.6
   ],
   "19": [
-   15.1,
-   19.5
+   15.4,
+   19.7
   ],
   "20": [
-   14.6,
-   19.8
+   14.4,
+   19.7
   ],
   "21": [
-   14.5,
-   19.3
+   14.7,
+   19.6
   ],
   "22": [
-   15.1,
-   19.2
+   15.5,
+   18.9
   ],
   "23": [
-   15.4,
-   19.1
+   14.8,
+   19.2
   ]
  },
  "signs": {
@@ -17427,13 +17427,13 @@
       1e+18
      ]
     ],
-    "n_learn": 24336,
-    "n_check": 17304,
+    "n_learn": 24345,
+    "n_check": 17289,
     "jump_lift_learn": 1.33,
-    "jump_lift_check": 1.35,
-    "jump_pct_check": 15.79,
-    "drop_pct_check": 13.88,
-    "up_vs_down_check": 1.14
+    "jump_lift_check": 1.37,
+    "jump_pct_check": 16.15,
+    "drop_pct_check": 14.01,
+    "up_vs_down_check": 1.15
    }
   ],
   "day_short": [
@@ -17446,17 +17446,17 @@
      ],
      [
       "spx_day",
-      -0.00303545566583463,
+      -0.0029749496991025026,
       0.003664504543947622
      ]
     ],
-    "n_learn": 8268,
-    "n_check": 2184,
+    "n_learn": 8190,
+    "n_check": 2106,
     "jump_lift_learn": 2.96,
-    "jump_lift_check": 2.79,
-    "jump_pct_check": 67.67,
-    "drop_pct_check": 4.72,
-    "up_vs_down_check": 14.35
+    "jump_lift_check": 2.81,
+    "jump_pct_check": 68.14,
+    "drop_pct_check": 6.36,
+    "up_vs_down_check": 10.71
    },
    {
     "conds": [
@@ -17473,32 +17473,32 @@
     ],
     "n_learn": 1599,
     "n_check": 351,
-    "jump_lift_learn": 2.26,
-    "jump_lift_check": 2.32,
-    "jump_pct_check": 56.13,
+    "jump_lift_learn": 2.28,
+    "jump_lift_check": 2.26,
+    "jump_pct_check": 54.99,
     "drop_pct_check": 0.57,
-    "up_vs_down_check": 98.5
+    "up_vs_down_check": 96.5
    },
    {
     "conds": [
      [
-      "dhigh20",
-      -1e+18,
-      -0.2676056338028169
+      "spx_day",
+      -0.0029749496991025026,
+      0.003664504543947622
      ],
      [
-      "spx_day",
-      -0.00303545566583463,
-      0.003664504543947622
+      "dhigh20",
+      -1e+18,
+      -0.26734027997052934
      ]
     ],
-    "n_learn": 6234,
+    "n_learn": 6242,
     "n_check": 133,
     "jump_lift_learn": 1.98,
-    "jump_lift_check": 2.57,
-    "jump_pct_check": 62.41,
-    "drop_pct_check": 9.77,
-    "up_vs_down_check": 6.38
+    "jump_lift_check": 2.54,
+    "jump_pct_check": 61.65,
+    "drop_pct_check": 10.53,
+    "up_vs_down_check": 5.86
    },
    {
     "conds": [
@@ -17515,53 +17515,32 @@
     ],
     "n_learn": 3822,
     "n_check": 1638,
-    "jump_lift_learn": 2.11,
-    "jump_lift_check": 1.96,
-    "jump_pct_check": 47.44,
-    "drop_pct_check": 2.63,
-    "up_vs_down_check": 18.07
+    "jump_lift_learn": 2.13,
+    "jump_lift_check": 1.94,
+    "jump_pct_check": 47.07,
+    "drop_pct_check": 2.56,
+    "up_vs_down_check": 18.36
    },
    {
     "conds": [
      [
       "spx_day",
-      -0.00303545566583463,
+      -0.0029749496991025026,
       0.003664504543947622
      ],
-     [
-      "funding",
-      -1e+18,
-      -1.25e-05
-     ]
-    ],
-    "n_learn": 2455,
-    "n_check": 62,
-    "jump_lift_learn": 1.69,
-    "jump_lift_check": 1.73,
-    "jump_pct_check": 41.94,
-    "drop_pct_check": 11.29,
-    "up_vs_down_check": 3.71
-   },
-   {
-    "conds": [
      [
       "spx_1h",
       -0.0002830307019192624,
       0.00041353828678647453
-     ],
-     [
-      "spx_day",
-      -0.00303545566583463,
-      0.003664504543947622
      ]
     ],
-    "n_learn": 1755,
+    "n_learn": 1638,
     "n_check": 273,
-    "jump_lift_learn": 1.65,
-    "jump_lift_check": 1.72,
-    "jump_pct_check": 41.76,
-    "drop_pct_check": 2.2,
-    "up_vs_down_check": 19.0
+    "jump_lift_learn": 1.73,
+    "jump_lift_check": 1.69,
+    "jump_pct_check": 41.03,
+    "drop_pct_check": 2.56,
+    "up_vs_down_check": 16.0
    },
    {
     "conds": [
@@ -17579,10 +17558,10 @@
     "n_learn": 1638,
     "n_check": 273,
     "jump_lift_learn": 2.02,
-    "jump_lift_check": 1.54,
-    "jump_pct_check": 37.36,
+    "jump_lift_check": 1.52,
+    "jump_pct_check": 37.0,
     "drop_pct_check": 2.93,
-    "up_vs_down_check": 12.75
+    "up_vs_down_check": 12.62
    },
    {
     "conds": [
@@ -17593,54 +17572,49 @@
      ],
      [
       "spx_day",
-      -0.00303545566583463,
+      -0.0029749496991025026,
       0.003664504543947622
      ]
     ],
-    "n_learn": 6318,
-    "n_check": 2730,
-    "jump_lift_learn": 2.31,
+    "n_learn": 5070,
+    "n_check": 2808,
+    "jump_lift_learn": 2.81,
     "jump_lift_check": 1.41,
-    "jump_pct_check": 34.29,
-    "drop_pct_check": 2.64,
-    "up_vs_down_check": 13.0
-   },
-   {
-    "conds": [
-     [
-      "tnx_day",
-      -0.0017654572917875644,
-      0.007139840254548169
-     ],
-     [
-      "dhigh20",
-      -1e+18,
-      -0.2676056338028169
-     ]
-    ],
-    "n_learn": 3652,
-    "n_check": 179,
-    "jump_lift_learn": 2.59,
-    "jump_lift_check": 1.31,
-    "jump_pct_check": 31.84,
-    "drop_pct_check": 18.44,
-    "up_vs_down_check": 1.73
+    "jump_pct_check": 34.26,
+    "drop_pct_check": 2.6,
+    "up_vs_down_check": 13.18
    },
    {
     "conds": [
      [
       "dhigh20",
       -1e+18,
-      -0.2676056338028169
+      -0.26734027997052934
      ]
     ],
-    "n_learn": 24276,
-    "n_check": 442,
+    "n_learn": 24300,
+    "n_check": 444,
     "jump_lift_learn": 1.47,
-    "jump_lift_check": 1.73,
-    "jump_pct_check": 41.86,
-    "drop_pct_check": 14.25,
-    "up_vs_down_check": 2.94
+    "jump_lift_check": 1.68,
+    "jump_pct_check": 40.77,
+    "drop_pct_check": 15.54,
+    "up_vs_down_check": 2.62
+   },
+   {
+    "conds": [
+     [
+      "spx_day",
+      -0.0029749496991025026,
+      0.003664504543947622
+     ]
+    ],
+    "n_learn": 24102,
+    "n_check": 12558,
+    "jump_lift_learn": 1.51,
+    "jump_lift_check": 1.46,
+    "jump_pct_check": 35.56,
+    "drop_pct_check": 6.07,
+    "up_vs_down_check": 5.86
    },
    {
     "conds": [
@@ -17653,10 +17627,10 @@
     "n_learn": 23010,
     "n_check": 5538,
     "jump_lift_learn": 1.54,
-    "jump_lift_check": 1.43,
-    "jump_pct_check": 34.56,
-    "drop_pct_check": 2.15,
-    "up_vs_down_check": 16.08
+    "jump_lift_check": 1.44,
+    "jump_pct_check": 34.9,
+    "drop_pct_check": 2.09,
+    "up_vs_down_check": 16.66
    },
    {
     "conds": [
@@ -17666,13 +17640,29 @@
       -1.25e-05
      ]
     ],
-    "n_learn": 6076,
+    "n_learn": 6067,
     "n_check": 110,
-    "jump_lift_learn": 1.4,
-    "jump_lift_check": 1.69,
-    "jump_pct_check": 40.91,
-    "drop_pct_check": 20.0,
+    "jump_lift_learn": 1.39,
+    "jump_lift_check": 1.61,
+    "jump_pct_check": 39.09,
+    "drop_pct_check": 19.09,
     "up_vs_down_check": 2.05
+   },
+   {
+    "conds": [
+     [
+      "dow_day",
+      -0.0012119221499293786,
+      0.003949195104724135
+     ]
+    ],
+    "n_learn": 22542,
+    "n_check": 8580,
+    "jump_lift_learn": 1.36,
+    "jump_lift_check": 1.46,
+    "jump_pct_check": 35.37,
+    "drop_pct_check": 5.47,
+    "up_vs_down_check": 6.47
    }
   ],
   "week": [],

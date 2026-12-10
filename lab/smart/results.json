@@ -1,100 +1,100 @@
 {
  "after_their_buys": {
   "1h": {
-   "n": 415,
+   "n": 408,
    "avg_pct": 0.12,
-   "up_share": 51.8,
-   "beat_costs_share": 20.5
+   "up_share": 51.7,
+   "beat_costs_share": 20.3
   },
   "4h": {
-   "n": 415,
-   "avg_pct": 0.016,
-   "up_share": 53.7,
-   "beat_costs_share": 32.0
+   "n": 408,
+   "avg_pct": 0.012,
+   "up_share": 53.9,
+   "beat_costs_share": 31.9
   },
   "24h": {
-   "n": 414,
-   "avg_pct": 0.053,
-   "up_share": 54.6,
+   "n": 407,
+   "avg_pct": 0.026,
+   "up_share": 54.8,
    "beat_costs_share": 45.2
   }
  },
  "after_their_sells": {
   "1h": {
-   "n": 3377,
-   "avg_pct": -0.089,
-   "up_share": 46.9,
-   "beat_costs_share": 14.6
+   "n": 3380,
+   "avg_pct": -0.077,
+   "up_share": 47.1,
+   "beat_costs_share": 15.0
   },
   "4h": {
-   "n": 3373,
-   "avg_pct": -0.134,
-   "up_share": 47.7,
-   "beat_costs_share": 27.7
+   "n": 3378,
+   "avg_pct": -0.107,
+   "up_share": 48.3,
+   "beat_costs_share": 28.3
   },
   "24h": {
-   "n": 3320,
-   "avg_pct": -0.805,
-   "up_share": 43.2,
-   "beat_costs_share": 35.3
+   "n": 3285,
+   "avg_pct": -0.776,
+   "up_share": 43.5,
+   "beat_costs_share": 35.7
   }
  },
  "after_big_buys": {
   "1h": {
-   "n": 122,
-   "avg_pct": 0.261,
-   "up_share": 55.7,
-   "beat_costs_share": 27.0
+   "n": 124,
+   "avg_pct": 0.267,
+   "up_share": 56.5,
+   "beat_costs_share": 27.4
   },
   "4h": {
-   "n": 122,
-   "avg_pct": 0.319,
-   "up_share": 54.9,
-   "beat_costs_share": 32.8
+   "n": 124,
+   "avg_pct": 0.323,
+   "up_share": 54.8,
+   "beat_costs_share": 33.1
   },
   "24h": {
-   "n": 121,
-   "avg_pct": -0.33,
-   "up_share": 49.6,
-   "beat_costs_share": 38.8
+   "n": 123,
+   "avg_pct": -0.251,
+   "up_share": 50.4,
+   "beat_costs_share": 39.8
   }
  },
  "normal": {
   "1h": {
    "n": 23166,
-   "avg_pct": -0.035,
-   "up_share": 48.4,
-   "beat_costs_share": 15.9
+   "avg_pct": 0.004,
+   "up_share": 49.8,
+   "beat_costs_share": 15.8
   },
   "4h": {
    "n": 23127,
    "avg_pct": -0.043,
-   "up_share": 46.5,
-   "beat_costs_share": 26.9
+   "up_share": 46.1,
+   "beat_costs_share": 27.6
   },
   "24h": {
    "n": 22932,
-   "avg_pct": -0.266,
-   "up_share": 45.1,
-   "beat_costs_share": 36.8
+   "avg_pct": -0.265,
+   "up_share": 45.2,
+   "beat_costs_share": 37.0
   }
  },
  "cost_pct": 0.7,
  "lag_min": 2,
  "timing": {
   "their_buys": {
-   "judged": 415,
-   "good_pct": 23.1,
+   "judged": 408,
+   "good_pct": 22.8,
    "late_pct": 1.7,
-   "wait_pct": 16.6,
+   "wait_pct": 16.9,
    "flat_pct": 58.6,
-   "median_run_up_pct": 0.64
+   "median_run_up_pct": 0.62
   },
   "their_exits": {
-   "judged": 295,
-   "too_early_pct": 16.6,
-   "good_pct": 20.7,
-   "about_right_pct": 62.7,
+   "judged": 296,
+   "too_early_pct": 16.9,
+   "good_pct": 20.6,
+   "about_right_pct": 62.5,
    "avg_missed_when_early_pct": 7.88
   }
  },
@@ -116,7 +116,7 @@
   "lookback_hours": 24
  },
  "vs_lab": {
-  "our_buys": 99,
+  "our_buys": 100,
   "they_bought_first": 4,
   "they_bought_first_pct": 4.0,
   "median_minutes_ahead_on_buys": 496.7,
@@ -126,13 +126,13 @@
   "median_minutes_ahead_on_sells": null,
   "lookback_hours": 24
  },
- "updated": "2026-12-10T02:30:41.369183+00:00",
+ "updated": "2026-12-10T03:10:20.873464+00:00",
  "traders": 40,
- "events": 7148,
+ "events": 7160,
  "events_on_our_coins_by_action": {
-  "buy": 415,
-  "sell": 3377,
-  "close long": 295,
-  "close short": 3061
+  "buy": 408,
+  "sell": 3380,
+  "close long": 296,
+  "close short": 3076
  }
 }
