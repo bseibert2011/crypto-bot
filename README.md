@@ -1,26 +1,26 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 10, 05:45 PM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 10, 06:00 PM ET_
 
 | | |
 |---|---|
-| **Total value** | **$448.16** (-10.4% vs $500.00 start) |
+| **Total value** | **$443.31** (-11.3% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $445.29 (stops opening trades if total value falls to $250.00) |
-| Cash | $87.78 |
-| Closed trades | 8 (2 wins, 25% win rate), net -$37.84 |
+| Trading money | $440.43 (stops opening trades if total value falls to $250.00) |
+| Cash | $266.22 |
+| Closed trades | 9 (2 wins, 22% win rate), net -$46.44 |
 
 ## Open trades
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| AAVE/USD | 93.2932 | 89.65 | -3.9% | 89.5615 | Dec 10 01:15 AM |
-| SUSHI/USD | 0.133033 | 0.12885 | -3.1% | 0.127712 | Dec 10 09:00 AM |
+| SUSHI/USD | 0.133033 | 0.12595 | -5.3% | 0.127712 | Dec 10 09:00 AM |
 
 ## Last 15 closed trades
 
 | Closed | Coin | Result | Why it closed | Held |
 |---|---|---|---|---|
+| Dec 10 06:00 PM | AAVE/USD | -$8.60 (-4.6%) | stop | 16.8h |
 | Dec 10 08:31 AM | GRT/USD | -$8.87 (-4.7%) | stop | 5.8h |
 | Dec 10 02:15 AM | SHIB/USD | $0.39 (+0.2%) | time | 24.0h |
 | Dec 10 12:48 AM | SUSHI/USD | $5.36 (+2.9%) | trail | 8.6h |
