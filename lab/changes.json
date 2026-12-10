@@ -782,5 +782,85 @@
   "name": "Test schedules chained",
   "reason": "With Brandon's go-ahead: the 2-year check reruns on any lab-code change; the deep check starts when the 2-year check finishes (it used to race it and read the previous results); the data-quality check runs daily",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L6",
+  "name": "Bounce after a 8% drop \u00b7 5m \u00b7 limit buys lower",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+1.55% vs random -0.17%) but its exits or costs give it back; entries went its way first 50% of the time (random 42%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "R121001",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down/chop market only",
+  "reason": "made money in both halves of the 90-day test (+41.1%, 52 trades, profit factor 2.24; last 30 days on its own: $+2559.22 over 24 trades, profit factor 2.54)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "B",
+  "name": "Current bot, looks every 5 min",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.39% vs random -0.17%) but its exits or costs give it back; entries went its way first 47% of the time (random 42%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "W121002",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more",
+  "reason": "made money in both halves of the 90-day test (+24.4%, 35 trades, profit factor 2.27; last 30 days on its own: $+852.79 over 12 trades, profit factor 2.1)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "O",
+  "name": "Fast breakout, no filters",
+  "reason": "made room for a stronger new strategy",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "W121003",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -0.3% or more",
+  "reason": "made money in both halves of the 90-day test (+22.7%, 33 trades, profit factor 2.12; last 30 days on its own: $+856.51 over 12 trades, profit factor 2.11)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "V",
+  "name": "Small volume spike, no filters, every minute",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121005",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
+  "reason": "Rescued by the 2-year check: N120816 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "R",
+  "name": "Momentum burst, every minute",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121006",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
+  "reason": "Rescued by the 2-year check: S121015 with one fix (only in up / chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]

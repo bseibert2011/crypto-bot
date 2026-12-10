@@ -1,60 +1,60 @@
 {
  "after_their_buys": {
   "1h": {
-   "n": 263,
-   "avg_pct": 0.17,
-   "up_share": 52.5,
+   "n": 282,
+   "avg_pct": 0.127,
+   "up_share": 50.7,
    "beat_costs_share": 20.2
   },
   "4h": {
-   "n": 263,
-   "avg_pct": 0.128,
-   "up_share": 55.1,
-   "beat_costs_share": 33.5
+   "n": 282,
+   "avg_pct": 0.021,
+   "up_share": 55.3,
+   "beat_costs_share": 34.4
   },
   "24h": {
-   "n": 262,
-   "avg_pct": 0.265,
-   "up_share": 54.6,
-   "beat_costs_share": 46.9
+   "n": 282,
+   "avg_pct": 0.216,
+   "up_share": 56.0,
+   "beat_costs_share": 48.6
   }
  },
  "after_their_sells": {
   "1h": {
-   "n": 2962,
-   "avg_pct": -0.061,
+   "n": 3016,
+   "avg_pct": -0.058,
    "up_share": 47.7,
    "beat_costs_share": 15.2
   },
   "4h": {
-   "n": 2954,
+   "n": 2996,
    "avg_pct": -0.076,
-   "up_share": 48.2,
-   "beat_costs_share": 28.4
+   "up_share": 48.1,
+   "beat_costs_share": 28.5
   },
   "24h": {
-   "n": 2868,
-   "avg_pct": -0.64,
-   "up_share": 45.0,
-   "beat_costs_share": 36.7
+   "n": 2938,
+   "avg_pct": -0.671,
+   "up_share": 44.6,
+   "beat_costs_share": 36.2
   }
  },
  "after_big_buys": {
   "1h": {
-   "n": 36,
-   "avg_pct": 0.626,
-   "up_share": 63.9,
-   "beat_costs_share": 36.1
+   "n": 35,
+   "avg_pct": 0.641,
+   "up_share": 62.9,
+   "beat_costs_share": 37.1
   },
   "4h": {
-   "n": 36,
-   "avg_pct": 1.079,
-   "up_share": 63.9,
-   "beat_costs_share": 41.7
+   "n": 35,
+   "avg_pct": 1.138,
+   "up_share": 65.7,
+   "beat_costs_share": 42.9
   },
   "24h": {
    "n": 35,
-   "avg_pct": 0.353,
+   "avg_pct": 0.344,
    "up_share": 48.6,
    "beat_costs_share": 40.0
   }
@@ -62,77 +62,77 @@
  "normal": {
   "1h": {
    "n": 23166,
-   "avg_pct": -0.045,
-   "up_share": 44.7,
-   "beat_costs_share": 14.7
+   "avg_pct": 0.005,
+   "up_share": 49.9,
+   "beat_costs_share": 15.8
   },
   "4h": {
    "n": 23127,
-   "avg_pct": -0.038,
-   "up_share": 47.7,
-   "beat_costs_share": 27.6
+   "avg_pct": -0.043,
+   "up_share": 46.1,
+   "beat_costs_share": 27.7
   },
   "24h": {
    "n": 22932,
-   "avg_pct": -0.258,
-   "up_share": 45.5,
-   "beat_costs_share": 37.2
+   "avg_pct": -0.264,
+   "up_share": 45.1,
+   "beat_costs_share": 37.0
   }
  },
  "cost_pct": 0.7,
  "lag_min": 2,
  "timing": {
   "their_buys": {
-   "judged": 263,
-   "good_pct": 24.7,
-   "late_pct": 0.8,
-   "wait_pct": 16.7,
-   "flat_pct": 57.8,
+   "judged": 282,
+   "good_pct": 24.5,
+   "late_pct": 0.7,
+   "wait_pct": 19.1,
+   "flat_pct": 55.7,
    "median_run_up_pct": 0.65
   },
   "their_exits": {
-   "judged": 209,
-   "too_early_pct": 17.7,
-   "good_pct": 15.8,
-   "about_right_pct": 66.5,
-   "avg_missed_when_early_pct": 7.73
+   "judged": 214,
+   "too_early_pct": 18.2,
+   "good_pct": 14.5,
+   "about_right_pct": 67.3,
+   "avg_missed_when_early_pct": 7.71
   }
  },
  "holds": {
-  "trades": 99,
-  "median_hours": 4.25,
-  "median_move_pct": -0.01,
-  "won_share": 49.5
+  "trades": 104,
+  "median_hours": 5.31,
+  "median_move_pct": 0.05,
+  "won_share": 51.9
  },
  "vs_contest_bot": {
-  "our_buys": 9,
+  "our_buys": 10,
   "they_bought_first": 0,
   "they_bought_first_pct": 0.0,
   "median_minutes_ahead_on_buys": null,
   "we_paid_more_pct_median": null,
-  "our_sells": 7,
+  "our_sells": 8,
   "they_sold_first": 1,
   "median_minutes_ahead_on_sells": 1071.2,
   "lookback_hours": 24
  },
  "vs_lab": {
-  "our_buys": 129,
+  "our_buys": 139,
   "they_bought_first": 12,
-  "they_bought_first_pct": 9.3,
+  "they_bought_first_pct": 8.6,
   "median_minutes_ahead_on_buys": 1311.5,
   "we_paid_more_pct_median": 7.3,
-  "our_sells": 66,
+  "our_sells": 81,
   "they_sold_first": 12,
   "median_minutes_ahead_on_sells": 708.2,
   "lookback_hours": 24
  },
- "updated": "2026-12-10T12:34:39.887308+00:00",
+ "updated": "2026-12-10T15:06:48.541131+00:00",
  "traders": 40,
- "events": 6324,
+ "events": 6401,
  "events_on_our_coins_by_action": {
-  "buy": 263,
-  "sell": 2970,
-  "close long": 212,
-  "close short": 2879
+  "buy": 282,
+  "sell": 3021,
+  "close long": 216,
+  "close short": 2882
  }
 }
