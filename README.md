@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 10, 06:15 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 10, 06:30 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$466.64** (-6.7% vs $500.00 start) |
+| **Total value** | **$464.22** (-7.2% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $463.77 (stops opening trades if total value falls to $250.00) |
+| Trading money | $461.34 (stops opening trades if total value falls to $250.00) |
 | Cash | $93.81 |
 | Closed trades | 7 (2 wins, 29% win rate), net -$28.96 |
 
@@ -14,8 +14,8 @@ _Paper money. Updated every 15 minutes. Last update: Dec 10, 06:15 AM ET_
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| AAVE/USD | 93.2932 | 93.97 | +0.7% | 89.5615 | Dec 10 01:15 AM |
-| GRT/USD | 0.0154544 | 0.0150565 | -2.6% | 0.0148363 | Dec 10 02:45 AM |
+| AAVE/USD | 93.2932 | 93.085 | -0.2% | 89.5615 | Dec 10 01:15 AM |
+| GRT/USD | 0.0154544 | 0.015002 | -2.9% | 0.0148363 | Dec 10 02:45 AM |
 
 ## Last 15 closed trades
 
