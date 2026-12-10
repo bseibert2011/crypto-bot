@@ -261,6 +261,9 @@ All of these, then Claude proposes it to Brandon with the numbers (a pull reques
 - **Holds up in the 2-year check** (lab/longcheck/README.md): made money in 3 of the 4 six-month periods, profit
   factor 1.1+, 50+ trades, and over the 3 periods that don't overlap the 90-day test it was picked on: profit in 2
   of them and a profit on average (added 2026-12-09). 90 days can be one kind of market; Grok's 3-year tests show most short-term winners fade.
+- **Lasts since 2020 in the deep check** (lab/deepcheck/README.md, added 2026-12-09 after Grok showed the 11 AM short
+  that won every period of our 2 years lost badly over 2020-2024): made money in all active years but one, beating random
+  entries with the same exit, in years Bitcoin rose and years it fell. Two years can be one kind of market.
 - **Big-firm scorecard, as evidence grades, not pass/fail** (added 2026-12-09 from Brandon's "how would a big firm
   test this" checklist; changed the same day after Grok's pushback and a check of our sample sizes). A hard t-stat 3
   or deflated Sharpe 0.95 on 90 days fails even a strategy with a genuinely excellent Sharpe of 3, every time, so

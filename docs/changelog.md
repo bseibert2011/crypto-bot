@@ -154,3 +154,7 @@
   UC4 with the rescue exit (+0.96% a trade, 3 of 4 periods, only 1 of 5 other hours also works, not riding Bitcoin) and
   Grok's flush bounce on 4-hour candles (+3.32% a trade, 4 of 4 periods). Chart versions that hold up with a real entry
   now join the lab like rescues. Fixed: two 2-year runs finishing close together collided when saving.
+- 2026-12-09 (night): deep check (bot/lab/deepcheck.py, weekly after the 2-year check): finalists replayed year by year
+  since 2020, next to random entries with the same exit. Grok's 6-year test showed the 11 AM short lost badly in
+  2020-2024 although it won every period of our 2 years; the deep check is our own test of that, and "lasts since 2020"
+  is now a contest-switch condition.

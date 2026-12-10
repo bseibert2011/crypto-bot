@@ -1,0 +1,52 @@
+name: lab deep check
+# The deep check (bot/lab/deepcheck.py): the 2-year check's finalists replayed year by year since 2020, next to
+# random entries with the same exit. Weekly after the 2-year check, and on demand. Never touches the contest bot.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bot/lab/deepcheck.py", ".github/workflows/lab-deepcheck.yml"]
+  schedule:
+    - cron: "43 12 * * 0"      # Sundays, about 7:45 AM Eastern (after the 2-year check)
+permissions:
+  contents: write
+concurrency:
+  group: lab-deepcheck
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Saved price history (only new candles are downloaded)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: lab-deep-cache-${{ github.run_id }}
+          restore-keys: lab-deep-cache-
+      - run: python -m bot.lab.deepcheck
+      - name: Save results
+        run: |
+          git config user.name "crypto-bot"
+          git config user.email "actions@users.noreply.github.com"
+          # the results are rebuilt from scratch each run, so on top of the newest main our files simply win
+          # (two runs finishing close together used to collide here and lose the second run's results)
+          rm -rf /tmp/deepcheck && cp -r lab/deepcheck /tmp/deepcheck
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf lab/deepcheck && cp -r /tmp/deepcheck lab/deepcheck
+            git add lab/deepcheck
+            git diff --cached --quiet && exit 0
+            git commit -qm "lab deep check $(date -u +%Y-%m-%d)"
+            git push -q && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
