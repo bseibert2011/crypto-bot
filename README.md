@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 09, 08:45 PM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 09, 09:00 PM ET_
 
 | | |
 |---|---|
-| **Total value** | **$461.15** (-7.8% vs $500.00 start) |
+| **Total value** | **$460.63** (-7.9% vs $500.00 start) |
 | Vault (locked profit) | $0.00 |
-| Trading money | $461.15 (stops opening trades if total value falls to $250.00) |
+| Trading money | $460.63 (stops opening trades if total value falls to $250.00) |
 | Cash | $88.98 |
 | Closed trades | 5 (0 wins, 0% win rate), net -$34.71 |
 
@@ -15,7 +15,7 @@ _Paper money. Updated every 15 minutes. Last update: Dec 09, 08:45 PM ET_
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
 | SHIB/USD | 3.3033e-06 | 3.265e-06 | -1.2% | 3.17117e-06 | Dec 09 02:15 AM |
-| SUSHI/USD | 0.125025 | 0.12435 | -0.5% | 0.120024 | Dec 09 04:15 PM |
+| SUSHI/USD | 0.125025 | 0.124 | -0.8% | 0.120024 | Dec 09 04:15 PM |
 
 ## Last 15 closed trades
 
