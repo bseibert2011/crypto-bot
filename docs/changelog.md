@@ -176,3 +176,7 @@
 - 2026-12-10 (Brandon: change the workflows if needed): the 2-year check reruns on any lab-code change (not just its
   own file), the deep check starts when the 2-year check finishes (it used to start at the same time and read the
   previous results), and the data-quality check runs daily (stale since Dec 8). Contest bot workflow unchanged.
+- 2026-12-10 (afternoon): first slow-exit (H48) results: random entries held 48 h lose 0.57% a trade (rule (a) line
+  0.55%: failed narrowly); H48 beats the own exits for 11 of 19 entries (rule (b) needed 2/3: failed), helping buys
+  (+0.34% a trade) but not shorts; 4 entries beat random in all 4 periods with H48 (W120901, BE1, S120708 and the 11 AM
+  placebo UC4) and now go to the deep check. With the cost fix random longs lose 0.55% a trade with normal exits (was 1.03%).

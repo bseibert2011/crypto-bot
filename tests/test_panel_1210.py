@@ -185,3 +185,18 @@ def test_stock_bars_merge_and_refresh_only_in_market_hours():
     assert not col.refresh_stocks(datetime(2026, 12, 8, 23, 0, tzinfo=timezone.utc))   # 18:00 ET
     assert not col.refresh_stocks(datetime(2026, 12, 25, 16, 0, tzinfo=timezone.utc))  # Christmas
     assert Src.calls == 1 and col._hist["stocks"]["spx"] == [(a, 1, 1.3)]
+
+
+def test_slow_entry_real_needs_every_period_and_reaches_the_deep_check(tmp_path, monkeypatch):
+    row = {"id": "B", "h48_periods": [0.5, 0.3, 0.1, 0.6], "random_periods": [-0.5, -0.5, -0.5, -0.5]}
+    assert longcheck.slow_entry_real(row)
+    assert not longcheck.slow_entry_real({**row, "h48_periods": [0.5, 0.3, -0.4, 0.6]})     # 0.1 short in one period
+    assert not longcheck.slow_entry_real({**row, "id": "Y"})                               # never a control
+    lc = tmp_path / "longcheck"
+    lc.mkdir()
+    (lc / "results.json").write_text(json.dumps({"results": [], "slow_exit": [{**row, "trades": 300}]}))
+    (lc / "rescued.json").write_text("[]")
+    pool = [{"id": "B", "name": "b", "family": "momentum", "check_every": 5, "set": {"take_profit_r": 2.0}}]
+    monkeypatch.setattr(deepcheck, "load", lambda: {"strategies": pool})
+    (s, n), = deepcheck.finalists(tmp_path)
+    assert s["id"] == "B~H48" and n == 300 and s["set"]["time_stop_hours"] == 48 and s["set"]["take_profit_r"] is None

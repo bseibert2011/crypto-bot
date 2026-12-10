@@ -229,7 +229,20 @@ def slow_exit_table(variants, per_res, mask):
                     "own": pt(own_id), "own_unseen": pt(own_id, mask), "h48": pt(v["id"]), "h48_unseen": pt(v["id"], mask),
                     "trades": n(v["id"]), "random": pt(rid), "random_unseen": pt(rid, mask),
                     "h48_periods": per_period(v["id"]), "random_periods": per_period(rid)})
+        out[-1]["real"] = slow_entry_real(out[-1])
     return out
+
+
+SLOW_EDGE = 0.2      # % a trade over random entries held the same way, in every period (P12100101 rule (c))
+
+
+def slow_entry_real(row):
+    """P12100101 rule (c), frozen 2026-12-10: the H48 version beats random entries of the same side held the same way
+    by SLOW_EDGE+ a trade in every period."""
+    if row.get("id") in CONTROLS:
+        return False
+    pairs = list(zip(row.get("h48_periods") or [], row.get("random_periods") or []))
+    return bool(pairs) and all(a is not None and b is not None and a - b >= SLOW_EDGE for a, b in pairs)
 
 
 def coins_won(trade_lists, min_trades=3):

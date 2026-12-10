@@ -16,7 +16,7 @@ from pathlib import Path
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
-from bot.lab.longcheck import CONTROLS, chart_versions, per_trade, slice_bars, twins, unjudgeable
+from bot.lab.longcheck import CONTROLS, H48, chart_versions, per_trade, slice_bars, slow_entry_real, twins, unjudgeable
 from bot.lab.variants import load
 from bot.lab import context, regime
 
@@ -109,8 +109,23 @@ def finalists(lab, ids=None):
     edge = [e["id"] for e in lc.get("edge_check", []) if "the entry adds" in e.get("verdict", "")]
     held = [r["id"] for r in lc.get("results", []) if r.get("holds_up") and r["id"] not in CONTROLS]
     resc = [x["id"] for x in lc.get("rescue", []) if x.get("rescued")]
-    want = ids or list(dict.fromkeys(edge + held + resc))
+    slow = []                     # entries whose 48-hour version beat random entries in every period (P12100101)
+    for x in lc.get("slow_exit", []):
+        if slow_entry_real(x) and x["id"] in pool:
+            pool[f"{x['id']}~H48"] = slow_version(pool[x["id"]])
+            n2y[f"{x['id']}~H48"] = x.get("trades")
+            slow.append(f"{x['id']}~H48")
+    want = ids or list(dict.fromkeys(edge + held + resc + slow))
     return [(pool[i], n2y.get(i) or 100) for i in want if i in pool]
+
+
+def slow_version(s):
+    """The 2-year check's H48 version of a strategy (same settings as longcheck.slow_exit_versions)."""
+    from bot.lab.variants import params_for
+    p = params_for(s, json.loads((ROOT / "config" / "params.json").read_text()))
+    return {**s, "id": f"{s['id']}~H48", "name": f"{s['name']} · held 48 h, fixed 8% stop", "slow_of": s["id"],
+            "set": {**s.get("set", {}), **H48, "position_pct": round(p["position_pct"] / 2, 4),
+                    "max_positions": int(p["max_positions"]) * 2}}
 
 
 def years(start, end):
