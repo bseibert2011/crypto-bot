@@ -1,23 +1,23 @@
 # Top traders (Hyperliquid)
 
-Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 4,986 of their trades on our coins in the last 90 days.
+Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 7,148 of their trades on our coins in the last 90 days.
 
 What the price did on Coinbase after their trades, starting 2 minutes later (we can't copy instantly). A copy only pays if the move beats about 0.7% in costs.
 
 | After... | Times | 1 hour | 4 hours | 24 hours |
 |---|---|---|---|---|
-| they bought (opened a long) | 292 | +0.25% (52.1% up) | +0.24% (54.1% up) | -0.06% (44.6% up) |
-| they bought $250k or more | 78 | +0.22% (51.3% up) | +0.42% (56.4% up) | -1.31% (31.2% up) |
-| they sold (opened a short) | 2268 | -0.07% (47.7% up) | -0.09% (46.7% up) | -0.81% (43.2% up) |
-| any moment (normal) | 23166 | +0.05% (51.4% up) | -0.04% (47.6% up) | -0.27% (45.0% up) |
+| they bought (opened a long) | 415 | +0.12% (51.8% up) | +0.02% (53.7% up) | +0.05% (54.6% up) |
+| they bought $250k or more | 122 | +0.26% (55.7% up) | +0.32% (54.9% up) | -0.33% (49.6% up) |
+| they sold (opened a short) | 3377 | -0.09% (46.9% up) | -0.13% (47.7% up) | -0.81% (43.2% up) |
+| any moment (normal) | 23166 | -0.04% (48.4% up) | -0.04% (46.5% up) | -0.27% (45.1% up) |
 
 ## How they time it
 
-- **Their buys (292):** 30.8% good timing (rose first), 3.1% late (chased a run-up, then dipped), 19.2% could have waited. Typical run-up in the hour before their buy: 1.09%. (Risk unit taken as 5%.)
-- **Their exits (292):** 15.1% too early (price kept rising), 32.5% good (price fell), 52.4% about right; when early, it rose another 11.51% on average.
-- **How long they hold:** median 3.86 hours over 178 round trips; 42.7% closed higher than they bought; median move -0.09%.
-- **Them vs our contest bot:** on 0.0% of our 7 buys, a top trader had bought the same coin in the 24 h before, a median of None minutes ahead. On 0 of our 5 sells, one of them had already got out.
-- **Them vs our lab:** on 16.7% of our 96 buys, a top trader had bought the same coin in the 24 h before, a median of 430.5 minutes ahead, and we paid +5.10% vs their price. On 3 of our 36 sells, one of them had already got out.
+- **Their buys (415):** 23.1% good timing (rose first), 1.7% late (chased a run-up, then dipped), 16.6% could have waited. Typical run-up in the hour before their buy: 0.64%. (Risk unit taken as 5%.)
+- **Their exits (295):** 16.6% too early (price kept rising), 20.7% good (price fell), 62.7% about right; when early, it rose another 7.88% on average.
+- **How long they hold:** median 4.11 hours over 171 round trips; 45.6% closed higher than they bought; median move -0.07%.
+- **Them vs our contest bot:** on 0.0% of our 7 buys, a top trader had bought the same coin in the 24 h before, a median of None minutes ahead. On 1 of our 5 sells, one of them had already got out.
+- **Them vs our lab:** on 4.0% of our 99 buys, a top trader had bought the same coin in the 24 h before, a median of 496.7 minutes ahead, and we paid +2.20% vs their price. On 0 of our 44 sells, one of them had already got out.
 
 **Read with care:** these traders were picked *because* they did well recently, so their recent trades are bound to look good. This is a rough guide; the live lab's follow-the-top-traders strategies (SM1-SM4) are the real test, going forward.
 
@@ -25,43 +25,43 @@ What the price did on Coinbase after their trades, starting 2 minutes later (we 
 
 | Trader | Account | This month | All-time |
 |---|---|---|---|
-| 0xaea8…e59b | $2,038,587 | +323.7% ($1,886,462) | $10,431,721 |
-| 0x5962…ddf8 | $1,804,540 | +359.4% ($1,248,258) | $4,503,714 |
-| 0x6859…7e1e | $8,399,697 | +278.3% ($7,941,158) | $33,614,376 |
-| 0xccf1…0ab1 | $1,362,755 | +406.7% ($942,214) | $2,678,748 |
-| 0xdf60…d3c7 | $3,824,197 | +492.8% ($2,638,964) | $4,535,204 |
-| 0xdfe5…a402 | $839,941 | +273.5% ($2,228,225) | $2,871,463 |
-| 0xfce0…f4c0 | $4,795,407 | +261.0% ($2,658,103) | $12,738,188 |
-| 0x94b6…e5b3 | $671,702 | +440.3% ($484,862) | $979,018 |
-| 0xd494…a4e2 | $790,675 | +484.7% ($254,937) | $859,736 |
-| 0xb2b7…1a8c | $574,176 | +356.6% ($961,721) | $1,060,279 |
-| 0xfb18…eb17 | $3,565,929 | +278.0% ($6,138,511) | $7,671,217 |
-| 0x461c…d2f2 | $579,568 | +317.7% ($441,374) | $1,162,383 |
-| 0x218a…7da2 | $13,012,687 | +206.3% ($23,460,897) | $35,680,317 |
-| 0x3fc5…c0c1 | $8,950,751 | +214.8% ($2,938,142) | $23,572,913 |
-| 0x4211…b9ef | $253,266 | +386.9% ($88,935) | $401,262 |
-| 0xe61a…7f0e | $290,019 | +496.0% ($241,358) | $280,019 |
-| 0xaf6f…efc7 | $269,957 | +428.4% ($96,859) | $343,222 |
-| 0xb0fb…1326 | $581,093 | +227.2% ($1,438,238) | $7,783,275 |
-| 0xb245…68ba | $256,711 | +237.7% ($180,768) | $1,559,717 |
-| 0xf899…88db | $652,037 | +218.8% ($1,728,504) | $4,948,148 |
-| 0x404c…5f03 | $1,119,938 | +209.7% ($2,832,597) | $7,300,088 |
+| 0xaea8…e59b | $2,046,305 | +337.2% ($1,906,861) | $10,434,819 |
+| 0x5962…ddf8 | $1,790,496 | +357.4% ($1,241,324) | $4,489,670 |
+| 0xccf1…0ab1 | $1,327,884 | +424.1% ($921,343) | $2,643,878 |
+| 0x6859…7e1e | $8,673,864 | +279.9% ($7,950,128) | $33,630,017 |
+| 0xa4be…2520 | $106,087 | +356.4% ($215,772) | $1,656,598 |
+| 0xfce0…f4c0 | $4,829,588 | +282.5% ($2,682,270) | $12,796,403 |
+| 0xdfe5…a402 | $873,128 | +286.7% ($2,280,728) | $2,904,651 |
+| 0x3fc5…c0c1 | $9,008,556 | +258.3% ($3,009,146) | $23,630,718 |
+| 0x218a…7da2 | $13,218,394 | +239.6% ($24,097,452) | $35,894,084 |
+| 0x404c…5f03 | $1,173,480 | +258.3% ($2,909,946) | $7,353,630 |
+| 0xbfc7…80b4 | $4,530,706 | +224.7% ($5,449,984) | $19,817,298 |
+| 0xfb18…eb17 | $3,815,143 | +289.2% ($6,387,725) | $7,920,431 |
+| 0xd09d…0044 | $279,286 | +261.4% ($1,495,140) | $1,858,619 |
+| 0xd494…a4e2 | $775,563 | +462.3% ($243,136) | $844,624 |
+| 0xf899…88db | $754,861 | +240.3% ($1,752,585) | $5,050,971 |
+| 0xb245…68ba | $273,104 | +259.3% ($197,161) | $1,576,110 |
+| 0x45d2…4029 | $45,215,693 | +198.0% ($37,329,482) | $112,546,389 |
+| 0xb0fb…1326 | $579,077 | +224.8% ($1,408,130) | $7,781,259 |
+| 0x7d5c…5d48 | $485,817 | +464.3% ($241,547) | $466,804 |
+| 0x08bf…7872 | $2,792,969 | +272.2% ($5,385,177) | $5,422,748 |
+| 0x461c…d2f2 | $544,273 | +292.3% ($406,081) | $1,127,090 |
+| 0xb2b7…1a8c | $525,468 | +300.2% ($887,194) | $1,011,571 |
 | 0xcf90…5c0e | $13,479,094 | +349.3% ($10,479,093) | $13,531,550 |
-| 0xdd97…c610 | $2,280,716 | +210.0% ($571,527) | $6,181,043 |
-| 0xf62e…2f30 | $319,955 | +221.0% ($587,447) | $6,527,580 |
-| 0xbfc7…80b4 | $4,522,367 | +181.1% ($5,068,124) | $19,808,958 |
-| 0xd09d…0044 | $264,302 | +218.4% ($1,407,464) | $1,843,499 |
-| 0xa1d4…c07c | $682,128 | +411.5% ($215,801) | $633,807 |
-| 憨巴小龙 | $3,217,999 | +173.6% ($4,963,587) | $64,519,891 |
-| 0x300b…060f | $174,276 | +417.2% ($153,274) | $166,689 |
-| 0xf215…4d85 | $1,601,723 | +468.5% ($880,821) | $706,059 |
-| 0x52af…9eec | $124,278 | +316.2% ($188,210) | $197,977 |
-| 0x08bf…7872 | $2,637,686 | +217.1% ($5,218,529) | $5,267,465 |
-| 0x7c27…c626 | $1,836,671 | +309.2% ($1,481,555) | $2,051,300 |
-| 0x4272…a088 | $429,698 | +294.7% ($624,318) | $625,282 |
-| 0xb765…0dbc | $935,263 | +402.1% ($55,039) | $648,007 |
-| 0x9b5a…053c | $516,406 | +311.6% ($400,700) | $649,371 |
-| 0xafd2…d797 | $798,285 | +264.0% ($1,017,842) | $1,239,042 |
-| 0x77ee…2902 | $2,740,159 | +228.6% ($6,076,646) | $4,554,471 |
-| 0x6df9…b734 | $3,341,155 | +147.3% ($7,575,361) | $13,125,462 |
-| 0x7737…bf66 | $44,845,737 | +213.2% ($7,961,450) | $59,814,765 |
+| 0xdd97…c610 | $2,280,165 | +209.3% ($569,743) | $6,180,492 |
+| 0x369d…d251 | $1,875,470 | +193.1% ($263,910) | $5,668,756 |
+| 0x300b…060f | $179,079 | +462.1% ($160,159) | $171,492 |
+| 0x5e9e…35ee | $1,191,576 | +369.5% ($3,069,279) | $1,319,688 |
+| 0xa1d4…c07c | $682,535 | +414.0% ($217,082) | $634,214 |
+| 0xd901…d975 | $3,805,723 | +262.1% ($1,598,827) | $6,317,579 |
+| 憨巴小龙 | $3,347,437 | +175.7% ($5,067,282) | $64,649,330 |
+| 0x7c27…c626 | $1,868,252 | +337.1% ($1,536,441) | $2,082,914 |
+| 0xb765…0dbc | $952,821 | +441.7% ($60,467) | $653,435 |
+| 0x7688…6451 | $398,436 | +307.6% ($144,472) | $630,014 |
+| 0x469e…58a5 | $11,797,290 | +218.2% ($5,565,126) | $21,583,147 |
+| 0x3440…32c5 | $1,445,310 | +176.6% ($3,317,080) | $5,801,356 |
+| 0xed48…7c9b | $964,818 | +180.5% ($1,120,583) | $3,543,711 |
+| BoobsAreFantastic | $810,739 | +280.7% ($579,469) | $1,286,917 |
+| 0xafd2…d797 | $863,050 | +285.2% ($1,099,633) | $1,320,833 |
+| 0xfeec…4e9c | $1,064,375 | +177.6% ($955,200) | $13,188,691 |
+| 0x52af…9eec | $124,270 | +316.2% ($188,202) | $197,969 |

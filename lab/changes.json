@@ -566,5 +566,69 @@
   "name": "Raw signal test: every signal scored without the account rules",
   "reason": "Brandon: don't let the rules we set make us miss a winning strategy. Signals a strategy skipped (slots full, cash floor, pauses, wait after a loss) were never scored. Now every signal is traded on its own in the 90-day test, with the strategy's exits and real costs, next to random signals; strategies whose signals win but whose normal run lost get a version with more room (MR ids)",
   "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L7",
+  "name": "Random entries, limit buys (control)",
+  "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.29% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "S121015",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m",
+  "reason": "made money in both halves of the 90-day test (+16.9%, 73 trades, profit factor 1.3)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "X",
+  "name": "Moving-average cross, any trend",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121001",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart \u00b7 only in chop markets",
+  "reason": "Rescued by the 2-year check: BE1@4h with one fix (only in chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "H",
+  "name": "Moving-average cross",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121002",
+  "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
+  "reason": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "N",
+  "name": "Volume spike, tight exits",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121003",
+  "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days \u00b7 4-hour chart",
+  "reason": "Rescued by the 2-year check: G5 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]
