@@ -177,8 +177,6 @@ Grok changed (Dec 9; its change log started today; [contest] = Grok's live crypt
 - Also in the reports, not the log: a clock bug in Grok's timeframe sweep meant the 96-hour time limit never fired.
   Grok has not fixed the sweep yet. Our lab doesn't share that code or its pandas time maths (checked read-only), so it's not affected.
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-10T01:59:41Z (2026-12-09 8:59 PM ET).
-
 ## 2026-12-09 night: the 11 AM short, rule by rule (Brandon asked to compare the test settings)
 Same idea, small differences. Ours: Coinbase 15-min candles; coin +1% from 10 to 11 AM ET AND Bitcoin +0.4% that hour;
 NYSE trading days only; stop 1.5x the hour's move (1.5%-8%; the label "stop x2" was wrong, it didn't change this
@@ -188,3 +186,26 @@ candles (Coinbase spot cross-check agrees); coin +1% hour; stop 2x the 1-hour AT
 same result (ours +9.0/+11.8/+3.2/+14.7% per 6 months, Grok's +2.1/+15.1/+4.8/+18.5%), so the settings aren't the
 difference: the years are. 2020-Nov 2024 (Grok): -85%, worst of 24 hours, loses even before costs, in rising and
 falling Bitcoin months alike. Our deep check reruns our exact rules on 2020-2024.
+
+## Feed check 2026-12-10 morning (8:15 AM ET)
+- **Grok's tape: 5,267 closed (824 new), -1.2% a trade on the new ones (PF 0.45): longs -0.7% (PF 0.61), shorts -1.5% (PF 0.36).**
+  Overnight (Dec 10, midnight to noon UTC) nearly everything hit its stop on both sides (437 of 463 closed trades opened today; win
+  rate 0-15%), mostly 15-minute strategies in a choppy, risk-off market. Only two families were positive on 40+ new trades:
+  hammer-sweep longs (+1.1%, 44) and RSI-2 mean-reversion longs (+0.3%, 73). One night, and 824 trades are only 412 coin-hours: a hypothesis.
+- **Two Dec 9 evening reports we hadn't noted, both fail.** CRASH_BASKET: buying BTC or BTC+ETH after a crash day (3+ coins
+  crashing) earns nothing (18 arms, -0.85% to +0.15% a trade, 2024-25), so the bounce's edge is in the coins that crashed, not
+  the market's rebound. Best arm (buy the coins that signalled, hold 24h, no stop): +1.25% a crash day, PF 1.56, but t 1.45 on
+  76 days and a -51% worst drop. **Holding 48h lost in every arm (-0.7% to -1.4%): the bounce gives its gain back between 24h
+  and 48h.** FORECAST_FC1: 0 of 21 simple predictors (momentum, reversal, volatility, funding, ETH/BTC, breadth) called BTC's
+  next day better than "always up", so Grok adds no market-direction filter.
+- **Both labs point the same way on the hold.** Our 90-day test: G1 (8% drop bounce, 96h limit) -7.6% on 34 trades (PF 0.80),
+  while our short-hold bounces (6-12h) are already in the lab. Grok's 24h hold is a lead to watch, not a pass. 90 days:
+  G3 +11.5%, G4 +11.6%, G5 +9.1% (25 trades). Live since Dec 9: G3 and G4 one loss each (-1.9%, -1.4%); G1 and G5 no trades yet.
+- **Grok's live paper bot ($500 start): $488, one position open (DOT, +2.8%), no new trades since BONK stopped out Dec 9.**
+  Its frozen entry/exit candidates have 0 signals so far. Order flow, Hyperliquid traders and meme wallets: no new review since
+  Dec 9 morning; the opportunity screen was rebuilt with the same verdict.
+- Borrowed nothing: nothing new passes Grok's gate, and the lab is at its 90-strategy cap.
+
+Grok changed: nothing since the last check. Its change log's newest entry is still 5:59 PM Dec 9 (listed above).
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-10T13:00:25Z (2026-12-10 8:00 AM ET).
