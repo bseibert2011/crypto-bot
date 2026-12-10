@@ -1022,5 +1022,37 @@
   "name": "Short: Breakdown retest (2+ touches) \u00b7 1-hour chart",
   "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "C",
+  "name": "Current bot, looks every 1 min",
+  "reason": "made room for a stronger new strategy",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "R121005",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 down/chop market only",
+  "reason": "made money in both halves of the 90-day test (+28.9%, 60 trades, profit factor 1.87; last 30 days on its own: $+1748.94 over 29 trades, profit factor 1.95)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "I",
+  "name": "Volume spike",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121007",
+  "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
+  "reason": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]

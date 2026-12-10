@@ -41,7 +41,9 @@
    "about": "Same rules, checked every minute. Live lab only (past data is in 5-minute steps).",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy"
   },
   {
    "id": "D",
@@ -127,7 +129,9 @@
    "about": "A candle up 3%+ on 3x volume, Bitcoin not falling. Looks every 5 min.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "J",
@@ -4059,6 +4063,87 @@
    "added": "2026-12-10",
    "status": "active",
    "long_check": true
+  },
+  {
+   "id": "R121005",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 1.5,
+    "stop_atr": 3.0,
+    "stop_max": 0.18,
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "X120901",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Same as X120901, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 28.9,
+    "closed": 60,
+    "win_rate": 65.0,
+    "profit_factor": 1.87,
+    "max_drawdown_pct": -7.01
+   }
+  },
+  {
+   "id": "RS121007",
+   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.024,
+    "spike_vol": 3.2,
+    "stop_atr": 5.25,
+    "stop_max": 0.15,
+    "trail_start_r": 99,
+    "trail_atr": [
+     [
+      0.0,
+      5.1
+     ],
+     [
+      0.1,
+      6.1
+     ],
+     [
+      0.25,
+      7.1
+     ]
+    ],
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.5,
+    "max_positions": 2,
+    "chart": 240,
+    "take_profit_r": 3.0
+   },
+   "origin": "rescue",
+   "parent": "S120720@4h",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
   }
  ]
 }
