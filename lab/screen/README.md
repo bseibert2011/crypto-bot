@@ -2,7 +2,7 @@
 
 Every coin, every day: was there a chance at **+1.5R or better** (R = the distance to the bot's usual stop: 2x the 15-minute ATR, 4-12%), reached before the stop, within 24 hours? And every week, holding up to 7 days with a wider stop (2x the daily ATR, 6-25%)? Then: what showed up before those chances, found on the first 60 days and kept only if it still worked on the last 30 unseen days.
 
-**Daily:** 44.3% of coin-days had a long chance, 49.1% a short chance. **Weekly:** 12.0% of coin-weeks had a long chance, 44.4% a short chance.
+**Daily:** 44.2% of coin-days had a long chance, 49.1% a short chance. **Weekly:** 12.0% of coin-weeks had a long chance, 44.4% a short chance.
 
 Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.9% / 20.0%, 16:00 15.2% / 20.2%, 14:00 15.2% / 20.0%, 13:00 15.9% / 19.1%.
 
@@ -75,20 +75,20 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| daily swings, last 3 days vs last 30 1.35x or more | 1.34x / 1.35x | 16.25% vs 14.08% | 16921 |
+| daily swings, last 3 days vs last 30 1.36x or more | 1.34x / 1.35x | 16.27% vs 14.09% | 16904 |
 
 ## What came before a daily short chance
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
 | 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.95x / 2.8x | 67.67% vs 4.72% | 2184 |
-| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.6x / 2.32x | 56.13% vs 0.57% | 351 |
-| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +36.3% or more | 2.49x / 2.02x | 48.96% vs 0.0% | 96 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.6x / 2.81x | 67.95% vs 0.85% | 234 |
+| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +36.3% or more | 2.49x / 1.98x | 47.96% vs 0.0% | 98 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.98x / 2.12x | 51.28% vs 1.54% | 195 |
 | day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.11x / 1.96x | 47.44% vs 2.63% | 1638 |
 | S&P 500 today -0.4% to +0.3% and yesterday's close vs the 20-day low +36.3% or more | 1.96x / 2.58x | 62.41% vs 9.77% | 133 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 2.02x / 1.73x | 41.76% vs 2.2% | 273 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.27x / 1.54x | 37.36% vs 2.93% | 273 |
-| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +36.3% or more | 2.73x / 1.43x | 34.56% vs 15.21% | 217 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.39x / 1.54x | 37.36% vs 2.93% | 273 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 today -0.4% to +0.3% | 2.78x / 1.42x | 34.29% vs 2.64% | 2730 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 

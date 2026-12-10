@@ -1,161 +1,56 @@
 {
  "add": [
   {
-   "id": "X121001",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
-   "family": "early_signs",
+   "id": "W121004",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -1.1% or more",
+   "family": "momentum",
    "check_every": 5,
    "set": {
-    "conds": [
+    "mom_bars": 2,
+    "mom_pct": 0.027,
+    "mom_vol": 2.3,
+    "stop_atr": 3.4,
+    "stop_max": 0.12,
+    "trail_start_r": 2.0,
+    "trail_atr": [
      [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
+      0.0,
+      5.9
      ],
      [
-      "mom_1h",
-      0.005623125438608101,
+      0.1,
+      6.9
+     ],
+     [
+      0.25,
+      7.9
+     ]
+    ],
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.27,
+    "max_positions": 1,
+    "breakeven_r": 1.0,
+    "breakeven_lock": 0.003,
+    "when": [
+     [
+      "vix_day",
+      -0.01077,
       1e+18
      ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0
+    ]
    },
    "origin": "learned",
-   "parent": "D120802",
+   "parent": "BE1",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Same entries as D120802, but sells by 'target 3R'. Replayed on D120802's own entries, that exit averaged +0.69% per trade on the learn days and +3.44% on the unseen check days, vs +0.08% with its own exits.",
+   "about": "BE1, switched on only when VIX fear gauge today -1.1% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+772.07 vs $+342.26 for all its trades.",
    "past_test": {
-    "return_pct": 25.87,
-    "closed": 75,
-    "win_rate": 53.3,
-    "profit_factor": 1.49,
-    "max_drawdown_pct": -18.86
-   }
-  },
-  {
-   "id": "S121036",
-   "name": "Short: Bounce after a 10% drop \u00b7 5m \u00b7 down market \u00b7 1-hour chart \u00b7 breakeven after 0.75R",
-   "family": "drop_bounce",
-   "check_every": 5,
-   "set": {
-    "drop_bars": 5,
-    "drop_pct": 0.097,
-    "bounce_vol": 1.0,
-    "stop_atr": 3.0,
-    "stop_max": 0.17,
-    "trail_start_r": 1.4,
-    "trail_atr": [
-     [
-      0.0,
-      2.2
-     ],
-     [
-      0.1,
-      3.2
-     ],
-     [
-      0.25,
-      4.2
-     ]
-    ],
-    "time_stop_hours": 24,
-    "time_stop_min_gain": 0.023,
-    "regime": [
-     "down"
-    ],
-    "chart": 60,
-    "breakeven_r": 0.75,
-    "side": "short"
-   },
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. After a 10%+ drop over 5 candles, buys the first up candle on 1.0x volume; stop 3.0 ATR (max 17%), trails from 1.4x risk at 2.2 ATR, gives up after 24h under +2.3%. Only opens trades when the market is down (Bitcoin vs its 50-day average). Reads 1-hour candles instead of 15-minute ones (its signal, stop and trailing stop are measured on them). Once it is up 0.75x its risk, the stop moves to the buy price (+0.3% for costs), so a winner can't turn into a real loss.",
-   "origin": "search",
-   "added": "2026-12-10",
-   "status": "active",
-   "past_test": {
-    "return_pct": 15.39,
-    "closed": 20,
-    "win_rate": 60.0,
-    "profit_factor": 1.42,
-    "max_drawdown_pct": -10.33
-   }
-  },
-  {
-   "id": "X121003",
-   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5",
-   "family": "ema_cross",
-   "check_every": 15,
-   "set": {
-    "use_trend": false,
-    "btc_daily": true,
-    "stop_atr": 2.85,
-    "stop_max": 0.165,
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "side": "short",
-    "take_profit_r": 3.0
-   },
-   "origin": "learned",
-   "parent": "S121015",
-   "added": "2026-12-10",
-   "status": "active",
-   "about": "Same entries as S121015, but sells by 'target 3R, stop x1.5'. Replayed on S121015's own entries, that exit averaged +2.23% per trade on the learn days and +2.74% on the unseen check days, vs +0.73% with its own exits.",
-   "past_test": {
-    "return_pct": 14.8,
-    "closed": 97,
-    "win_rate": 46.4,
-    "profit_factor": 1.22,
-    "max_drawdown_pct": -16.34
-   }
-  },
-  {
-   "id": "S121029",
-   "name": "Short: Daily trend: new 20-day high, Bitcoin-up only \u00b7 5m \u00b7 US morning, US evening only",
-   "family": "trend_daily",
-   "check_every": 5,
-   "set": {
-    "need_btc_up": true,
-    "stop_atr": 7.3,
-    "stop_max": 0.22,
-    "trail_start_r": 1.0,
-    "trail_atr": [
-     [
-      0.0,
-      11.6
-     ],
-     [
-      0.1,
-      13.6
-     ],
-     [
-      0.25,
-      15.6
-     ]
-    ],
-    "time_stop_hours": 240,
-    "btc_daily": true,
-    "time_stop_min_gain": 0.01,
-    "hours": [
-     "us_am",
-     "late"
-    ],
-    "side": "short"
-   },
-   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; only while Bitcoin is above its 200-hour average; stop 7.3 ATR (max 22%), trails from 1.0x risk at 11.6 ATR, gives up after 240h under +1.0%. Only opens trades in US morning (8 AM-12 PM ET), US evening (4-7 PM ET).",
-   "origin": "search",
-   "added": "2026-12-10",
-   "status": "active",
-   "past_test": {
-    "return_pct": 14.37,
-    "closed": 29,
-    "win_rate": 62.1,
-    "profit_factor": 1.61,
-    "max_drawdown_pct": -10.51
+    "return_pct": 27.58,
+    "closed": 36,
+    "win_rate": 55.6,
+    "profit_factor": 2.45,
+    "max_drawdown_pct": -4.74
    }
   },
   {
@@ -194,101 +89,38 @@
  ],
  "retire": [
   {
-   "id": "L4",
+   "id": "F",
    "retired_at": "2026-12-10",
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "F",
-   "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.01% vs random -0.13%): costs decide; entries went its way first 49% of the time (random 42%)"
-  },
-  {
    "id": "S120728",
    "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.13%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.65% on unseen days"
-  },
-  {
-   "id": "L3",
-   "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.25% vs random -0.13%) but its exits or costs give it back; entries went its way first 48% of the time (random 42%)"
-  },
-  {
-   "id": "T120702",
-   "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.23% vs random -0.13%) but its exits or costs give it back; entries went its way first 50% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done +0.19% a trade vs -0.26% on unseen days"
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.16%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.50% on unseen days"
   }
  ],
  "changes": [
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "F",
-   "name": "Breakout, no filters",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.01% vs random -0.13%): costs decide; entries went its way first 49% of the time (random 42%)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "added",
-   "id": "X121001",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 49.4 points in the 90-day test; live trial (+25.9%, 75 trades, profit factor 1.49; last 30 days on its own: $+2085.16 over 24 trades, profit factor 2.43)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "retired",
-   "id": "T120702",
-   "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys \u00b7 looser exits",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.23% vs random -0.13%) but its exits or costs give it back; entries went its way first 50% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done +0.19% a trade vs -0.26% on unseen days",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "added",
-   "id": "S121036",
-   "name": "Short: Bounce after a 10% drop \u00b7 5m \u00b7 down market \u00b7 1-hour chart \u00b7 breakeven after 0.75R",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 38.9 points in the 90-day test; live trial (+15.4%, 20 trades, profit factor 1.42)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "retired",
    "id": "S120728",
    "name": "Momentum +4.8% in 6 candles \u00b7 15m",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.13%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.65% on unseen days",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.04% vs random -0.16%): costs decide; entries went its way first 48% of the time (random 42%); exit 'hold 4h, stop x1.5' would have done -0.14% a trade vs -0.50% on unseen days",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-10",
    "action": "added",
-   "id": "X121003",
-   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 38.3 points in the 90-day test; live trial (+14.8%, 97 trades, profit factor 1.22; last 30 days on its own: $+2031.55 over 38 trades, profit factor 1.92)",
+   "id": "W121004",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -1.1% or more",
+   "reason": "made money in both halves of the 90-day test (+27.6%, 36 trades, profit factor 2.45; last 30 days on its own: $+694.05 over 13 trades, profit factor 1.74)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "L3",
-   "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.25% vs random -0.13%) but its exits or costs give it back; entries went its way first 48% of the time (random 42%)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "added",
-   "id": "S121029",
-   "name": "Short: Daily trend: new 20-day high, Bitcoin-up only \u00b7 5m \u00b7 US morning, US evening only",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 37.9 points in the 90-day test; live trial (+14.4%, 29 trades, profit factor 1.61)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "retired",
-   "id": "L4",
-   "name": "Momentum +4.8% in 6 candles \u00b7 15m \u00b7 limit buys lower",
+   "id": "F",
+   "name": "Breakout, no filters",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
