@@ -1150,5 +1150,37 @@
   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 only in up markets",
   "reason": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "LV1",
+  "name": "Triple bottom \u00b7 1-hour chart",
+  "reason": "level grid: buying at support (triple bottom, breakout retest) lost in every way the line was drawn, worse than random entries; made room for LV11-LV12",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "LV9",
+  "name": "Breakout retest (2+ touches) \u00b7 1-hour chart",
+  "reason": "level grid: buying at support (triple bottom, breakout retest) lost in every way the line was drawn, worse than random entries; made room for LV11-LV12",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV11",
+  "name": "Resistance break, line on the 4-hour chart (1% touch) \u00b7 1-hour chart",
+  "reason": "level grid: lines drawn on bigger charts beat random entries",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV12",
+  "name": "Resistance break, line on the daily chart (2% touch) \u00b7 1-hour chart",
+  "reason": "level grid: lines drawn on bigger charts beat random entries",
+  "by": "Claude"
  }
 ]

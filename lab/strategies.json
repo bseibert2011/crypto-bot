@@ -3746,8 +3746,10 @@
    "about": "After 2 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-10",
+   "reason": "level grid: buying at support (triple bottom, breakout retest) lost in every way the line was drawn, worse than random entries; made room for LV11-LV12"
   },
   {
    "id": "LV2",
@@ -4042,8 +4044,10 @@
    "about": "After the close broke above a level that stopped the rise 2+ times, buys when the price comes back to it from above and the candle turns up (old resistance as new support); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-10",
+   "reason": "level grid: buying at support (triple bottom, breakout retest) lost in every way the line was drawn, worse than random entries; made room for LV11-LV12"
   },
   {
    "id": "LV10",
@@ -4384,6 +4388,94 @@
    "added": "2026-12-10",
    "status": "active",
    "about": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "LV11",
+   "name": "Resistance break, line on the 4-hour chart (1% touch) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.01,
+    "lvl_chart": 240
+   },
+   "about": "Level grid 2026-12-10: buying when the 1-hour close breaks above a level that stopped the price 3+ times, with the level drawn on the 4-hour chart, on volume; trailing stop. Over 2 years: +7.8% per 6 months (+18.0%, +10.2%, -1.2%, +4.0%), 298 trades. Every way of drawing this line on the 4-hour or daily chart beat random entries with the same exit (-16% per 6 months), while lines on the 1-hour chart did not. One of 108 ways tried, so partly luck: next the 2-year edge check and the deep check since 2020.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV12",
+   "name": "Resistance break, line on the daily chart (2% touch) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "chart": 60,
+    "lvl_swing": 3,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "lvl_tol": 0.02,
+    "lvl_chart": 1440
+   },
+   "about": "Level grid 2026-12-10: buying when the 1-hour close breaks above a level that stopped the price 3+ times, with the level drawn on the daily chart, on volume; trailing stop. Over 2 years: +2.9% per 6 months (+15.4%, +2.1%, -0.8%, -5.1%), 56 trades. Every way of drawing this line on the 4-hour or daily chart beat random entries with the same exit (-16% per 6 months), while lines on the 1-hour chart did not. One of 108 ways tried, so partly luck: next the 2-year edge check and the deep check since 2020.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
   }
  ]
 }

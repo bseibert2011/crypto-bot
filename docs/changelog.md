@@ -196,3 +196,8 @@
   diagnosed and get up to 5 fixes a round, quick-tested on 90 days; passing fixes join the lab marked for the 2-year
   check; shelved after 3 rounds or at once when nothing shows direction. The idea rescuer agent (docs/rescuer.md)
   adds its own fixes via lab/pipeline/suggestions.json.
+- 2026-12-10 (night): level grid results (108 ways, 2 years). Buying at support (double/triple bottoms, support bounce,
+  breakout retest) lost in every way the line was drawn and did worse than random entries with the same exits. The one
+  signal: buying a resistance break when the line is drawn on the 4-hour or daily chart beat random entries in all 6
+  of those ways (best +7.8% per 6 months; random -16%); lines on the 1-hour chart did not. Added LV11/LV12 for the
+  2-year edge check and deep check; retired LV1/LV9.
