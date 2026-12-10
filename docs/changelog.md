@@ -191,3 +191,8 @@
   (lab-levelgrid.yml): 6 patterns x line on 1-hour/4-hour/daily x touch within 0.5/1/2% x long/short = 108 ways over 2
   years, next to random entries with the same exits. Fixed: shorts didn't flip the bigger chart. Tests no longer
   depend on strategies B and C, which the daily job retired today.
+- 2026-12-10 (evening): the idea pipeline (Brandon: "every time an idea doesn't work, an agent looks it over and we
+  retest it; you make the rule for when enough is enough"). bot/lab/pipeline.py in the daily job: failures are
+  diagnosed and get up to 5 fixes a round, quick-tested on 90 days; passing fixes join the lab marked for the 2-year
+  check; shelved after 3 rounds or at once when nothing shows direction. The idea rescuer agent (docs/rescuer.md)
+  adds its own fixes via lab/pipeline/suggestions.json.

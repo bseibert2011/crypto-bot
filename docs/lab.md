@@ -235,6 +235,16 @@ rate, which can push prices away from fair value. UC1/UC2 trade it; UC3-UC6 run 
 placebos: if they do as well, the US close isn't the reason. Strategies marked "long_check" are always in the 2-year
 check, since they trade too rarely for the 90-day test.
 
+## The idea pipeline (2026-12-10)
+
+Brandon: every idea that fails gets reviewed and retested before it's given up on. Failed ideas (strategies retired by
+anyone, and new ideas that picked the right side but lost) go into review (bot/lab/pipeline.py): the failure is
+diagnosed, and fixes set before testing (the other side, bigger charts, other exits, a wider stop, limit buys, market
+states, then combinations of the best ones, plus the idea rescuer's own fixes, docs/rescuer.md) run in the next daily
+90-day test. A fix that passes joins the lab and goes to the 2-year check, then the deep check. Enough is enough: shelved
+after 3 rounds of up to 5 fixes with none passing, or at once when no version shows any direction before costs. All of
+it is in lab/pipeline/README.md.
+
 ## Chart sizes and coins (2026-12-09)
 
 A strategy reads 15-minute candles unless its "chart" setting says 60 (1-hour) or 240 (4-hour); its signal, stop size

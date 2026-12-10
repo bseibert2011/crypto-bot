@@ -848,6 +848,43 @@ def add_rescued(doc, rescued, past, live, today):
     return changes
 
 
+def review_ideas(pipe, doc, cands, past, live, today):
+    """The idea pipeline (bot/lab/pipeline.py): record today's fixes, let the ones that passed the quick test join the
+    lab (marked for the 2-year check), and send today's failures into review: every strategy retired today, then the
+    near misses among today's new ideas (picked the right side before costs but lost)."""
+    from bot.lab import pipeline
+    rand = random_gross(past)
+    by_id = {c["id"]: c for c in cands}
+    passed = pipeline.update(pipe, past, rand, today)
+    join = []
+    for root, fid in passed:
+        c = by_id.get(fid)
+        if c and not any(x["id"] == fid for x in doc["strategies"]):
+            r = past[fid]
+            c = {**c, "status": "active", "long_check": True, "parent": root,
+                 "past_test": {k: r.get(k) for k in ("return_pct", "closed", "win_rate", "profit_factor", "max_drawdown_pct")},
+                 "about": f"Passed the quick test after review ({r['return_pct']:+.1f}% in 90 days, {r['closed']} trades, "
+                          f"profit factor {r.get('profit_factor')}); next: the 2-year check. " + c.get("about", "")}
+            join.append(c)
+    changes = add_rescued(doc, join, past, live, today)
+    for c in changes:
+        if c["action"] == "added":
+            c["by"] = "daily lab job (idea pipeline)"
+    n = 0
+    for s in doc["strategies"]:                     # retired today, by anyone
+        if s.get("status") == "retired" and s.get("retired_at") == today and n < pipeline.MAX_NEW_PER_DAY:
+            n += pipeline.enter(pipe, s, past.get(s["id"]), rand, today, f"retired: {s.get('reason', '')[:200]}")
+    near = [c for c in cands if c.get("origin") != "review" and c["id"] in past
+            and not any(x["id"] == c["id"] for x in doc["strategies"])
+            and pipeline.diagnose(past[c["id"]], rand) == "exits or costs" and (past[c["id"]].get("closed") or 0) >= 15]
+    near.sort(key=lambda c: -(pipeline.gross(past[c["id"]]) or 0))
+    for c in near:
+        if n >= pipeline.MAX_NEW_PER_DAY:
+            break
+        n += pipeline.enter(pipe, c, past[c["id"]], rand, today, "new idea that picked the right side but lost")
+    return changes
+
+
 def decide(doc, past, live, today):
     """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None.
     Returns (new doc, list of changes)."""
@@ -989,6 +1026,14 @@ def main():
         print(f"big-move study: {len(res.get('confirmed', []))} confirmed signs, {len(study_cands)} new strategies", flush=True)
     except Exception as e:            # noqa: BLE001 - the study must never stop the daily job
         print(f"big-move study failed: {e}", flush=True)
+    from bot.lab import pipeline                  # failed ideas get reviewed and retested (Brandon, 2026-12-10)
+    pipe_dir = lab / "pipeline"
+    pipe = pipeline.load(pipe_dir)
+    sugg = pipeline.suggestions(pipe_dir)
+    pipeline.reopen(pipe, sugg, today)
+    fixes = pipeline.queue(pipe, today, taken | {c["id"] for c in cands}, sugg, set(known), fingerprint)
+    cands += fixes
+    print(f"idea pipeline: {len(fixes)} fixes to test", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
     out = run_parallel(bars5, base_p, act + cands, progress=lambda t: print("  at", iso(t), flush=True),
                        timeline=timeline, raw=True)
@@ -1044,9 +1089,11 @@ def main():
         live = json.loads((lab / "live-summary.json").read_text())
     except (OSError, ValueError):
         live = None
-    new_doc, changes = decide({**doc, "_candidates": cands}, past, live, today)
+    new_doc, changes = decide({**doc, "_candidates": [c for c in cands if c.get("origin") != "review"]}, past, live, today)
     changes += add_rescued(new_doc, rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}),
                            past, live, today)
+    changes += review_ideas(pipe, new_doc, cands, past, live, today)
+    pipeline.write(pipe, pipe_dir)
 
     # report: active strategies plus the 10 best new ideas; trades only for active ones
     active_ids = {s["id"] for s in new_doc["strategies"] if s.get("status", "active") == "active"}
