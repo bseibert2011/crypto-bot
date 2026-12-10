@@ -1,11 +1,13 @@
 name: lab long check
 # The 2-year check (bot/lab/longcheck.py): the daily job's best strategies, the contest rules and the random controls
-# replayed on 2 years of 15-minute Coinbase prices. Weekly, and on demand. Never touches the contest bot.
+# replayed on 2 years of 15-minute Coinbase prices. Weekly, on demand, and whenever any lab code changes (since
+# 2026-12-10: a change to costs, the engine or market context changes its results too, so runs stay comparable).
+# The deep check runs after it (lab-deepcheck.yml). Never touches the contest bot.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["bot/lab/longcheck.py", ".github/workflows/lab-longcheck.yml"]
+    paths: ["bot/lab/**", "config/params.json", ".github/workflows/lab-longcheck.yml", ".github/workflows/lab-deepcheck.yml"]
   schedule:
     - cron: "23 7 * * 0"       # Sundays, about 2 AM Eastern (before the Sunday review)
 permissions:

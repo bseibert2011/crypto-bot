@@ -218,7 +218,8 @@ them, not against random longs; every entry idea is also run with one pre-set sl
 exits give back what our entries find (idea P12100101; verdict rules frozen in lab/panel/ideas.json).
 
 ## The deep check (since 2020)
-bot/lab/deepcheck.py, after the 2-year check: every strategy that holds up, was rescued, or whose entry beat random
+bot/lab/deepcheck.py, started when the 2-year check finishes (GitHub workflow_run, since 2026-12-10; the 2-year check
+itself reruns on every lab-code change and weekly): every strategy that holds up, was rescued, or whose entry beat random
 entries, replayed year by year since 2020 next to random entries with the same exit. Since 2026-12-10 it rebuilds the
 market context that has history back to 2020 (daily trends, 7-day ranks, Bitcoin's trend, Fear & Greed); before that
 it ran with none, so every strategy reading it (flush bounce, market moods, "when" conditions) never traded. Strategies

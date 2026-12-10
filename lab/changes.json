@@ -774,5 +774,13 @@
   "name": "Grok idea: flush bounce on 4-hour candles, skipping clear Bitcoin downtrends",
   "reason": "deep check: the crash bounce on 4-hour candles made money in 4 of 7 years since 2020 but lost in bear markets; this version skips clear downtrends and is judged only on live paper trades from today",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "changed",
+  "id": "lab",
+  "name": "Test schedules chained",
+  "reason": "With Brandon's go-ahead: the 2-year check reruns on any lab-code change; the deep check starts when the 2-year check finishes (it used to race it and read the previous results); the data-quality check runs daily",
+  "by": "Claude (idea panel)"
  }
 ]

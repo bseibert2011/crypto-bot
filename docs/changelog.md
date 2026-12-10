@@ -173,3 +173,6 @@
   Grok): not an edge. Grok's crash bounce on 4-hour candles made money in 4 of 7 years and beat random entries in 5,
   winning in bull (+6.2% a trade) and sideways (+3.5%) markets and losing in bear ones (-1.4%). Added G6 (the same,
   skipping clear Bitcoin downtrends) as a forward-only paper test; retired SB (worst active, -29.8%).
+- 2026-12-10 (Brandon: change the workflows if needed): the 2-year check reruns on any lab-code change (not just its
+  own file), the deep check starts when the 2-year check finishes (it used to start at the same time and read the
+  previous results), and the data-quality check runs daily (stale since Dec 8). Contest bot workflow unchanged.

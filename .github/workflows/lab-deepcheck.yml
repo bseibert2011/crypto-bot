@@ -1,13 +1,12 @@
 name: lab deep check
 # The deep check (bot/lab/deepcheck.py): the 2-year check's finalists replayed year by year since 2020, next to
-# random entries with the same exit. Weekly after the 2-year check, and on demand. Never touches the contest bot.
+# random entries with the same exit. Runs when the 2-year check finishes (since 2026-12-10; before, both started
+# together on a push and the deep check read the previous 2-year results), and on demand. Never touches the contest bot.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["bot/lab/deepcheck.py", ".github/workflows/lab-deepcheck.yml"]
-  schedule:
-    - cron: "43 12 * * 0"      # Sundays, about 7:45 AM Eastern (after the 2-year check)
+  workflow_run:
+    workflows: ["lab long check"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -15,11 +14,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    # only after a 2-year check that finished and saved its results
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main              # the newest main, with the 2-year results just saved
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
