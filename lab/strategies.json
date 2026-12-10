@@ -1398,7 +1398,9 @@
    "about": "Bets on a fall on any break below the 12-candle low on 1.5x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "Worst active strategy in the 90-day test (-29.8% on 302 trades); retired to make room for G6 (Claude, 2026-12-10)."
   },
   {
    "id": "SC",
@@ -3420,6 +3422,39 @@
    "added": "2026-12-10",
    "status": "active",
    "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "G6",
+   "name": "Grok idea: flush bounce on 4-hour candles, skipping clear Bitcoin downtrends",
+   "family": "flush_bounce",
+   "check_every": 15,
+   "set": {
+    "flush_pct": 0.15,
+    "max_rebound": 0.06,
+    "fb_vol": 1.0,
+    "stop_atr": 6.0,
+    "stop_min": 0.04,
+    "stop_max": 0.2,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 3,
+    "chart": 240,
+    "when": [
+     [
+      "btc_regime",
+      -0.05,
+      1e+18
+     ]
+    ]
+   },
+   "about": "Forward-only test. Grok's flush bounce (-15% in 3 days) on 4-hour candles made money in 4 of 7 years since 2020 and beat random entries in 5, but lost in bear markets (-1.4% a trade on 96 trades vs +6.2% bull, +3.5% sideways; deep check 2026-12-10). This version skips days when Bitcoin is 5%+ below its 50-day average. The filter was chosen after seeing all the history, so past tests can't judge it: only live paper trades from today count.",
+   "origin": "grok",
+   "added": "2026-12-10",
+   "status": "active",
+   "parent": "G5"
   }
  ]
 }

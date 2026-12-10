@@ -758,5 +758,21 @@
   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
   "reason": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "SB",
+  "name": "Short: breakdowns, any trend, every 5 min",
+  "reason": "worst active strategy in the 90-day test (-29.8% on 302 trades); made room for G6",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "G6",
+  "name": "Grok idea: flush bounce on 4-hour candles, skipping clear Bitcoin downtrends",
+  "reason": "deep check: the crash bounce on 4-hour candles made money in 4 of 7 years since 2020 but lost in bear markets; this version skips clear downtrends and is judged only on live paper trades from today",
+  "by": "Claude"
  }
 ]

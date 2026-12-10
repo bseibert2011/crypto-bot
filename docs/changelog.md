@@ -169,3 +169,7 @@
   up; futures costs in the right units (PEPE was charged ~1.1% a side, old years as if contracts were tiny); a pre-set
   slow exit (hold 48 h, fixed 8% stop) on every entry in the 2-year check, with random shorts as a control; finished
   S&P bars only in the live lab; controls SR and L7 can't be retired (L7 back, ST1 retired). Contest bot unchanged.
+- 2026-12-10: deep check results. The 11 AM short lost in 2020-2024 every year and only won 2025-26 (agrees with
+  Grok): not an edge. Grok's crash bounce on 4-hour candles made money in 4 of 7 years and beat random entries in 5,
+  winning in bull (+6.2% a trade) and sideways (+3.5%) markets and losing in bear ones (-1.4%). Added G6 (the same,
+  skipping clear Bitcoin downtrends) as a forward-only paper test; retired SB (worst active, -29.8%).
