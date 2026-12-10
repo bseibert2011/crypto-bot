@@ -862,5 +862,165 @@
   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
   "reason": "Rescued by the 2-year check: S121015 with one fix (only in up / chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "SD",
+  "name": "Short: falling momentum",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-24.4% on 251 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "CF1",
+  "name": "Short squeeze: crowded shorts",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-24.0% on 239 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "S120838",
+  "name": "Buy the dip, RSI under 23, any trend \u00b7 15m",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-23.1% on 50 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "SA",
+  "name": "Short: contest rules upside down",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-11.2% on 163 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "PF3",
+  "name": "Contest rules, futures fees",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-10.8% on 167 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "ST2",
+  "name": "Short: weakest coins (bottom 15% by 7 days)",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-7.0% on 190 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "CF2",
+  "name": "Short: crowded longs",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-6.5% on 120 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "UC3",
+  "name": "Placebo 11 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-6.3% on 47 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "U",
+  "name": "Bounce after a drop",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-1.1% on 161 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L5",
+  "name": "Bounce after a 8% drop \u00b7 5m \u00b7 limit buys",
+  "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-0.8% on 35 trades)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV1",
+  "name": "Triple bottom \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV2",
+  "name": "Short: Triple top \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV3",
+  "name": "Double bottom \u00b7 4-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV4",
+  "name": "Short: Double top \u00b7 4-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV5",
+  "name": "Triple-bottom neckline break \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV6",
+  "name": "Short: Triple-top neckline break (down) \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV7",
+  "name": "Resistance break (3+ touches) \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV8",
+  "name": "Short: Support break (down) (3+ touches) \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV9",
+  "name": "Breakout retest (2+ touches) \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "LV10",
+  "name": "Short: Breakdown retest (2+ touches) \u00b7 1-hour chart",
+  "reason": "Brandon asked to test triple bottoms and support/resistance, long and short, in variations",
+  "by": "Claude"
  }
 ]

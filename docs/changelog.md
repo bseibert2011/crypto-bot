@@ -180,3 +180,8 @@
   0.55%: failed narrowly); H48 beats the own exits for 11 of 19 entries (rule (b) needed 2/3: failed), helping buys
   (+0.34% a trade) but not shorts; 4 entries beat random in all 4 periods with H48 (W120901, BE1, S120708 and the 11 AM
   placebo UC4) and now go to the deep check. With the cost fix random longs lose 0.55% a trade with normal exits (was 1.03%).
+- 2026-12-10: support/resistance and double/triple bottoms (Brandon). New lab family "levels" (bot/lab/signals.py):
+  double/triple bottom bounce, neckline break, resistance break on volume, breakout retest, support bounce; levels from
+  swing lows/highs in finished candles only; as shorts the same rules upside down (tops, support breaks). Added LV1-LV10
+  (5 patterns, long and short, 1-hour and 4-hour charts), all marked for the 2-year check; about 1 in 7 new random ideas
+  is now a level idea with varied settings. Retired the 10 weakest active strategies to make room.

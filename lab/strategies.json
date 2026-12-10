@@ -450,7 +450,9 @@
    "about": "After a 5%+ drop within an hour, buys the first up candle on 1.5x volume. Made for falling markets.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-1.1% on 161 trades)"
   },
   {
    "id": "V",
@@ -969,7 +971,9 @@
    "origin": "claude",
    "parent": "S120731",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-0.8% on 35 trades)"
   },
   {
    "id": "L6",
@@ -1370,14 +1374,16 @@
    "about": "Hourly trend up, buys when the 15-minute RSI is under 23 and turning up; bets 55% a trade, up to 1 at once; stop 3.2 ATR (max 10%), trails from 1.6x risk at 5.7 ATR, gives up after 72h under +2.3%.",
    "origin": "search",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": -6.33,
     "closed": 65,
     "win_rate": 38.5,
     "profit_factor": 0.93,
     "max_drawdown_pct": -26.03
-   }
+   },
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-23.1% on 50 trades)"
   },
   {
    "id": "SA",
@@ -1390,7 +1396,9 @@
    "about": "Bets on a fall when a coin breaks below its 20-candle low on 2x volume, with the hourly trend down and Bitcoin not rising. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-11.2% on 163 trades)"
   },
   {
    "id": "SB",
@@ -1446,7 +1454,9 @@
    "about": "Bets on a fall when a coin is down 2%+ over the last 3 candles and still falling, on heavy volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-24.4% on 251 trades)"
   },
   {
    "id": "SE",
@@ -1625,7 +1635,9 @@
    "about": "The contest bot's rules at futures fees (0.05%) instead of Alpaca's 0.25%.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-10.8% on 167 trades)"
   },
   {
    "id": "S120820",
@@ -1773,7 +1785,9 @@
    "about": "Bets on further falls in the coins that fell most over the last week; holds up to a week.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-7.0% on 190 trades)"
   },
   {
    "id": "CF1",
@@ -1788,7 +1802,9 @@
    "about": "Buys when shorts are paying longs heavily (funding -0.2 bp an hour or lower on Hyperliquid) and the price turns up: crowded shorts often get squeezed.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-24.0% on 239 trades)"
   },
   {
    "id": "CF2",
@@ -1804,7 +1820,9 @@
    "about": "Bets on a fall when longs are paying shorts heavily (funding +0.2 bp an hour or higher) and the price turns down: crowded longs often get flushed.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-6.5% on 120 trades)"
   },
   {
    "id": "FG1",
@@ -2785,8 +2803,10 @@
    "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
    "origin": "claude",
    "added": "2026-12-09",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-10",
+   "reason": "made room for the support/resistance tests LV1-LV10 (Brandon, 2026-12-10); one of the weakest active strategies in the 90-day test (-6.3% on 47 trades)"
   },
   {
    "id": "UC4",
@@ -3682,6 +3702,363 @@
    "added": "2026-12-10",
    "status": "active",
    "about": "Rescued by the 2-year check: S121015 with one fix (only in up / chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "LV1",
+   "name": "Triple bottom \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "chart": 60,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "After 2 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV2",
+   "name": "Short: Triple top \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "bottom",
+    "lvl_touches": 3,
+    "chart": 60,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "side": "short"
+   },
+   "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After 2 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV3",
+   "name": "Double bottom \u00b7 4-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "chart": 240,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "After 1 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 4-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV4",
+   "name": "Short: Double top \u00b7 4-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "chart": 240,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "side": "short"
+   },
+   "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After 1 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 4-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV5",
+   "name": "Triple-bottom neckline break \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "neckline",
+    "lvl_touches": 3,
+    "chart": 60,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "After 3 swing lows at about the same price, buys when the close breaks above the highest high between them (the classic confirmation); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV6",
+   "name": "Short: Triple-top neckline break (down) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 24,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "neckline",
+    "lvl_touches": 3,
+    "chart": 60,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "side": "short"
+   },
+   "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After 3 swing lows at about the same price, buys when the close breaks above the highest high between them (the classic confirmation); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV7",
+   "name": "Resistance break (3+ touches) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "chart": 60,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Buys when the close breaks above a price level that stopped the rise 3+ times, on volume; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV8",
+   "name": "Short: Support break (down) (3+ touches) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "break",
+    "lvl_touches": 3,
+    "chart": 60,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "side": "short"
+   },
+   "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. Buys when the close breaks above a price level that stopped the rise 3+ times, on volume; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV9",
+   "name": "Breakout retest (2+ touches) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "chart": 60,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "After the close broke above a level that stopped the rise 2+ times, buys when the price comes back to it from above and the candle turns up (old resistance as new support); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "LV10",
+   "name": "Short: Breakdown retest (2+ touches) \u00b7 1-hour chart",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_swing": 3,
+    "lvl_tol": 0.01,
+    "lvl_look": 60,
+    "lvl_rally": 0.03,
+    "lvl_recent": 12,
+    "lvl_vol": 1.5,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "lvl_mode": "retest",
+    "lvl_touches": 2,
+    "chart": 60,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "side": "short"
+   },
+   "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After the close broke above a level that stopped the rise 2+ times, buys when the price comes back to it from above and the candle turns up (old resistance as new support); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "long_check": true
   }
  ]
 }

@@ -254,6 +254,102 @@ def flush_bounce(m, p):
     return -r3 * 100
 
 
+# ---------- support, resistance and double/triple bottoms (Brandon, 2026-12-10: "have we tested triple bottoms or
+# support and resistance? maybe different variations of them"). Levels come from swing lows and highs in finished
+# candles only (a swing needs lvl_swing finished candles on each side), on whatever chart the strategy reads.
+# As a short every candle is flipped, so a bottom becomes a top and support becomes resistance.
+def _swings(b, w, low=True):
+    out = []
+    for i in range(w, len(b) - w):
+        x = b[i]["l"] if low else b[i]["h"]
+        near = b[i - w:i + w + 1]
+        if (low and all(x <= c["l"] for c in near)) or (not low and all(x >= c["h"] for c in near)):
+            if not out or i - out[-1] > w:              # one per dip or peak
+                out.append(i)
+    return out
+
+
+def _level(points, tol, need):
+    """points: [(index, price)]. The price level touched by the most points (within tol), the latest on a tie:
+    (level, [indexes]) or None if fewer than `need` touch it."""
+    best = None
+    for i, x in points:
+        grp = [(j, y) for j, y in points if abs(y / x - 1) <= tol]
+        key = (len(grp), max(j for j, _ in grp))
+        if best is None or key > best[0]:
+            best = (key, grp)
+    if not best or best[0][0] < need:
+        return None
+    grp = best[1]
+    return sum(y for _, y in grp) / len(grp), sorted(j for j, _ in grp)
+
+
+def levels(m, p):
+    """Modes (lvl_mode):
+      bottom    double (lvl_touches 2) or triple (3) bottom: earlier swing lows at about the same price with a real
+                rally between them, and now the price tests that level again and the candle turns up
+      neckline  the classic confirmation: after a double/triple bottom, the close breaks above the highest high
+                between the bottoms
+      break     the close breaks above a resistance level that stopped the price lvl_touches+ times, on volume
+      retest    a resistance level broken in the last lvl_recent candles is now being tested from above (old
+                resistance becomes support) and the candle turns up
+      support   the price tests a level touched lvl_touches+ times by swing lows or highs and the candle turns up
+    Score: the number of touches."""
+    b = m["b15"]
+    w, n, tol = p.get("lvl_swing", 3), p.get("lvl_touches", 3), p.get("lvl_tol", 0.012)
+    hist = b[:-1][-p.get("lvl_look", 60):]
+    if len(hist) < 2 * w + 6:
+        return None
+    last, mode = b[-1], p.get("lvl_mode", "bottom")
+    off = len(b) - 1 - len(hist)                       # index of hist[0] in b
+    lows = [(i, hist[i]["l"]) for i in _swings(hist, w, True)]
+    highs = [(i, hist[i]["h"]) for i in _swings(hist, w, False)]
+    if mode in ("bottom", "neckline"):
+        lv = _level(lows, tol, n - 1 if mode == "bottom" else n)
+        if not lv:
+            return None
+        L, idx = lv
+        if max(x["h"] for x in hist[idx[0]:]) < L * (1 + p.get("lvl_rally", 0.03)):
+            return None                                # no real rally between the bottoms: just a flat range
+        if mode == "bottom":
+            if not (L * (1 - tol) <= last["l"] <= L * (1 + tol) and last["c"] > L and _turning_up(m)):
+                return None
+            return float(len(idx) + 1)
+        neck = max(x["h"] for x in hist[idx[0]:idx[-1] + 1])
+        if not (last["c"] > neck >= b[-2]["c"]) or len(hist) - idx[-1] > p.get("lvl_recent", 24):
+            return None
+        return float(len(idx))
+    if mode in ("break", "retest"):
+        lv = _level(highs, tol, n)
+        if not lv:
+            return None
+        R, idx = lv
+        if mode == "break":
+            if not (last["c"] > R * (1 + tol / 2) and b[-2]["c"] <= R):
+                return None
+            avg = sum(x["v"] for x in hist[-20:]) / min(20, len(hist))
+            if avg <= 0 or last["v"] < p.get("lvl_vol", 1.0) * avg * m["frac"]:
+                return None
+            return float(len(idx))
+        k = p.get("lvl_recent", 12)
+        since = hist[max(idx[-1] + 1, len(hist) - k):]
+        crossed = [i for i, x in enumerate(since) if x["c"] > R * (1 + tol / 2)]
+        if not crossed or any(x["c"] < R * (1 - tol) for x in since[crossed[0]:]):
+            return None                                # never broke out, or fell back through it
+        if not (last["l"] <= R * (1 + tol) and last["c"] > R and _turning_up(m)):
+            return None
+        return float(len(idx))
+    if mode == "support":
+        lv = _level(lows + highs, tol, n)
+        if not lv:
+            return None
+        L, idx = lv
+        if not (L * (1 - tol) <= last["l"] <= L * (1 + tol) and last["c"] > L and _turning_up(m)):
+            return None
+        return float(len(idx))
+    return None
+
+
 # NYSE full-day closures 2020-2027 (published years ahead, so using them is no peek at the future; 2020-23 added
 # 2026-12-10 for the deep check)
 NYSE_HOLIDAYS = frozenset("""
@@ -347,7 +443,7 @@ FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "v
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
             "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow,
-            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce}
+            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce, "levels": levels}
 # families that set each trade's own stop distance (engine.step), and that need Bitcoin's candles in the snapshot
 STOPS = {"us_close_fade": us_close_stop}
 NEEDS_BTC = {"us_close_fade"}

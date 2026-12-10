@@ -54,8 +54,57 @@ RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its mone
 NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily"}   # chart size means nothing to these
 
 
+LEVEL_WORDS = {
+    "bottom": lambda n: (f"{'Triple' if n >= 3 else 'Double'} bottom",
+                         f"after {n - 1} earlier swing lows at about the same price with a 3%+ rally between them, buys "
+                         "when the price tests that level again and the candle turns up"),
+    "neckline": lambda n: (f"{'Triple' if n >= 3 else 'Double'}-bottom neckline break",
+                           f"after {n} swing lows at about the same price, buys when the close breaks above the highest "
+                           "high between them (the classic confirmation)"),
+    "break": lambda n: (f"Resistance break ({n}+ touches)",
+                        f"buys when the close breaks above a price level that stopped the rise {n}+ times, on volume"),
+    "retest": lambda n: (f"Breakout retest ({n}+ touches)",
+                         f"after the close broke above a level that stopped the rise {n}+ times, buys when the price comes "
+                         "back to it from above and the candle turns up (old resistance as new support)"),
+    "support": lambda n: (f"Support bounce ({n}+ touches)",
+                          f"buys when the price tests a level touched {n}+ times by swing lows or highs and the candle "
+                          "turns up"),
+}
+
+
+def levels_strategy(r, sid, today, mode=None, touches=None, chart=None):
+    """Support/resistance and double/triple-bottom ideas (Brandon, 2026-12-10)."""
+    mode = mode or r.choice(list(LEVEL_WORDS))
+    n = touches or (r.choice((2, 3)) if mode in ("bottom", "neckline") else r.choice((2, 3, 4)))
+    st = {"lvl_mode": mode, "lvl_touches": n, "lvl_swing": r.choice((2, 3, 4, 5)), "lvl_tol": r.choice((0.006, 0.01, 0.015, 0.02)),
+          "lvl_look": r.choice((40, 50, 60)), "lvl_rally": r.choice((0.02, 0.03, 0.05)), "lvl_recent": r.choice((8, 12, 24)),
+          "lvl_vol": r.choice((1.0, 1.5, 2.0)), "use_btc_filter": False,
+          "stop_atr": round(r.uniform(1.5, 3.5), 1), "stop_min": 0.01, "stop_max": round(r.uniform(0.06, 0.15), 2)}
+    if mode in ("bottom", "retest", "support"):          # bounces: fixed target (bounce trades suit fixed targets)
+        st.update(take_profit_r=r.choice((1.5, 2.0, 3.0)), trail_start_r=99, time_stop_hours=r.choice((24, 48, 96)),
+                  time_stop_min_gain=1.0)
+        ex = f"stop {st['stop_atr']} ATR, sells at {st['take_profit_r']}x the risk or after {st['time_stop_hours']}h"
+    else:                                                # breakouts: let it run with a trailing stop
+        k = round(r.uniform(2.5, 5.0), 1)
+        st.update(trail_start_r=round(r.uniform(0.8, 2.0), 1), trail_atr=[[0.0, k], [0.10, k + 1], [0.25, k + 2]],
+                  time_stop_hours=r.choice((48, 96, 168)), time_stop_min_gain=0.0)
+        ex = f"stop {st['stop_atr']} ATR, trails at {k} ATR from {st['trail_start_r']}x the risk, out after {st['time_stop_hours']}h"
+    if chart:
+        st["chart"] = chart
+    title, words = LEVEL_WORDS[mode](n)
+    cw = {60: " · 1-hour chart", 240: " · 4-hour chart"}.get(chart, "")
+    return {"id": sid, "name": f"{title}{cw} · 15m", "family": "levels", "check_every": 15, "set": st,
+            "about": (f"{words[0].upper()}{words[1:]}; levels from swing points over the last {st['lvl_look']} candles, "
+                      f"{st['lvl_tol'] * 100:.1f}% apart at most; {ex}. As a short it is the same upside down (a double top, "
+                      "a support break)."),
+            "origin": "search", "added": today, "status": "candidate"}
+
+
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
+    rl = random.Random(f"levels|{sid}|{today}")   # its own dice: ~1 in 7 new ideas is a support/resistance idea
+    if rl.random() < 0.15:
+        s = levels_strategy(rl, sid, today)
     if r.random() < 0.2:                       # only trade in some market moods (Bitcoin up / down / choppy)
         moods = sorted(r.sample(["up", "down", "chop"], r.randint(1, 2)), key=["up", "down", "chop"].index)
         s["set"]["regime"] = moods
