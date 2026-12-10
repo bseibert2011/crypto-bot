@@ -242,6 +242,94 @@
    "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued.",
    "added": "2026-12-09",
    "updated": "2026-12-09"
+  },
+  {
+   "id": "P12100101",
+   "idea": "Slow exit (H48): keep each entry, but hold 48 hours with a fixed 8% stop, no trailing stop and no target",
+   "why": "Root-cause analysis 2026-12-10: over 2 years our 33 strategies move +0.47% a trade our way after 24 h before costs but make -0.71% with their own exits; costs explain ~0.40%, exits ~0.78%. Random entries lose ~0.6% a trade beyond costs, which a random walk can't do unless the exits themselves lose. Short-horizon crypto reverses (liquidity providers are paid for it: Nagel 2012; Bianchi et al. 2022), and stops lower returns when prices don't trend (Kaminski & Lo). Our 4% minimum stop decides 72% of stops; 56% of stopped trades were first up 1%+.",
+   "data": "existing 15-minute candles (no new data)",
+   "status": "testing",
+   "rule": "Frozen 2026-12-10 before any result, one setting only (no 36/72 h or 6/10% stops before the verdict): stop_min = stop_max = 8% (fixed_stop: a family's own stop is ignored), trail_start_r 99 (no trailing), no take_profit_r, no breakeven, time_stop_hours 48 with time_stop_min_gain 9.99 (always closes at 48 h), position_pct halved, max_positions doubled. Applied in the 2-year check as '<ID>~H48' to one version per entry idea among the checked strategies, plus random controls Y~H48 (longs) and SR~H48 (shorts). Verdict: (a) exits are the leak if the average of Y~H48 and SR~H48 loses no more than 0.55% a trade (costs + 0.15%) over 2 years, vs Y's -1.03% today; (b) H48 is the better default exit if it beats the same entry's own exits per trade in at least 2/3 of entries, by +0.30% a trade or more on average, over the unseen periods 1-3; (c) an entry counts as real only if its H48 version beats the same-side random twin with H48 by +0.20% a trade or more in 4 of 4 periods (4, not 3: a placebo cleared 3 of 4).",
+   "result": "",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100102",
+   "idea": "Short winners with Bitcoin's move taken out: does picking the coin add anything, or is it just being short in a falling market?",
+   "why": "W120903@4h (the only strategy that holds up over 2 years) moves -0.71x Bitcoin; 45 of 109 strategies in the 90-day test are shorts in a year Bitcoin fell 44%; random shorts lost 23% then made 9% in the two halves.",
+   "data": "existing candles (BTC and coin), per-trade entry/exit times in the 2-year check",
+   "status": "proposed",
+   "rule": "Frozen 2026-12-10: for every short trade, hedged % = trade % + beta x BTC % over the same hold - 0.2% x beta (cost of the BTC leg), beta = 30-day daily-return beta of the coin to BTC using only days before the entry day (20+ days, else 1.0), clipped 0.5-1.5. Computed after the fact on the 2-year check's trades for every short strategy and SR (random shorts). Passes if hedged results make money in 3 of 4 periods and beat SR hedged on average. Not built today (queued for the data builder plan).",
+   "result": "",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100103",
+   "idea": "Round-number price levels (90k, 95k, 3,000, 150, 2.0, 2.5): stall at the first touch, speed up after a break",
+   "why": "Take-profit orders bunch at round prices (price stalls) and stop orders just past them (price cascades): Osler, NY Fed SR125/SR150; round-price clustering in crypto order books (JBEF 2024). Nobody (us, Brandon, Grok) had raised it.",
+   "data": "existing candles",
+   "status": "parked",
+   "rule": "Proposed: RN1 trade the break of a major level (first touch in 72 h, 15m close 0.5%+ beyond, 24 h on the other side before, volume 1.5x), stop 0.5% back across, 2R or 12 h; RN2 fade a 15m rejection within 0.2%.",
+   "result": "Skeptic: major levels sit 10-25% apart, so ~30-60 trades per 90 days not 150-400; a ~1% stop on 15m bars is the noise our losses come from (root cause 2026-12-10); round-trip costs eat 30-40% of 1R; 6+ knobs. Later: 'distance to nearest major level' and 'crossed one in the last hour' as features in the move study.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100104",
+   "idea": "Lottery coins: short coins with the biggest single-day jump of the past week, hedged with Bitcoin",
+   "why": "Retail overpays for coins that just had a huge day (Grobys & Junttila 2021), though a Bilkent paper finds the opposite sign.",
+   "data": "daily candles",
+   "status": "parked",
+   "rule": "Proposed: daily, MAX = biggest daily gain in 7 days; MAX >= 12% and top 3 -> short coin, long equal $ BTC, hold 7 days.",
+   "result": "Skeptic: the engine can't trade two legs; short-only version overlaps P12090105; research disagrees on the sign; ~13 independent weeks per 90 days. Later: 'biggest daily gain in 7 days' as a move-study feature.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100105",
+   "idea": "Equal risk per trade (size = 1% of the book / stop distance)",
+   "why": "Today every trade buys a fixed share of the book while stops range 4-12%, so wild, costly coins decide results (Moreira & Muir; Cederburg et al. find it weaker out of sample).",
+   "data": "stop distance (known at entry)",
+   "status": "parked",
+   "rule": "size = min(position_pct x book, 1% of book / stop%).",
+   "result": "Skeptic: a risk fix, not an edge (profit factor unchanged; Grok's stop-width study shows the same); needs ledger changes. Revisit when sizing a strategy for a real decision.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100106",
+   "idea": "DEX trading frenzy per blockchain (DefiLlama daily DEX volume): short the chain's coin when on-chain trading explodes after a big week",
+   "why": "Late on-chain buyers chasing a running chain; nobody had raised chain activity.",
+   "data": "DefiLlama api.llama.fi/overview/dexs/{chain} (free, no key)",
+   "status": "parked",
+   "rule": "Proposed: 3-day DEX volume >= 2x its 30-day median and coin 7-day return >= +15% -> short, hold 5 days.",
+   "result": "Skeptic: DefiLlama revises history, so a backtest would use numbers not known at the time; 8-20 trades per 90 days on a few coins; overlaps the big-week short. Only data collected from now on would be clean.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100107",
+   "idea": "CPI and jobs-report days: follow Bitcoin's first move after the 8:30 ET release until 4 PM",
+   "why": "CPI is the one macro release Bitcoin reliably reacts to; leveraged traders cut risk before and re-enter after.",
+   "data": "published release calendars + candles",
+   "status": "parked",
+   "rule": "Proposed: on release days at 10:00 ET, BTC moved 1.2%+ since 8:25 -> trade BTC/ETH/SOL/XRP the same way until 16:00.",
+   "result": "Skeptic: ~3 qualifying days per 90 days and ~25 over 2 years (four coins that move together are one bet); Grok blocks those windows already. Later: a 'macro release day' calendar flag in the move study.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "P12100108",
+   "idea": "Leveraged crypto ETFs buying into the 4 PM close: follow a 3%+ day from 3 PM to 8 PM ET",
+   "why": "2x ETFs must buy on up days and sell on down days near the close.",
+   "data": "candles",
+   "status": "failed",
+   "rule": "Proposed: NYSE days, 15:00 ET, BTC 3%+ from the previous 4 PM -> trade the same way until 20:00 or 1.5R, stop 2%.",
+   "result": "Killed before testing: our own data shows the opposite after the 4 PM close (UC2, short after a 1% rise into 4 PM, moved +0.52% its way after 24 h before costs, i.e. the move reverses); the flow is ~$150M a day, under 1% of BTC volume, mostly through CME.",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
   }
  ]
 }
