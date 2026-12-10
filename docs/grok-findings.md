@@ -178,3 +178,13 @@ Grok changed (Dec 9; its change log started today; [contest] = Grok's live crypt
   Grok has not fixed the sweep yet. Our lab doesn't share that code or its pandas time maths (checked read-only), so it's not affected.
 
 Last checked: grok-lab-feed manifest updated_at 2026-12-10T01:59:41Z (2026-12-09 8:59 PM ET).
+
+## 2026-12-09 night: the 11 AM short, rule by rule (Brandon asked to compare the test settings)
+Same idea, small differences. Ours: Coinbase 15-min candles; coin +1% from 10 to 11 AM ET AND Bitcoin +0.4% that hour;
+NYSE trading days only; stop 1.5x the hour's move (1.5%-8%; the label "stop x2" was wrong, it didn't change this
+stop: fixed in exitlab.py); target 3R; out after 48h; Coinbase US futures costs. Grok's: Binance futures 1-hour
+candles (Coinbase spot cross-check agrees); coin +1% hour; stop 2x the 1-hour ATR (1.5x and 3x same answer); target
+3R; 48h; 0.07%/side and real funding; fills at the next candle's open. On the same 2 years both labs got nearly the
+same result (ours +9.0/+11.8/+3.2/+14.7% per 6 months, Grok's +2.1/+15.1/+4.8/+18.5%), so the settings aren't the
+difference: the years are. 2020-Nov 2024 (Grok): -85%, worst of 24 hours, loses even before costs, in rising and
+falling Bitcoin months alike. Our deep check reruns our exact rules on 2020-2024.

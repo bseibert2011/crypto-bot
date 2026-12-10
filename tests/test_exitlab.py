@@ -100,3 +100,10 @@ def test_sweep_report_calls_a_lone_lucky_setting_not_robust():
                                           for i, (r, pf) in enumerate([(20, 1.5), (-3, 0.9), (-5, 0.8), (-1, 0.95), (2, 1.05)])}}
     rep = manage.sweep_report({"Q": kids}, past)
     assert rep[0]["robust"] is False and rep[0]["share_good"] == 40
+
+
+def test_stop_widths_also_widen_a_familys_own_stop():
+    from bot.lab.exitlab import MENU, settings_for
+    name = next(n for n, _ in MENU if n.endswith("stop x2"))
+    s = settings_for(name, {"stop_atr": 2.0, "stop_max": 0.08, "stop_min": 0.015, "stop_move_x": 1.5})
+    assert s["stop_atr"] == 4.0 and s["stop_move_x"] == 3.0 and s["stop_min"] == 0.03 and s["stop_max"] == 0.16

@@ -138,4 +138,8 @@ def settings_for(name, p=None):
     if k != 1.0 and p:
         s["stop_atr"] = round(p["stop_atr"] * k, 2)
         s["stop_max"] = round(min(0.3, p["stop_max"] * k), 3)
+        if "stop_move_x" in p:          # a family that sets its own stop (us_close_fade): widen that one too; before
+            # 2026-12-09 "stop x2" changed only stop_atr, which such a family never uses, so the label was wrong
+            s["stop_move_x"] = round(p["stop_move_x"] * k, 2)
+            s["stop_min"] = round(min(s["stop_max"], p["stop_min"] * k), 3)
     return s
