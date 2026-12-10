@@ -32,7 +32,7 @@ from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
 from bot.lab.manage import _rounded
 from bot.lab.variants import load
-from bot.lab import scorecard
+from bot.lab import regime, scorecard
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PERIODS = 4
@@ -413,6 +413,16 @@ def write(out, folder):
             per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']})" for c in x["periods"])
             lines.append(f"| {x['parent']} | {x['fix']} | {x['avg_period_return_pct']:+.1f}% | {x['closed']} | "
                          f"{x.get('profit_factor')} | {per} | {'**yes**' if x['rescued'] else 'no'} |")
+    if any(r.get("regimes") for r in out["results"]):
+        lines += ["", "## Bull, bear and sideways markets", "",
+                  "Every closed trade by the market's state the day it was opened (bot/lab/regime.py: bull = Bitcoin above its "
+                  "200-day average and up over 30 days, bear = below and down, sideways = the rest). Average per trade after "
+                  "costs (trades). A strategy that only works in one state fits a kind of market; one rule for one state "
+                  "is fine only if that state is part of the rule, set before testing.", "",
+                  "| Strategy | Bull / Bear / Sideways | Note |", "|---|---|---|"]
+        for r in out["results"]:
+            if r.get("regimes"):
+                lines.append(f"| {r['id']}. {r['name'][:60]} | {regime.cell(r['regimes'])} | {r['regime_note']} |")
     if out.get("edge_check"):
         pc = lambda v: "—" if v is None else f"{v:+.2f}%"
         lines += ["", "## Is it the entry, or just the exit and the market?", "",
@@ -420,13 +430,17 @@ def write(out, folder):
                   "random entries at about the same rate and, for a time-of-day rule, the same rule at other hours. A real "
                   f"entry edge beats random entries by {EDGE_MARGIN}%+ a trade in most periods. Beta: how much its daily "
                   "results follow Bitcoin (-1 = a plain Bitcoin short).", "",
-                  "| Strategy | Per trade | Random entries, same exit | Per period: it / random | Other hours | Beta to BTC | Verdict |",
-                  "|---|---|---|---|---|---|---|"]
+                  "Costs doubled: the same strategy with fees, slippage and funding all doubled (live results usually come in "
+                  "30-50% below tests; a real edge needs that cushion).", "",
+                  "| Strategy | Per trade | Random entries, same exit | Per period: it / random | Other hours | Beta to BTC | Costs doubled: per 6 months / per trade | Verdict |",
+                  "|---|---|---|---|---|---|---|---|"]
         for e in out["edge_check"]:
             per = ", ".join(f"{pc(a)} / {pc(b)}" for a, b in zip(e["own_periods"], e["random_periods"]))
             hrs = ", ".join(f"{k.split('at ')[-1]}: {pc(v)}" for k, v in e["hours"].items()) or "—"
             lines.append(f"| {e['id']}. {e['name'][:60]} | {pc(e['own'])} | {pc(e['random'])} | {per} | {hrs} | "
-                         f"{'—' if e['beta_btc'] is None else e['beta_btc']} | {e['verdict']} |")
+                         f"{'—' if e['beta_btc'] is None else e['beta_btc']} | "
+                         f"{'—' if e.get('double_cost_avg') is None else format(e['double_cost_avg'], '+.1f') + '%'} / "
+                         f"{pc(e.get('double_cost_per_trade'))} | {e['verdict']} |")
     if out.get("not_checked"):
         lines += ["", "Can't be checked here (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
     if out.get("costly_coins"):
@@ -472,6 +486,10 @@ def main():
     from bot.lab import cache
     bars = cache.bars(md, symbols, end - timedelta(days=a.days + 9), end, "15Min",
                       lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15)
+    # Bitcoin from 210 days earlier, so the market's state (200-day average) is known from the first day
+    btc_long = cache.bars(md, ["BTC/USD"], end - timedelta(days=a.days + 9 + 210), end, "15Min",
+                          lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15).get("BTC/USD")
+    reg = regime.daily(btc_long or bars.get("BTC/USD") or [])
     timeline = None
     try:
         from bot.lab import context
@@ -500,10 +518,12 @@ def main():
             c["overlaps_90d"] = o
         pf, n = pooled([pr["trades"][v["id"]] for pr in per_res])
         cw, ct = coins_won([pr["trades"][v["id"]] for pr in per_res])
+        br = regime.by_regime([pr["trades"][v["id"]] for pr in per_res], reg)
         ut = scorecard.t_stat([t.get("pnl_pct") for pr, c in zip(per_res, per) if not c.get("overlaps_90d")
                                for t in pr["trades"][v["id"]] if t.get("side") in ("sell", "cover")])
         rows.append({"id": v["id"], "name": v["name"], "return_90d": ret90.get(v["id"]),
                      "unseen_t": ut, "evidence": scorecard.evidence(ut), "coins_won": cw, "coins_traded": ct,
+                     "regimes": br, "regime_note": regime.summary(br),
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                      "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
@@ -563,6 +583,8 @@ def main():
     if cands:
         n_of = {r["id"]: r["closed"] for r in rows} | {x["id"]: x["closed"] for x in rescued_rows}
         tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), len(bars), a.days)]
+        tw += [{**c, "id": f"{c['id']}~2xcost", "name": f"{c['name']} · costs doubled", "twin_of": c["id"],
+                "twin": "costs doubled", "family": c["family"], "set": {**c.get("set", {}), "cost_x": 2.0}} for c in cands]
         print(f"edge check: {len(cands)} winners, {len(tw)} twins", flush=True)
         ep = []
         for k in range(PERIODS):
@@ -574,13 +596,18 @@ def main():
             own_per, rid = [per_trade(t) for t in trs(c["id"])], f"{c['id']}~random"
             rand_per = [per_trade(t) for t in trs(rid)]
             own, rand = per_trade(sum(trs(c["id"]), [])), per_trade(sum(trs(rid), []))
-            hrs = [t for t in tw if t["twin_of"] == c["id"] and t["family"] != "random"]
+            hrs = [t for t in tw if t["twin_of"] == c["id"] and t["family"] != "random" and t["twin"] != "costs doubled"]
+            dbl = [pr["results"] for pr in ep]
+            dbl = [({x["id"]: x for x in res}.get(f"{c['id']}~2xcost") or {}).get("return_pct") for res in dbl]
+            dbl = [x for x in dbl if x is not None]
             hours = {t["twin"]: per_trade(sum(trs(t["id"]), [])) for t in hrs}
             betas = [((({x["id"]: x for x in pr["results"]}.get(c["id"]) or {}).get("score") or {}).get("beta_btc")) for pr in ep]
             betas = [b for b in betas if b is not None]
             edge_rows.append({"id": c["id"], "name": c["name"], "own": own, "random": rand, "own_periods": own_per,
                               "random_periods": rand_per, "hours": hours,
                               "beta_btc": round(sum(betas) / len(betas), 2) if betas else None,
+                              "double_cost_avg": round(sum(dbl) / len(dbl), 1) if dbl else None,
+                              "double_cost_per_trade": per_trade(sum(trs(f"{c['id']}~2xcost"), [])),
                               "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()))})
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),

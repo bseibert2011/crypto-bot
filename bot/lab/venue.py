@@ -157,11 +157,15 @@ def cost(symbol, price=None):
 def params(p, symbol, price=None, pos=None, now=None):
     """The strategy's settings with this coin's Coinbase futures costs (unchanged unless p["venue"] is set). For a
     long being closed, the funding for the hours held is added to the exit fee (shorts already pay it)."""
+    k = p.get("cost_x", 1.0)             # 2 = costs doubled: the stress test for "does it still win if trading costs more"
     if p.get("venue") != "cb_futures":
-        return p
-    q = {**p, **cost(symbol, price)}
+        return p if k == 1.0 else {**p, "fee": p["fee"] * k, "slippage": p["slippage"] * k,
+                                   "funding_per_hour": p.get("funding_per_hour", FUNDING_PER_HOUR) * k}
+    c = cost(symbol, price)
+    q = {**p, "fee": c["fee"] * k, "slippage": c["slippage"] * k,
+         "funding_per_hour": p.get("funding_per_hour", FUNDING_PER_HOUR) * k}
     if pos is not None and now is not None and pos.get("side") != "short":
         from datetime import datetime
         held = (now - datetime.fromisoformat(pos["opened"])).total_seconds() / 3600
-        q["fee"] += max(0.0, held) * p.get("funding_per_hour", FUNDING_PER_HOUR)
+        q["fee"] += max(0.0, held) * q["funding_per_hour"]
     return q

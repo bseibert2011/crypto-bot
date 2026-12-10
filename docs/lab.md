@@ -264,6 +264,10 @@ All of these, then Claude proposes it to Brandon with the numbers (a pull reques
 - **Lasts since 2020 in the deep check** (lab/deepcheck/README.md, added 2026-12-09 after Grok showed the 11 AM short
   that won every period of our 2 years lost badly over 2020-2024): made money in all active years but one, beating random
   entries with the same exit, in years Bitcoin rose and years it fell. Two years can be one kind of market.
+- **Still makes money with costs doubled** in the 2-year check (live results usually come in 30-50% below tests; added
+  2026-12-09 from Brandon's outside-AI checklist).
+- **Works in more than one market state** (bull / bear / sideways, bot/lab/regime.py), unless the state is part of its
+  rule, set before testing. A strategy that only wins in one kind of market fits that market, not an edge.
 - **Big-firm scorecard, as evidence grades, not pass/fail** (added 2026-12-09 from Brandon's "how would a big firm
   test this" checklist; changed the same day after Grok's pushback and a check of our sample sizes). A hard t-stat 3
   or deflated Sharpe 0.95 on 90 days fails even a strategy with a genuinely excellent Sharpe of 3, every time, so

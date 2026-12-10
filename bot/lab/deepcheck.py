@@ -18,6 +18,7 @@ from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
 from bot.lab.longcheck import chart_versions, per_trade, slice_bars, twins
 from bot.lab.variants import load
+from bot.lab import regime
 
 ROOT = Path(__file__).resolve().parents[2]
 START = datetime(2020, 1, 1, tzinfo=timezone.utc)
@@ -95,7 +96,13 @@ def write(out, folder):
     for r in out["rows"]:
         cells = " | ".join(f"{pc(y['ret'])} ({y['n']}) · {pt(y['own'])} vs {pt(y['rand'])}" for y in r["years"])
         lines.append(f"| {r['id']}. {r['name'][:60]} | {cells} | {r['verdict']} |")
-    lines += ["", "Each cell: the year's return (trades) · per trade vs random entries with the same exit, after costs.", ""]
+    lines += ["", "Each cell: the year's return (trades) · per trade vs random entries with the same exit, after costs.", "",
+              "## Bull, bear and sideways markets", "",
+              "Per trade after costs (trades), by the market's state the day the trade was opened (bot/lab/regime.py; the "
+              "first 200 days of history have no state).", "", "| Strategy | Bull / Bear / Sideways | Note |", "|---|---|---|"]
+    lines += [f"| {r['id']}. {r['name'][:60]} | {regime.cell(r['regimes'])} | {r['regime_note']} |" for r in out["rows"]
+              if r.get("regimes")]
+    lines.append("")
     (folder / "README.md").write_text("\n".join(lines))
 
 
@@ -120,6 +127,9 @@ def main():
     tw = [t for s, n in cands for t in twins({**s, "family": s["family"]}, n / 2, len(coins), 365)
           if t["family"] == "random"]                 # random entries with the same exit (hours are the 2-year check's job)
     yrs = years(START + timedelta(days=WARMUP_DAYS), end)
+    btc_long = cache.bars(md, ["BTC/USD"], START - timedelta(days=WARMUP_DAYS + 212), end, "15Min",
+                          lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15).get("BTC/USD")
+    reg = regime.daily(btc_long or bars.get("BTC/USD") or [])
     res = []
     for y, y0, y1 in yrs:
         print(f"year {y}", flush=True)
@@ -134,7 +144,9 @@ def main():
             per.append({"year": y, "ret": round(r.get("return_pct") or 0.0, 1), "n": r.get("closed") or 0,
                         "pf": r.get("profit_factor"), "own": per_trade(pr["trades"].get(s["id"], [])),
                         "rand": per_trade(pr["trades"].get(f"{s['id']}~random", [])), "btc": b})
-        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": verdict(per)})
+        br = regime.by_regime([pr["trades"].get(s["id"], []) for pr in res], reg)
+        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": verdict(per), "regimes": br,
+                     "regime_note": regime.summary(br)})
         print(f"  {s['id']}: {rows[-1]['verdict']}", flush=True)
     try:
         import subprocess

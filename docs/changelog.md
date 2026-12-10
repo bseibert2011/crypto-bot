@@ -158,3 +158,7 @@
   since 2020, next to random entries with the same exit. Grok's 6-year test showed the 11 AM short lost badly in
   2020-2024 although it won every period of our 2 years; the deep check is our own test of that, and "lasts since 2020"
   is now a contest-switch condition.
+- 2026-12-09 (night, from Brandon's outside-AI checklist): the lab now reports every strategy's results in bull, bear
+  and sideways markets (bot/lab/regime.py, from Bitcoin's 200-day average and 30-day change known before each day) in
+  the 2-year and deep checks, and re-runs every finalist with trading costs doubled. Both are now contest-switch
+  conditions. Risk-per-trade and drawdown-stop items are for the real-money rules, not the lab. Contest bot unchanged.
