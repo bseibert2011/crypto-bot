@@ -125,4 +125,56 @@ target). Lab code: `take_profit_r` setting = sell when price reaches entry + tha
   own exit (S120731, -1.6%). No live G-trades closed yet (~1 day).
 - Borrowed nothing: no new idea passes Grok's gate, and the lab is at its 90-strategy cap.
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-09T12:56:46Z (2026-12-09 7:56 AM ET).
+## Feed check 2026-12-09 night (9:15 PM ET)
+- **Both labs now fail the drop bounce over long history.** Grok's strict new test (PRO_GATE, top-25 coins since 2019
+  *including dead ones* like LUNA and FTT): profit factor 0.92, 6 of 12 half-years up, about -64% a year at live size.
+  It passes only on today's 14 surviving coins (PF 1.44). Re-scored by crash day (R15): 80-85% of its trades fall on
+  days when 3+ coins crash together, and on all 107 coins the held-back year loses (PF 0.81). Our 2-year check already
+  failed G1. So the earlier 3-year "pass" came from picking coins that survived, plus a few crash weeks.
+- **But the bounce's entry is real. The trading rules eat it, and both labs agree.** Grok's raw-signal test (BARE_SIGNAL): of
+  666 crypto cells, the only 16 that pass strictly are all the drop bounce: +2.3% a signal one day later after futures costs
+  (t 8.6), positive every year 2022-25. Our raw test says the same about G1: +0.96% a signal after costs (51 signals,
+  also positive in the last 30 days), yet its normal run is -9.9% ("hidden winner"). Grok's warning: signals bunch on
+  crash days (the top 5 days carry 27-72% of the edge), so a real account gets much less.
+- **Nothing new passes.** The 11 AM short failed all 5 checks: 11 AM was the worst of 24 hours, and it lost even at zero cost (768 trades).
+  The machine-learning entry/exit models (R15X) beat a coin flip, but 0 of 24 make money after costs; they mostly learn the BTC trend.
+  The "BTC down 6%+ in 24h" crash bounce was strong before 2025-12, then flat in the held-back year (~25 crash days).
+- **Order flow: 7 of Grok's 12 rules now have enough events, and all 7 show no edge** (CVD, book imbalance, big prints, Coinbase
+  premium, perp basis, OI follow/flush: negative after perp costs on 83-562 events). Still collecting: market-wide
+  liquidation fade (+0.97% at 1h, but all 16 events fell in one window) and BTC-leads-alts (+0.17% at 15m, t 2.7, 23 windows).
+- **Hyperliquid top traders (their fills since Oct 2024): 12 of 15 made more shorting than buying.** Longs are 65% of
+  the total only because one trader made $18.9M long. This matches our finding (mostly shorts).
+- **Grok's tape: 4,443 closed (1,345 new), -1.3% a trade (PF 0.45): longs -0.6% (PF 0.70), shorts -2.1% (PF 0.24).**
+  Which side won flipped with the market: between 12 and 18 UTC longs made +1.2% and shorts -2.8%, then the reverse. Still no pattern.
+  Our side: the lab's live run restarted at 14:01 UTC and no G-trades have closed yet. 90 days: G3 +9.0%, G4 +9.9%, G5 +7.4% (25 trades), G1 -9.9%.
+- Borrowed nothing: nothing new passes Grok's gate, and the lab is at its 90-strategy cap (4 Grok ideas active).
+
+Grok changed (Dec 9; its change log started today; [contest] = Grok's live crypto bot; ours checked read-only):
+- 10:29 AM [contest] $250 floor now tested on total value (vault included), re-checked every cycle, no permanent halt.
+  Banking profit could trip the old floor. Ours already works this way (fixed today, bot/ledger.py).
+- 10:29 AM [contest] Cooldown now starts after 5 losses in a row, not 3 (lab replay +1.4 to +8 points). Ours has no streak
+  rule, only a 2-hour wait on a coin after a loss there.
+- 10:29 AM Shadow A/B arms for the bounce (current rules, old cooldown, 10-15% drop, 3x wider stop, 48/72h holds without a stop).
+- 10:31 AM [stock] $1,000 floor tested on total value too; gap-fill moved to forward-only (entering 1-5 min late costs 0.51%
+  a trade); momentum stop widened 3x (undone at 11:00); probation guard now uses a trailing 183-day drawdown; more hold/stop shadows.
+- 10:56 AM [contest] Per-coin slippage raised (AVAX/BCH/LTC/XTZ/BAT 20 -> 30 bps; LDO/ONDO 25; HYPE 24; POL 22) because
+  real Alpaca spreads were wider. Ours buys at the live ask and sells at the live bid, plus 0.1%, so spreads are already counted.
+- 10:56 AM Shadow arm: a 12-positions-at-8% book for the bounce.
+- 11:00 AM [stock] Momentum demoted to probation (survivor-free PF 1.05); the 3-day drop moved to forward-only (failed walk-forward);
+  drawdown guards now come from Monte Carlo; live universe is now the S&P 500 + ETFs only; max open positions 8 -> 10; slot-split shadows added.
+- 11:14 AM [stock] Leveraged/inverse ETFs excluded from live entries (weaker on the tape: PF 0.96 vs 1.08).
+- 12:32 PM Shadow arms: daily risk caps (1.5/2.5/4%) and scaling in by thirds, so a crash day counts as one bet.
+- 12:43 PM [contest] Live sizing: 3 positions at 30% -> 12 positions at 8%. On a $10k replay: -49%/-54% -> +13%/-21%
+  (Alpaca/Coinbase prices). Bounce trades on one crash day are one shared bet. Ours: 2 positions at 40%.
+- 12:43 PM [contest] Cooldown changed again: 5 losing days in a row -> 12h pause (instead of 5 losing trades). Shadows compare 2/3/5 days and off.
+- 12:43 PM [contest] Buying-power guard: skip an entry bigger than the free cash. Ours already caps each buy at the free cash (bot/run.py).
+- 12:58 PM Change log started.
+- 1:27 PM Feed builder fixed (it had stopped publishing at 9:47 AM); lab watchdog gives more time before restarting (300 -> 900 s).
+- 5:28 PM Moved to a bigger server (shared CPU was being taken by other users 30-50% of the time); more memory for the order-flow collector.
+- 5:50 PM New forward shadows: a 5.25-ATR stop, 7/15%/24h variants, position caps 12/24/off, Coinbase-21 coins only,
+  24h hold without a stop. Also a new 11 AM short forward test from Dec 10, which only watches (its 3-year test failed, see above).
+- 5:59 PM The same shadow arms logged again automatically. Its "why" (a watchdog restart) looks copied from another entry.
+- Also in the reports, not the log: a clock bug in Grok's timeframe sweep meant the 96-hour time limit never fired.
+  Grok has not fixed the sweep yet. Our lab doesn't share that code or its pandas time maths (checked read-only), so it's not affected.
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-10T01:59:41Z (2026-12-09 8:59 PM ET).
