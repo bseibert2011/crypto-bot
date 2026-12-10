@@ -2,7 +2,7 @@
 
 Every coin, every day: was there a chance at **+1.5R or better** (R = the distance to the bot's usual stop: 2x the 15-minute ATR, 4-12%), reached before the stop, within 24 hours? And every week, holding up to 7 days with a wider stop (2x the daily ATR, 6-25%)? Then: what showed up before those chances, found on the first 60 days and kept only if it still worked on the last 30 unseen days.
 
-**Daily:** 44.2% of coin-days had a long chance, 49.4% a short chance. **Weekly:** 12.0% of coin-weeks had a long chance, 44.4% a short chance.
+**Daily:** 44.1% of coin-days had a long chance, 49.4% a short chance. **Weekly:** 12.0% of coin-weeks had a long chance, 44.4% a short chance.
 
 Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.7% / 20.1%, 13:00 15.6% / 19.6%, 16:00 14.7% / 20.2%, 5:00 15.6% / 19.2%.
 
@@ -30,7 +30,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | 2026-12-06 | 39 | 37 (95%) | 8 (21%) |
 | 2026-12-07 | 39 | 13 (33%) | 11 (28%) |
 | 2026-12-08 | 39 | 12 (31%) | 13 (33%) |
-| 2026-12-09 | 39 | 27 (69%) | 13 (33%) |
+| 2026-12-09 | 39 | 29 (74%) | 13 (33%) |
 
 ## Weekly screen
 
@@ -56,7 +56,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | ENA | 98 | 71% | 82% |
 | NEAR | 98 | 76% | 76% |
 | ZEC | 98 | 72% | 76% |
-| ARB | 98 | 61% | 72% |
+| ARB | 98 | 62% | 72% |
 | PEPE | 98 | 66% | 63% |
 | FIL | 98 | 57% | 70% |
 | BAT | 98 | 60% | 65% |
@@ -64,31 +64,32 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | LDO | 98 | 54% | 63% |
 | BONK | 98 | 54% | 61% |
 | CRV | 98 | 51% | 64% |
-| ONDO | 98 | 55% | 59% |
+| ONDO | 98 | 54% | 59% |
 | SHIB | 98 | 24% | 33% |
-| ETH | 98 | 23% | 28% |
+| ETH | 98 | 22% | 28% |
 | SOL | 98 | 19% | 30% |
-| BTC | 98 | 16% | 16% |
+| BTC | 98 | 15% | 16% |
 | PAXG | 98 | 0% | 1% |
 
 ## What came before a daily long chance (1.5R within a day)
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| daily swings, last 3 days vs last 30 1.36x or more | 1.35x / 1.38x | 16.83% vs 14.43% | 16650 |
+| MicroStrategy stock today -3.2% to -1.5% and futures price vs spot +0.0% or more | 1.44x / 2.69x | 32.95% vs 26.7% | 176 |
+| daily swings, last 3 days vs last 30 1.37x or more | 1.33x / 1.38x | 16.87% vs 14.62% | 16442 |
 
 ## What came before a daily short chance
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.95x / 2.72x | 66.12% vs 6.23% | 2184 |
-| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.62x / 2.66x | 64.53% vs 0.85% | 234 |
-| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +36.0% or more | 2.46x / 1.99x | 48.28% vs 0.0% | 116 |
-| S&P 500 today -0.4% to +0.3% and yesterday's close vs the 20-day low +36.0% or more | 1.96x / 2.51x | 60.99% vs 9.93% | 141 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.95x / 2.07x | 50.26% vs 1.54% | 195 |
-| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.13x / 1.83x | 44.54% vs 2.45% | 1794 |
-| 10-year Treasury yield today -0.7% to +0.2% and Dow today -0.4% to +0.1% | 2.24x / 1.68x | 40.76% vs 7.75% | 3432 |
-| S&P 500 today -0.4% to +0.3% and Dow today -0.4% to +0.1% | 1.94x / 1.68x | 40.72% vs 3.96% | 5226 |
+| 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.95x / 2.56x | 62.01% vs 6.24% | 2340 |
+| S&P 500 today -0.4% to +0.3% and yesterday's close vs the 20-day low +35.9% or more | 1.96x / 2.38x | 57.72% vs 9.4% | 149 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.61x / 1.9x | 46.15% vs 1.4% | 429 |
+| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.9% or more | 2.46x / 1.78x | 43.08% vs 0.0% | 130 |
+| S&P 500 today -0.4% to +0.3% and Dow today -0.4% to +0.1% | 1.95x / 1.64x | 39.67% vs 4.03% | 5382 |
+| 10-year Treasury yield today -0.7% to +0.2% and Dow today -0.4% to +0.1% | 2.26x / 1.63x | 39.66% vs 7.81% | 3510 |
+| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.12x / 1.61x | 39.04% vs 3.14% | 2067 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.26x / 1.52x | 37.0% vs 2.93% | 273 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 

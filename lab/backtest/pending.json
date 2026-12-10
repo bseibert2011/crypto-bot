@@ -1,8 +1,8 @@
 {
  "add": [
   {
-   "id": "R121005",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 down/chop market only",
+   "id": "W121006",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
    "family": "early_signs",
    "check_every": 5,
    "set": {
@@ -13,8 +13,8 @@
       -0.001151462630659017
      ],
      [
-      "mom_1h",
-      0.005623125438608101,
+      "mom_4h",
+      0.011583624246271018,
       1e+18
      ]
     ],
@@ -22,109 +22,340 @@
     "trail_start_r": 99,
     "time_stop_hours": 48,
     "time_stop_min_gain": 1.0,
-    "take_profit_r": 1.5,
+    "take_profit_r": 3.0,
     "stop_atr": 3.0,
     "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.92716
+     ]
+    ]
+   },
+   "origin": "learned",
+   "parent": "N120802",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "N120802, switched on only when daily swings, last 3 days vs last 30 under 0.93x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+2053.79 vs $+1804.00 for all its trades.",
+   "past_test": {
+    "return_pct": 35.87,
+    "closed": 62,
+    "win_rate": 51.6,
+    "profit_factor": 1.95,
+    "max_drawdown_pct": -11.19
+   }
+  },
+  {
+   "id": "R121004",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 2.0,
     "regime": [
      "down",
      "chop"
     ]
    },
    "origin": "learned",
-   "parent": "X120901",
+   "parent": "N120816",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Same as X120901, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "about": "Same as N120816, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
    "past_test": {
-    "return_pct": 28.9,
-    "closed": 60,
-    "win_rate": 65.0,
-    "profit_factor": 1.87,
-    "max_drawdown_pct": -7.01
+    "return_pct": 34.79,
+    "closed": 44,
+    "win_rate": 59.1,
+    "profit_factor": 2.19,
+    "max_drawdown_pct": -6.39
    }
   },
   {
-   "id": "RS121007",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
-   "family": "vol_spike",
+   "id": "RS121008",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more \u00b7 1-hour chart \u00b7 exit: target 3R",
+   "family": "momentum",
    "check_every": 5,
    "set": {
-    "spike_pct": 0.024,
-    "spike_vol": 3.2,
-    "stop_atr": 5.25,
-    "stop_max": 0.15,
+    "mom_bars": 2,
+    "mom_pct": 0.027,
+    "mom_vol": 2.3,
+    "stop_atr": 3.4,
+    "stop_max": 0.12,
     "trail_start_r": 99,
     "trail_atr": [
      [
       0.0,
-      5.1
+      5.9
      ],
      [
       0.1,
-      6.1
+      6.9
      ],
      [
       0.25,
-      7.1
+      7.9
      ]
     ],
     "time_stop_hours": 48,
     "time_stop_min_gain": 1.0,
-    "position_pct": 0.5,
-    "max_positions": 2,
-    "chart": 240,
+    "position_pct": 0.27,
+    "max_positions": 1,
+    "breakeven_r": 1.0,
+    "breakeven_lock": 0.003,
+    "when": [
+     [
+      "vix_day",
+      -0.00258,
+      1e+18
+     ]
+    ],
+    "chart": 60,
     "take_profit_r": 3.0
    },
    "origin": "rescue",
-   "parent": "S120720@4h",
+   "parent": "W121002@1h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W121002@1h with one fix (exit: target 3R), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121009",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 only in chop / up markets",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 1.6,
+    "stop_max": 0.1,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "when": [
+     [
+      "vix_day",
+      -0.01628,
+      1e+18
+     ]
+    ],
+    "chart": 60,
+    "regime": [
+     "chop",
+     "up"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "W120901@1h",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W120901@1h with one fix (only in chop / up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121010",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 2.4,
+    "stop_max": 0.15,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "take_profit_r": 2.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 24,
+    "time_stop_min_gain": 1.0,
+    "when": [
+     [
+      "vix_day",
+      -0.01628,
+      1e+18
+     ]
+    ],
+    "chart": 60
+   },
+   "origin": "rescue",
+   "parent": "W120901@1h",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W120901@1h with one fix (exit: hold 24h, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121011",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 only in up markets",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 2.85,
+    "stop_max": 0.165,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "side": "short",
+    "take_profit_r": 3.0,
+    "regime": [
+     "up"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "X121003",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
   }
  ],
  "retire": [
   {
-   "id": "I",
+   "id": "D",
    "retired_at": "2026-12-10",
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "C",
+   "id": "K",
    "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy"
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "L",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "LB",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "E",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.50% vs random -0.16%) but its exits or costs give it back; entries went its way first 49% of the time (random 43%)"
+  },
+  {
+   "id": "S120731",
+   "retired_at": "2026-12-10",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.16%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)"
   }
  ],
  "changes": [
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "C",
-   "name": "Current bot, looks every 1 min",
-   "reason": "made room for a stronger new strategy",
+   "id": "S120731",
+   "name": "Bounce after a 8% drop \u00b7 5m",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.16%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-10",
    "action": "added",
-   "id": "R121005",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 down/chop market only",
-   "reason": "made money in both halves of the 90-day test (+28.9%, 60 trades, profit factor 1.87; last 30 days on its own: $+1748.94 over 29 trades, profit factor 1.95)",
+   "id": "W121006",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
+   "reason": "made money in both halves of the 90-day test (+35.9%, 62 trades, profit factor 1.95; last 30 days on its own: $+2720.35 over 21 trades, profit factor 3.34)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "I",
-   "name": "Volume spike",
+   "id": "E",
+   "name": "Looser breakout, every 5 min",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.50% vs random -0.16%) but its exits or costs give it back; entries went its way first 49% of the time (random 43%)",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "added",
+   "id": "R121004",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
+   "reason": "made money in both halves of the 90-day test (+34.8%, 44 trades, profit factor 2.19; last 30 days on its own: $+1098.25 over 18 trades, profit factor 1.81)",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "retired",
+   "id": "L",
+   "name": "Current bot, only when Bitcoin is trending up",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-10",
    "action": "added",
-   "id": "RS121007",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
-   "reason": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "id": "RS121008",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more \u00b7 1-hour chart \u00b7 exit: target 3R",
+   "reason": "Rescued by the 2-year check: W121002@1h with one fix (exit: target 3R), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "by": "daily lab job (2-year rescue)"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "retired",
+   "id": "K",
+   "name": "Current entries, wide exits",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "added",
+   "id": "RS121009",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 only in chop / up markets",
+   "reason": "Rescued by the 2-year check: W120901@1h with one fix (only in chop / up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "by": "daily lab job (2-year rescue)"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "retired",
+   "id": "LB",
+   "name": "Contest bot rules, limit buys 0.5% lower",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "added",
+   "id": "RS121010",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5",
+   "reason": "Rescued by the 2-year check: W120901@1h with one fix (exit: hold 24h, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "by": "daily lab job (2-year rescue)"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "retired",
+   "id": "D",
+   "name": "Looser breakout",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-10",
+   "action": "added",
+   "id": "RS121011",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 only in up markets",
+   "reason": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
    "by": "daily lab job (2-year rescue)"
   }
  ]

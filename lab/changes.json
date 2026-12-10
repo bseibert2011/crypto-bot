@@ -1054,5 +1054,101 @@
   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
   "reason": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "S120731",
+  "name": "Bounce after a 8% drop \u00b7 5m",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.16%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "W121006",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
+  "reason": "made money in both halves of the 90-day test (+35.9%, 62 trades, profit factor 1.95; last 30 days on its own: $+2720.35 over 21 trades, profit factor 3.34)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "E",
+  "name": "Looser breakout, every 5 min",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.50% vs random -0.16%) but its exits or costs give it back; entries went its way first 49% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "R121004",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
+  "reason": "made money in both halves of the 90-day test (+34.8%, 44 trades, profit factor 2.19; last 30 days on its own: $+1098.25 over 18 trades, profit factor 1.81)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "L",
+  "name": "Current bot, only when Bitcoin is trending up",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121008",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more \u00b7 1-hour chart \u00b7 exit: target 3R",
+  "reason": "Rescued by the 2-year check: W121002@1h with one fix (exit: target 3R), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "K",
+  "name": "Current entries, wide exits",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121009",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 only in chop / up markets",
+  "reason": "Rescued by the 2-year check: W120901@1h with one fix (only in chop / up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "LB",
+  "name": "Contest bot rules, limit buys 0.5% lower",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121010",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5",
+  "reason": "Rescued by the 2-year check: W120901@1h with one fix (exit: hold 24h, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "D",
+  "name": "Looser breakout",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "RS121011",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 only in up markets",
+  "reason": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]
