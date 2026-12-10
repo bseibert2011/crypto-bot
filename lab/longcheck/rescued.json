@@ -40,6 +40,41 @@
   "fix": "only in chop markets"
  },
  {
+  "id": "S120720@4h~exit",
+  "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.024,
+   "spike_vol": 3.2,
+   "stop_atr": 5.25,
+   "stop_max": 0.15,
+   "trail_start_r": 99,
+   "trail_atr": [
+    [
+     0.0,
+     5.1
+    ],
+    [
+     0.1,
+     6.1
+    ],
+    [
+     0.25,
+     7.1
+    ]
+   ],
+   "time_stop_hours": 48,
+   "time_stop_min_gain": 1.0,
+   "position_pct": 0.5,
+   "max_positions": 2,
+   "chart": 240,
+   "take_profit_r": 3.0
+  },
+  "parent": "S120720@4h",
+  "fix": "exit: target 3R, stop x1.5"
+ },
+ {
   "id": "N120816~market",
   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
   "family": "early_signs",
@@ -104,6 +139,119 @@
   },
   "parent": "S121015",
   "fix": "only in up / chop markets"
+ },
+ {
+  "id": "W120901@1h~market",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 only in chop / up markets",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 1.6,
+   "stop_max": 0.1,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.5,
+   "trail_start_r": 99,
+   "time_stop_hours": 96,
+   "time_stop_min_gain": 1.0,
+   "when": [
+    [
+     "vix_day",
+     -0.01628,
+     1e+18
+    ]
+   ],
+   "chart": 60,
+   "regime": [
+    "chop",
+    "up"
+   ]
+  },
+  "parent": "W120901@1h",
+  "fix": "only in chop / up markets"
+ },
+ {
+  "id": "W120901@1h~exit",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 2.4,
+   "stop_max": 0.15,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.5,
+   "trail_start_r": 99,
+   "time_stop_hours": 24,
+   "time_stop_min_gain": 1.0,
+   "when": [
+    [
+     "vix_day",
+     -0.01628,
+     1e+18
+    ]
+   ],
+   "chart": 60
+  },
+  "parent": "W120901@1h",
+  "fix": "exit: hold 24h, stop x1.5"
+ },
+ {
+  "id": "R120803@4h~market",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 4-hour chart \u00b7 only in chop markets",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 1.6,
+   "stop_max": 0.1,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.5,
+   "trail_start_r": 99,
+   "time_stop_hours": 96,
+   "time_stop_min_gain": 1.0,
+   "regime": [
+    "chop"
+   ],
+   "chart": 240
+  },
+  "parent": "R120803@4h",
+  "fix": "only in chop markets"
+ },
+ {
+  "id": "R120803@4h~exit",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 4-hour chart \u00b7 exit: target 2R, 12h",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 1.6,
+   "stop_max": 0.1,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.0,
+   "trail_start_r": 99,
+   "time_stop_hours": 12,
+   "time_stop_min_gain": 1.0,
+   "regime": [
+    "up",
+    "chop"
+   ],
+   "chart": 240
+  },
+  "parent": "R120803@4h",
+  "fix": "exit: target 2R, 12h"
  },
  {
   "id": "G5@4h",
