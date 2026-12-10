@@ -1006,13 +1006,11 @@
     "entry_order": "limit",
     "limit_wait_min": 15
    },
-   "about": "Same as Y, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+   "about": "Same as Y, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones. A control: never retired (idea panel 2026-12-10, after it was retired 'to make room').",
    "origin": "claude",
    "parent": "Y",
    "added": "2026-12-07",
-   "status": "retired",
-   "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (-0.29% vs random -0.12%): costs decide; entries went its way first 43% of the time (random 43%)"
+   "status": "active"
   },
   {
    "id": "T120703",
@@ -1733,7 +1731,9 @@
    "about": "Buys the coins that rose most over the last week among ours (momentum across coins); holds up to a week.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "idea panel 2026-12-10: made room for control L7; -30.4% in the 90-day test (profit factor 0.72), and its idea (buy the week's strongest coins, P12080105) already failed"
   },
   {
    "id": "ST2",

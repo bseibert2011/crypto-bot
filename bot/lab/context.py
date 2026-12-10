@@ -129,9 +129,12 @@ class Sources:
             return {}
         return out
 
-    def stocks(self, period="6mo"):
-        """{key: [(bar start, open, close)]} hourly, regular US session, from Yahoo Finance. Missing keys on failure."""
+    def stocks(self, period="6mo", now=None):
+        """{key: [(bar start, open, close)]} hourly, regular US session, from Yahoo Finance. Missing keys on failure.
+        Only finished bars: Yahoo also sends the hour still forming, whose close would be used as final until the next
+        refresh, which the past-price test never sees (idea panel 2026-12-09/10)."""
         out = {}
+        now = now or datetime.now(timezone.utc)
         for k, ticker in STOCKS.items():
             for attempt in range(3):
                 try:
@@ -142,7 +145,7 @@ class Sources:
                         q = res["indicators"]["quote"][0]
                         out[k] = [(datetime.fromtimestamp(t, timezone.utc), o, c)
                                   for t, o, c in zip(res.get("timestamp") or [], q.get("open") or [], q.get("close") or [])
-                                  if c is not None]
+                                  if c is not None and datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=1) <= now]
                         break
                 except (requests.RequestException, ValueError, KeyError, TypeError, IndexError):
                     pass
@@ -345,6 +348,16 @@ def snapshot(tl, symbols, now, live=None):
             "fng": next((r["fng"] for r in rows.values() if r.get("fng") is not None), None), "coins": rows}
 
 
+def merge_stocks(old, new):
+    """Hourly stock bars by key, merged by bar start (newer fetch wins), oldest first."""
+    out = dict(old or {})
+    for k, rows in (new or {}).items():
+        by = {r[0]: r for r in out.get(k) or []}
+        by.update({r[0]: r for r in rows})
+        out[k] = [by[t] for t in sorted(by)]
+    return out
+
+
 class Collector:
     """Lab service (server): keeps the Timeline fresh. Every 5 min: open interest and live funding for all coins;
     every hour: settled funding history, Fear & Greed and daily candles. Writes lab/live/context.json."""
@@ -366,8 +379,19 @@ class Collector:
             h["funding"][s] = (have + new)[-200:]
         h["fng"] = self.src.fear_greed() or h["fng"]
         h["daily"] = self.market.bars(syms, "1Day", now - timedelta(days=400), now) or h["daily"]
-        h["stocks"] = {**h["stocks"], **self.src.stocks("1mo")}
+        h["stocks"] = merge_stocks(h["stocks"], self.src.stocks("1mo", now))
         h["at"] = now
+
+    def refresh_stocks(self, now):
+        """While the US market is open, fetch the last days' finished hourly bars every 5 minutes, so a new hour's bar
+        is known within minutes of closing (it used to wait for the hourly refresh, up to an hour)."""
+        from zoneinfo import ZoneInfo
+        from bot.lab.signals import nyse_open_day
+        et = now.astimezone(ZoneInfo("America/New_York"))
+        if not nyse_open_day(et.date()) or not (9 * 60 + 30 <= et.hour * 60 + et.minute <= 16 * 60 + 35):
+            return False
+        self._hist["stocks"] = merge_stocks(self._hist["stocks"], self.src.stocks("5d", now))
+        return True
 
     def refresh_live(self, now):
         live = self.src.asset_contexts()
@@ -396,6 +420,8 @@ class Collector:
             try:
                 if not self._hist["at"] or now - self._hist["at"] >= timedelta(hours=1):
                     self.refresh_hourly(now)
+                else:
+                    self.refresh_stocks(now)
                 self.refresh_live(now)
                 self.rebuild(now)
             except Exception as e:          # noqa: BLE001

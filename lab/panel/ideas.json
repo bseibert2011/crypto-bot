@@ -118,9 +118,9 @@
    "data": "exit menu",
    "status": "testing",
    "rule": "exit menu (bot/lab/exitlab.py)",
-   "result": "bounce/short-S&P entries: fixed targets better; down-market short: own trailing exit fine",
+   "result": "bounce/short-S&P entries: fixed targets better; down-market short: own trailing exit fine; 2026-12-10: the 2-year check's 'better exit' hints are a best-of-27 pick on periods 1-2 (on the 90-day check days the picked exit beat the own exits by only +0.004% a trade). One pre-set slow exit (P12100101, hold 48 h, fixed 8% stop) is now tested on every entry instead.",
    "added": "2026-12-08",
-   "updated": "2026-12-08"
+   "updated": "2026-12-10"
   },
   {
    "id": "P12080112",
@@ -149,11 +149,11 @@
    "idea": "US-close fade: big coins that move hard into the 4 PM New York close drift back after it",
    "why": "ETF market makers and desks trade at the 3-4 PM ET benchmark (CF Benchmarks NY rate; ~6-7% of BTC volume in that hour per Kaiko), pushing price away from fair value; FX fixes show the same run-up-then-reverse. Never raised by us, Brandon or Grok.",
    "data": "our 15-minute Coinbase candles (no new data)",
-   "status": "testing",
+   "status": "failed",
    "rule": "Frozen 2026-12-09 before any result: NYSE days only (weekday, not a full holiday). At the close of the 15-min candle ending 16:00 America/New_York (DST-aware), w = coin close 16:00 / close 15:00 - 1, b = BTC's same move. Coins BTC, ETH, SOL, XRP. UC1 long if w <= -1.0% and b <= -0.4%; UC2 short if w >= +1.0% and b >= +0.4%. Stop 1.5 x |w| kept within 1.5%-4%; sell at +1R or after 4 hours. 25% of the book a trade, up to 4 at once, futures costs. Placebos, same rule at other hours: UC3/UC4 at 11:00 ET, UC5/UC6 at 02:00 ET. Passes only if UC1 or UC2 holds up in the 2-year check (profit in 3 of 4 periods, PF 1.1+, 50+ trades) AND beats its own placebo hours there; judged per day, since trades cluster on a few days.",
-   "result": "",
+   "result": "2-year check of 2026-12-10 03:19Z (US contracts, 39 coins): UC1 (buy after a fall into 4 PM) -1.0% per 6 months, PF 0.74, 100 trades, profit in 1 of 3 unseen periods, picks the wrong side before costs (-0.37% after 24 h); UC2 (short after a rise) -1.5% per 6 months, PF 0.62, 94 trades, 0 of 3 unseen. Neither beats its placebo hours. The 11 AM placebo short (UC4) looked better with a rescue exit (entry +1.04% a trade over random in 4 of 4 periods) but lost money in 5 of 7 years since 2020 in the deep check, and Grok's 6-year test also failed it: a placebo clearing the bar is a warning about the bar, not an edge.",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   {
    "id": "P12090102",
@@ -162,9 +162,9 @@
    "data": "candle timestamps (no new data)",
    "status": "collecting",
    "rule": "Added 2026-12-09 to bot/lab/moves.py features: the big-move, drops and screen studies test them with their normal rules (learn on 60 days, must still work on the unseen 30). A calendar sign counts only if it passes there and then holds in the 2-year check.",
-   "result": "",
+   "result": "First runs (90 days, 2026-12-10): no calendar sign is confirmed in the jump, drop or big-move studies; the ones tested flip between the learn and check days (e.g. 'days left in the month 3-8': 0.82x learn, 1.36x check). Keep collecting.",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   {
    "id": "P12090103",
@@ -239,9 +239,9 @@
    "data": "cached 15-minute candles before the 90-day window",
    "status": "proposed",
    "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days).",
-   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued.",
+   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued.",
    "added": "2026-12-09",
-   "updated": "2026-12-09"
+   "updated": "2026-12-10"
   },
   {
    "id": "P12100101",

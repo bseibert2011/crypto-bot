@@ -162,3 +162,10 @@
   and sideways markets (bot/lab/regime.py, from Bitcoin's 200-day average and 30-day change known before each day) in
   the 2-year and deep checks, and re-runs every finalist with trading costs doubled. Both are now contest-switch
   conditions. Risk-per-trade and drawdown-stop items are for the real-money rules, not the lab. Contest bot unchanged.
+- 2026-12-10: idea panel (lab/panel/2026-12-10.md). Why of the day: our entries are right slowly, our exits wrong
+  fast: over 2 years strategies move +0.47% a trade their way after 24 h before costs but make -0.71% with their own
+  exits (about 0.78% lost to exits, 0.40% to costs); random entries lose 0.6% a trade beyond costs. Built: the deep check
+  now has market context since 2020 (it had none, so the flush bounce never traded) and checks every strategy that holds
+  up; futures costs in the right units (PEPE was charged ~1.1% a side, old years as if contracts were tiny); a pre-set
+  slow exit (hold 48 h, fixed 8% stop) on every entry in the 2-year check, with random shorts as a control; finished
+  S&P bars only in the live lab; controls SR and L7 can't be retired (L7 back, ST1 retired). Contest bot unchanged.

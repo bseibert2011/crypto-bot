@@ -6,7 +6,7 @@ Why (2026-12-08): the daily job tests 90 days, which can be one kind of market (
 sell-off). Grok's lab tests 3 years and found that most strategies that look good on a few months don't hold up.
 No strategy goes to the contest bot before it passes this check (docs/lab.md).
 
-What it does: replays the contest rules (A), the random controls (Y, Z) and the daily job's best strategies on
+What it does: replays the contest rules (A), the random controls (Y, Z, and SR for shorts) and the daily job's best strategies on
 2 years of 15-minute Coinbase candles with the same engine, fees and slippage as the daily job (5-minute strategies
 look every 15 minutes here). Market context (funding, Fear & Greed, daily trends, stock market) covers the 2 years
 too. Then it splits the 2 years into four 6-month periods: a strategy "holds up" only if it made money in at least
@@ -36,12 +36,17 @@ from bot.lab import regime, scorecard
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PERIODS = 4
-CONTROLS = ("A", "Y", "Z")
+CONTROLS = ("A", "Y", "Z", "SR")     # SR (random shorts) added 2026-12-10: the yardstick for the many short strategies
 COST_WARN = 0.003            # per side: above this, short-term trades on the coin rarely pay (listed, never dropped)
 # settings that only change how a trade ends or how big it is: strategies differing only in these share one entry idea
 EXIT_KEYS = {"stop_atr", "stop_min", "stop_max", "trail_start_r", "trail_atr", "time_stop_hours", "time_stop_min_gain",
              "take_profit_r", "fee", "slippage", "funding_per_hour", "venue", "position_pct", "max_positions",
-             "cooldown_hours_after_loss", "record_features", "breakeven_r", "breakeven_lock"}
+             "cooldown_hours_after_loss", "record_features", "breakeven_r", "breakeven_lock", "fixed_stop"}
+# The slow exit (idea P12100101, frozen 2026-12-10 before any result): the same entries held 48 hours with a fixed 8%
+# stop, no trailing stop, no target and no breakeven (time_stop_min_gain 9.99: always closes at 48 h). Half the size per
+# trade and twice the slots, so the money at risk matches a 4% stop. One setting only: no sweep before the verdict.
+H48 = {"stop_atr": 0.0, "stop_min": 0.08, "stop_max": 0.08, "fixed_stop": True, "trail_start_r": 99,
+       "take_profit_r": None, "breakeven_r": None, "time_stop_hours": 48, "time_stop_min_gain": 9.99}
 NO_HISTORY = {"oi_chg", "oi_2h", "oi_24h"}     # open interest: no 2-year history here (Coinalyze key is daily-job only)
 
 
@@ -184,6 +189,49 @@ def chart_versions(variants):
     return out
 
 
+def slow_exit_versions(variants, base_p):
+    """One '<ID>~H48' version per entry idea (skipping chart versions and A/Z), with the H48 exit. The random controls
+    Y and SR get one too: random entries held 48 h are the yardstick."""
+    from bot.lab.variants import params_for
+    out, seen = [], set()
+    for v in variants:
+        if v.get("chart_of") or v["id"] in ("A", "Z") or v.get("check_every") not in (5, 15):
+            continue
+        k = entry_key(v)
+        if k in seen:
+            continue
+        seen.add(k)
+        p = params_for(v, base_p)
+        out.append({**v, "id": f"{v['id']}~H48", "name": f"{v['name']} · held 48 h, fixed 8% stop", "slow_of": v["id"],
+                    "set": {**v.get("set", {}), **H48, "position_pct": round(p["position_pct"] / 2, 4),
+                            "max_positions": int(p["max_positions"]) * 2}})
+    return out
+
+
+def slow_exit_table(variants, per_res, mask):
+    """Per entry idea: its own exits vs H48, per trade, over all periods and the unseen ones (mask), next to random
+    entries of the same side held the same way."""
+    def pt(vid, m=None):
+        return per_trade([t for k, pr in enumerate(per_res) if m is None or m[k] for t in pr["trades"].get(vid, [])])
+
+    def n(vid):
+        return sum(1 for pr in per_res for t in pr["trades"].get(vid, []) if t.get("side") in ("sell", "cover"))
+
+    def per_period(vid):
+        return [per_trade(pr["trades"].get(vid, [])) for pr in per_res]
+    out = []
+    for v in variants:
+        if not v.get("slow_of"):
+            continue
+        rid = "SR~H48" if v.get("set", {}).get("side") == "short" else "Y~H48"
+        own_id = v["slow_of"]
+        out.append({"id": own_id, "name": v["name"], "side": v.get("set", {}).get("side", "long"), "random_id": rid,
+                    "own": pt(own_id), "own_unseen": pt(own_id, mask), "h48": pt(v["id"]), "h48_unseen": pt(v["id"], mask),
+                    "trades": n(v["id"]), "random": pt(rid), "random_unseen": pt(rid, mask),
+                    "h48_periods": per_period(v["id"]), "random_periods": per_period(rid)})
+    return out
+
+
 def coins_won(trade_lists, min_trades=3):
     """(coins it made money on, coins it traded min_trades+ times) over all periods."""
     by = {}
@@ -233,6 +281,9 @@ def edge_verdict(own, rand, own_per, rand_per, hours):
         msg.append(f"loses {own:+.2f}% a trade here (random entries with the same exit: {rand:+.2f}%)")
     elif own - rand >= EDGE_MARGIN and beats >= len(own_per) - 1:
         msg.append(f"the entry adds {own - rand:+.2f}% a trade over random entries with the same exit (better in {beats} of {len(own_per)} periods)")
+    elif own - rand >= EDGE_MARGIN:          # wording fixed 2026-12-10: it does beat random on average, just not steadily
+        msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but only in "
+                   f"{beats} of {len(own_per)} periods: not steady enough to call an edge")
     else:
         msg.append(f"random entries with the same exit do about as well ({rand:+.2f}% vs {own:+.2f}% a trade): the profit comes "
                    "from the exit or the market's direction, not the entry")
@@ -441,6 +492,22 @@ def write(out, folder):
                          f"{'—' if e['beta_btc'] is None else e['beta_btc']} | "
                          f"{'—' if e.get('double_cost_avg') is None else format(e['double_cost_avg'], '+.1f') + '%'} / "
                          f"{pc(e.get('double_cost_per_trade'))} | {e['verdict']} |")
+    if out.get("slow_exit"):
+        pc = lambda v: "—" if v is None else f"{v:+.2f}%"
+        lines += ["", "## Same entries, held 48 hours (idea P12100101)", "",
+                  "Each entry idea with its own exits vs the slow exit H48 (hold 48 hours, fixed 8% stop, no trailing stop, no "
+                  "target; half the size per trade), per trade after costs. Random = random entries of the same side held the "
+                  "same way (Y~H48 for longs, SR~H48 for shorts). Unseen = periods 1-3. Rule frozen 2026-12-10 before any "
+                  "result (lab/panel/ideas.json): exits are the leak if random entries held 48 h lose no more than 0.55% a "
+                  "trade; H48 is the better default if it beats the own exits by +0.30% a trade on average over the unseen "
+                  "periods in 2 of 3 entries; an entry is real only if its H48 version beats the random one by +0.20% a "
+                  "trade in 4 of 4 periods.", "",
+                  "| Entry | Own exits | Own exits, unseen | H48 | H48, unseen | H48 trades | Random H48 / unseen | H48 per period: it / random |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for x in out["slow_exit"]:
+            per = ", ".join(f"{pc(a)} / {pc(b)}" for a, b in zip(x["h48_periods"], x["random_periods"]))
+            lines.append(f"| {x['id']}. {x['name'][:60]} | {pc(x['own'])} | {pc(x['own_unseen'])} | {pc(x['h48'])} | "
+                         f"{pc(x['h48_unseen'])} | {x['trades']} | {pc(x['random'])} / {pc(x['random_unseen'])} | {per} |")
     if out.get("not_checked"):
         lines += ["", "Can't be checked here (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
     if out.get("costly_coins"):
@@ -476,6 +543,7 @@ def main():
     variants += chart_versions(variants)
     ret90 = {r["id"]: r.get("return_pct") for r in past}
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
+    variants += slow_exit_versions(variants, base_p)
     from bot.lab import venue
     # the committed contract list (the daily job refreshes it): refreshing here changed a tracked file the save step
     # doesn't commit, so the pull before the push failed (runs of 2026-12-08/09)
@@ -509,6 +577,8 @@ def main():
                                     progress=lambda t: print("  at", iso(t), flush=True)))
     rows = []
     for v in variants:
+        if v.get("slow_of"):            # H48 versions: only in their own table (never rescued, edge-checked or joined)
+            continue
         rs = [{r["id"]: r for r in pr["results"]}.get(v["id"]) for pr in per_res]
         if not all(rs):
             continue
@@ -529,17 +599,25 @@ def main():
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
     # why the failures fail, and one honest rescue attempt each: the fix is chosen on periods 1-2 only, then the
     # fixed version must pass the full rule AND make money on average in periods 3-4, which it wasn't fixed on
-    ys = [{r["id"]: r for r in pr["results"]}.get("Y") for pr in per_res if any(r["id"] == "Y" for r in pr["results"])]
-    base = _gross(ys)
-    ups = [(y.get("entry_exit") or {}).get("up_first_pct") for y in ys if y]
-    ups = [u for u in ups if u is not None]
-    base_up = sum(ups) / len(ups) if ups else None
+    def yardstick(cid):
+        """Random entries' 24 h move and 'up first' share: Y for longs, SR for shorts (2026-12-10: shorts were judged
+        against random longs, which in a falling market credits every short with the market's fall)."""
+        ys = [{r["id"]: r for r in pr["results"]}.get(cid) for pr in per_res]
+        ys = [y for y in ys if y]
+        ups = [(y.get("entry_exit") or {}).get("up_first_pct") for y in ys]
+        ups = [u for u in ups if u is not None]
+        return _gross(ys), (sum(ups) / len(ups) if ups else None)
+    yard = {"long": yardstick("Y"), "short": yardstick("SR")}
+    if yard["short"][0] is None:
+        yard["short"] = yard["long"]
     by_id = {v["id"]: v for v in variants}
     rescue = []
     for r in rows:
         res_v = [{x["id"]: x for x in pr["results"]}.get(r["id"]) for pr in per_res]
+        side = by_id[r["id"]].get("set", {}).get("side", "long")
+        base, base_up = yard["short" if side == "short" else "long"]
         r["why"], fixes = diagnose(r["id"], res_v, [pr["trades"].get(r["id"], []) for pr in per_res], base, base_up=base_up,
-                                   side=by_id[r["id"]].get("set", {}).get("side", "long"))
+                                   side=side)
         if r["holds_up"] or r["id"] in CONTROLS or r["status"] != "fails":
             continue
         for kind, fix, label in fixes[:2]:
@@ -613,7 +691,9 @@ def main():
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),
            "costly_coins": costly(sorted(bars)), "commit": code_commit(), "window_90d": list(window) if window else None,
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
-           "rescue": rescued_rows, "edge_check": edge_rows}
+           "rescue": rescued_rows, "edge_check": edge_rows,
+           "slow_exit": slow_exit_table(variants, per_res, [not o for o in overlaps(
+               [{"from": pr["from"], "to": pr["to"]} for pr in per_res], window)])}
     write(out, lab / "longcheck")
     joins = [x["strategy"] for x in rescued_rows if x["rescued"]]
     # a strategy that only works on a bigger chart joins the lab too, when it holds up and its entry beats random

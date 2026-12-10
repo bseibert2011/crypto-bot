@@ -752,7 +752,9 @@ def rescued_from_longcheck(doc, today, taken):
     return out
 
 
-CONTROLS = ("A", "Y", "Z")       # the contest rules and the random-entry controls: never retired to make room
+# the contest rules and the random-entry controls: never retired (SR = random shorts and L7 = random limit buys added
+# 2026-12-10, after L7 was retired "to make room": a control that can be retired is no yardstick)
+CONTROLS = ("A", "Y", "Z", "SR", "L7")
 
 
 def weakest(strategies, live_by, past, today):
@@ -811,7 +813,7 @@ def decide(doc, past, live, today):
 
     # retire clear losers
     for s in act:
-        if s["id"] == YARDSTICK:
+        if s["id"] in CONTROLS:
             continue
         L, P = live_by.get(s["id"]), past.get(s["id"])
         age = (now - datetime.fromisoformat(s.get("added", today))).days

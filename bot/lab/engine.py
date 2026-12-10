@@ -176,7 +176,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
         look = False
     if look:
         fn = FAMILIES[variant["family"]]
-        stop_fn = STOPS.get(variant["family"])
+        stop_fn = None if p.get("fixed_stop") else STOPS.get(variant["family"])   # fixed_stop: one stop for all trades
         btc_b15 = (market.get("BTC/USD") or {}).get("b15") if variant["family"] in NEEDS_BTC else None
         if btc_b15 and sig_short:
             btc_b15 = flip_bars(btc_b15)

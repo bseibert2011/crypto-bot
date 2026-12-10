@@ -630,5 +630,53 @@
   "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days \u00b7 4-hour chart",
   "reason": "Rescued by the 2-year check: G5 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "reactivated",
+  "id": "L7",
+  "name": "Random entries, limit buys (control)",
+  "reason": "idea panel: a control was retired 'to make room' this morning; controls (A, Y, Z, SR, L7) can no longer be retired",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "ST1",
+  "name": "Strongest coins (top 15% by 7 days)",
+  "reason": "idea panel: made room for control L7; -30.4% in 90 days, profit factor 0.72; its idea already failed (P12080105)",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "changed",
+  "id": "lab",
+  "name": "Deep check repaired",
+  "reason": "It ran with no market context, so strategies that read it (flush bounce, market moods, 'when' conditions) never traded since 2020 (G5@4h: 0 trades every year). Now rebuilds daily trends, 7-day ranks, Bitcoin's trend and Fear & Greed since 2019; checks every strategy that holds up or was rescued; lists those needing funding/stock/open-interest history as can't-check, and checks a version without a 'when' condition on such data",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "changed",
+  "id": "lab",
+  "name": "Futures costs in the right units",
+  "reason": "PEPE/SHIB futures are quoted per 1,000 tokens, so PEPE was charged ~1.1% a side instead of ~0.17%; old years were charged as if contracts were tiny (ETH at $130 = $13 contract). The per-contract fee now uses today's contract value",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "changed",
+  "id": "lab",
+  "name": "Slow exit H48 and random shorts in the 2-year check",
+  "reason": "Idea P12100101 (rule frozen before results): every entry idea also held 48 h with a fixed 8% stop, next to random longs and shorts held the same way. SR is now a 2-year control and shorts are judged against it, not random longs",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "changed",
+  "id": "lab",
+  "name": "Live S&P numbers: finished bars only",
+  "reason": "The live lab could use Yahoo's unfinished hourly bar as final for up to an hour (the past test never sees that). Unfinished bars are dropped and stocks refresh every 5 minutes while the NYSE is open",
+  "by": "Claude (idea panel)"
  }
 ]

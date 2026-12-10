@@ -1,4 +1,4 @@
-"""The deep check (2026-12-09). Grok showed that the 11 AM short, which made money in every period of our 2-year
+"""The deep check (2026-12-09; market context and every holds-up strategy since 2026-12-10). Grok showed that the 11 AM short, which made money in every period of our 2-year
 check, lost badly over 2020-2024: two years can be one kind of market. So the finalists (strategies the 2-year check
 found with a real entry edge, plus any named with --ids) are replayed on every year of 15-minute Coinbase prices since
 2020, one year at a time and starting fresh each year, next to random entries with the same exit. A strategy that only
@@ -16,9 +16,9 @@ from pathlib import Path
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
-from bot.lab.longcheck import chart_versions, per_trade, slice_bars, twins
+from bot.lab.longcheck import CONTROLS, chart_versions, per_trade, slice_bars, twins, unjudgeable
 from bot.lab.variants import load
-from bot.lab import regime
+from bot.lab import context, regime
 
 ROOT = Path(__file__).resolve().parents[2]
 START = datetime(2020, 1, 1, tzinfo=timezone.utc)
@@ -27,10 +27,76 @@ START = datetime(2020, 1, 1, tzinfo=timezone.utc)
 OLD_COINS = ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD", "DOGE/USD", "LTC/USD", "BCH/USD", "LINK/USD", "ADA/USD",
              "AVAX/USD", "DOT/USD", "AAVE/USD", "UNI/USD", "XTZ/USD"]
 MIN_TRADES = 5                  # a year with fewer trades counts as sat out
+# Market context the deep check can rebuild since 2020 from daily candles and Fear & Greed: ret3/7/30, rank7, ma50,
+# dhigh20, dlow20, vol_d, btc_regime, fng. Not: funding and premium (Hyperliquid, from 2023), open interest (no free
+# history), stock market (Yahoo hourly bars go back 2 years). Before 2026-12-10 the deep check ran with no context at
+# all, so every strategy that reads it (flush bounce, market moods, "when" conditions) never fired (idea panel).
+NO_DEEP = {"funding", "premium", "oi_chg", "oi_2h", "oi_24h", *context.STOCK_KEYS}
+FAMILY_NEEDS = {"crowded_fade": "funding", "stocks_follow": "ndx_day"}
+
+
+def cant_deepcheck(s):
+    """Why the deep check can't judge a strategy (None if it can): it needs history that doesn't go back to 2020."""
+    why = unjudgeable(s)
+    if why:
+        return why
+    st = s.get("set") or {}
+    need = {c[0] for c in (st.get("conds") or []) + (st.get("when") or [])}
+    if s.get("family") in FAMILY_NEEDS:
+        need.add(FAMILY_NEEDS[s["family"]])
+    miss = sorted(need & NO_DEEP)
+    return (f"needs {', '.join(miss)} history (funding only from 2023, stock market 2 years, open interest none)"
+            if miss else None)
+
+
+def without_gate(s):
+    """A strategy kept from the deep check only by a "when" condition on missing history: the same strategy without
+    that condition (so at least the entry and exit can be judged since 2020), or None."""
+    st = s.get("set") or {}
+    if unjudgeable(s) or s.get("family") in FAMILY_NEEDS or any(c[0] in NO_DEEP for c in st.get("conds") or []):
+        return None
+    drop = [c for c in st.get("when") or [] if c[0] in NO_DEEP]
+    if not drop:
+        return None
+    keep = [c for c in st["when"] if c[0] not in NO_DEEP]
+    names = sorted({c[0] for c in drop})
+    return {**s, "id": f"{s['id']}~no-{'-'.join(names)}", "name": f"{s['name']} · without its {', '.join(names)} condition",
+            "set": {**st, "when": keep}}
+
+
+def deep_timeline(md, coins, bars15, start, end, log=print):
+    """Daily numbers and Fear & Greed since before `start`. Timeline only uses days finished before each moment, so
+    nothing peeks ahead. Daily candles from Coinbase, else built from the 15-minute ones."""
+    daily = {}
+    try:
+        daily = md.bars(coins, "1Day", start - timedelta(days=400), end) or {}
+    except Exception as e:                   # noqa: BLE001
+        log(f"daily candles failed ({e}); built from 15-minute ones")
+    from bot.lab.engine import aggregate
+    for s, v in (bars15 or {}).items():
+        if not daily.get(s) and v:
+            daily[s] = [{k: b[k] for k in ("t", "o", "h", "l", "c", "v")} for b in aggregate(v, 1440)]
+    try:
+        fng = context.Sources(hl=object()).fear_greed()       # alternative.me, daily since 2018, no key
+    except Exception:                        # noqa: BLE001
+        fng = []
+    log(f"context: daily candles for {sum(1 for v in daily.values() if v)} coins, {len(fng)} Fear & Greed days")
+    return context.Timeline(fng=fng, daily=daily)
+
+
+def longcheck_source(lab):
+    """Which 2-year check run the finalists came from (on a push both checks start together, so the deep check may
+    read the previous run)."""
+    try:
+        lc = json.loads((lab / "longcheck" / "results.json").read_text())
+        return {"at": lc.get("at"), "commit": lc.get("commit")}
+    except (OSError, ValueError):
+        return {}
 
 
 def finalists(lab, ids=None):
-    """The strategies to check: --ids, or those whose entry beat random entries in the latest 2-year check."""
+    """The strategies to check: --ids, or those of the latest 2-year check whose entry beat random entries, that
+    hold up, or that were rescued (idea panel 2026-12-10: the only strategy that held up wasn't deep-checked)."""
     pool = {s["id"]: s for s in load()["strategies"]}
     pool.update({v["id"]: v for v in chart_versions(list(pool.values()))})     # S1@1h, S1@4h
     try:
@@ -39,7 +105,11 @@ def finalists(lab, ids=None):
     except (OSError, ValueError):
         lc = {}
     n2y = {r["id"]: r.get("closed") for r in lc.get("results", []) + lc.get("rescue", [])}
-    want = ids or [e["id"] for e in lc.get("edge_check", []) if "the entry adds" in e.get("verdict", "")]
+    pool.update({x["id"]: x["strategy"] for x in lc.get("rescue", []) if x.get("rescued") and x.get("strategy")})
+    edge = [e["id"] for e in lc.get("edge_check", []) if "the entry adds" in e.get("verdict", "")]
+    held = [r["id"] for r in lc.get("results", []) if r.get("holds_up") and r["id"] not in CONTROLS]
+    resc = [x["id"] for x in lc.get("rescue", []) if x.get("rescued")]
+    want = ids or list(dict.fromkeys(edge + held + resc))
     return [(pool[i], n2y.get(i) or 100) for i in want if i in pool]
 
 
@@ -61,6 +131,8 @@ def btc_change(rows, a, b):
 
 def verdict(yrs):
     """yrs: [{"ret", "n", "own", "rand", "btc"}] per year."""
+    if yrs and all(y["n"] == 0 for y in yrs) and any(y.get("rand") is not None for y in yrs):
+        return "never fired here while its random twin traded: missing data or context in this test, not a result"
     act = [y for y in yrs if y["n"] >= MIN_TRADES]
     if len(act) < 3:
         return "too few years with trades to judge"
@@ -83,8 +155,8 @@ def write(out, folder):
     pc = lambda v: "—" if v is None else f"{v:+.1f}%"
     pt = lambda v: "—" if v is None else f"{v:+.2f}%"
     lines = ["# Deep check: does the edge last since 2020?", "",
-             f"Run {out['at']} (code {out.get('commit', '?')}). The finalists (strategies whose entry beat random entries "
-             "with the same exit in the 2-year check) replayed year by year on 15-minute Coinbase prices since "
+             f"Run {out['at']} (code {out.get('commit', '?')}). The finalists (strategies of the 2-year check that hold "
+             "up, were rescued, or whose entry beat random entries with the same exit) replayed year by year on 15-minute Coinbase prices since "
              f"{out['from'][:10]}, starting fresh each year, next to random entries with the same exit. Coins: "
              f"{', '.join(out['coins'])} (a strategy with its own coin list uses only those; coins join the year they "
              "were listed; coins that died are missing, which flatters old years a little). A year with fewer than "
@@ -102,6 +174,11 @@ def write(out, folder):
               "first 200 days of history have no state).", "", "| Strategy | Bull / Bear / Sideways | Note |", "|---|---|---|"]
     lines += [f"| {r['id']}. {r['name'][:60]} | {regime.cell(r['regimes'])} | {r['regime_note']} |" for r in out["rows"]
               if r.get("regimes")]
+    if out.get("not_checked"):
+        lines += ["", "Can't be deep-checked (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
+    lc = out.get("longcheck") or {}
+    lines += ["", f"Finalists from the 2-year check run of {lc.get('at') or 'unknown'} (code {lc.get('commit') or '?'}). Market "
+              "context: daily trends and Fear & Greed rebuilt since 2019 (no funding, stock market or open interest)."]
     lines.append("")
     (folder / "README.md").write_text("\n".join(lines))
 
@@ -112,6 +189,11 @@ def main():
     a = ap.parse_args()
     lab = ROOT / "lab"
     cands = finalists(lab, [x for x in a.ids.split(",") if x] or None)
+    skipped = [(s, cant_deepcheck(s)) for s, _ in cands if cant_deepcheck(s)]
+    gateless = [(without_gate(s), n) for s, n in cands if cant_deepcheck(s) and without_gate(s)]
+    cands = [(s, n) for s, n in cands if not cant_deepcheck(s)] + [(g, n) for g, n in gateless if not cant_deepcheck(g)]
+    for s, why in skipped:
+        print(f"  can't deep-check {s['id']}: {why}", flush=True)
     if not cands:
         print("no finalists to check", flush=True)
         return 0
@@ -130,11 +212,12 @@ def main():
     btc_long = cache.bars(md, ["BTC/USD"], START - timedelta(days=WARMUP_DAYS + 212), end, "15Min",
                           lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15).get("BTC/USD")
     reg = regime.daily(btc_long or bars.get("BTC/USD") or [])
+    tl = deep_timeline(md, coins, bars, START, end, log=lambda m: print(m, flush=True))
     res = []
     for y, y0, y1 in yrs:
         print(f"year {y}", flush=True)
         res.append(run_parallel(slice_bars(bars, y0 - timedelta(days=WARMUP_DAYS), y1), base_p, strats + tw,
-                                timeline=None, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+                                timeline=tl, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
     btc = [btc_change(bars.get("BTC/USD") or [], y0, y1) for _, y0, y1 in yrs]
     rows = []
     for s in strats:
@@ -154,7 +237,9 @@ def main():
     except OSError:
         commit = "?"
     out = {"at": iso(datetime.now(timezone.utc)), "from": iso(yrs[0][1]), "to": iso(end), "coins": coins,
-           "years": [y for y, _, _ in yrs], "btc": btc, "rows": rows, "commit": commit}
+           "years": [y for y, _, _ in yrs], "btc": btc, "rows": rows, "commit": commit,
+           "longcheck": longcheck_source(lab),
+           "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped]}
     write(out, lab / "deepcheck")
     return 0
 

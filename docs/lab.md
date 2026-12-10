@@ -46,7 +46,7 @@ any new idea. Files: `data/after_exit.csv` (contest bot), `lab/live-after-exit.c
 ## More data (Brandon, 2026-12-07: "try a little of everything")
 
 The lab now runs up to 90 strategies, including fast and loose ones that look for buys every minute, new entry ideas
-(momentum bursts, bounces after a drop) and two **random-entry controls** (Y, Z). The controls answer the most
+(momentum bursts, bounces after a drop) and **random-entry controls** (Y, Z; SR for shorts and L7 for limit buys, never retired). The controls answer the most
 important question: is a strategy actually better than luck? A strategy that can't beat them has no edge, however
 good its numbers look. The daily job tries 40 new ideas a day and gives up to 4 a live trial.
 
@@ -212,6 +212,19 @@ Before giving up on a strategy it says **why it doesn't work**: wrong side, no e
 than random, exits giving the gains back, or the wrong market. Then it tries one fix per strategy, chosen on the
 first year only (market filter, a better exit, waiting for a cheaper entry, or flipped); a fix that also makes
 money on the second year **rescues** it into the lab (RS ids). Results: lab/longcheck/README.md.
+Since 2026-12-10 (idea panel): random shorts (SR) are a control in the 2-year check too, and shorts are judged against
+them, not against random longs; every entry idea is also run with one pre-set slow exit ("~H48": held 48 hours, fixed
+8% stop, no trailing stop or target, half the size), next to random entries held the same way, to test whether our
+exits give back what our entries find (idea P12100101; verdict rules frozen in lab/panel/ideas.json).
+
+## The deep check (since 2020)
+bot/lab/deepcheck.py, after the 2-year check: every strategy that holds up, was rescued, or whose entry beat random
+entries, replayed year by year since 2020 next to random entries with the same exit. Since 2026-12-10 it rebuilds the
+market context that has history back to 2020 (daily trends, 7-day ranks, Bitcoin's trend, Fear & Greed); before that
+it ran with none, so every strategy reading it (flush bounce, market moods, "when" conditions) never traded. Strategies
+that need funding, stock-market or open-interest history are listed as "can't be deep-checked"; one kept out only by a
+"when" condition on such data is also run without it (id "~no-..."), which judges its entry and exit. Contract fees
+use today's contract values, so old years aren't charged as if contracts were tiny.
 
 ## US-close fade and placebo hours (idea panel 2026-12-09)
 Family us_close_fade (bot/lab/signals.py): on NYSE days, at the close of the candle ending 4 PM New York time, buys

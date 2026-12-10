@@ -48,6 +48,12 @@ can't be fitted after the fact), builds it, and logs it.
     "15 of 15 fail" were both made on outdated costs)?
 18. Was a strategy picked and judged on the same days, and how many ideas did we try before this one passed? A bar
     that one random strategy clears 1 time in 20 is no bar when we try hundreds a day.
+19. Can every test actually run every strategy it reports on? When a strategy shows 0 trades or "too few to judge", is
+    that the market, or missing data or context in that test (panel 2026-12-10: the deep check had no market context,
+    so the flush bounce showed 0 trades in every year since 2020)? Are costs computed in the right units for every
+    coin and every year?
+20. Who is on the other side of our exits? Do our stops and trails sell into dips that come back (random entries must
+    lose only their costs; ours lost 0.6% a trade more)? Is an exit "improvement" picked on the same data it's shown on?
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

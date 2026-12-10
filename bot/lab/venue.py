@@ -124,11 +124,22 @@ def lab_symbols(symbols):
     return sorted(have | {f"{b}/USD" for b in extra[:MAX_EXTRA]})
 
 
+# Coinbase quotes these futures per 1,000 tokens (2026-12-10: PEPE futures 0.003583 vs spot 3.65e-6), so a spot price
+# times the contract size is 1,000 times too small (idea panel 2026-12-10: PEPE was charged ~1.1% a side, not ~0.1%)
+PRICE_SCALE = {"PEPE": 1000.0, "SHIB": 1000.0, "BONK": 1000.0, "FLOKI": 1000.0}
+
+
+def price_scale(b):
+    """Futures price units per spot price unit for this coin (1 for most)."""
+    return PRICE_SCALE.get(b, 1.0)
+
+
 def contract_value(symbol, price):
-    """Dollar value of one contract at this price, or None if the contract size is unknown."""
-    c = contracts().get(base(symbol)) or {}
+    """Dollar value of one contract at this (spot) price, or None if the contract size is unknown."""
+    b = base(symbol)
+    c = contracts().get(b) or {}
     size = c.get("contract_size")
-    return size * price if size and price else None
+    return size * price * price_scale(b) if size and price else None
 
 
 def whole_contracts(p, symbol, price, dollars):
@@ -146,10 +157,14 @@ def listed(symbol):
 
 
 def cost(symbol, price=None):
-    """{"fee", "slippage"} per side for one trade of this coin."""
+    """{"fee", "slippage"} per side for one trade of this coin. The $0.15 per-contract fee is a share of one contract's
+    value at TODAY's saved futures price, not at the price passed in: a replay of 2020 (ETH at $130) would otherwise be
+    charged as if contracts were tiny, and coins quoted per 1,000 tokens would be charged 1,000 times too much (idea
+    panel 2026-12-10). The price passed in is only used when no futures price is saved."""
     b = base(symbol)
     c = contracts().get(b) or {}
-    value = (c.get("contract_size") or 0) * (price or c.get("price") or 0)
+    ref = c.get("price") or (price or 0) * price_scale(b)
+    value = (c.get("contract_size") or 0) * ref
     per_contract = CONTRACT_FEE_USD / value if value > 0 else DEFAULT_CONTRACT_FEE
     return {"fee": FEE + min(per_contract, 0.01), "slippage": SLIP_MAJOR if b in MAJORS else SLIP_OTHER}
 

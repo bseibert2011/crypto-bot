@@ -24,7 +24,7 @@ EXTRA_SETTINGS = {"use_trend", "use_btc_filter", "btc_daily", "rsi_max", "spike_
                   "need_btc_up", "rank_min", "need_turn", "fund_max", "fng_max",
                   "funding_per_hour", "take_profit_r", "ndx_min", "spx_min", "need_lag", "venue", "flip", "when", "record_features",
                   "at_hour_et", "w_min", "b_min", "coins", "stop_move_x", "chart",
-                  "flush_pct", "max_rebound", "fb_vol", "breakeven_r", "breakeven_lock"}
+                  "flush_pct", "max_rebound", "fb_vol", "breakeven_r", "breakeven_lock", "fixed_stop"}
 
 
 def load(path=PATH):
