@@ -29,7 +29,7 @@
      [
       "vol_d",
       -1e+18,
-      0.92716
+      0.90137
      ]
     ]
    },
@@ -37,54 +37,13 @@
    "parent": "N120802",
    "added": "2026-12-10",
    "status": "active",
-   "about": "N120802, switched on only when daily swings, last 3 days vs last 30 under 0.93x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+2053.79 vs $+1804.00 for all its trades.",
+   "about": "N120802, switched on only when daily swings, last 3 days vs last 30 under 0.90x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+1736.25 vs $+1650.86 for all its trades.",
    "past_test": {
-    "return_pct": 35.87,
-    "closed": 62,
-    "win_rate": 51.6,
-    "profit_factor": 1.95,
-    "max_drawdown_pct": -11.19
-   }
-  },
-  {
-   "id": "R121004",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
-   "family": "early_signs",
-   "check_every": 5,
-   "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
-     ],
-     [
-      "mom_4h",
-      0.011583624246271018,
-      1e+18
-     ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 2.0,
-    "regime": [
-     "down",
-     "chop"
-    ]
-   },
-   "origin": "learned",
-   "parent": "N120816",
-   "added": "2026-12-10",
-   "status": "active",
-   "about": "Same as N120816, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
-   "past_test": {
-    "return_pct": 34.79,
-    "closed": 44,
-    "win_rate": 59.1,
-    "profit_factor": 2.19,
-    "max_drawdown_pct": -6.39
+    "return_pct": 30.97,
+    "closed": 64,
+    "win_rate": 50.0,
+    "profit_factor": 1.77,
+    "max_drawdown_pct": -13.94
    }
   },
   {
@@ -231,7 +190,7 @@
  ],
  "retire": [
   {
-   "id": "D",
+   "id": "E",
    "retired_at": "2026-12-10",
    "reason": "made room for a strategy the 2-year check rescued"
   },
@@ -251,14 +210,9 @@
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "E",
-   "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.50% vs random -0.16%) but its exits or costs give it back; entries went its way first 49% of the time (random 43%)"
-  },
-  {
    "id": "S120731",
    "retired_at": "2026-12-10",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.16%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.17%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)"
   }
  ],
  "changes": [
@@ -267,7 +221,7 @@
    "action": "retired",
    "id": "S120731",
    "name": "Bounce after a 8% drop \u00b7 5m",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.16%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.38% vs random -0.17%) but its exits or costs give it back; entries went its way first 39% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
@@ -275,7 +229,7 @@
    "action": "added",
    "id": "W121006",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
-   "reason": "made money in both halves of the 90-day test (+35.9%, 62 trades, profit factor 1.95; last 30 days on its own: $+2720.35 over 21 trades, profit factor 3.34)",
+   "reason": "made money in both halves of the 90-day test (+31.0%, 64 trades, profit factor 1.77; last 30 days on its own: $+2595.84 over 21 trades, profit factor 3.27)",
    "by": "daily lab job"
   },
   {
@@ -283,22 +237,6 @@
    "action": "retired",
    "id": "E",
    "name": "Looser breakout, every 5 min",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.50% vs random -0.16%) but its exits or costs give it back; entries went its way first 49% of the time (random 43%)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "added",
-   "id": "R121004",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
-   "reason": "made money in both halves of the 90-day test (+34.8%, 44 trades, profit factor 2.19; last 30 days on its own: $+1098.25 over 18 trades, profit factor 1.81)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-10",
-   "action": "retired",
-   "id": "L",
-   "name": "Current bot, only when Bitcoin is trending up",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
@@ -313,8 +251,8 @@
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "K",
-   "name": "Current entries, wide exits",
+   "id": "L",
+   "name": "Current bot, only when Bitcoin is trending up",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
@@ -329,8 +267,8 @@
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "LB",
-   "name": "Contest bot rules, limit buys 0.5% lower",
+   "id": "K",
+   "name": "Current entries, wide exits",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
@@ -345,8 +283,8 @@
   {
    "at": "2026-12-10",
    "action": "retired",
-   "id": "D",
-   "name": "Looser breakout",
+   "id": "LB",
+   "name": "Contest bot rules, limit buys 0.5% lower",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },

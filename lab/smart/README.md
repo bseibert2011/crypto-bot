@@ -1,6 +1,6 @@
 # Top traders (Hyperliquid)
 
-Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 6,827 of their trades on our coins in the last 90 days.
+Tracking 40 consistent winners from Hyperliquid's public leaderboard (profitable this week, this month and all-time; $100k+ accounts; no market-making bots). 6,832 of their trades on our coins in the last 90 days.
 
 What the price did on Coinbase after their trades, starting 2 minutes later (we can't copy instantly). A copy only pays if the move beats about 0.7% in costs.
 
@@ -8,8 +8,8 @@ What the price did on Coinbase after their trades, starting 2 minutes later (we 
 |---|---|---|---|---|
 | they bought (opened a long) | 392 | +0.16% (53.6% up) | +0.15% (56.9% up) | +0.39% (54.2% up) |
 | they bought $250k or more | 42 | +0.53% (54.8% up) | +0.80% (61.9% up) | +0.15% (47.6% up) |
-| they sold (opened a short) | 3222 | -0.06% (47.5% up) | -0.08% (48.3% up) | -0.69% (43.8% up) |
-| any moment (normal) | 23166 | -0.05% (44.7% up) | -0.04% (48.1% up) | -0.28% (45.3% up) |
+| they sold (opened a short) | 3223 | -0.06% (47.5% up) | -0.08% (48.3% up) | -0.69% (43.8% up) |
+| any moment (normal) | 23166 | +0.01% (47.4% up) | -0.04% (46.7% up) | -0.28% (45.3% up) |
 
 ## How they time it
 

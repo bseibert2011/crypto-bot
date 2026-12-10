@@ -21,7 +21,7 @@
  },
  "after_their_sells": {
   "1h": {
-   "n": 3222,
+   "n": 3223,
    "avg_pct": -0.062,
    "up_share": 47.5,
    "beat_costs_share": 14.8
@@ -33,8 +33,8 @@
    "beat_costs_share": 27.8
   },
   "24h": {
-   "n": 3147,
-   "avg_pct": -0.687,
+   "n": 3149,
+   "avg_pct": -0.689,
    "up_share": 43.8,
    "beat_costs_share": 35.8
   }
@@ -62,21 +62,21 @@
  "normal": {
   "1h": {
    "n": 23166,
-   "avg_pct": -0.047,
-   "up_share": 44.7,
-   "beat_costs_share": 14.2
+   "avg_pct": 0.006,
+   "up_share": 47.4,
+   "beat_costs_share": 17.1
   },
   "4h": {
    "n": 23127,
-   "avg_pct": -0.043,
-   "up_share": 48.1,
-   "beat_costs_share": 27.0
+   "avg_pct": -0.044,
+   "up_share": 46.7,
+   "beat_costs_share": 27.3
   },
   "24h": {
    "n": 22932,
-   "avg_pct": -0.278,
+   "avg_pct": -0.284,
    "up_share": 45.3,
-   "beat_costs_share": 36.9
+   "beat_costs_share": 36.6
   }
  },
  "cost_pct": 0.7,
@@ -126,13 +126,13 @@
   "median_minutes_ahead_on_sells": 1072.2,
   "lookback_hours": 24
  },
- "updated": "2026-12-10T21:06:29.732463+00:00",
+ "updated": "2026-12-10T21:44:18.798591+00:00",
  "traders": 40,
- "events": 6827,
+ "events": 6832,
  "events_on_our_coins_by_action": {
   "buy": 392,
-  "sell": 3224,
+  "sell": 3225,
   "close long": 279,
-  "close short": 2932
+  "close short": 2936
  }
 }

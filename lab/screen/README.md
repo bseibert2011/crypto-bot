@@ -75,21 +75,20 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| MicroStrategy stock today -3.2% to -1.5% and futures price vs spot +0.0% or more | 1.44x / 2.69x | 32.95% vs 26.7% | 176 |
-| daily swings, last 3 days vs last 30 1.37x or more | 1.33x / 1.38x | 16.87% vs 14.62% | 16442 |
+| daily swings, last 3 days vs last 30 1.37x or more | 1.34x / 1.37x | 16.83% vs 14.63% | 16314 |
 
 ## What came before a daily short chance
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.95x / 2.56x | 62.01% vs 6.24% | 2340 |
-| S&P 500 today -0.4% to +0.3% and yesterday's close vs the 20-day low +35.9% or more | 1.96x / 2.38x | 57.72% vs 9.4% | 149 |
-| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.61x / 1.9x | 46.15% vs 1.4% | 429 |
-| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.9% or more | 2.46x / 1.78x | 43.08% vs 0.0% | 130 |
-| S&P 500 today -0.4% to +0.3% and Dow today -0.4% to +0.1% | 1.95x / 1.64x | 39.67% vs 4.03% | 5382 |
+| 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.95x / 2.49x | 60.34% vs 6.16% | 2418 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.61x / 2.06x | 50.0% vs 1.92% | 312 |
+| yesterday's close vs the 20-day low +35.9% or more and S&P 500 today -0.4% to +0.3% | 1.96x / 2.35x | 56.95% vs 9.27% | 151 |
+| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.9% or more | 2.46x / 1.72x | 41.79% vs 0.0% | 134 |
 | 10-year Treasury yield today -0.7% to +0.2% and Dow today -0.4% to +0.1% | 2.26x / 1.63x | 39.66% vs 7.81% | 3510 |
-| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.12x / 1.61x | 39.04% vs 3.14% | 2067 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.26x / 1.52x | 37.0% vs 2.93% | 273 |
+| S&P 500 today -0.4% to +0.3% and Dow today -0.4% to +0.1% | 1.95x / 1.62x | 39.42% vs 4.04% | 5421 |
+| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.12x / 1.56x | 37.81% vs 3.22% | 2145 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.95x / 1.56x | 37.73% vs 2.56% | 273 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 

@@ -1,0 +1,195 @@
+{
+ "ideas": {
+  "E": {
+   "name": "Looser breakout, every 5 min",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.495,
+   "random_gross": -0.165,
+   "best_exit": "target 3R, stop x2",
+   "base": {
+    "id": "E",
+    "name": "Looser breakout, every 5 min",
+    "family": "breakout",
+    "check_every": 5,
+    "set": {
+     "breakout_lookback": 12,
+     "vol_mult": 1.5
+    },
+    "about": "Looser breakout, can buy mid-candle.",
+    "origin": "claude",
+    "added": "2026-12-07",
+    "status": "retired",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "K": {
+   "name": "Current entries, wide exits",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.327,
+   "random_gross": -0.165,
+   "best_exit": "hold 24h, stop x1.5",
+   "base": {
+    "id": "K",
+    "name": "Current entries, wide exits",
+    "family": "breakout",
+    "check_every": 15,
+    "set": {
+     "stop_atr": 3.0,
+     "stop_max": 0.15,
+     "trail_atr": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       0.1,
+       5.0
+      ],
+      [
+       0.25,
+       6.0
+      ]
+     ],
+     "time_stop_hours": 48
+    },
+    "about": "Same buys; more room to swing before stopping out, holds runners longer.",
+    "origin": "claude",
+    "added": "2026-12-07",
+    "status": "retired",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "L": {
+   "name": "Current bot, only when Bitcoin is trending up",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.72,
+   "random_gross": -0.165,
+   "best_exit": "hold 24h, stop x1.5",
+   "base": {
+    "id": "L",
+    "name": "Current bot, only when Bitcoin is trending up",
+    "family": "breakout",
+    "check_every": 15,
+    "set": {
+     "btc_daily": true
+    },
+    "origin": "claude",
+    "added": "2026-12-07",
+    "status": "retired",
+    "about": "Current rules, but stays in cash unless Bitcoin is above its 200-hour average (about 8 days).",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "LB": {
+   "name": "Contest bot rules, limit buys 0.5% lower",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.412,
+   "random_gross": -0.165,
+   "best_exit": "target 3R, stop x2",
+   "base": {
+    "id": "LB",
+    "name": "Contest bot rules, limit buys 0.5% lower",
+    "family": "breakout",
+    "check_every": 15,
+    "set": {
+     "entry_order": "limit",
+     "limit_offset": 0.005,
+     "limit_wait_min": 60
+    },
+    "about": "Same as A, but buys with a limit order instead of a market order (waits up to 1 hour for a 0.5% dip): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+    "origin": "claude",
+    "parent": "A",
+    "added": "2026-12-07",
+    "status": "retired",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "B": {
+   "name": "Current bot, looks every 5 min",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+0.39% vs random -0.17%) but its exits or costs give it back; entries went its way first 47% of the time (random 42%)",
+   "why": "unknown",
+   "gross": null,
+   "random_gross": -0.165,
+   "best_exit": null,
+   "base": {
+    "id": "B",
+    "name": "Current bot, looks every 5 min",
+    "family": "breakout",
+    "check_every": 5,
+    "set": {},
+    "about": "Same rules, but can buy while the 15-minute candle is still forming.",
+    "origin": "claude",
+    "added": "2026-12-07",
+    "status": "retired",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a stronger new strategy. Why: picks the right side (+0.39% vs random -0.17%) but its exits or costs give it back; entries went its way first 47% of the time (random 42%)"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "C": {
+   "name": "Current bot, looks every 1 min",
+   "family": "breakout",
+   "entered": "2026-12-10",
+   "reason": "retired: made room for a stronger new strategy",
+   "why": "unknown",
+   "gross": null,
+   "random_gross": -0.165,
+   "best_exit": null,
+   "base": {
+    "id": "C",
+    "name": "Current bot, looks every 1 min",
+    "family": "breakout",
+    "check_every": 1,
+    "set": {},
+    "about": "Same rules, checked every minute. Live lab only (past data is in 5-minute steps).",
+    "origin": "claude",
+    "added": "2026-12-07",
+    "status": "retired",
+    "retired_at": "2026-12-10",
+    "reason": "made room for a stronger new strategy"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  }
+ },
+ "used_suggestions": []
+}
