@@ -7,4 +7,4 @@ strategy,ts,symbol,entry,r_pct,verdict,run_up_pct,cheaper_pct,minutes_to_low,ros
 ,2026-12-09T08:30:00+00:00,ONDO/USD,0.23432408999999996,4.0,could have waited,3.31,-2.76,90,1.17,True
 ,2026-12-09T21:15:00+00:00,SUSHI/USD,0.1250249,4.0,flat,2.73,-1.86,15,0.86,True
 ,2026-12-10T06:15:00+00:00,AAVE/USD,93.2932,4.0,could have waited,1.43,-2.06,180,1.55,True
-,2026-12-10T07:45:00+00:00,GRT/USD,0.015454438999999999,4.0,could have waited,1.29,-2.79,120,0.0,False
+,2026-12-10T07:45:00+00:00,GRT/USD,0.015454438999999999,4.0,could have waited,1.29,-3.06,165,0.0,False
