@@ -1,7 +1,7 @@
 {
- "at": "2026-12-10T00:03:40Z",
- "from": "2024-12-09T23:15:00Z",
- "to": "2026-12-09T23:00:00Z",
+ "at": "2026-12-10T03:19:23Z",
+ "from": "2024-12-10T02:15:00Z",
+ "to": "2026-12-10T02:00:00Z",
  "days": 730,
  "coins": 39,
  "n_coins": 39,
@@ -48,18 +48,18 @@
  ],
  "venue": {
   "from": "saved file",
-  "updated": "2026-12-09T20:50:40Z",
+  "updated": "2026-12-09T23:33:41Z",
   "contracts": 29
  },
  "costly_coins": {
-  "AVAX/USD": 0.392,
-  "DOT/USD": 0.412,
-  "SHIB/USD": 0.585
+  "AVAX/USD": 0.39,
+  "DOT/USD": 0.411,
+  "SHIB/USD": 0.586
  },
- "commit": "3a5acdba716b",
+ "commit": "f6b0adc2690d",
  "window_90d": [
-  "2026-09-10T21:00:00Z",
-  "2026-12-09T20:50:00Z"
+  "2026-09-10T23:45:00Z",
+  "2026-12-09T23:30:00Z"
  ],
  "not_checked": [
   {
@@ -118,48 +118,63 @@
    "id": "W120903@4h",
    "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
    "return_90d": null,
-   "unseen_t": 2.44,
+   "unseen_t": 2.49,
    "evidence": "fair",
-   "coins_won": 13,
+   "coins_won": 15,
    "coins_traded": 22,
-   "avg_period_return_pct": 18.3,
+   "regimes": {
+    "bull": {
+     "n": 102,
+     "avg": 0.35
+    },
+    "bear": {
+     "n": 136,
+     "avg": 0.41
+    },
+    "sideways": {
+     "n": 164,
+     "avg": 1.13
+    }
+   },
+   "regime_note": "makes money in every market state",
+   "avg_period_return_pct": 18.2,
    "closed": 402,
-   "profit_factor": 1.22,
+   "profit_factor": 1.23,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": 30.87,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": 30.23,
      "n": 88,
      "pf": 1.42,
      "max_drawdown_pct": -19.1,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 27.67,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 28.74,
      "n": 92,
-     "pf": 1.46,
-     "max_drawdown_pct": -22.7,
+     "pf": 1.49,
+     "max_drawdown_pct": -23.89,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 39.94,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 38.47,
      "n": 112,
      "pf": 1.37,
      "max_drawdown_pct": -24.27,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -25.44,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -24.64,
      "n": 110,
      "pf": 0.65,
-     "max_drawdown_pct": -40.07,
+     "max_drawdown_pct": -40.08,
      "overlaps_90d": true
     }
    ],
@@ -169,9 +184,9 @@
    "holds_up": true,
    "status": "holds up",
    "unseen_periods": 3,
-   "unseen_avg_pct": 32.8,
+   "unseen_avg_pct": 32.5,
    "unseen_profitable": 3,
-   "why": "picks the right side before costs (+0.60% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 49%); by market: down markets $+3460 (159 trades, PF 1.29), choppy markets $+1547 (126 trades, PF 1.18), up markets $+1186 (117 trades, PF 1.16)"
+   "why": "picks the right side before costs (+0.60% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 48%); by market: down markets $+3643 (159 trades, PF 1.31), up markets $+1549 (118 trades, PF 1.21), choppy markets $+1107 (125 trades, PF 1.12)"
   },
   {
    "id": "G5@4h",
@@ -181,22 +196,37 @@
    "evidence": "weak",
    "coins_won": 7,
    "coins_traded": 12,
-   "avg_period_return_pct": 5.5,
+   "regimes": {
+    "bull": {
+     "n": 15,
+     "avg": 1.6
+    },
+    "bear": {
+     "n": 42,
+     "avg": 1.62
+    },
+    "sideways": {
+     "n": 19,
+     "avg": 0.82
+    }
+   },
+   "regime_note": "makes money in every market state",
+   "avg_period_return_pct": 5.4,
    "closed": 76,
-   "profit_factor": 1.45,
+   "profit_factor": 1.44,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": 11.25,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": 11.14,
      "n": 29,
      "pf": 1.59,
-     "max_drawdown_pct": -15.93,
+     "max_drawdown_pct": -16.07,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 2.37,
      "n": 18,
      "pf": 1.25,
@@ -204,8 +234,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -3.46,
      "n": 15,
      "pf": 0.74,
@@ -213,8 +243,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 11.66,
      "n": 14,
      "pf": 2.63,
@@ -230,7 +260,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": 3.4,
    "unseen_profitable": 2,
-   "why": "picks the right side before costs (+2.33% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 100% of the time (random entries 49%); by market: down markets $+1930 (52 trades, PF 1.62); exit: 'target 1R, stop x1.5' would have averaged +2.34% a trade vs +1.58% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+2.38% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 100% of the time (random entries 48%); by market: down markets $+1930 (52 trades, PF 1.62); exit: 'target 1R, stop x1.5' would have averaged +2.43% a trade vs +1.58% with its own exits (periods 1-2)"
   },
   {
    "id": "BE1@4h",
@@ -240,41 +270,56 @@
    "evidence": "weak",
    "coins_won": 7,
    "coins_traded": 21,
+   "regimes": {
+    "bull": {
+     "n": 36,
+     "avg": 14.52
+    },
+    "bear": {
+     "n": 61,
+     "avg": 0.26
+    },
+    "sideways": {
+     "n": 68,
+     "avg": 0.06
+    }
+   },
+   "regime_note": "makes money in every market state",
    "avg_period_return_pct": 39.9,
    "closed": 165,
-   "profit_factor": 2.49,
+   "profit_factor": 2.48,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -14.95,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -14.6,
      "n": 51,
      "pf": 0.36,
      "max_drawdown_pct": -22.04,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 168.34,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 167.67,
      "n": 21,
-     "pf": 12.62,
-     "max_drawdown_pct": -33.57,
+     "pf": 12.51,
+     "max_drawdown_pct": -33.58,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -0.85,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -0.21,
      "n": 45,
      "pf": 1.03,
      "max_drawdown_pct": -17.02,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 6.98,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 6.6,
      "n": 48,
      "pf": 1.14,
      "max_drawdown_pct": -22.46,
@@ -287,56 +332,71 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 50.8,
+   "unseen_avg_pct": 51.0,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+0.64% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 66% of the time (random entries 49%); by market: choppy markets $+16786 (63 trades, PF 5.55), up markets $+748 (33 trades, PF 1.42), down markets $-2704 (69 trades, PF 0.40)"
+   "why": "picks the right side before costs (+0.64% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 66% of the time (random entries 48%); by market: choppy markets $+16786 (63 trades, PF 5.55), up markets $+735 (33 trades, PF 1.41), down markets $-2704 (69 trades, PF 0.40)"
   },
   {
    "id": "BE1",
    "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
    "return_90d": 16.04,
-   "unseen_t": 0.1,
-   "evidence": "weak",
-   "coins_won": 11,
+   "unseen_t": -0.01,
+   "evidence": "none",
+   "coins_won": 10,
    "coins_traded": 21,
-   "avg_period_return_pct": 4.1,
-   "closed": 425,
-   "profit_factor": 1.08,
+   "regimes": {
+    "bull": {
+     "n": 139,
+     "avg": -0.16
+    },
+    "bear": {
+     "n": 141,
+     "avg": 0.25
+    },
+    "sideways": {
+     "n": 143,
+     "avg": 0.49
+    }
+   },
+   "regime_note": "only makes money in bear and sideways markets",
+   "avg_period_return_pct": 2.9,
+   "closed": 423,
+   "profit_factor": 1.06,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -18.3,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -24.14,
      "n": 119,
-     "pf": 0.7,
-     "max_drawdown_pct": -23.33,
+     "pf": 0.59,
+     "max_drawdown_pct": -25.69,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 12.12,
-     "n": 113,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 12.1,
+     "n": 112,
      "pf": 1.22,
-     "max_drawdown_pct": -12.88,
+     "max_drawdown_pct": -12.89,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 6.09,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 6.24,
      "n": 89,
      "pf": 1.12,
      "max_drawdown_pct": -18.27,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 16.54,
-     "n": 104,
-     "pf": 1.38,
-     "max_drawdown_pct": -9.4,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 17.3,
+     "n": 103,
+     "pf": 1.4,
+     "max_drawdown_pct": -9.36,
      "overlaps_90d": true
     }
    ],
@@ -346,34 +406,49 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -0.0,
+   "unseen_avg_pct": -1.9,
    "unseen_profitable": 2,
-   "why": "picks the right side before costs (+0.34% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 52% of the time (random entries 49%); by market: choppy markets $+1615 (114 trades, PF 1.30), up markets $+166 (138 trades, PF 1.02), down markets $-110 (173 trades, PF 0.99); exit: 'hold 1h' would have averaged -0.04% a trade vs -0.51% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.41% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); by market: choppy markets $+1597 (114 trades, PF 1.30), up markets $-175 (137 trades, PF 0.97), down markets $-271 (172 trades, PF 0.97); exit: 'hold 1h' would have averaged -0.03% a trade vs -0.55% with its own exits (periods 1-2)"
   },
   {
    "id": "G5@1h",
    "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days \u00b7 1-hour chart",
    "return_90d": null,
-   "unseen_t": 0.13,
+   "unseen_t": 0.14,
    "evidence": "weak",
    "coins_won": 7,
    "coins_traded": 14,
-   "avg_period_return_pct": 2.5,
+   "regimes": {
+    "bull": {
+     "n": 23,
+     "avg": 2.9
+    },
+    "bear": {
+     "n": 49,
+     "avg": 1.75
+    },
+    "sideways": {
+     "n": 34,
+     "avg": -3.07
+    }
+   },
+   "regime_note": "only makes money in bull and bear markets",
+   "avg_period_return_pct": 2.8,
    "closed": 106,
    "profit_factor": 1.1,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -16.29,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -15.78,
      "n": 45,
      "pf": 0.65,
-     "max_drawdown_pct": -32.7,
+     "max_drawdown_pct": -32.48,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 28.45,
      "n": 23,
      "pf": 3.79,
@@ -381,17 +456,17 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -9.1,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -8.46,
      "n": 18,
      "pf": 0.47,
      "max_drawdown_pct": -14.68,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 6.81,
      "n": 20,
      "pf": 1.68,
@@ -405,9 +480,157 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 1.0,
+   "unseen_avg_pct": 1.4,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+2.00% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 38% of the time (random entries 49%): entry timing looks no better than random; by market: down markets $+980 (65 trades, PF 1.20), choppy markets $-1401 (22 trades, PF 0.30); exit: 'target 3R, stop x1.5' would have averaged +2.34% a trade vs +2.11% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+2.02% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 38% of the time (random entries 48%): entry timing looks no better than random; by market: down markets $+1088 (65 trades, PF 1.22), choppy markets $-1401 (22 trades, PF 0.30); exit: 'target 3R, stop x1.5' would have averaged +2.43% a trade vs +2.11% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "MD1@1h",
+   "name": "Contest rules, up market only \u00b7 1-hour chart",
+   "return_90d": null,
+   "unseen_t": -1.18,
+   "evidence": "none",
+   "coins_won": 10,
+   "coins_traded": 23,
+   "regimes": {
+    "bull": {
+     "n": 242,
+     "avg": -0.0
+    },
+    "bear": {
+     "n": 2,
+     "avg": 0.98
+    },
+    "sideways": {
+     "n": 83,
+     "avg": -0.58
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": 2.1,
+   "closed": 327,
+   "profit_factor": 1.02,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -32.72,
+     "n": 122,
+     "pf": 0.48,
+     "max_drawdown_pct": -39.93,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 40.26,
+     "n": 53,
+     "pf": 2.51,
+     "max_drawdown_pct": -10.56,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -21.94,
+     "n": 71,
+     "pf": 0.55,
+     "max_drawdown_pct": -31.1,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 22.85,
+     "n": 81,
+     "pf": 1.47,
+     "max_drawdown_pct": -12.82,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 2,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -4.8,
+   "unseen_profitable": 1,
+   "why": "no real edge before costs (+0.15% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 56% of the time (random entries 48%); by market: up markets $+437 (327 trades, PF 1.02); exit: 'target 3R, stop x1.5' would have averaged +0.32% a trade vs -0.28% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "N120816",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2",
+   "return_90d": 16.41,
+   "unseen_t": -1.09,
+   "evidence": "none",
+   "coins_won": 12,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 171,
+     "avg": -0.45
+    },
+    "bear": {
+     "n": 174,
+     "avg": 0.18
+    },
+    "sideways": {
+     "n": 184,
+     "avg": 0.08
+    }
+   },
+   "regime_note": "only makes money in bear and sideways markets",
+   "avg_period_return_pct": 1.8,
+   "closed": 529,
+   "profit_factor": 1.02,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -23.11,
+     "n": 169,
+     "pf": 0.79,
+     "max_drawdown_pct": -32.03,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -24.64,
+     "n": 132,
+     "pf": 0.72,
+     "max_drawdown_pct": -34.94,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 34.73,
+     "n": 116,
+     "pf": 1.47,
+     "max_drawdown_pct": -12.87,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 20.07,
+     "n": 112,
+     "pf": 1.26,
+     "max_drawdown_pct": -15.36,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 2,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -4.3,
+   "unseen_profitable": 1,
+   "why": "picks the right side before costs (+0.33% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); by market: up markets $+1182 (170 trades, PF 1.11), down markets $+1153 (215 trades, PF 1.08), choppy markets $-1645 (144 trades, PF 0.84); exit: 'target 1.5R, stop x1.5' would have averaged -0.43% a trade vs -0.61% with its own exits (periods 1-2)"
   },
   {
    "id": "M@4h",
@@ -417,31 +640,46 @@
    "evidence": "weak",
    "coins_won": 7,
    "coins_traded": 22,
-   "avg_period_return_pct": 1.5,
+   "regimes": {
+    "bull": {
+     "n": 63,
+     "avg": 1.43
+    },
+    "bear": {
+     "n": 43,
+     "avg": -0.03
+    },
+    "sideways": {
+     "n": 80,
+     "avg": -0.79
+    }
+   },
+   "regime_note": "only makes money in bull markets",
+   "avg_period_return_pct": 1.1,
    "closed": 186,
-   "profit_factor": 1.03,
+   "profit_factor": 1.02,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -37.33,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -36.84,
      "n": 49,
      "pf": 0.27,
      "max_drawdown_pct": -41.46,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 47.69,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 45.76,
      "n": 46,
-     "pf": 2.1,
-     "max_drawdown_pct": -21.13,
+     "pf": 2.05,
+     "max_drawdown_pct": -21.26,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": 5.22,
      "n": 41,
      "pf": 1.12,
@@ -449,8 +687,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -9.71,
      "n": 50,
      "pf": 0.81,
@@ -464,56 +702,71 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 5.2,
+   "unseen_avg_pct": 4.7,
    "unseen_profitable": 2,
-   "why": "no real edge before costs (-0.25% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $+4855 (70 trades, PF 1.68), up markets $-745 (61 trades, PF 0.87), down markets $-3558 (55 trades, PF 0.41); exit: 'hold 1h' would have averaged -0.41% a trade vs -0.95% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (-0.24% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $+4811 (70 trades, PF 1.67), up markets $-820 (61 trades, PF 0.86), down markets $-3558 (55 trades, PF 0.41); exit: 'hold 1h' would have averaged -0.45% a trade vs -0.95% with its own exits (periods 1-2)"
   },
   {
    "id": "BE1@1h",
    "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 1-hour chart",
    "return_90d": null,
-   "unseen_t": 0.13,
+   "unseen_t": 0.15,
    "evidence": "weak",
-   "coins_won": 8,
+   "coins_won": 9,
    "coins_traded": 21,
-   "avg_period_return_pct": 0.5,
-   "closed": 310,
-   "profit_factor": 0.98,
+   "regimes": {
+    "bull": {
+     "n": 90,
+     "avg": -0.81
+    },
+    "bear": {
+     "n": 102,
+     "avg": -0.0
+    },
+    "sideways": {
+     "n": 115,
+     "avg": 0.55
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
+   "avg_period_return_pct": 0.7,
+   "closed": 307,
+   "profit_factor": 0.99,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -9.1,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -8.9,
      "n": 78,
      "pf": 0.78,
      "max_drawdown_pct": -13.17,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 3.71,
-     "n": 79,
-     "pf": 1.04,
-     "max_drawdown_pct": -15.56,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 3.98,
+     "n": 77,
+     "pf": 1.05,
+     "max_drawdown_pct": -14.45,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 8.34,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 9.04,
      "n": 70,
      "pf": 1.19,
      "max_drawdown_pct": -18.9,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -1.06,
-     "n": 83,
-     "pf": 0.88,
-     "max_drawdown_pct": -16.52,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -1.19,
+     "n": 82,
+     "pf": 0.89,
+     "max_drawdown_pct": -16.33,
      "overlaps_90d": true
     }
    ],
@@ -523,68 +776,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 1.0,
+   "unseen_avg_pct": 1.4,
    "unseen_profitable": 2,
-   "why": "no real edge before costs (-0.00% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 53% of the time (random entries 49%); by market: choppy markets $+1801 (99 trades, PF 1.43), up markets $+130 (90 trades, PF 1.03), down markets $-2210 (121 trades, PF 0.72); exit: 'target 1R' would have averaged +0.54% a trade vs -0.87% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "N120816",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2",
-   "return_90d": 17.02,
-   "unseen_t": -1.09,
-   "evidence": "none",
-   "coins_won": 8,
-   "coins_traded": 22,
-   "avg_period_return_pct": 0.1,
-   "closed": 530,
-   "profit_factor": 1.0,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -23.11,
-     "n": 169,
-     "pf": 0.79,
-     "max_drawdown_pct": -32.03,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -24.64,
-     "n": 132,
-     "pf": 0.72,
-     "max_drawdown_pct": -34.94,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 35.12,
-     "n": 116,
-     "pf": 1.47,
-     "max_drawdown_pct": -12.87,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 13.19,
-     "n": 113,
-     "pf": 1.18,
-     "max_drawdown_pct": -16.55,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 2,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -4.2,
-   "unseen_profitable": 1,
-   "why": "no real edge before costs (+0.32% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 49%); by market: up markets $+862 (172 trades, PF 1.08), down markets $+804 (213 trades, PF 1.06), choppy markets $-1603 (145 trades, PF 0.84); exit: 'target 1.5R, stop x1.5' would have averaged -0.43% a trade vs -0.61% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.06% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 54% of the time (random entries 48%); by market: choppy markets $+1940 (98 trades, PF 1.47), up markets $-39 (89 trades, PF 0.99), down markets $-2089 (120 trades, PF 0.73); exit: 'target 1R' would have averaged +0.51% a trade vs -0.87% with its own exits (periods 1-2)"
   },
   {
    "id": "G5",
@@ -594,13 +788,28 @@
    "evidence": "none",
    "coins_won": 7,
    "coins_traded": 18,
+   "regimes": {
+    "bull": {
+     "n": 38,
+     "avg": 0.33
+    },
+    "bear": {
+     "n": 78,
+     "avg": 1.18
+    },
+    "sideways": {
+     "n": 45,
+     "avg": -2.99
+    }
+   },
+   "regime_note": "only makes money in bull and bear markets",
    "avg_period_return_pct": -0.3,
    "closed": 161,
    "profit_factor": 0.99,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -19.89,
      "n": 70,
      "pf": 0.65,
@@ -608,8 +817,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 15.7,
      "n": 33,
      "pf": 1.86,
@@ -617,8 +826,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -8.74,
      "n": 30,
      "pf": 0.68,
@@ -626,8 +835,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 11.81,
      "n": 28,
      "pf": 1.68,
@@ -643,7 +852,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -4.3,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+1.76% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 44% of the time (random entries 49%): entry timing looks no better than random; by market: down markets $+863 (102 trades, PF 1.12), up markets $+167 (24 trades, PF 1.08), choppy markets $-1143 (35 trades, PF 0.59)"
+   "why": "picks the right side before costs (+1.76% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 44% of the time (random entries 48%): entry timing looks no better than random; by market: down markets $+863 (102 trades, PF 1.12), up markets $+167 (24 trades, PF 1.08), choppy markets $-1143 (35 trades, PF 0.59)"
   },
   {
    "id": "UC4",
@@ -653,13 +862,28 @@
    "evidence": "none",
    "coins_won": 3,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 72,
+     "avg": 0.12
+    },
+    "bear": {
+     "n": 98,
+     "avg": 0.05
+    },
+    "sideways": {
+     "n": 79,
+     "avg": -0.37
+    }
+   },
+   "regime_note": "only makes money in bull and bear markets",
    "avg_period_return_pct": -0.7,
    "closed": 249,
    "profit_factor": 0.91,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 4.48,
      "n": 70,
      "pf": 1.52,
@@ -667,8 +891,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -6.26,
      "n": 53,
      "pf": 0.42,
@@ -676,8 +900,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -1.38,
      "n": 63,
      "pf": 0.84,
@@ -685,8 +909,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 0.17,
      "n": 63,
      "pf": 1.02,
@@ -702,66 +926,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -1.1,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+0.88% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 65% of the time (random entries 49%); by market: down markets $+262 (110 trades, PF 1.20), up markets $-175 (72 trades, PF 0.82), choppy markets $-385 (67 trades, PF 0.67); exit: 'target 3R, stop x2' would have averaged +1.29% a trade vs +0.04% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "R120803@4h",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 4-hour chart",
-   "return_90d": null,
-   "unseen_t": -0.71,
-   "evidence": "none",
-   "coins_won": 7,
-   "coins_traded": 17,
-   "avg_period_return_pct": -0.9,
-   "closed": 138,
-   "profit_factor": 0.97,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -1.82,
-     "n": 35,
-     "pf": 0.94,
-     "max_drawdown_pct": -9.22,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -7.21,
-     "n": 33,
-     "pf": 0.75,
-     "max_drawdown_pct": -13.93,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -3.68,
-     "n": 28,
-     "pf": 0.85,
-     "max_drawdown_pct": -12.29,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 9.11,
-     "n": 42,
-     "pf": 1.26,
-     "max_drawdown_pct": -9.35,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 1,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -4.2,
-   "unseen_profitable": 0,
-   "why": "picks the right side before costs (+1.17% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 60% of the time (random entries 49%); by market: choppy markets $+186 (74 trades, PF 1.03), up markets $-546 (64 trades, PF 0.90); exit: 'target 1R' would have averaged +0.02% a trade vs -0.86% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.89% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 65% of the time (random entries 48%); by market: down markets $+262 (110 trades, PF 1.20), up markets $-175 (72 trades, PF 0.82), choppy markets $-385 (67 trades, PF 0.67); exit: 'target 3R, stop x2' would have averaged +1.32% a trade vs +0.04% with its own exits (periods 1-2)"
   },
   {
    "id": "UC1",
@@ -771,13 +936,28 @@
    "evidence": "none",
    "coins_won": 0,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 45,
+     "avg": -0.4
+    },
+    "bear": {
+     "n": 30,
+     "avg": -0.71
+    },
+    "sideways": {
+     "n": 25,
+     "avg": 0.76
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
    "avg_period_return_pct": -1.0,
    "closed": 100,
    "profit_factor": 0.74,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 4.04,
      "n": 41,
      "pf": 2.14,
@@ -785,8 +965,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -4.66,
      "n": 33,
      "pf": 0.31,
@@ -794,8 +974,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -4.52,
      "n": 15,
      "pf": 0.12,
@@ -803,8 +983,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 1.14,
      "n": 11,
      "pf": null,
@@ -820,66 +1000,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -1.7,
    "unseen_profitable": 1,
-   "why": "picks the wrong side: before costs its trades moved -0.36% its way after 24 h, random entries +0.03%; entries: the price went one risk unit its way before one against 41% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $+142 (23 trades, PF 1.59), down markets $-168 (40 trades, PF 0.75), up markets $-373 (37 trades, PF 0.42); exit: 'target 1R' would have averaged -0.03% a trade vs -0.53% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "MD1@1h",
-   "name": "Contest rules, up market only \u00b7 1-hour chart",
-   "return_90d": null,
-   "unseen_t": -1.31,
-   "evidence": "none",
-   "coins_won": 9,
-   "coins_traded": 23,
-   "avg_period_return_pct": -1.1,
-   "closed": 329,
-   "profit_factor": 0.96,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -33.99,
-     "n": 122,
-     "pf": 0.48,
-     "max_drawdown_pct": -39.93,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 28.54,
-     "n": 55,
-     "pf": 1.96,
-     "max_drawdown_pct": -10.88,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -21.94,
-     "n": 71,
-     "pf": 0.55,
-     "max_drawdown_pct": -31.1,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 22.85,
-     "n": 81,
-     "pf": 1.47,
-     "max_drawdown_pct": -12.82,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 2,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -9.1,
-   "unseen_profitable": 1,
-   "why": "no real edge before costs (+0.10% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 55% of the time (random entries 49%); by market: up markets $-734 (329 trades, PF 0.96); exit: 'target 3R, stop x1.5' would have averaged +0.21% a trade vs -0.35% with its own exits (periods 1-2)"
+   "why": "picks the wrong side: before costs its trades moved -0.37% its way after 24 h, random entries +0.00%; entries: the price went one risk unit its way before one against 41% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $+142 (23 trades, PF 1.59), down markets $-168 (40 trades, PF 0.75), up markets $-373 (37 trades, PF 0.42); exit: 'target 1R' would have averaged -0.03% a trade vs -0.53% with its own exits (periods 1-2)"
   },
   {
    "id": "W120901@1h",
@@ -887,33 +1008,48 @@
    "return_90d": null,
    "unseen_t": 0.19,
    "evidence": "weak",
-   "coins_won": 8,
+   "coins_won": 9,
    "coins_traded": 19,
-   "avg_period_return_pct": -1.2,
-   "closed": 204,
-   "profit_factor": 0.96,
+   "regimes": {
+    "bull": {
+     "n": 68,
+     "avg": 0.47
+    },
+    "bear": {
+     "n": 69,
+     "avg": -1.01
+    },
+    "sideways": {
+     "n": 66,
+     "avg": 0.33
+    }
+   },
+   "regime_note": "only makes money in bull and sideways markets",
+   "avg_period_return_pct": -1.0,
+   "closed": 203,
+   "profit_factor": 0.97,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -0.56,
-     "n": 53,
-     "pf": 0.99,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -2.18,
+     "n": 54,
+     "pf": 0.95,
      "max_drawdown_pct": -17.6,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -5.4,
-     "n": 49,
-     "pf": 0.84,
-     "max_drawdown_pct": -10.76,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -3.39,
+     "n": 48,
+     "pf": 0.9,
+     "max_drawdown_pct": -10.56,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": 10.85,
      "n": 50,
      "pf": 1.28,
@@ -921,12 +1057,12 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -9.83,
-     "n": 52,
-     "pf": 0.76,
-     "max_drawdown_pct": -16.82,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -9.42,
+     "n": 51,
+     "pf": 0.77,
+     "max_drawdown_pct": -16.39,
      "overlaps_90d": true
     }
    ],
@@ -936,25 +1072,114 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 1.6,
+   "unseen_avg_pct": 1.8,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+1.13% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 56% of the time (random entries 49%); by market: up markets $+1023 (66 trades, PF 1.22), choppy markets $+200 (57 trades, PF 1.05), down markets $-1774 (81 trades, PF 0.73); exit: 'hold 24h, stop x1.5' would have averaged +0.52% a trade vs +0.03% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+1.12% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 56% of the time (random entries 48%); by market: up markets $+1056 (66 trades, PF 1.23), choppy markets $+228 (57 trades, PF 1.05), down markets $-1723 (80 trades, PF 0.74); exit: 'hold 24h, stop x1.5' would have averaged +0.53% a trade vs -0.22% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "R120803@4h",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 4-hour chart",
+   "return_90d": null,
+   "unseen_t": -0.68,
+   "evidence": "none",
+   "coins_won": 7,
+   "coins_traded": 17,
+   "regimes": {
+    "bull": {
+     "n": 65,
+     "avg": 0.08
+    },
+    "bear": {
+     "n": 12,
+     "avg": 1.26
+    },
+    "sideways": {
+     "n": 60,
+     "avg": -0.47
+    }
+   },
+   "regime_note": "only makes money in bull and bear markets",
+   "avg_period_return_pct": -1.1,
+   "closed": 137,
+   "profit_factor": 0.96,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -0.23,
+     "n": 34,
+     "pf": 1.0,
+     "max_drawdown_pct": -9.48,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -9.7,
+     "n": 33,
+     "pf": 0.69,
+     "max_drawdown_pct": -16.57,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -3.68,
+     "n": 28,
+     "pf": 0.85,
+     "max_drawdown_pct": -12.29,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 9.11,
+     "n": 42,
+     "pf": 1.26,
+     "max_drawdown_pct": -9.35,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 1,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -4.5,
+   "unseen_profitable": 0,
+   "why": "picks the right side before costs (+1.19% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 62% of the time (random entries 48%); by market: choppy markets $+56 (74 trades, PF 1.01), up markets $-488 (63 trades, PF 0.91); exit: 'target 2R, 12h' would have averaged +0.10% a trade vs -0.88% with its own exits (periods 1-2)"
   },
   {
    "id": "UC2",
    "name": "Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% rise",
-   "return_90d": -1.7,
+   "return_90d": -1.76,
    "unseen_t": -1.52,
    "evidence": "none",
    "coins_won": 1,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 30,
+     "avg": -0.42
+    },
+    "bear": {
+     "n": 29,
+     "avg": -0.48
+    },
+    "sideways": {
+     "n": 35,
+     "avg": -0.09
+    }
+   },
+   "regime_note": "loses in every market state",
    "avg_period_return_pct": -1.5,
-   "closed": 93,
-   "profit_factor": 0.61,
+   "closed": 94,
+   "profit_factor": 0.62,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -0.77,
      "n": 41,
      "pf": 0.86,
@@ -962,8 +1187,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -0.6,
      "n": 19,
      "pf": 0.75,
@@ -971,8 +1196,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -2.91,
      "n": 28,
      "pf": 0.5,
@@ -980,11 +1205,11 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -1.76,
-     "n": 5,
-     "pf": 0.0,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -1.56,
+     "n": 6,
+     "pf": 0.08,
      "max_drawdown_pct": -2.36,
      "overlaps_90d": true
     }
@@ -997,7 +1222,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -1.4,
    "unseen_profitable": 0,
-   "why": "picks the right side before costs (+0.50% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 46% of the time (random entries 49%): entry timing looks no better than random; by market: down markets $-45 (32 trades, PF 0.92), choppy markets $-216 (34 trades, PF 0.60), up markets $-338 (27 trades, PF 0.26); exit: 'hold 1h, stop x1.5' would have averaged -0.19% a trade vs -0.41% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.52% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 49% of the time (random entries 48%): entry timing looks no better than random; by market: down markets $-31 (33 trades, PF 0.94), choppy markets $-216 (34 trades, PF 0.60), up markets $-338 (27 trades, PF 0.26); exit: 'hold 1h, stop x1.5' would have averaged -0.19% a trade vs -0.41% with its own exits (periods 1-2)"
   },
   {
    "id": "UC5",
@@ -1007,13 +1232,28 @@
    "evidence": "none",
    "coins_won": 1,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 17,
+     "avg": -0.19
+    },
+    "bear": {
+     "n": 34,
+     "avg": -0.03
+    },
+    "sideways": {
+     "n": 36,
+     "avg": -0.75
+    }
+   },
+   "regime_note": "loses in every market state",
    "avg_period_return_pct": -1.5,
    "closed": 87,
    "profit_factor": 0.6,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -2.27,
      "n": 37,
      "pf": 0.71,
@@ -1021,8 +1261,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -2.64,
      "n": 7,
      "pf": 0.09,
@@ -1030,8 +1270,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -1.92,
      "n": 34,
      "pf": 0.56,
@@ -1039,8 +1279,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 0.71,
      "n": 9,
      "pf": 3.08,
@@ -1056,7 +1296,7 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -2.3,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (+0.14% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 45% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $+113 (33 trades, PF 1.27), down markets $-348 (38 trades, PF 0.51); exit: 'target 3R, stop x2' would have averaged -0.08% a trade vs -1.21% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.14% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 45% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $+113 (33 trades, PF 1.27), down markets $-348 (38 trades, PF 0.51); exit: 'target 3R, stop x2' would have averaged -0.08% a trade vs -1.21% with its own exits (periods 1-2)"
   },
   {
    "id": "UC6",
@@ -1066,13 +1306,28 @@
    "evidence": "none",
    "coins_won": 0,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 15,
+     "avg": -0.28
+    },
+    "bear": {
+     "n": 29,
+     "avg": -0.88
+    },
+    "sideways": {
+     "n": 13,
+     "avg": 0.35
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
    "avg_period_return_pct": -1.5,
    "closed": 57,
    "profit_factor": 0.35,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -2.17,
      "n": 18,
      "pf": 0.4,
@@ -1080,8 +1335,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 0.25,
      "n": 14,
      "pf": 1.36,
@@ -1089,8 +1344,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -2.54,
      "n": 17,
      "pf": 0.24,
@@ -1098,8 +1353,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -1.55,
      "n": 8,
      "pf": 0.0,
@@ -1115,54 +1370,69 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -1.5,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+0.46% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 49%); by market: down markets $-506 (36 trades, PF 0.28); exit: 'hold 12h' would have averaged +0.37% a trade vs -0.22% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.46% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); by market: down markets $-506 (36 trades, PF 0.28); exit: 'hold 12h' would have averaged +0.37% a trade vs -0.22% with its own exits (periods 1-2)"
   },
   {
-   "id": "W120901",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more",
-   "return_90d": 19.35,
-   "unseen_t": -1.02,
+   "id": "R120803@1h",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 1-hour chart",
+   "return_90d": null,
+   "unseen_t": -0.23,
    "evidence": "none",
-   "coins_won": 12,
-   "coins_traded": 20,
-   "avg_period_return_pct": -1.7,
-   "closed": 195,
-   "profit_factor": 0.96,
+   "coins_won": 9,
+   "coins_traded": 17,
+   "regimes": {
+    "bull": {
+     "n": 92,
+     "avg": -0.32
+    },
+    "bear": {
+     "n": 19,
+     "avg": 0.81
+    },
+    "sideways": {
+     "n": 70,
+     "avg": -0.09
+    }
+   },
+   "regime_note": "only makes money in bear markets",
+   "avg_period_return_pct": -2.3,
+   "closed": 181,
+   "profit_factor": 0.93,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -0.01,
-     "n": 51,
-     "pf": 1.01,
-     "max_drawdown_pct": -11.64,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -10.59,
+     "n": 53,
+     "pf": 0.74,
+     "max_drawdown_pct": -18.08,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -13.16,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 6.62,
+     "n": 42,
+     "pf": 1.24,
+     "max_drawdown_pct": -10.44,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -2.34,
+     "n": 40,
+     "pf": 0.93,
+     "max_drawdown_pct": -17.46,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -2.98,
      "n": 46,
-     "pf": 0.66,
-     "max_drawdown_pct": -15.07,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -9.77,
-     "n": 51,
-     "pf": 0.77,
-     "max_drawdown_pct": -24.45,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 16.13,
-     "n": 47,
-     "pf": 1.52,
-     "max_drawdown_pct": -10.49,
+     "pf": 0.92,
+     "max_drawdown_pct": -12.16,
      "overlaps_90d": true
     }
    ],
@@ -1172,9 +1442,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -7.6,
-   "unseen_profitable": 0,
-   "why": "picks the right side before costs (+1.13% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 49%); by market: down markets $+69 (76 trades, PF 1.01), up markets $-173 (60 trades, PF 0.96), choppy markets $-542 (59 trades, PF 0.89); exit: 'hold 12h, stop x1.5' would have averaged +0.79% a trade vs -2.18% with its own exits (periods 1-2)"
+   "unseen_avg_pct": -2.1,
+   "unseen_profitable": 1,
+   "why": "picks the right side before costs (+1.00% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 52% of the time (random entries 48%); by market: up markets $-235 (88 trades, PF 0.96), choppy markets $-747 (93 trades, PF 0.90); exit: 'hold 24h, stop x2' would have averaged +0.53% a trade vs -0.31% with its own exits (periods 1-2)"
   },
   {
    "id": "W120901@4h",
@@ -1184,31 +1454,46 @@
    "evidence": "none",
    "coins_won": 10,
    "coins_traded": 19,
+   "regimes": {
+    "bull": {
+     "n": 52,
+     "avg": 0.62
+    },
+    "bear": {
+     "n": 41,
+     "avg": -0.77
+    },
+    "sideways": {
+     "n": 62,
+     "avg": -0.28
+    }
+   },
+   "regime_note": "only makes money in bull markets",
    "avg_period_return_pct": -2.6,
-   "closed": 156,
-   "profit_factor": 0.93,
+   "closed": 155,
+   "profit_factor": 0.94,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -4.84,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -5.02,
      "n": 34,
      "pf": 0.86,
      "max_drawdown_pct": -11.07,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -11.53,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -11.67,
      "n": 40,
      "pf": 0.69,
      "max_drawdown_pct": -14.4,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -4.56,
      "n": 37,
      "pf": 0.87,
@@ -1216,12 +1501,12 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 10.37,
-     "n": 45,
-     "pf": 1.28,
-     "max_drawdown_pct": -12.55,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 10.77,
+     "n": 44,
+     "pf": 1.32,
+     "max_drawdown_pct": -11.42,
      "overlaps_90d": true
     }
    ],
@@ -1231,56 +1516,145 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -7.0,
+   "unseen_avg_pct": -7.1,
    "unseen_profitable": 0,
-   "why": "picks the right side before costs (+1.13% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 49%); by market: up markets $+305 (54 trades, PF 1.07), choppy markets $+227 (48 trades, PF 1.06), down markets $-1535 (54 trades, PF 0.74); exit: 'target 2R, 12h' would have averaged +0.30% a trade vs -0.86% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+1.15% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 48%); by market: up markets $+344 (54 trades, PF 1.08), choppy markets $+343 (47 trades, PF 1.09), down markets $-1572 (54 trades, PF 0.73); exit: 'target 2R, 12h' would have averaged +0.27% a trade vs -0.86% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "W120901",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more",
+   "return_90d": 19.35,
+   "unseen_t": -1.02,
+   "evidence": "none",
+   "coins_won": 12,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 61,
+     "avg": -0.31
+    },
+    "bear": {
+     "n": 65,
+     "avg": -0.5
+    },
+    "sideways": {
+     "n": 68,
+     "avg": 0.3
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
+   "avg_period_return_pct": -2.7,
+   "closed": 194,
+   "profit_factor": 0.93,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": 0.19,
+     "n": 51,
+     "pf": 1.01,
+     "max_drawdown_pct": -11.64,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -12.79,
+     "n": 46,
+     "pf": 0.66,
+     "max_drawdown_pct": -15.07,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -9.77,
+     "n": 51,
+     "pf": 0.77,
+     "max_drawdown_pct": -24.45,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 11.66,
+     "n": 46,
+     "pf": 1.38,
+     "max_drawdown_pct": -11.39,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 2,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -7.5,
+   "unseen_profitable": 1,
+   "why": "picks the right side before costs (+1.09% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); by market: down markets $-72 (76 trades, PF 0.99), up markets $-171 (60 trades, PF 0.96), choppy markets $-851 (58 trades, PF 0.83); exit: 'hold 12h, stop x1.5' would have averaged +0.73% a trade vs -2.18% with its own exits (periods 1-2)"
   },
   {
    "id": "W120903@1h",
    "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 1-hour chart",
    "return_90d": null,
-   "unseen_t": 0.41,
+   "unseen_t": 0.47,
    "evidence": "weak",
-   "coins_won": 10,
+   "coins_won": 12,
    "coins_traded": 22,
-   "avg_period_return_pct": -2.9,
-   "closed": 764,
-   "profit_factor": 0.96,
+   "regimes": {
+    "bull": {
+     "n": 191,
+     "avg": -0.21
+    },
+    "bear": {
+     "n": 272,
+     "avg": 0.17
+    },
+    "sideways": {
+     "n": 300,
+     "avg": -0.05
+    }
+   },
+   "regime_note": "only makes money in bear markets",
+   "avg_period_return_pct": -3.0,
+   "closed": 763,
+   "profit_factor": 0.97,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": 3.42,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": 3.06,
      "n": 200,
      "pf": 1.03,
      "max_drawdown_pct": -20.34,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 0.24,
-     "n": 189,
-     "pf": 1.0,
-     "max_drawdown_pct": -28.21,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 1.59,
+     "n": 187,
+     "pf": 1.02,
+     "max_drawdown_pct": -28.78,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 12.1,
-     "n": 193,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 10.87,
+     "n": 194,
      "pf": 1.09,
      "max_drawdown_pct": -27.36,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -27.22,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -27.68,
      "n": 182,
-     "pf": 0.68,
-     "max_drawdown_pct": -43.0,
+     "pf": 0.67,
+     "max_drawdown_pct": -43.67,
      "overlaps_90d": true
     }
    ],
@@ -1290,9 +1664,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 5.3,
+   "unseen_avg_pct": 5.2,
    "unseen_profitable": 3,
-   "why": "picks the right side before costs (+1.02% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 49%); by market: down markets $+192 (341 trades, PF 1.01), up markets $+132 (191 trades, PF 1.01), choppy markets $-1733 (232 trades, PF 0.86); exit: 'target 2R, stop x2' would have averaged +1.54% a trade vs +0.18% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+1.00% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 58% of the time (random entries 48%); by market: up markets $+261 (189 trades, PF 1.03), down markets $+241 (342 trades, PF 1.01), choppy markets $-1816 (232 trades, PF 0.85); exit: 'target 2R, stop x2' would have averaged +1.51% a trade vs +0.20% with its own exits (periods 1-2)"
   },
   {
    "id": "R120803",
@@ -1301,32 +1675,47 @@
    "unseen_t": -1.0,
    "evidence": "none",
    "coins_won": 8,
-   "coins_traded": 19,
+   "coins_traded": 18,
+   "regimes": {
+    "bull": {
+     "n": 88,
+     "avg": -0.41
+    },
+    "bear": {
+     "n": 13,
+     "avg": 1.08
+    },
+    "sideways": {
+     "n": 71,
+     "avg": -0.55
+    }
+   },
+   "regime_note": "only makes money in bear markets",
    "avg_period_return_pct": -4.2,
    "closed": 172,
    "profit_factor": 0.88,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -7.93,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -7.72,
      "n": 50,
      "pf": 0.81,
      "max_drawdown_pct": -13.7,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -6.97,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -7.08,
      "n": 38,
      "pf": 0.77,
-     "max_drawdown_pct": -14.63,
+     "max_drawdown_pct": -14.64,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -4.79,
      "n": 36,
      "pf": 0.84,
@@ -1334,8 +1723,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 2.89,
      "n": 48,
      "pf": 1.08,
@@ -1349,102 +1738,58 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -6.6,
+   "unseen_avg_pct": -6.5,
    "unseen_profitable": 0,
-   "why": "picks the right side before costs (+0.79% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 49%); by market: up markets $-147 (84 trades, PF 0.98), choppy markets $-1480 (88 trades, PF 0.80); exit: 'hold 24h, stop x2' would have averaged +0.81% a trade vs -1.56% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "R120803@1h",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 1-hour chart",
-   "return_90d": null,
-   "unseen_t": -0.5,
-   "evidence": "none",
-   "coins_won": 8,
-   "coins_traded": 17,
-   "avg_period_return_pct": -4.2,
-   "closed": 181,
-   "profit_factor": 0.88,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -10.83,
-     "n": 53,
-     "pf": 0.74,
-     "max_drawdown_pct": -18.08,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -0.81,
-     "n": 42,
-     "pf": 0.97,
-     "max_drawdown_pct": -14.09,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -2.34,
-     "n": 40,
-     "pf": 0.93,
-     "max_drawdown_pct": -17.46,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -2.98,
-     "n": 46,
-     "pf": 0.92,
-     "max_drawdown_pct": -12.16,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 0,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -4.7,
-   "unseen_profitable": 0,
-   "why": "picks the right side before costs (+0.96% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 51% of the time (random entries 49%); by market: choppy markets $-841 (93 trades, PF 0.88), up markets $-885 (88 trades, PF 0.87); exit: 'hold 24h, stop x2' would have averaged +0.44% a trade vs -0.51% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.78% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); by market: up markets $-157 (84 trades, PF 0.98), choppy markets $-1480 (88 trades, PF 0.80); exit: 'hold 24h, stop x2' would have averaged +0.81% a trade vs -1.56% with its own exits (periods 1-2)"
   },
   {
    "id": "S120708@1h",
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 1-hour chart",
    "return_90d": null,
-   "unseen_t": -0.37,
+   "unseen_t": -0.32,
    "evidence": "none",
    "coins_won": 7,
    "coins_traded": 22,
-   "avg_period_return_pct": -4.9,
-   "closed": 390,
-   "profit_factor": 0.88,
+   "regimes": {
+    "bull": {
+     "n": 131,
+     "avg": -0.21
+    },
+    "bear": {
+     "n": 124,
+     "avg": -0.01
+    },
+    "sideways": {
+     "n": 134,
+     "avg": -0.32
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -4.3,
+   "closed": 389,
+   "profit_factor": 0.9,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -12.89,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -12.55,
      "n": 105,
      "pf": 0.69,
      "max_drawdown_pct": -15.52,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -5.87,
-     "n": 98,
-     "pf": 0.87,
-     "max_drawdown_pct": -19.76,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -3.7,
+     "n": 97,
+     "pf": 0.92,
+     "max_drawdown_pct": -18.45,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": 7.64,
      "n": 86,
      "pf": 1.17,
@@ -1452,8 +1797,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -8.42,
      "n": 101,
      "pf": 0.83,
@@ -1467,102 +1812,58 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -3.7,
+   "unseen_avg_pct": -2.9,
    "unseen_profitable": 1,
-   "why": "no real edge before costs (+0.14% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $+4344 (109 trades, PF 1.98), down markets $-3134 (145 trades, PF 0.58), up markets $-3409 (136 trades, PF 0.53); exit: 'hold 12h' would have averaged -0.28% a trade vs -0.74% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "L1@1h",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 1-hour chart",
-   "return_90d": null,
-   "unseen_t": -0.45,
-   "evidence": "none",
-   "coins_won": 9,
-   "coins_traded": 22,
-   "avg_period_return_pct": -6.4,
-   "closed": 387,
-   "profit_factor": 0.85,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -9.09,
-     "n": 103,
-     "pf": 0.77,
-     "max_drawdown_pct": -14.16,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -12.34,
-     "n": 99,
-     "pf": 0.74,
-     "max_drawdown_pct": -19.55,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 7.56,
-     "n": 84,
-     "pf": 1.17,
-     "max_drawdown_pct": -21.25,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -11.68,
-     "n": 101,
-     "pf": 0.77,
-     "max_drawdown_pct": -17.61,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 1,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -4.6,
-   "unseen_profitable": 1,
-   "why": "no real edge before costs (+0.30% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 49%): entry timing looks no better than random; exit: 'hold 12h, stop x1.5' would have averaged -0.18% a trade vs -0.75% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.15% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $+4387 (109 trades, PF 1.98), down markets $-3137 (145 trades, PF 0.58), up markets $-3217 (135 trades, PF 0.54); exit: 'hold 12h' would have averaged -0.26% a trade vs -0.72% with its own exits (periods 1-2)"
   },
   {
    "id": "MD1@4h",
    "name": "Contest rules, up market only \u00b7 4-hour chart",
    "return_90d": null,
-   "unseen_t": -3.32,
+   "unseen_t": -3.2,
    "evidence": "none",
-   "coins_won": 6,
+   "coins_won": 7,
    "coins_traded": 22,
-   "avg_period_return_pct": -6.9,
-   "closed": 180,
-   "profit_factor": 0.78,
+   "regimes": {
+    "bull": {
+     "n": 129,
+     "avg": -0.35
+    },
+    "bear": {
+     "n": 1,
+     "avg": -1.09
+    },
+    "sideways": {
+     "n": 49,
+     "avg": -0.94
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -5.9,
+   "closed": 179,
+   "profit_factor": 0.8,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -35.03,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -34.37,
      "n": 65,
      "pf": 0.3,
      "max_drawdown_pct": -40.15,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 1.06,
-     "n": 36,
-     "pf": 1.06,
-     "max_drawdown_pct": -16.55,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 4.28,
+     "n": 35,
+     "pf": 1.31,
+     "max_drawdown_pct": -16.12,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -16.45,
      "n": 39,
      "pf": 0.42,
@@ -1570,8 +1871,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 22.8,
      "n": 40,
      "pf": 1.63,
@@ -1585,102 +1886,132 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -16.8,
+   "unseen_avg_pct": -15.5,
    "unseen_profitable": 1,
-   "why": "picks the wrong side: before costs its trades moved -0.46% its way after 24 h, random entries +0.03%; entries: the price went one risk unit its way before one against 55% of the time (random entries 49%); by market: up markets $-2973 (180 trades, PF 0.78); exit: 'target 3R' would have averaged -0.15% a trade vs -1.51% with its own exits (periods 1-2)"
+   "why": "picks the wrong side: before costs its trades moved -0.41% its way after 24 h, random entries +0.00%; entries: the price went one risk unit its way before one against 56% of the time (random entries 48%); by market: up markets $-2650 (179 trades, PF 0.80); exit: 'target 3R' would have averaged -0.03% a trade vs -1.46% with its own exits (periods 1-2)"
   },
   {
-   "id": "M@1h",
-   "name": "Big breakouts \u00b7 1-hour chart",
+   "id": "L1@1h",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 1-hour chart",
    "return_90d": null,
-   "unseen_t": -0.23,
+   "unseen_t": -0.4,
    "evidence": "none",
-   "coins_won": 8,
+   "coins_won": 9,
    "coins_traded": 22,
-   "avg_period_return_pct": -7.1,
-   "closed": 354,
-   "profit_factor": 0.87,
+   "regimes": {
+    "bull": {
+     "n": 132,
+     "avg": -0.42
+    },
+    "bear": {
+     "n": 124,
+     "avg": -0.12
+    },
+    "sideways": {
+     "n": 130,
+     "avg": -0.14
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -5.9,
+   "closed": 386,
+   "profit_factor": 0.86,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -42.56,
-     "n": 99,
-     "pf": 0.41,
-     "max_drawdown_pct": -47.0,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -8.74,
+     "n": 103,
+     "pf": 0.77,
+     "max_drawdown_pct": -14.16,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 20.2,
-     "n": 85,
-     "pf": 1.23,
-     "max_drawdown_pct": -19.64,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 24.43,
-     "n": 72,
-     "pf": 1.46,
-     "max_drawdown_pct": -13.38,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -30.52,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -10.78,
      "n": 98,
-     "pf": 0.57,
-     "max_drawdown_pct": -33.07,
+     "pf": 0.77,
+     "max_drawdown_pct": -18.21,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 7.56,
+     "n": 84,
+     "pf": 1.17,
+     "max_drawdown_pct": -21.25,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -11.68,
+     "n": 101,
+     "pf": 0.77,
+     "max_drawdown_pct": -17.61,
      "overlaps_90d": true
     }
    ],
-   "periods_profitable": 2,
+   "periods_profitable": 1,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 0.7,
-   "unseen_profitable": 2,
-   "why": "no real edge before costs (-0.08% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 49%); by market: choppy markets $+3015 (116 trades, PF 1.41), up markets $-1125 (135 trades, PF 0.89), down markets $-5356 (103 trades, PF 0.38); exit: 'target 2R, stop x2' would have averaged -0.05% a trade vs -1.13% with its own exits (periods 1-2)"
+   "unseen_avg_pct": -4.0,
+   "unseen_profitable": 1,
+   "why": "picks the right side before costs (+0.30% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 48% of the time (random entries 48%): entry timing looks no better than random; exit: 'hold 12h, stop x1.5' would have averaged -0.15% a trade vs -0.73% with its own exits (periods 1-2)"
   },
   {
    "id": "L1@4h",
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 4-hour chart",
    "return_90d": null,
-   "unseen_t": -0.83,
+   "unseen_t": -0.68,
    "evidence": "none",
    "coins_won": 7,
    "coins_traded": 20,
-   "avg_period_return_pct": -7.1,
-   "closed": 232,
-   "profit_factor": 0.75,
+   "regimes": {
+    "bull": {
+     "n": 73,
+     "avg": -0.75
+    },
+    "bear": {
+     "n": 65,
+     "avg": -0.31
+    },
+    "sideways": {
+     "n": 92,
+     "avg": 0.02
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
+   "avg_period_return_pct": -6.5,
+   "closed": 230,
+   "profit_factor": 0.77,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -15.19,
-     "n": 56,
-     "pf": 0.52,
-     "max_drawdown_pct": -25.01,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -13.85,
+     "n": 55,
+     "pf": 0.53,
+     "max_drawdown_pct": -25.53,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -7.04,
-     "n": 67,
-     "pf": 0.77,
-     "max_drawdown_pct": -14.31,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -5.74,
+     "n": 66,
+     "pf": 0.81,
+     "max_drawdown_pct": -13.97,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -0.28,
      "n": 46,
      "pf": 0.99,
@@ -1688,8 +2019,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -6.06,
      "n": 63,
      "pf": 0.81,
@@ -1703,43 +2034,206 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -7.5,
+   "unseen_avg_pct": -6.6,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (+0.19% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 53% of the time (random entries 49%); exit: 'target 1R, stop x2' would have averaged +0.04% a trade vs -0.94% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.20% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 53% of the time (random entries 48%); exit: 'target 2R' would have averaged +0.08% a trade vs -0.89% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "M@1h",
+   "name": "Big breakouts \u00b7 1-hour chart",
+   "return_90d": null,
+   "unseen_t": -0.24,
+   "evidence": "none",
+   "coins_won": 8,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 139,
+     "avg": -0.08
+    },
+    "bear": {
+     "n": 84,
+     "avg": -0.35
+    },
+    "sideways": {
+     "n": 131,
+     "avg": -0.85
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -7.2,
+   "closed": 354,
+   "profit_factor": 0.87,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -42.16,
+     "n": 99,
+     "pf": 0.41,
+     "max_drawdown_pct": -47.0,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 19.92,
+     "n": 85,
+     "pf": 1.22,
+     "max_drawdown_pct": -19.91,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 24.43,
+     "n": 72,
+     "pf": 1.46,
+     "max_drawdown_pct": -13.38,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -30.99,
+     "n": 98,
+     "pf": 0.57,
+     "max_drawdown_pct": -33.32,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 2,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": 0.7,
+   "unseen_profitable": 2,
+   "why": "no real edge before costs (-0.10% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 48%); by market: choppy markets $+3015 (116 trades, PF 1.41), up markets $-1142 (135 trades, PF 0.89), down markets $-5390 (103 trades, PF 0.38); exit: 'target 2R, stop x2' would have averaged -0.06% a trade vs -1.24% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "W120903",
+   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
+   "return_90d": 10.98,
+   "unseen_t": 0.03,
+   "evidence": "weak",
+   "coins_won": 13,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 218,
+     "avg": -0.35
+    },
+    "bear": {
+     "n": 355,
+     "avg": -0.03
+    },
+    "sideways": {
+     "n": 356,
+     "avg": 0.13
+    }
+   },
+   "regime_note": "only makes money in sideways markets",
+   "avg_period_return_pct": -7.7,
+   "closed": 929,
+   "profit_factor": 0.93,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -9.24,
+     "n": 256,
+     "pf": 0.92,
+     "max_drawdown_pct": -20.47,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -5.85,
+     "n": 246,
+     "pf": 0.94,
+     "max_drawdown_pct": -27.33,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 7.69,
+     "n": 239,
+     "pf": 1.06,
+     "max_drawdown_pct": -21.95,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -23.38,
+     "n": 188,
+     "pf": 0.74,
+     "max_drawdown_pct": -40.76,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 1,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -2.5,
+   "unseen_profitable": 1,
+   "why": "picks the right side before costs (+0.86% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 55% of the time (random entries 48%); by market: up markets $-162 (219 trades, PF 0.98), choppy markets $-1392 (265 trades, PF 0.89), down markets $-1545 (445 trades, PF 0.93); exit: 'target 1.5R, stop x2' would have averaged +1.07% a trade vs -0.14% with its own exits (periods 1-2)"
   },
   {
    "id": "S120708",
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
    "return_90d": 11.12,
-   "unseen_t": -1.76,
+   "unseen_t": -1.77,
    "evidence": "none",
    "coins_won": 8,
    "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 125,
+     "avg": 0.27
+    },
+    "bear": {
+     "n": 134,
+     "avg": -1.09
+    },
+    "sideways": {
+     "n": 126,
+     "avg": -0.06
+    }
+   },
+   "regime_note": "only makes money in bull markets",
    "avg_period_return_pct": -7.8,
-   "closed": 384,
+   "closed": 385,
    "profit_factor": 0.84,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -19.6,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -19.43,
      "n": 105,
      "pf": 0.63,
      "max_drawdown_pct": -20.98,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 1.08,
-     "n": 95,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 0.8,
+     "n": 96,
      "pf": 1.02,
-     "max_drawdown_pct": -13.8,
+     "max_drawdown_pct": -13.84,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -24.2,
      "n": 88,
      "pf": 0.52,
@@ -1747,8 +2241,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 11.54,
      "n": 96,
      "pf": 1.26,
@@ -1762,68 +2256,83 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -14.2,
+   "unseen_avg_pct": -14.3,
    "unseen_profitable": 1,
-   "why": "picks the right side before costs (+0.35% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 50% of the time (random entries 49%): entry timing looks no better than random; by market: up markets $+316 (115 trades, PF 1.05), choppy markets $-620 (116 trades, PF 0.89), down markets $-2831 (153 trades, PF 0.64); exit: 'hold 24h, stop x1.5' would have averaged +0.15% a trade vs -1.25% with its own exits (periods 1-2)"
+   "why": "picks the right side before costs (+0.36% its way after 24 h vs +0.00% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 50% of the time (random entries 48%): entry timing looks no better than random; by market: up markets $+279 (115 trades, PF 1.05), choppy markets $-618 (116 trades, PF 0.89), down markets $-2807 (154 trades, PF 0.65); exit: 'hold 24h, stop x1.5' would have averaged +0.16% a trade vs -1.22% with its own exits (periods 1-2)"
   },
   {
-   "id": "W120903",
-   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
-   "return_90d": 11.35,
-   "unseen_t": -0.0,
+   "id": "S120708@4h",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 4-hour chart",
+   "return_90d": null,
+   "unseen_t": -1.0,
    "evidence": "none",
-   "coins_won": 13,
-   "coins_traded": 22,
-   "avg_period_return_pct": -7.9,
-   "closed": 927,
-   "profit_factor": 0.92,
+   "coins_won": 8,
+   "coins_traded": 20,
+   "regimes": {
+    "bull": {
+     "n": 73,
+     "avg": -0.78
+    },
+    "bear": {
+     "n": 67,
+     "avg": -0.59
+    },
+    "sideways": {
+     "n": 93,
+     "avg": -0.1
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -8.4,
+   "closed": 233,
+   "profit_factor": 0.71,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -8.93,
-     "n": 256,
-     "pf": 0.92,
-     "max_drawdown_pct": -20.47,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -15.9,
+     "n": 56,
+     "pf": 0.47,
+     "max_drawdown_pct": -25.88,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -6.74,
-     "n": 246,
-     "pf": 0.94,
-     "max_drawdown_pct": -27.2,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -5.65,
+     "n": 66,
+     "pf": 0.81,
+     "max_drawdown_pct": -14.27,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 8.03,
-     "n": 238,
-     "pf": 1.06,
-     "max_drawdown_pct": -21.95,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -3.33,
+     "n": 48,
+     "pf": 0.88,
+     "max_drawdown_pct": -15.21,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -23.82,
-     "n": 187,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -8.57,
+     "n": 63,
      "pf": 0.74,
-     "max_drawdown_pct": -40.8,
+     "max_drawdown_pct": -14.24,
      "overlaps_90d": true
     }
    ],
-   "periods_profitable": 1,
+   "periods_profitable": 0,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -2.5,
-   "unseen_profitable": 1,
-   "why": "picks the right side before costs (+0.87% its way after 24 h vs +0.03% random) but doesn't keep enough of it: exits or costs; entries: the price went one risk unit its way before one against 55% of the time (random entries 49%); by market: up markets $-267 (221 trades, PF 0.97), choppy markets $-1374 (262 trades, PF 0.89), down markets $-1596 (444 trades, PF 0.92); exit: 'target 1.5R, stop x2' would have averaged +1.14% a trade vs -0.14% with its own exits (periods 1-2)"
+   "unseen_avg_pct": -8.3,
+   "unseen_profitable": 0,
+   "why": "no real edge before costs (-0.02% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 48%); by market: choppy markets $+1234 (78 trades, PF 1.41), up markets $-1425 (71 trades, PF 0.63), down markets $-3348 (84 trades, PF 0.39); exit: 'target 2R, 12h' would have averaged -0.10% a trade vs -1.05% with its own exits (periods 1-2)"
   },
   {
    "id": "UC3",
@@ -1833,13 +2342,28 @@
    "evidence": "none",
    "coins_won": 0,
    "coins_traded": 4,
+   "regimes": {
+    "bull": {
+     "n": 95,
+     "avg": -0.39
+    },
+    "bear": {
+     "n": 106,
+     "avg": -1.12
+    },
+    "sideways": {
+     "n": 94,
+     "avg": -0.09
+    }
+   },
+   "regime_note": "loses in every market state",
    "avg_period_return_pct": -8.5,
    "closed": 295,
    "profit_factor": 0.45,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -6.79,
      "n": 74,
      "pf": 0.59,
@@ -1847,8 +2371,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -8.25,
      "n": 101,
      "pf": 0.6,
@@ -1856,8 +2380,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -12.62,
      "n": 55,
      "pf": 0.17,
@@ -1865,8 +2389,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -6.27,
      "n": 65,
      "pf": 0.38,
@@ -1882,41 +2406,56 @@
    "unseen_periods": 3,
    "unseen_avg_pct": -9.2,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (-0.01% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 39% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $-460 (68 trades, PF 0.59), up markets $-732 (96 trades, PF 0.56), down markets $-2201 (131 trades, PF 0.35); exit: 'target 3R' would have averaged +0.14% a trade vs -0.83% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.01% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 39% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $-460 (68 trades, PF 0.59), up markets $-732 (96 trades, PF 0.56), down markets $-2201 (131 trades, PF 0.35); exit: 'target 3R' would have averaged +0.14% a trade vs -0.83% with its own exits (periods 1-2)"
   },
   {
    "id": "MD1",
    "name": "Contest rules, up market only",
    "return_90d": 29.21,
-   "unseen_t": -2.89,
+   "unseen_t": -2.92,
    "evidence": "none",
-   "coins_won": 7,
+   "coins_won": 6,
    "coins_traded": 23,
-   "avg_period_return_pct": -8.8,
-   "closed": 461,
+   "regimes": {
+    "bull": {
+     "n": 346,
+     "avg": -0.17
+    },
+    "bear": {
+     "n": 2,
+     "avg": 3.91
+    },
+    "sideways": {
+     "n": 112,
+     "avg": -0.86
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -8.9,
+   "closed": 460,
    "profit_factor": 0.85,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -35.01,
-     "n": 165,
-     "pf": 0.54,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -34.55,
+     "n": 166,
+     "pf": 0.55,
      "max_drawdown_pct": -43.17,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 3.45,
-     "n": 85,
-     "pf": 1.08,
-     "max_drawdown_pct": -14.73,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 2.75,
+     "n": 83,
+     "pf": 1.06,
+     "max_drawdown_pct": -13.5,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -30.88,
      "n": 89,
      "pf": 0.41,
@@ -1924,8 +2463,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 27.23,
      "n": 122,
      "pf": 1.39,
@@ -1939,68 +2478,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -20.8,
+   "unseen_avg_pct": -20.9,
    "unseen_profitable": 1,
-   "why": "no real edge before costs (+0.26% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 49%): entry timing looks no better than random; by market: up markets $-3751 (461 trades, PF 0.85); exit: 'target 3R, stop x2' would have averaged -0.33% a trade vs -0.66% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "S120708@4h",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 4-hour chart",
-   "return_90d": null,
-   "unseen_t": -1.15,
-   "evidence": "none",
-   "coins_won": 8,
-   "coins_traded": 20,
-   "avg_period_return_pct": -9.0,
-   "closed": 235,
-   "profit_factor": 0.7,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -16.63,
-     "n": 57,
-     "pf": 0.47,
-     "max_drawdown_pct": -24.64,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -7.4,
-     "n": 67,
-     "pf": 0.75,
-     "max_drawdown_pct": -14.53,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -3.33,
-     "n": 48,
-     "pf": 0.88,
-     "max_drawdown_pct": -15.21,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -8.57,
-     "n": 63,
-     "pf": 0.74,
-     "max_drawdown_pct": -14.24,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 0,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -9.1,
-   "unseen_profitable": 0,
-   "why": "no real edge before costs (-0.02% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 52% of the time (random entries 49%); by market: choppy markets $+1231 (78 trades, PF 1.41), up markets $-1631 (73 trades, PF 0.60), down markets $-3366 (84 trades, PF 0.38); exit: 'target 2R, 12h, stop x1.5' would have averaged -0.19% a trade vs -1.10% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.27% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 48%): entry timing looks no better than random; by market: up markets $-3811 (460 trades, PF 0.85); exit: 'target 3R, stop x2' would have averaged -0.25% a trade vs -0.66% with its own exits (periods 1-2)"
   },
   {
    "id": "L1",
@@ -2008,33 +2488,48 @@
    "return_90d": 10.66,
    "unseen_t": -1.65,
    "evidence": "none",
-   "coins_won": 11,
+   "coins_won": 10,
    "coins_traded": 22,
-   "avg_period_return_pct": -9.1,
-   "closed": 372,
+   "regimes": {
+    "bull": {
+     "n": 123,
+     "avg": 0.05
+    },
+    "bear": {
+     "n": 129,
+     "avg": -1.18
+    },
+    "sideways": {
+     "n": 121,
+     "avg": 0.17
+    }
+   },
+   "regime_note": "only makes money in bull and sideways markets",
+   "avg_period_return_pct": -9.2,
+   "closed": 373,
    "profit_factor": 0.81,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -12.58,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -12.4,
      "n": 102,
      "pf": 0.77,
      "max_drawdown_pct": -18.98,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -5.73,
-     "n": 94,
-     "pf": 0.87,
-     "max_drawdown_pct": -11.96,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -6.51,
+     "n": 95,
+     "pf": 0.86,
+     "max_drawdown_pct": -12.06,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -25.14,
      "n": 85,
      "pf": 0.5,
@@ -2042,8 +2537,8 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 7.19,
      "n": 91,
      "pf": 1.17,
@@ -2057,9 +2552,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -14.5,
+   "unseen_avg_pct": -14.7,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (+0.15% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 49%): entry timing looks no better than random; exit: 'target 2R, 12h, stop x1.5' would have averaged +0.15% a trade vs -1.27% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.16% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 48%): entry timing looks no better than random; exit: 'target 2R, 12h, stop x1.5' would have averaged +0.15% a trade vs -1.22% with its own exits (periods 1-2)"
   },
   {
    "id": "TD2",
@@ -2069,13 +2564,28 @@
    "evidence": "none",
    "coins_won": 9,
    "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 18,
+     "avg": -1.94
+    },
+    "bear": {
+     "n": 148,
+     "avg": -0.57
+    },
+    "sideways": {
+     "n": 81,
+     "avg": -1.1
+    }
+   },
+   "regime_note": "loses in every market state",
    "avg_period_return_pct": -12.9,
    "closed": 247,
    "profit_factor": 0.76,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -28.94,
      "n": 53,
      "pf": 0.54,
@@ -2083,30 +2593,30 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -28.63,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -28.32,
      "n": 57,
      "pf": 0.47,
      "max_drawdown_pct": -37.16,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 9.92,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 9.27,
      "n": 74,
      "pf": 1.11,
      "max_drawdown_pct": -21.99,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -3.81,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -3.49,
      "n": 63,
      "pf": 0.93,
-     "max_drawdown_pct": -23.95,
+     "max_drawdown_pct": -23.88,
      "overlaps_90d": true
     }
    ],
@@ -2116,174 +2626,71 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -15.9,
+   "unseen_avg_pct": -16.0,
    "unseen_profitable": 1,
-   "why": "no real edge before costs (-0.26% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 46% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $-1783 (78 trades, PF 0.75), down markets $-3708 (169 trades, PF 0.76); exit: 'hold 1h, stop x1.5' would have averaged -0.55% a trade vs -3.13% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "S120929",
-   "name": "Short: Daily trend: new 20-day high \u00b7 15m",
-   "return_90d": 11.84,
-   "unseen_t": -1.04,
-   "evidence": "none",
-   "coins_won": 6,
-   "coins_traded": 21,
-   "avg_period_return_pct": -13.5,
-   "closed": 203,
-   "profit_factor": 0.74,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -12.01,
-     "n": 42,
-     "pf": 0.81,
-     "max_drawdown_pct": -25.77,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -21.94,
-     "n": 39,
-     "pf": 0.53,
-     "max_drawdown_pct": -29.38,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -1.26,
-     "n": 67,
-     "pf": 0.92,
-     "max_drawdown_pct": -26.55,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -18.97,
-     "n": 55,
-     "pf": 0.66,
-     "max_drawdown_pct": -36.24,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 0,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -11.7,
-   "unseen_profitable": 0,
-   "why": "no real edge before costs (-0.05% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 56% of the time (random entries 49%); by market: up markets $+1490 (23 trades, PF 2.01), choppy markets $-2088 (55 trades, PF 0.63), down markets $-5183 (125 trades, PF 0.67); exit: 'hold 24h, stop x2' would have averaged -0.33% a trade vs -1.22% with its own exits (periods 1-2)"
-  },
-  {
-   "id": "N120912",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2",
-   "return_90d": 29.51,
-   "unseen_t": -2.29,
-   "evidence": "none",
-   "coins_won": 9,
-   "coins_traded": 22,
-   "avg_period_return_pct": -13.6,
-   "closed": 596,
-   "profit_factor": 0.85,
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -41.32,
-     "n": 169,
-     "pf": 0.58,
-     "max_drawdown_pct": -42.16,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -18.8,
-     "n": 152,
-     "pf": 0.8,
-     "max_drawdown_pct": -34.45,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -0.54,
-     "n": 134,
-     "pf": 0.97,
-     "max_drawdown_pct": -20.9,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 6.45,
-     "n": 141,
-     "pf": 1.07,
-     "max_drawdown_pct": -23.42,
-     "overlaps_90d": true
-    }
-   ],
-   "periods_profitable": 1,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -20.2,
-   "unseen_profitable": 0,
-   "why": "no real edge before costs (-0.15% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 51% of the time (random entries 49%): entry timing looks no better than random; by market: down markets $-241 (247 trades, PF 0.98), up markets $-1139 (185 trades, PF 0.89), choppy markets $-4211 (164 trades, PF 0.64)"
+   "why": "no real edge before costs (-0.26% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 46% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $-1783 (78 trades, PF 0.75), down markets $-3676 (169 trades, PF 0.76); exit: 'hold 1h, stop x1.5' would have averaged -0.54% a trade vs -3.13% with its own exits (periods 1-2)"
   },
   {
    "id": "M",
    "name": "Big breakouts",
-   "return_90d": 12.58,
-   "unseen_t": -2.31,
+   "return_90d": 12.85,
+   "unseen_t": -2.22,
    "evidence": "none",
    "coins_won": 8,
    "coins_traded": 23,
-   "avg_period_return_pct": -13.8,
+   "regimes": {
+    "bull": {
+     "n": 215,
+     "avg": 0.03
+    },
+    "bear": {
+     "n": 119,
+     "avg": -0.7
+    },
+    "sideways": {
+     "n": 172,
+     "avg": -0.9
+    }
+   },
+   "regime_note": "only makes money in bull markets",
+   "avg_period_return_pct": -13.5,
    "closed": 506,
-   "profit_factor": 0.82,
+   "profit_factor": 0.83,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -41.85,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -41.58,
      "n": 149,
      "pf": 0.51,
      "max_drawdown_pct": -47.32,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 6.45,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 6.41,
      "n": 126,
-     "pf": 1.07,
-     "max_drawdown_pct": -21.8,
+     "pf": 1.08,
+     "max_drawdown_pct": -19.94,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -30.65,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -28.93,
      "n": 110,
-     "pf": 0.54,
-     "max_drawdown_pct": -36.53,
+     "pf": 0.56,
+     "max_drawdown_pct": -34.76,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 10.82,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 10.06,
      "n": 121,
      "pf": 1.13,
-     "max_drawdown_pct": -20.97,
+     "max_drawdown_pct": -21.34,
      "overlaps_90d": true
     }
    ],
@@ -2293,56 +2700,71 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -22.0,
+   "unseen_avg_pct": -21.4,
    "unseen_profitable": 1,
-   "why": "no real edge before costs (-0.09% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $+403 (151 trades, PF 1.04), up markets $-67 (214 trades, PF 0.99), down markets $-5978 (141 trades, PF 0.39); exit: 'hold 1h, stop x1.5' would have averaged -0.30% a trade vs -1.18% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (-0.08% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $+518 (151 trades, PF 1.05), up markets $-107 (214 trades, PF 0.99), down markets $-5813 (141 trades, PF 0.40); exit: 'hold 24h, stop x1.5' would have averaged -0.31% a trade vs -1.18% with its own exits (periods 1-2)"
   },
   {
-   "id": "Y",
-   "name": "Random entries (control)",
-   "return_90d": -38.89,
-   "unseen_t": -6.8,
+   "id": "S120929",
+   "name": "Short: Daily trend: new 20-day high \u00b7 15m",
+   "return_90d": 11.84,
+   "unseen_t": -1.04,
    "evidence": "none",
-   "coins_won": 5,
-   "coins_traded": 22,
-   "avg_period_return_pct": -42.3,
-   "closed": 2299,
-   "profit_factor": 0.68,
+   "coins_won": 6,
+   "coins_traded": 21,
+   "regimes": {
+    "bull": {
+     "n": 26,
+     "avg": 1.42
+    },
+    "bear": {
+     "n": 116,
+     "avg": -0.86
+    },
+    "sideways": {
+     "n": 61,
+     "avg": -1.33
+    }
+   },
+   "regime_note": "only makes money in bull markets",
+   "avg_period_return_pct": -13.6,
+   "closed": 203,
+   "profit_factor": 0.75,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -45.22,
-     "n": 588,
-     "pf": 0.68,
-     "max_drawdown_pct": -45.86,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -12.01,
+     "n": 42,
+     "pf": 0.81,
+     "max_drawdown_pct": -25.77,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -46.24,
-     "n": 554,
-     "pf": 0.65,
-     "max_drawdown_pct": -47.74,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -21.94,
+     "n": 39,
+     "pf": 0.53,
+     "max_drawdown_pct": -29.38,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -50.64,
-     "n": 575,
-     "pf": 0.6,
-     "max_drawdown_pct": -50.86,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -1.99,
+     "n": 67,
+     "pf": 0.92,
+     "max_drawdown_pct": -26.55,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -27.21,
-     "n": 582,
-     "pf": 0.8,
-     "max_drawdown_pct": -33.95,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -18.57,
+     "n": 55,
+     "pf": 0.66,
+     "max_drawdown_pct": -36.11,
      "overlaps_90d": true
     }
    ],
@@ -2352,25 +2774,188 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -47.4,
+   "unseen_avg_pct": -12.0,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (+0.03% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $-4581 (713 trades, PF 0.71), down markets $-4665 (876 trades, PF 0.74), up markets $-7693 (710 trades, PF 0.61); exit: 'hold 4h, stop x2' would have averaged -0.52% a trade vs -0.99% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (-0.04% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 56% of the time (random entries 48%); by market: up markets $+1490 (23 trades, PF 2.01), choppy markets $-2088 (55 trades, PF 0.63), down markets $-5143 (125 trades, PF 0.67); exit: 'hold 24h, stop x2' would have averaged -0.33% a trade vs -1.22% with its own exits (periods 1-2)"
+  },
+  {
+   "id": "N120912",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2",
+   "return_90d": 29.3,
+   "unseen_t": -2.29,
+   "evidence": "none",
+   "coins_won": 10,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 185,
+     "avg": -0.74
+    },
+    "bear": {
+     "n": 200,
+     "avg": -0.11
+    },
+    "sideways": {
+     "n": 208,
+     "avg": -0.2
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -14.5,
+   "closed": 593,
+   "profit_factor": 0.84,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -41.32,
+     "n": 169,
+     "pf": 0.58,
+     "max_drawdown_pct": -42.16,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -18.8,
+     "n": 152,
+     "pf": 0.8,
+     "max_drawdown_pct": -34.45,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -1.67,
+     "n": 134,
+     "pf": 0.97,
+     "max_drawdown_pct": -20.9,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 3.81,
+     "n": 138,
+     "pf": 1.04,
+     "max_drawdown_pct": -23.79,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 1,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -20.6,
+   "unseen_profitable": 0,
+   "why": "no real edge before costs (-0.15% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 51% of the time (random entries 48%); by market: down markets $-319 (249 trades, PF 0.98), up markets $-1167 (183 trades, PF 0.89), choppy markets $-4371 (161 trades, PF 0.62)"
+  },
+  {
+   "id": "Y",
+   "name": "Random entries (control)",
+   "return_90d": -40.45,
+   "unseen_t": -7.04,
+   "evidence": "none",
+   "coins_won": 5,
+   "coins_traded": 22,
+   "regimes": {
+    "bull": {
+     "n": 718,
+     "avg": -0.61
+    },
+    "bear": {
+     "n": 694,
+     "avg": -0.74
+    },
+    "sideways": {
+     "n": 886,
+     "avg": -0.63
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -43.6,
+   "closed": 2298,
+   "profit_factor": 0.67,
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -42.0,
+     "n": 598,
+     "pf": 0.71,
+     "max_drawdown_pct": -44.29,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -50.42,
+     "n": 544,
+     "pf": 0.61,
+     "max_drawdown_pct": -51.55,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -53.26,
+     "n": 574,
+     "pf": 0.57,
+     "max_drawdown_pct": -53.56,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -28.77,
+     "n": 582,
+     "pf": 0.79,
+     "max_drawdown_pct": -34.39,
+     "overlaps_90d": true
+    }
+   ],
+   "periods_profitable": 0,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -48.6,
+   "unseen_profitable": 0,
+   "why": "no real edge before costs (+0.00% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $-4617 (719 trades, PF 0.71), down markets $-5300 (865 trades, PF 0.70), up markets $-7492 (714 trades, PF 0.62); exit: 'hold 4h, stop x2' would have averaged -0.50% a trade vs -1.03% with its own exits (periods 1-2)"
   },
   {
    "id": "A",
    "name": "Current bot",
-   "return_90d": -24.01,
-   "unseen_t": -5.68,
+   "return_90d": -23.86,
+   "unseen_t": -5.69,
    "evidence": "none",
    "coins_won": 5,
    "coins_traded": 39,
-   "avg_period_return_pct": -44.3,
-   "closed": 1310,
+   "regimes": {
+    "bull": {
+     "n": 414,
+     "avg": -0.27
+    },
+    "bear": {
+     "n": 433,
+     "avg": -1.1
+    },
+    "sideways": {
+     "n": 461,
+     "avg": -0.85
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -44.5,
+   "closed": 1308,
    "profit_factor": 0.65,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -50.22,
      "n": 258,
      "pf": 0.59,
@@ -2378,17 +2963,17 @@
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -43.49,
-     "n": 414,
-     "pf": 0.68,
-     "max_drawdown_pct": -45.55,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -44.07,
+     "n": 413,
+     "pf": 0.67,
+     "max_drawdown_pct": -44.88,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -50.39,
      "n": 233,
      "pf": 0.51,
@@ -2396,12 +2981,12 @@
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -33.12,
-     "n": 405,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -33.2,
+     "n": 404,
      "pf": 0.77,
-     "max_drawdown_pct": -35.15,
+     "max_drawdown_pct": -35.98,
      "overlaps_90d": true
     }
    ],
@@ -2411,56 +2996,71 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -48.0,
+   "unseen_avg_pct": -48.2,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (-0.15% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $-230 (422 trades, PF 0.70), up markets $-299 (338 trades, PF 0.66), down markets $-358 (550 trades, PF 0.59); exit: 'hold 24h' would have averaged -0.66% a trade vs -0.88% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (-0.16% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 48% of the time (random entries 48%): entry timing looks no better than random; by market: choppy markets $-231 (422 trades, PF 0.70), up markets $-301 (337 trades, PF 0.65), down markets $-358 (549 trades, PF 0.59); exit: 'hold 24h' would have averaged -0.66% a trade vs -0.89% with its own exits (periods 1-2)"
   },
   {
    "id": "Z",
    "name": "Random entries, quick exits (control)",
-   "return_90d": -61.99,
-   "unseen_t": -21.47,
+   "return_90d": -60.51,
+   "unseen_t": -21.3,
    "evidence": "none",
    "coins_won": 2,
    "coins_traded": 22,
-   "avg_period_return_pct": -71.5,
-   "closed": 4452,
-   "profit_factor": 0.41,
+   "regimes": {
+    "bull": {
+     "n": 1432,
+     "avg": -0.73
+    },
+    "bear": {
+     "n": 1358,
+     "avg": -0.79
+    },
+    "sideways": {
+     "n": 1696,
+     "avg": -0.81
+    }
+   },
+   "regime_note": "loses in every market state",
+   "avg_period_return_pct": -70.8,
+   "closed": 4486,
+   "profit_factor": 0.42,
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -68.96,
-     "n": 985,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -66.4,
+     "n": 1003,
+     "pf": 0.48,
+     "max_drawdown_pct": -67.14,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -69.42,
+     "n": 1036,
+     "pf": 0.43,
+     "max_drawdown_pct": -70.25,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -79.22,
+     "n": 1187,
+     "pf": 0.32,
+     "max_drawdown_pct": -79.22,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -68.26,
+     "n": 1260,
      "pf": 0.45,
-     "max_drawdown_pct": -69.09,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -70.12,
-     "n": 1033,
-     "pf": 0.42,
-     "max_drawdown_pct": -70.42,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -80.01,
-     "n": 1160,
-     "pf": 0.3,
-     "max_drawdown_pct": -80.01,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -66.86,
-     "n": 1274,
-     "pf": 0.47,
-     "max_drawdown_pct": -68.55,
+     "max_drawdown_pct": -69.19,
      "overlaps_90d": true
     }
    ],
@@ -2470,9 +3070,9 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -73.0,
+   "unseen_avg_pct": -71.7,
    "unseen_profitable": 0,
-   "why": "no real edge before costs (+0.02% its way after 24 h vs +0.03% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 49%): entry timing looks no better than random; by market: choppy markets $-9198 (1551 trades, PF 0.41), up markets $-9575 (1352 trades, PF 0.40), down markets $-9822 (1549 trades, PF 0.43); exit: 'target 3R, stop x1.5' would have averaged -0.28% a trade vs -1.24% with its own exits (periods 1-2)"
+   "why": "no real edge before costs (+0.03% its way after 24 h vs +0.00% random), so fees and slippage decide: mostly a cost problem; entries: the price went one risk unit its way before one against 49% of the time (random entries 48%): entry timing looks no better than random; by market: up markets $-9165 (1358 trades, PF 0.42), choppy markets $-9238 (1557 trades, PF 0.42), down markets $-9921 (1571 trades, PF 0.42); exit: 'target 3R, stop x1.5' would have averaged -0.25% a trade vs -1.21% with its own exits (periods 1-2)"
   }
  ],
  "rescue": [
@@ -2482,32 +3082,32 @@
    "fix": "only in chop markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -11.12,
      "n": 24,
      "pf": 0.32,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 170.51,
      "n": 13,
      "pf": 83.66,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": 8.38,
      "n": 14,
      "pf": 3.43,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 8.69,
      "n": 22,
      "pf": 1.63,
@@ -2573,48 +3173,48 @@
    "fix": "only in down markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 2.56,
      "n": 36,
      "pf": 1.11,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 6.16,
      "n": 51,
      "pf": 1.24,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -11.42,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -11.11,
      "n": 44,
      "pf": 0.62,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -0.59,
-     "n": 45,
-     "pf": 0.97,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 0.09,
+     "n": 44,
+     "pf": 1.01,
      "overlaps_90d": true
     }
    ],
-   "closed": 176,
+   "closed": 175,
    "profit_factor": 0.97,
-   "avg_period_return_pct": -0.8,
-   "periods_profitable": 2,
+   "avg_period_return_pct": -0.6,
+   "periods_profitable": 3,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -0.9,
+   "unseen_avg_pct": -0.8,
    "unseen_profitable": 2,
    "rescued": false,
    "strategy": {
@@ -2663,48 +3263,48 @@
    "fix": "entry: wait for a 0.5% cheaper price (up to 1 h)",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -16.12,
-     "n": 107,
-     "pf": 0.7,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -21.33,
+     "n": 108,
+     "pf": 0.6,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 20.18,
      "n": 91,
      "pf": 1.44,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 6.6,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 7.03,
      "n": 81,
      "pf": 1.14,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -2.06,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -4.68,
      "n": 86,
-     "pf": 0.95,
+     "pf": 0.9,
      "overlaps_90d": true
     }
    ],
-   "closed": 365,
-   "profit_factor": 1.05,
-   "avg_period_return_pct": 2.1,
+   "closed": 366,
+   "profit_factor": 1.01,
+   "avg_period_return_pct": 0.3,
    "periods_profitable": 2,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 3.6,
+   "unseen_avg_pct": 2.0,
    "unseen_profitable": 2,
    "rescued": false,
    "strategy": {
@@ -2753,32 +3353,32 @@
    "fix": "only in down markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 2.43,
      "n": 20,
      "pf": 1.13,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 16.14,
      "n": 20,
      "pf": 2.91,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -8.37,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -7.73,
      "n": 13,
      "pf": 0.46,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 7.22,
      "n": 15,
      "pf": 1.85,
@@ -2787,14 +3387,14 @@
    ],
    "closed": 68,
    "profit_factor": 1.3,
-   "avg_period_return_pct": 4.4,
+   "avg_period_return_pct": 4.5,
    "periods_profitable": 3,
    "periods_active": 4,
    "judged": true,
    "holds_up": true,
    "status": "holds up",
    "unseen_periods": 3,
-   "unseen_avg_pct": 3.4,
+   "unseen_avg_pct": 3.6,
    "unseen_profitable": 2,
    "rescued": false,
    "strategy": {
@@ -2830,48 +3430,48 @@
    "fix": "exit: target 3R, stop x1.5",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -7.73,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -6.68,
      "n": 47,
-     "pf": 0.71,
+     "pf": 0.75,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 28.87,
      "n": 24,
      "pf": 4.0,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -10.94,
      "n": 19,
      "pf": 0.39,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 11.78,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 11.79,
      "n": 21,
      "pf": 2.73,
      "overlaps_90d": true
     }
    ],
    "closed": 111,
-   "profit_factor": 1.35,
-   "avg_period_return_pct": 5.5,
+   "profit_factor": 1.37,
+   "avg_period_return_pct": 5.8,
    "periods_profitable": 2,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 3.4,
+   "unseen_avg_pct": 3.8,
    "unseen_profitable": 1,
    "rescued": false,
    "strategy": {
@@ -2899,37 +3499,268 @@
    }
   },
   {
+   "id": "MD1@1h~exit",
+   "parent": "MD1@1h",
+   "fix": "exit: target 3R, stop x1.5",
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -11.33,
+     "n": 96,
+     "pf": 0.83,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 18.82,
+     "n": 43,
+     "pf": 1.62,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -17.71,
+     "n": 59,
+     "pf": 0.62,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 15.01,
+     "n": 63,
+     "pf": 1.27,
+     "overlaps_90d": true
+    }
+   ],
+   "closed": 261,
+   "profit_factor": 1.02,
+   "avg_period_return_pct": 1.2,
+   "periods_profitable": 2,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -3.4,
+   "unseen_profitable": 1,
+   "rescued": false,
+   "strategy": {
+    "id": "MD1@1h~exit",
+    "name": "Contest rules, up market only \u00b7 1-hour chart \u00b7 exit: target 3R, stop x1.5",
+    "family": "breakout",
+    "check_every": 15,
+    "set": {
+     "regime": [
+      "up"
+     ],
+     "chart": 60,
+     "trail_start_r": 99,
+     "time_stop_min_gain": 1.0,
+     "time_stop_hours": 48,
+     "take_profit_r": 3.0,
+     "stop_atr": 3.0,
+     "stop_max": 0.18
+    },
+    "parent": "MD1@1h",
+    "fix": "exit: target 3R, stop x1.5"
+   }
+  },
+  {
+   "id": "N120816~market",
+   "parent": "N120816",
+   "fix": "only in up markets",
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -4.15,
+     "n": 71,
+     "pf": 0.93,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -0.31,
+     "n": 31,
+     "pf": 0.99,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 19.83,
+     "n": 33,
+     "pf": 2.05,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -1.36,
+     "n": 39,
+     "pf": 0.96,
+     "overlaps_90d": true
+    }
+   ],
+   "closed": 174,
+   "profit_factor": 1.1,
+   "avg_period_return_pct": 3.5,
+   "periods_profitable": 1,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": 5.1,
+   "unseen_profitable": 1,
+   "rescued": false,
+   "strategy": {
+    "id": "N120816~market",
+    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
+    "family": "early_signs",
+    "check_every": 5,
+    "set": {
+     "conds": [
+      [
+       "spx_1h",
+       -1e+18,
+       -0.001151462630659017
+      ],
+      [
+       "mom_4h",
+       0.011583624246271018,
+       1e+18
+      ]
+     ],
+     "side": "short",
+     "trail_start_r": 99,
+     "time_stop_hours": 96,
+     "time_stop_min_gain": 1.0,
+     "take_profit_r": 2.0,
+     "regime": [
+      "up"
+     ]
+    },
+    "parent": "N120816",
+    "fix": "only in up markets"
+   }
+  },
+  {
+   "id": "N120816~flip",
+   "parent": "N120816",
+   "fix": "flipped",
+   "periods": [
+    {
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -16.06,
+     "n": 153,
+     "pf": 0.85,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": -9.08,
+     "n": 125,
+     "pf": 0.9,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -11.7,
+     "n": 118,
+     "pf": 0.86,
+     "overlaps_90d": false
+    },
+    {
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -20.29,
+     "n": 132,
+     "pf": 0.76,
+     "overlaps_90d": true
+    }
+   ],
+   "closed": 528,
+   "profit_factor": 0.84,
+   "avg_period_return_pct": -14.3,
+   "periods_profitable": 0,
+   "periods_active": 4,
+   "judged": true,
+   "holds_up": false,
+   "status": "fails",
+   "unseen_periods": 3,
+   "unseen_avg_pct": -12.3,
+   "unseen_profitable": 0,
+   "rescued": false,
+   "strategy": {
+    "id": "N120816~flip",
+    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 flipped",
+    "family": "early_signs",
+    "check_every": 5,
+    "set": {
+     "conds": [
+      [
+       "spx_1h",
+       -1e+18,
+       -0.001151462630659017
+      ],
+      [
+       "mom_4h",
+       0.011583624246271018,
+       1e+18
+      ]
+     ],
+     "side": "short",
+     "trail_start_r": 99,
+     "time_stop_hours": 96,
+     "time_stop_min_gain": 1.0,
+     "take_profit_r": 2.0,
+     "flip": true
+    },
+    "parent": "N120816",
+    "fix": "flipped"
+   }
+  },
+  {
    "id": "M@4h~market",
    "parent": "M@4h",
    "fix": "only in chop markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -8.45,
      "n": 17,
      "pf": 0.61,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 66.7,
      "n": 23,
      "pf": 4.57,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": 4.44,
      "n": 17,
      "pf": 1.24,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -11.94,
      "n": 20,
      "pf": 0.53,
@@ -2990,48 +3821,48 @@
    "fix": "flipped",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -3.7,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -5.74,
      "n": 64,
-     "pf": 0.87,
+     "pf": 0.84,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": -6.09,
      "n": 63,
      "pf": 0.9,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -32.61,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -32.38,
      "n": 78,
      "pf": 0.53,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -34.05,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -34.41,
      "n": 67,
      "pf": 0.34,
      "overlaps_90d": true
     }
    ],
    "closed": 272,
-   "profit_factor": 0.67,
-   "avg_period_return_pct": -19.1,
+   "profit_factor": 0.66,
+   "avg_period_return_pct": -19.7,
    "periods_profitable": 0,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -14.1,
+   "unseen_avg_pct": -14.7,
    "unseen_profitable": 0,
    "rescued": false,
    "strategy": {
@@ -3074,48 +3905,48 @@
    "fix": "only in down markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 8.07,
      "n": 20,
      "pf": 1.55,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 10.74,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 10.42,
      "n": 33,
      "pf": 1.4,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -15.19,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -14.5,
      "n": 34,
      "pf": 0.57,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -12.75,
-     "n": 42,
-     "pf": 0.31,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -12.53,
+     "n": 41,
+     "pf": 0.33,
      "overlaps_90d": true
     }
    ],
-   "closed": 129,
-   "profit_factor": 0.83,
-   "avg_period_return_pct": -2.3,
+   "closed": 128,
+   "profit_factor": 0.84,
+   "avg_period_return_pct": -2.1,
    "periods_profitable": 2,
    "periods_active": 4,
    "judged": true,
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": 1.2,
+   "unseen_avg_pct": 1.3,
    "unseen_profitable": 2,
    "rescued": false,
    "strategy": {
@@ -3165,40 +3996,40 @@
    "fix": "exit: target 1R",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -1.28,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": -1.18,
      "n": 141,
      "pf": 0.99,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 10.44,
-     "n": 143,
-     "pf": 1.15,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 8.4,
+     "n": 141,
+     "pf": 1.13,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -17.86,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": -17.34,
      "n": 136,
      "pf": 0.77,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -19.84,
-     "n": 136,
-     "pf": 0.72,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": -18.32,
+     "n": 135,
+     "pf": 0.74,
      "overlaps_90d": true
     }
    ],
-   "closed": 556,
-   "profit_factor": 0.91,
+   "closed": 553,
+   "profit_factor": 0.9,
    "avg_period_return_pct": -7.1,
    "periods_profitable": 1,
    "periods_active": 4,
@@ -3206,7 +4037,7 @@
    "holds_up": false,
    "status": "fails",
    "unseen_periods": 3,
-   "unseen_avg_pct": -2.9,
+   "unseen_avg_pct": -3.4,
    "unseen_profitable": 1,
    "rescued": false,
    "strategy": {
@@ -3249,197 +4080,37 @@
    }
   },
   {
-   "id": "N120816~market",
-   "parent": "N120816",
-   "fix": "only in up markets",
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -4.15,
-     "n": 71,
-     "pf": 0.93,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -0.31,
-     "n": 31,
-     "pf": 0.99,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 19.83,
-     "n": 33,
-     "pf": 2.05,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -6.43,
-     "n": 41,
-     "pf": 0.83,
-     "overlaps_90d": true
-    }
-   ],
-   "closed": 176,
-   "profit_factor": 1.06,
-   "avg_period_return_pct": 2.2,
-   "periods_profitable": 1,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": 5.1,
-   "unseen_profitable": 1,
-   "rescued": false,
-   "strategy": {
-    "id": "N120816~market",
-    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
-    "family": "early_signs",
-    "check_every": 5,
-    "set": {
-     "conds": [
-      [
-       "spx_1h",
-       -1e+18,
-       -0.001151462630659017
-      ],
-      [
-       "mom_4h",
-       0.011583624246271018,
-       1e+18
-      ]
-     ],
-     "side": "short",
-     "trail_start_r": 99,
-     "time_stop_hours": 96,
-     "time_stop_min_gain": 1.0,
-     "take_profit_r": 2.0,
-     "regime": [
-      "up"
-     ]
-    },
-    "parent": "N120816",
-    "fix": "only in up markets"
-   }
-  },
-  {
-   "id": "N120816~flip",
-   "parent": "N120816",
-   "fix": "flipped",
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": -15.76,
-     "n": 152,
-     "pf": 0.85,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -9.08,
-     "n": 125,
-     "pf": 0.9,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": -11.35,
-     "n": 118,
-     "pf": 0.86,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -11.66,
-     "n": 132,
-     "pf": 0.85,
-     "overlaps_90d": true
-    }
-   ],
-   "closed": 527,
-   "profit_factor": 0.87,
-   "avg_period_return_pct": -12.0,
-   "periods_profitable": 0,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": -12.1,
-   "unseen_profitable": 0,
-   "rescued": false,
-   "strategy": {
-    "id": "N120816~flip",
-    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 flipped",
-    "family": "early_signs",
-    "check_every": 5,
-    "set": {
-     "conds": [
-      [
-       "spx_1h",
-       -1e+18,
-       -0.001151462630659017
-      ],
-      [
-       "mom_4h",
-       0.011583624246271018,
-       1e+18
-      ]
-     ],
-     "side": "short",
-     "trail_start_r": 99,
-     "time_stop_hours": 96,
-     "time_stop_min_gain": 1.0,
-     "take_profit_r": 2.0,
-     "flip": true
-    },
-    "parent": "N120816",
-    "fix": "flipped"
-   }
-  },
-  {
    "id": "G5~market",
    "parent": "G5",
    "fix": "only in down markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -12.57,
      "n": 35,
      "pf": 0.6,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 20.2,
      "n": 28,
      "pf": 2.34,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -6.29,
      "n": 22,
      "pf": 0.73,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 9.38,
      "n": 21,
      "pf": 1.72,
@@ -3490,32 +4161,32 @@
    "fix": "entry: wait for a 0.5% cheaper price (up to 1 h)",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": -27.96,
      "n": 66,
      "pf": 0.47,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 17.6,
      "n": 31,
      "pf": 2.02,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -17.91,
      "n": 28,
      "pf": 0.33,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": 12.74,
      "n": 24,
      "pf": 2.0,
@@ -3566,32 +4237,32 @@
    "fix": "only in up markets",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
      "return_pct": 0.02,
      "n": 29,
      "pf": 1.0,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
      "return_pct": 1.61,
      "n": 15,
      "pf": 2.64,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
      "return_pct": -1.75,
      "n": 10,
      "pf": 0.04,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
      "return_pct": -1.89,
      "n": 18,
      "pf": 0.29,
@@ -3649,48 +4320,48 @@
    "fix": "exit: target 3R, stop x2",
    "periods": [
     {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": 8.95,
-     "n": 68,
-     "pf": 1.45,
+     "from": "2024-12-10T02:15:00Z",
+     "to": "2025-06-10T14:00:00Z",
+     "return_pct": 10.52,
+     "n": 67,
+     "pf": 1.43,
      "overlaps_90d": false
     },
     {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": 13.27,
-     "n": 47,
-     "pf": 2.2,
+     "from": "2025-06-10T14:15:00Z",
+     "to": "2025-12-10T02:00:00Z",
+     "return_pct": 9.47,
+     "n": 40,
+     "pf": 1.81,
      "overlaps_90d": false
     },
     {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 3.15,
-     "n": 50,
-     "pf": 1.21,
+     "from": "2025-12-10T02:15:00Z",
+     "to": "2026-06-10T14:00:00Z",
+     "return_pct": 8.11,
+     "n": 49,
+     "pf": 1.52,
      "overlaps_90d": false
     },
     {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": 14.65,
-     "n": 62,
-     "pf": 2.08,
+     "from": "2026-06-10T14:15:00Z",
+     "to": "2026-12-10T02:00:00Z",
+     "return_pct": 20.95,
+     "n": 61,
+     "pf": 2.39,
      "overlaps_90d": true
     }
    ],
-   "closed": 227,
-   "profit_factor": 1.68,
-   "avg_period_return_pct": 10.0,
+   "closed": 217,
+   "profit_factor": 1.73,
+   "avg_period_return_pct": 12.3,
    "periods_profitable": 4,
    "periods_active": 4,
    "judged": true,
    "holds_up": true,
    "status": "holds up",
    "unseen_periods": 3,
-   "unseen_avg_pct": 8.5,
+   "unseen_avg_pct": 9.4,
    "unseen_profitable": 3,
    "rescued": true,
    "strategy": {
@@ -3708,8 +4379,8 @@
       "SOL/USD",
       "XRP/USD"
      ],
-     "stop_move_x": 1.5,
-     "stop_min": 0.015,
+     "stop_move_x": 3.0,
+     "stop_min": 0.03,
      "stop_max": 0.08,
      "take_profit_r": 3.0,
      "trail_start_r": 99,
@@ -3723,93 +4394,17 @@
     "parent": "UC4",
     "fix": "exit: target 3R, stop x2"
    }
-  },
-  {
-   "id": "R120803@4h~market",
-   "parent": "R120803@4h",
-   "fix": "only in chop markets",
-   "periods": [
-    {
-     "from": "2024-12-09T23:15:00Z",
-     "to": "2025-06-10T11:00:00Z",
-     "return_pct": 4.75,
-     "n": 14,
-     "pf": 1.47,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-06-10T11:15:00Z",
-     "to": "2025-12-09T23:00:00Z",
-     "return_pct": -0.69,
-     "n": 23,
-     "pf": 0.96,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2025-12-09T23:15:00Z",
-     "to": "2026-06-10T11:00:00Z",
-     "return_pct": 0.7,
-     "n": 17,
-     "pf": 1.04,
-     "overlaps_90d": false
-    },
-    {
-     "from": "2026-06-10T11:15:00Z",
-     "to": "2026-12-09T23:00:00Z",
-     "return_pct": -3.34,
-     "n": 20,
-     "pf": 0.83,
-     "overlaps_90d": true
-    }
-   ],
-   "closed": 74,
-   "profit_factor": 1.02,
-   "avg_period_return_pct": 0.4,
-   "periods_profitable": 2,
-   "periods_active": 4,
-   "judged": true,
-   "holds_up": false,
-   "status": "fails",
-   "unseen_periods": 3,
-   "unseen_avg_pct": 1.6,
-   "unseen_profitable": 2,
-   "rescued": false,
-   "strategy": {
-    "id": "R120803@4h~market",
-    "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only \u00b7 4-hour chart \u00b7 only in chop markets",
-    "family": "vol_spike",
-    "check_every": 5,
-    "set": {
-     "spike_pct": 0.02,
-     "spike_vol": 5.0,
-     "stop_atr": 1.6,
-     "stop_max": 0.1,
-     "position_pct": 0.33,
-     "max_positions": 1,
-     "fee": 0.0005,
-     "take_profit_r": 2.5,
-     "trail_start_r": 99,
-     "time_stop_hours": 96,
-     "time_stop_min_gain": 1.0,
-     "regime": [
-      "chop"
-     ],
-     "chart": 240
-    },
-    "parent": "R120803@4h",
-    "fix": "only in chop markets"
-   }
   }
  ],
  "edge_check": [
   {
    "id": "W120903@4h",
    "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
-   "own": 0.68,
+   "own": 0.69,
    "random": -0.6,
    "own_periods": [
     1.32,
-    1.26,
+    1.32,
     0.91,
     -0.56
    ],
@@ -3821,7 +4416,9 @@
    ],
    "hours": {},
    "beta_btc": -0.71,
-   "verdict": "random entries with the same exit do about as well (-0.60% vs +0.68% a trade): the profit comes from the exit or the market's direction, not the entry"
+   "double_cost_avg": 1.2,
+   "double_cost_per_trade": 0.04,
+   "verdict": "random entries with the same exit do about as well (-0.60% vs +0.69% a trade): the profit comes from the exit or the market's direction, not the entry"
   },
   {
    "id": "G5@4h",
@@ -3829,7 +4426,7 @@
    "own": 1.42,
    "random": -1.9,
    "own_periods": [
-    1.98,
+    1.97,
     0.42,
     -0.97,
     4.11
@@ -3842,6 +4439,8 @@
    ],
    "hours": {},
    "beta_btc": 0.17,
+   "double_cost_avg": 2.5,
+   "double_cost_per_trade": 0.7,
    "verdict": "the entry adds +3.32% a trade over random entries with the same exit (better in 4 of 4 periods)"
   },
   {
@@ -3863,34 +4462,38 @@
    ],
    "hours": {},
    "beta_btc": 0.19,
+   "double_cost_avg": 39.9,
+   "double_cost_per_trade": 7.64,
    "verdict": "random entries with the same exit do about as well (+0.61% vs +8.70% a trade): the profit comes from the exit or the market's direction, not the entry"
   },
   {
    "id": "UC4~exit",
    "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2",
-   "own": 0.85,
-   "random": -0.11,
+   "own": 1.1,
+   "random": 0.06,
    "own_periods": [
-    0.61,
-    1.43,
-    0.25,
-    1.13
+    0.84,
+    1.17,
+    0.74,
+    1.63
    ],
    "random_periods": [
-    -0.04,
-    -0.55,
-    0.32,
-    -0.19
+    0.55,
+    -0.72,
+    0.3,
+    0.1
    ],
    "hours": {
-    "same rule at 3:00 ET": -0.5,
-    "same rule at 7:00 ET": -0.36,
-    "same rule at 14:00 ET": 0.22,
-    "same rule at 16:00 ET": -0.56,
-    "same rule at 20:00 ET": -0.63
+    "same rule at 3:00 ET": -0.64,
+    "same rule at 7:00 ET": -0.31,
+    "same rule at 14:00 ET": 0.26,
+    "same rule at 16:00 ET": -0.27,
+    "same rule at 20:00 ET": -1.77
    },
-   "beta_btc": -0.13,
-   "verdict": "the entry adds +0.96% a trade over random entries with the same exit (better in 3 of 4 periods); 1 of 5 other hours also make money"
+   "beta_btc": -0.17,
+   "double_cost_avg": 9.5,
+   "double_cost_per_trade": 0.85,
+   "verdict": "the entry adds +1.04% a trade over random entries with the same exit (better in 4 of 4 periods); 1 of 5 other hours also make money"
   }
  ]
 }
