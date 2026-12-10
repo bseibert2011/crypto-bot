@@ -1,20 +1,21 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 10, 08:45 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 10, 09:00 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$464.09** (-7.2% vs $500.00 start) |
+| **Total value** | **$463.28** (-7.3% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $461.21 (stops opening trades if total value falls to $250.00) |
-| Cash | $272.25 |
+| Trading money | $460.40 (stops opening trades if total value falls to $250.00) |
+| Cash | $87.78 |
 | Closed trades | 8 (2 wins, 25% win rate), net -$37.84 |
 
 ## Open trades
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| AAVE/USD | 93.2932 | 94.49 | +1.3% | 89.5615 | Dec 10 01:15 AM |
+| AAVE/USD | 93.2932 | 94.475 | +1.3% | 89.5615 | Dec 10 01:15 AM |
+| SUSHI/USD | 0.133033 | 0.1328 | -0.2% | 0.127712 | Dec 10 09:00 AM |
 
 ## Last 15 closed trades
 
