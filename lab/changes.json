@@ -1590,5 +1590,117 @@
   "name": "Short: contest rules upside down, down market only \u00b7 fix: let winners run (trailing stop)",
   "reason": "Passed the quick test after review (+12.6% in 90 days, 51 trades, profit factor 1.37); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): let winners run (trailing stop). SA, but only while Bitcoin is 3%+ below its 50-day average.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "N120805",
+  "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x0.5",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+1.53% vs random -0.14%) but its exits or costs give it back; entries went its way first 72% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "N121104",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 75.9 points in the 90-day test; live trial (+50.3%, 34 trades, profit factor 2.74; last 30 days on its own: $+2861.64 over 13 trades, profit factor 4.65)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "S120708",
+  "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.81% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "T121101",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down/chop market only \u00b7 looser exits",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 65.9 points in the 90-day test; live trial (+40.4%, 49 trades, profit factor 2.25; last 30 days on its own: $+3477.08 over 23 trades, profit factor 3.33)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "T120801",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+2.35% vs random -0.14%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "U121101",
+  "name": "Short: 1.5R-in-a-week signs: 10-year Treasury yield today +0.4% to +0.7% and coin vs its 50-day average under \u00b7 5m",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 63.6 points in the 90-day test; live trial (+38.0%, 21 trades, profit factor 4.9; last 30 days on its own: $+3256.53 over 10 trades, profit factor 158.8)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "G4",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+1.29% vs random -0.14%) but its exits or costs give it back; entries went its way first 64% of the time (random 43%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "R121108",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
+  "reason": "one of today's best new ideas: made money and beat the contest rules by 61.2 points in the 90-day test; live trial (+35.7%, 57 trades, profit factor 2.03; last 30 days on its own: $+1889.67 over 27 trades, profit factor 2.16)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "S120823",
+  "name": "Bounce after a 7% drop \u00b7 5m",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RV26121166",
+  "name": "Short: Daily trend: new 20-day high \u00b7 15m \u00b7 fix: room for 3 trades at once",
+  "reason": "Passed the quick test after review (+9.1% in 90 days, 48 trades, profit factor 1.31); next: the 2-year check. Idea rescuer's fix: room for 3 trades at once. Review round 1 of 'Short: Daily trend: new 20-day high \u00b7 15m' (exits or costs): room for 3 trades at once. Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; buys with a limit order 0.5% under the bid, waiting up to 5 min; bets 45% a trade, up to 1 at once; stop 4.8 ATR (max 19%), trails from 1.3x risk at 7.7 ATR, gives up after 336h under +0.4%.",
+  "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "L1",
+  "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RV26121178",
+  "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower \u00b7 fix: let winners run (trailing stop)",
+  "reason": "Passed the quick test after review (+16.2% in 90 days, 42 trades, profit factor 1.65); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower' (exits or costs): let winners run (trailing stop). Same as S120708, but buys with a limit order instead of a market order (waits up to 1 hour for a 0.5% dip): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+  "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "G3",
+  "name": "Grok exit on our best short: down market, 2.5x target",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RV26121183",
+  "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
+  "reason": "Passed the quick test after review (+18.2% in 90 days, 53 trades, profit factor 1.61); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as L1. After its sales in the 90-day test, 43.0% were too early (missing 9.69% on those) and 39.5% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+  "by": "daily lab job (idea pipeline)"
  }
 ]
