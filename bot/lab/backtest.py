@@ -24,6 +24,7 @@ from bot.lab import exitlab, rawsignals, review, scorecard, venue
 from bot.lab.engine import aggregate, fresh_book, iso, parse, stats, step
 from bot.lab.montecarlo import from_trades as stress_test
 from bot.lab.sessions import check_stats
+from bot.lab.shorts import judge_exit
 from bot.lab.variants import active, params_for
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -245,8 +246,12 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
             mid = c[len(c) // 2]
             st["first_half_pct"] = round((mid / cash0 - 1) * 100, 2)
             st["second_half_pct"] = round((c[-1] / mid - 1) * 100, 2)
-        judged = [afterexit.judge(t, coins[t["symbol"]].after(parse(t["ts"])), last)
-                  for t in trades[vid] if t["side"] == "sell" and t["symbol"] in coins]
+            mid_t = trade_from + (last - trade_from) / 2      # closed trades per half: a half with almost none was sat out
+            closes = [parse(t["ts"]) for t in trades[vid] if t["side"] in ("sell", "cover")]
+            st["first_half_closed"] = sum(1 for t in closes if t < mid_t)
+            st["second_half_closed"] = len(closes) - st["first_half_closed"]
+        judged = [judge_exit(t, coins[t["symbol"]].after(parse(t["ts"])), last)          # shorts' buy-backs too
+                  for t in trades[vid] if t["side"] in ("sell", "cover") and t["symbol"] in coins]
         st["exits"] = afterexit.summarize(judged)
         st["stress"] = stress_test(trades[vid], pars[vid]["position_pct"])
         st["entries"] = entrycheck.summarize([

@@ -1,1 +1,240 @@
-{"suggestions": []}
+{
+ "suggestions": [
+  {
+   "id": "R261211-01",
+   "root": "E",
+   "what": "only the 11 biggest coins",
+   "why": "its breakouts also fire on small coins, where a 'breakout' is often one thin order and the spread and slippage eat the move; the 11 largest, longest-listed coins have the deepest futures books",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-02",
+   "root": "E",
+   "what": "only in London and US hours",
+   "why": "a breakout needs buyers to follow it; crypto volume peaks in London and New York hours, and breakouts in thin Asia/evening hours tend to fade",
+   "set": {
+    "hours": [
+     "london",
+     "us_am",
+     "us_pm"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-03",
+   "root": "K",
+   "what": "stop to breakeven after +1R",
+   "why": "its stop is wide, so a trade that was already up a full risk unit can still come all the way back to a full loss; moving the stop to the buy price after +1R caps that round trip (its stops are 3x the normal swing, up to 15%)",
+   "set": {
+    "breakeven_r": 1.0
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-04",
+   "root": "K",
+   "what": "only the 11 biggest coins",
+   "why": "its breakouts also fire on small coins, where a 'breakout' is often one thin order and the spread and slippage eat the move; the 11 largest, longest-listed coins have the deepest futures books",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-05",
+   "root": "L",
+   "what": "stop to breakeven after +1R",
+   "why": "its buys move the right way before costs (+0.72% a trade vs -0.17% for random buys) but the trades end up losing; the cheapest way to keep more of a good entry is not to give back trades that were already up a full risk unit",
+   "set": {
+    "breakeven_r": 1.0
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-06",
+   "root": "L",
+   "what": "only in London and US hours",
+   "why": "a breakout needs buyers to follow it; crypto volume peaks in London and New York hours, and breakouts in thin Asia/evening hours tend to fade",
+   "set": {
+    "hours": [
+     "london",
+     "us_am",
+     "us_pm"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-07",
+   "root": "LB",
+   "what": "only the 11 biggest coins",
+   "why": "a limit buy 0.5% under a breakout mostly fills when the breakout fails, and that is worst on thin small-coin books; on the deepest books a dip back is more often just noise",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-08",
+   "root": "LB",
+   "what": "stop to breakeven after +1R",
+   "why": "its stop is wide, so a trade that was already up a full risk unit can still come all the way back to a full loss; moving the stop to the buy price after +1R caps that round trip",
+   "set": {
+    "breakeven_r": 1.0
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-09",
+   "root": "B",
+   "what": "only the 11 biggest coins",
+   "why": "its breakouts also fire on small coins, where a 'breakout' is often one thin order and the spread and slippage eat the move; the 11 largest, longest-listed coins have the deepest futures books (it looks every 5 minutes, so it also buys half-formed candles, which are noisiest on small coins)",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-10",
+   "root": "B",
+   "what": "only in London and US hours",
+   "why": "a breakout needs buyers to follow it; crypto volume peaks in London and New York hours, and breakouts in thin Asia/evening hours tend to fade",
+   "set": {
+    "hours": [
+     "london",
+     "us_am",
+     "us_pm"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-11",
+   "root": "S120820",
+   "what": "only the 11 biggest coins",
+   "why": "shorting right after a fast 3% drop risks a short squeeze, and squeezes are most violent on small, thin coins; the majors don't snap back as hard",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-12",
+   "root": "S120820",
+   "what": "give up after 12 hours unless up 1%",
+   "why": "a short after a fast drop is a bet on follow-through, which comes within hours or not at all; holding for 48 hours sits through the bounce that usually follows a flush",
+   "set": {
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 0.01
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-13",
+   "root": "MD2",
+   "what": "stop to breakeven after +1R",
+   "why": "rallies in a falling market are short and sharp (shorts rushing to buy back); once a short is up a full risk unit, moving its stop to the entry keeps those rallies from turning winners into losers",
+   "set": {
+    "breakeven_r": 1.0
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-14",
+   "root": "MD2",
+   "what": "only the 11 biggest coins",
+   "why": "short squeezes are most violent on small, thin coins; a down-market short on the deepest books is less likely to be squeezed out",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-11"
+  },
+  {
+   "id": "R261211-15",
+   "root": "S121124",
+   "what": "room for 3 trades at once",
+   "why": "new 20-day lows come in clusters: in a selloff many coins break down the same day, and with one slot held for up to 14 days it takes the first and skips the rest (only 18 trades in 90 days, too few to judge)",
+   "set": {
+    "max_positions": 3,
+    "position_pct": 0.3
+   },
+   "at": "2026-12-11"
+  }
+ ]
+}

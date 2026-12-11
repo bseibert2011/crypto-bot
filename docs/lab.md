@@ -263,6 +263,10 @@ states, then combinations of the best ones, plus the idea rescuer's own fixes, d
 90-day test. A fix that passes joins the lab and goes to the 2-year check, then the deep check. Enough is enough: shelved
 after 3 rounds of up to 5 fixes with none passing, or at once when no version shows any direction before costs. All of
 it is in lab/pipeline/README.md.
+Since 2026-12-11 (idea rescuer): ideas no past-price test can replay (top-trader followers, 1-minute looks) are listed
+"live only" and get no fixes; a fix with a market-state gate set before testing may sit out a half of the quick test
+(under 5 trades, no more than -1%), like the 2-year check's sat-out periods; ideas with the fewest rounds are tested
+first. The rescuer's daily review is in lab/pipeline/audit/.
 
 ## Chart sizes and coins (2026-12-09)
 

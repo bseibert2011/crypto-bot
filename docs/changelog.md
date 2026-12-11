@@ -222,3 +222,12 @@
   a perpetual, market states); their trade counts are shown and under 20 trades a period/year isn't judged. (4) Last
   run's finalists stay in the 2-year check. (5) Live-only strategies (top-trader followers) get 14 days before they can
   be retired to make room. Two new standing questions (21, 22). Report: lab/panel/2026-12-11.md.
+- 2026-12-11 (idea rescuer): pipeline and exit-check fixes. (1) Ideas no past-price test can replay (top-trader
+  followers SM1-SM4, the 1-minute C) are listed as "live only" instead of queuing fixes that never run (11 of the day's
+  30 slots, and they'd have been shelved untested). (2) Fix ids are never reused (a second same-day run gave SM1's
+  fixes C's ids). (3) Quick test: a fix with a market-state gate set before testing may sit out a half (under 5 closed
+  trades, no more than -1%), like the 2-year check; the traded half must still make money. Every "only in an uptrend"
+  fix (+20-37%) had failed for sitting out the falling second half; expect them to fail the 2-year check like MD1.
+  The 90-day test now counts closed trades per half. (4) Ideas with the fewest rounds get test slots first.
+  (5) Exits of shorts are judged too (on upside-down prices): 42% of the 90-day test's closed trades are short
+  buy-backs and none had an exit verdict, so learned exits never acted on a short. Report: lab/pipeline/audit/2026-12-11.md.

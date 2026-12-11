@@ -28,6 +28,19 @@ def flip_bars(bars):
     return [flip(b) for b in bars or [] if b["o"] and b["h"] and b["l"] and b["c"]]
 
 
+def judge_exit(t, bars, now):
+    """The after-sale check (bot/afterexit.py) for any close. A long's sale is judged as is; a short's buy-back
+    ("cover") on upside-down prices, so "sold too early" means the price kept falling 1R after we bought back, and
+    "good exit" that it rose 1R first (rescuer 2026-12-11: covers were never judged, so the 90-day test showed no
+    exit verdicts for any of its ~40 shorts and the learned-exits step never looked at them)."""
+    from bot import afterexit
+    if t.get("side") != "cover":
+        return afterexit.judge(t, bars, now)
+    inv = lambda v: 1 / float(v) if v not in (None, "", 0) and float(v) else None
+    row = {**t, "price": inv(t["price"]), "entry": inv(t.get("entry")), "first_stop": inv(t.get("first_stop"))}
+    return afterexit.judge(row, flip_bars(bars), now)
+
+
 def flip_events(ev):
     swap = {"buy": "sell", "sell": "buy", "close long": "close short", "close short": "close long"}
     return [{**e, "action": swap.get(e["action"], e["action"])} for e in ev or []]

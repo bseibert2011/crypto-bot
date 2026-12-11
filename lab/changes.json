@@ -1462,5 +1462,21 @@
   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more",
   "reason": "made money in both halves of the 90-day test (+25.4%, 34 trades, profit factor 2.25; last 30 days on its own: $+786.70 over 12 trades, profit factor 1.94)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "changed",
+  "id": "lab",
+  "name": "Idea pipeline: live-only ideas, unique fix ids, sat-out halves, new ideas first",
+  "reason": "SM1-SM4 and C can't be replayed on past prices: now 'live only' instead of queuing fixes that never run. Fix ids are no longer reused by a second run the same day. A fix with a market-state gate may sit out a half of the quick test (under 5 trades), like the 2-year check. Ideas with the fewest rounds get test slots first.",
+  "by": "Claude (idea rescuer)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "changed",
+  "id": "lab",
+  "name": "Exits of shorts are judged in the 90-day test",
+  "reason": "The after-sale check only looked at long sales, so 2,745 of 6,542 closed trades (every short's buy-back) had no 'sold too early / good exit' verdict and the learned-exits step never acted on a short. Buy-backs are now judged on upside-down prices.",
+  "by": "Claude (idea rescuer)"
  }
 ]

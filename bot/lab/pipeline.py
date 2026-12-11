@@ -25,6 +25,8 @@ MAX_NEW_PER_DAY = 6          # new ideas entering review per day (retired ones f
 QUICK = {"closed": 20, "profit_factor": 1.1}
 NO_SIGNAL = 0.15             # % per trade before costs: closer to random than this, either way, is "no direction"
 REOPEN_MAX = 1
+SAT_OUT = 5                  # a half with fewer closed trades than this was sat out (same line as the 2-year check)
+SAT_OUT_LOSS = -1.0          # ... and may lose at most this much (%), so a couple of bad trades can't hide there
 
 # market states as a "when" gate on Bitcoin's distance from its 50-day average (bot/lab/context.py btc_regime)
 GATES = {"not in a downtrend": [["btc_regime", -0.05, 1e18]], "only in an uptrend": [["btc_regime", 0.03, 1e18]],
@@ -67,10 +69,37 @@ def diagnose(r, rand):
     return "no edge"
 
 
-def quick_pass(r):
-    """The simple short test: 90 days, 20+ trades, made money in both halves, profit factor 1.1+."""
-    return bool(r) and (r.get("closed") or 0) >= QUICK["closed"] and (r.get("profit_factor") or 0) >= QUICK["profit_factor"] \
-        and (r.get("return_pct") or 0) > 0 and (r.get("first_half_pct") or 0) > 0 and (r.get("second_half_pct") or 0) > 0
+def gated(st):
+    """True when the settings switch trading on and off by the market's state (set before testing): "states",
+    "regime", or a "when" condition on Bitcoin's trend (btc_regime)."""
+    st = st or {}
+    return bool(st.get("states") or st.get("regime")
+                or any(c and c[0] == "btc_regime" for c in (st.get("when") or []) if isinstance(c, (list, tuple))))
+
+
+def quick_pass(r, gate=False):
+    """The simple short test: 90 days, 20+ trades, made money in both halves, profit factor 1.1+.
+    gate=True (a market-state gate set before testing, e.g. "only in an uptrend"): a half it sat out by design
+    (fewer than SAT_OUT closed trades, losing no more than SAT_OUT_LOSS) doesn't count against it, like the 2-year
+    check's sat-out periods; the half it traded must still make money. (Rescuer 2026-12-11: every "only in an uptrend"
+    fix made +20-37% on 45-71 trades in the rising first half, then sat out the falling second half at 0.0%, and was
+    failed for it. The 2-year and deep checks, with random twins under the same gate, then judge it properly.)"""
+    if not (r and (r.get("closed") or 0) >= QUICK["closed"] and (r.get("profit_factor") or 0) >= QUICK["profit_factor"]
+            and (r.get("return_pct") or 0) > 0):
+        return False
+    h = [(r.get("first_half_pct") or 0, r.get("first_half_closed")), (r.get("second_half_pct") or 0, r.get("second_half_closed"))]
+    if all(pct > 0 for pct, _ in h):
+        return True
+    if not gate:
+        return False
+    sat = [pct >= SAT_OUT_LOSS and n is not None and n < SAT_OUT for pct, n in h]
+    return any(sat) and all(pct > 0 or s for (pct, _), s in zip(h, sat))
+
+
+def live_only(s):
+    """No 90-day test can replay it (follows live trader feeds, or looks every minute): only live trading judges it.
+    Same rule as bot/lab/manage.py live_only."""
+    return s.get("family") == "smart_money" or s.get("check_every") not in (5, 15)
 
 
 def menu(base, why, best_exit=None):
@@ -135,7 +164,12 @@ def _new_id(today, taken):
 def queue(state, today, taken, sugg, fingerprints, fingerprint):
     """Today's fixes to test: the rescuer's suggestions first, then each idea's next mechanical fixes."""
     out, used = [], set(state.get("used_suggestions", []))
-    for root, idea in state["ideas"].items():
+    taken = taken | {f["id"] for i in state["ideas"].values() for f in i["fixes"] if f.get("id")}   # never reuse an id
+    # ideas with the fewest rounds first (rescuer 2026-12-11): with 30 fixes a day, the 5 oldest ideas took every slot
+    # while 8 newer ones waited untested; every idea now gets its first look before older ones get another round
+    for root, idea in sorted(state["ideas"].items(), key=lambda kv: kv[1].get("round", 0)):
+        if idea["status"] == "reviewing" and live_only(idea["base"]):
+            _live_only(idea, today)
         if idea["status"] != "reviewing" or len(out) >= MAX_FIXES_PER_DAY:
             continue
         rnd = idea["round"]
@@ -172,6 +206,17 @@ def queue(state, today, taken, sugg, fingerprints, fingerprint):
     return out
 
 
+def _live_only(idea, today):
+    """Rescuer 2026-12-11: SM1-SM4 (top-trader followers) and C (looks every minute) were queued fixes the 90-day test
+    never runs (it replays 5- and 15-minute looks, no trader feeds): they sat "testing", used the day's slots, and
+    would have been shelved for "none passed" without one test. They are judged live instead."""
+    for f in idea["fixes"]:
+        if f.get("result") is None:
+            f["result"] = "can't be tested on past prices"
+    idea.update(status="live only", live_only_at=today,
+                verdict="no past-price test can replay it (live trader feeds or 1-minute looks); only live trading can judge it")
+
+
 def combos(idea, top=3):
     """Pairs of the best-scoring fixes so far, combined (a near miss plus another near miss)."""
     done = [f for f in idea["fixes"] if isinstance(f.get("result"), dict) and f.get("changes") is not None]
@@ -196,6 +241,9 @@ def enter(state, base, r, rand, today, reason):
                             "why": diagnose(r, rand), "gross": gross(r), "random_gross": rand, "best_exit": e.get("best_learn"),
                             "base": {k: v for k, v in base.items() if k not in ("past_test",)}, "round": 0,
                             "status": "reviewing", "fixes": [], "reopened": 0}
+    if live_only(base):                          # listed, but takes no review slot: there is nothing to retest
+        _live_only(state["ideas"][root], today)
+        return False
     return True
 
 
@@ -210,9 +258,15 @@ def update(state, past, rand, today):
                 f["result"] = "not tested (the daily run missed it)"
             if f.get("result") is None and f.get("id") in past:
                 r = past[f["id"]]
+                ch = {k: v for k, v in (f.get("changes") or {}).items() if k != "_exit"}
+                st = {**idea["base"].get("set", {}), **ch}
+                gate = gated({k: v for k, v in st.items() if v is not None})
+                ok = quick_pass(r, gate)
                 f["result"] = {"return_pct": r.get("return_pct"), "closed": r.get("closed"), "pf": r.get("profit_factor"),
-                               "gross": gross(r), "passed": quick_pass(r)}
-                if quick_pass(r):
+                               "gross": gross(r), "passed": ok,
+                               "halves": [r.get("first_half_pct"), r.get("second_half_pct")],
+                               "half_trades": [r.get("first_half_closed"), r.get("second_half_closed")]}
+                if ok:
                     passed.append((root, f["id"]))
         done = [f for f in idea["fixes"] if isinstance(f.get("result"), dict)]
         if any(f["result"]["passed"] for f in done):
@@ -248,7 +302,7 @@ def write(state, folder):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "ideas.json").write_text(json.dumps(state, indent=1))
     ideas = state["ideas"]
-    by = {k: [(r, i) for r, i in ideas.items() if i["status"] == k] for k in ("reviewing", "promoted", "shelved")}
+    by = {k: [(r, i) for r, i in ideas.items() if i["status"] == k] for k in ("reviewing", "promoted", "shelved", "live only")}
     pc = lambda v: "—" if v is None else f"{v:+.1f}%"
     lines = ["# The idea pipeline", "",
              "Every idea that fails gets reviewed and retested before it is given up on (Brandon, 2026-12-10; "
@@ -258,9 +312,11 @@ def write(state, folder):
              f"trading. Enough is enough: shelved after {MAX_ROUNDS} rounds of up to {PER_ROUND} fixes with none passing, "
              "or at once when no version shows any direction before costs. The idea rescuer (AI agent) adds its own "
              "fixes through lab/pipeline/suggestions.json and can reopen a shelved idea once.", "",
-             f"Reviewing {len(by['reviewing'])} · promoted {len(by['promoted'])} · shelved {len(by['shelved'])}", ""]
+             f"Reviewing {len(by['reviewing'])} · promoted {len(by['promoted'])} · shelved {len(by['shelved'])}"
+             f" · live only {len(by['live only'])}", ""]
     for k, title in (("reviewing", "Being reviewed"), ("promoted", "Passed the quick test (on to the 2-year check)"),
-                     ("shelved", "Shelved (enough is enough)")):
+                     ("shelved", "Shelved (enough is enough)"),
+                     ("live only", "Live only (no past-price test can replay it; judged by live trading)")):
         lines += [f"## {title}", "", "| Idea | What went wrong | Round | Fixes tried (90-day result) | Verdict |",
                   "|---|---|---|---|---|"]
         for root, i in sorted(by[k], key=lambda x: x[1].get("entered", ""), reverse=True)[:60]:
