@@ -168,7 +168,8 @@ class Coin:
         return done + [part], (now - bucket) / timedelta(minutes=15)
 
 
-def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None, candle=STEP, raw=False):
+def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress=None, timeline=None, candle=STEP, raw=False,
+                 states=None):
     """candle: candle size of bars5 (5 minutes normally; the 2-year check uses 15-minute candles). raw: also score
     every signal without the account rules (bot/lab/rawsignals.py; the daily job turns it on)."""
     variants = active() if variants is None else variants
@@ -187,6 +188,9 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
     pend = {v["id"]: {} for v in tested}          # waiting limit buys
     raws = {v["id"]: [] for v in tested} if raw else {}
     btc = coins.get("BTC/USD")
+    if states is None and btc:                     # the market's state each day (bot/lab/regime.py), if history allows
+        from bot.lab import regime
+        states = regime.daily(btc.b15)
     hours, btc_hourly = [], []                     # for the big-firm scorecard (daily returns, Bitcoin comparison)
 
     now, steps = first, 0
@@ -206,7 +210,8 @@ def run_backtest(bars5, base_p, variants=None, warmup_days=WARMUP_DAYS, progress
                     continue
                 market[s] = {"bid": px, "ask": px, "atr": c.atr15(base_p), "trend": c.trend(),
                              "base": [new[s]] if new[s] else [], "b15": None, "frac": 1.0, "_c": c,
-                             "ctx": timeline.ctx(s, now) if timeline else None}
+                             "ctx": timeline.ctx(s, now) if timeline else None,
+                             "mkt_state": (states or {}).get(now.strftime("%Y-%m-%d"))}
             win_cache = {}
             if on15 and now.minute == 0:
                 hours.append(now)
@@ -282,11 +287,12 @@ def _shard(i, n):
     if not part:
         return None
     return run_backtest(sh["bars5"], sh["base_p"], variants=part, timeline=sh["timeline"], candle=sh["candle"],
-                        warmup_days=sh["warmup_days"], progress=sh["progress"] if i == 0 else None, raw=sh["raw"])
+                        warmup_days=sh["warmup_days"], progress=sh["progress"] if i == 0 else None, raw=sh["raw"],
+                        states=sh["states"])
 
 
 def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=STEP, warmup_days=WARMUP_DAYS, progress=None,
-                 raw=False):
+                 raw=False, states=None):
     """run_backtest split across the computer's processors (GitHub's runners have 4). Every strategy is tested on its
     own book, so splitting them changes nothing in the results, only the time."""
     import multiprocessing as mp
@@ -294,9 +300,9 @@ def run_parallel(bars5, base_p, variants, workers=None, timeline=None, candle=ST
     workers = workers or min(4, os.cpu_count() or 1)
     if workers <= 1 or len(variants) < 2 * workers:
         return run_backtest(bars5, base_p, variants=variants, timeline=timeline, candle=candle, warmup_days=warmup_days,
-                            progress=progress, raw=raw)
+                            progress=progress, raw=raw, states=states)
     _SHARED.update(bars5=bars5, base_p=base_p, variants=variants, timeline=timeline, candle=candle,
-                   warmup_days=warmup_days, progress=progress, raw=raw)
+                   warmup_days=warmup_days, progress=progress, raw=raw, states=states)
     with mp.get_context("fork").Pool(workers) as pool:
         parts = [r for r in pool.starmap(_shard, [(i, workers) for i in range(workers)]) if r]
     _SHARED.clear()

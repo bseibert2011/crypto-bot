@@ -1182,5 +1182,37 @@
   "name": "Resistance break, line on the daily chart (2% touch) \u00b7 1-hour chart",
   "reason": "level grid: lines drawn on bigger charts beat random entries",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "D120802",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made room for the market-specialist tests MS1-MS2; one of the weakest active strategies (-4.5% in 90 days)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "D120801",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m",
+  "reason": "made room for the market-specialist tests MS1-MS2; one of the weakest active strategies (-1.5% in 90 days)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "MS1",
+  "name": "Momentum +2.7% in 2 candles \u00b7 market specialist: bull",
+  "reason": "market specialists: trade only in the market they win in",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "MS2",
+  "name": "Volume spike +2.4% on 3.2x volume \u00b7 market specialist: bull",
+  "reason": "market specialists: trade only in the market they win in",
+  "by": "Claude"
  }
 ]

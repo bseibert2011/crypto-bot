@@ -200,6 +200,8 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
                 continue
             if p.get("coins") and sym not in p["coins"]:                   # a strategy limited to some coins
                 continue
+            if p.get("states") and m.get("mkt_state") not in p["states"]:
+                continue                         # a market specialist: only in its kinds of market (bot/lab/regime.py)
             f = None
             if p.get("when"):                    # only trade in the conditions this version learned (deploy map)
                 f = _feats(m, btc_4h)

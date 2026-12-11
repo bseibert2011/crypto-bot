@@ -211,6 +211,14 @@ class Lab:
             cache["b15"] = data.bars(syms, "15Min", now - timedelta(days=2), now)
             cache["b1h"] = data.bars(syms, "1Hour", now - timedelta(days=10), now)
             cache["b15_at"] = now
+        if not cache.get("state_at") or now - cache["state_at"] >= timedelta(hours=1):
+            try:                       # the market's state today (bull/bear/sideways, bot/lab/regime.py) for specialists
+                from bot.lab import regime
+                rows = data.bars(["BTC/USD"], "1Day", now - timedelta(days=240), now).get("BTC/USD") or []
+                cache["state"] = regime.state_on(rows, now.strftime("%Y-%m-%d"))
+            except Exception as e:
+                print(f"lab: market state failed: {e}", flush=True)
+            cache["state_at"] = now
         if (not cache.get("b1d_at") or now - cache["b1d_at"] >= timedelta(hours=1)) and any(
                 v.get("set", {}).get("lvl_chart", 0) >= 1440 or v.get("set", {}).get("chart", 0) >= 1440 for v in self.strategies):
             try:                       # daily candles, only while a strategy draws its levels on the daily chart
@@ -235,6 +243,7 @@ class Lab:
                          "base": (b1.get(s) or [])[-40:], "_done": done15, "_forming": forming, "_frac": frac,
                          "_1h": [b for b in cache["b1h"].get(s) or [] if not done15 or b["t"] < done15[-1]["t"][:14] + "00:00Z"],
                          "_1d": [b for b in (cache.get("b1d") or {}).get(s) or [] if b["t"][:10] < now.strftime("%Y-%m-%d")],
+                         "mkt_state": cache.get("state"),
                          "_long": (closes1h[-1] > ema(closes1h, 200)) if len(closes1h) >= 200 else None}
         smart = self.smart.snapshot() if self.smart else []
         cut = iso(now - timedelta(hours=4)).replace("Z", "+00:00")

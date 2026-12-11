@@ -11,6 +11,25 @@ from datetime import datetime, timedelta
 NAMES = ("bull", "bear", "sideways")
 
 
+def classify(past):
+    """The state from the last 200+ daily closes before a day (oldest first)."""
+    past = past[-200:]
+    if len(past) < 200:
+        return None
+    last, month, ma = past[-1], past[-30], sum(past) / len(past)
+    up = last / month - 1
+    return "bull" if last > ma and up > 0 else "bear" if last < ma and up < 0 else "sideways"
+
+
+def state_on(btc_rows, day):
+    """The market's state on `day` (YYYY-MM-DD) from Bitcoin candles, using only days before it (the live lab)."""
+    closes = {}
+    for r in btc_rows:
+        if r["t"][:10] < day:
+            closes[r["t"][:10]] = r["c"]
+    return classify([closes[d] for d in sorted(closes)])
+
+
 def daily(btc_rows):
     """{date: "bull"|"bear"|"sideways"} from Bitcoin candles (any size); days without 200 days of history are left out."""
     closes = {}
@@ -19,11 +38,7 @@ def daily(btc_rows):
     days = sorted(closes)
     out = {}
     for i in range(200, len(days)):
-        past = [closes[d] for d in days[i - 200:i]]        # the 200 days before this one
-        last, month = past[-1], past[-30]
-        ma = sum(past) / len(past)
-        up = last / month - 1
-        out[days[i]] = "bull" if last > ma and up > 0 else "bear" if last < ma and up < 0 else "sideways"
+        out[days[i]] = classify([closes[d] for d in days[i - 200:i]])       # the 200 days before this one
     return out
 
 

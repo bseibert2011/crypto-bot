@@ -1035,8 +1035,16 @@ def main():
     cands += fixes
     print(f"idea pipeline: {len(fixes)} fixes to test", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
+    states = None
+    try:                                           # the market's state each day needs 200+ days of Bitcoin
+        from bot.lab import regime
+        btc_long = cache.bars(md, ["BTC/USD"], end - timedelta(days=DAYS + WARMUP_DAYS + 220), end, "15Min",
+                              lambda d, s_, a0, e, tf: fetch_history(d, s_, a0, e, timeframe=tf), 15).get("BTC/USD")
+        states = regime.daily(btc_long or [])
+    except Exception as e:                         # noqa: BLE001 - specialists just sit out without it
+        print(f"market states failed: {e}", flush=True)
     out = run_parallel(bars5, base_p, act + cands, progress=lambda t: print("  at", iso(t), flush=True),
-                       timeline=timeline, raw=True)
+                       timeline=timeline, raw=True, states=states)
     past = {r["id"]: r for r in out["results"]}
     cut = datetime.fromisoformat(out["from"].replace("Z", "+00:00")) + timedelta(days=DAYS * 2 / 3)
     reports = {vid: sessions.report(t, cut) for vid, t in out["trades"].items()}

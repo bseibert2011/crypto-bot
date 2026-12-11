@@ -586,7 +586,7 @@ def main():
         p0, p1 = first + span * k, first + span * (k + 1)
         print(f"period {k + 1}: {iso(p0)[:10]} to {iso(p1)[:10]}", flush=True)
         per_res.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, variants,
-                                    timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS,
+                                    timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS, states=reg,
                                     progress=lambda t: print("  at", iso(t), flush=True)))
     rows = []
     for v in variants:
@@ -651,7 +651,7 @@ def main():
         for k in range(PERIODS):
             p0, p1 = first + span * k, first + span * (k + 1)
             rp.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, rescue, timeline=timeline,
-                                   candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+                                   candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS, states=reg))
         for v in rescue:
             rs = [{r["id"]: r for r in pr["results"]}.get(v["id"]) for pr in rp]
             if not all(rs):
@@ -681,7 +681,7 @@ def main():
         for k in range(PERIODS):
             p0, p1 = first + span * k, first + span * (k + 1)
             ep.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, cands + tw,
-                                   timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+                                   timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS, states=reg))
         for c in cands:
             trs = lambda vid: [pr["trades"].get(vid, []) for pr in ep]
             own_per, rid = [per_trade(t) for t in trs(c["id"])], f"{c['id']}~random"

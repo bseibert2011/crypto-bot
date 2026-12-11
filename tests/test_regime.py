@@ -40,3 +40,28 @@ def test_costs_doubled():
     assert two["funding_per_hour"] == 2 * one["funding_per_hour"]
     plain = venue.params({"fee": 0.001, "slippage": 0.0005, "cost_x": 2.0}, "BTC/USD")
     assert plain["fee"] == 0.002 and plain["slippage"] == 0.001
+
+
+def test_state_on_a_day_uses_only_earlier_days():
+    up = [100 * 1.01 ** i for i in range(260)]
+    rows = _btc(up)
+    day = rows[230]["t"][:10]
+    assert regime.state_on(rows, day) == regime.daily(rows)[day] == "bull"
+    assert regime.state_on(rows[:150], rows[149]["t"][:10]) is None            # under 200 days: unknown
+
+
+def test_market_specialists_only_trade_in_their_markets():
+    from bot.lab.backtest import run_backtest
+    from tests.test_chart import _b5
+    from tests.test_core import P
+    bars = {"BTC/USD": _b5(12 * 24 * 14, drift=0.002)}
+    v = [{"id": "Q", "name": "any market", "family": "random", "check_every": 15, "set": {"rand_pct": 0.05}},
+         {"id": "QB", "name": "bull only", "family": "random", "check_every": 15, "set": {"rand_pct": 0.05, "states": ["bull"]}}]
+    days = sorted({b["t"][:10] for b in bars["BTC/USD"]})
+    states = {d: ("bull" if i % 2 else "bear") for i, d in enumerate(days)}
+    out = run_backtest(bars, P, variants=v, warmup_days=3, states=states)
+    tr = [t for t in out["trades"]["QB"] if t["side"] == "buy"]
+    assert tr and all(states[t["ts"][:10]] == "bull" for t in tr)
+    assert len([t for t in out["trades"]["Q"] if t["side"] == "buy"]) > len(tr)
+    none = run_backtest(bars, P, variants=v, warmup_days=3, states={})
+    assert not none["trades"]["QB"]                                              # unknown state: it sits out

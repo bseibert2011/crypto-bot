@@ -201,3 +201,11 @@
   signal: buying a resistance break when the line is drawn on the 4-hour or daily chart beat random entries in all 6
   of those ways (best +7.8% per 6 months; random -16%); lines on the 1-hour chart did not. Added LV11/LV12 for the
   2-year edge check and deep check; retired LV1/LV9.
+- 2026-12-10 (night): market specialists (Brandon: a strategy that only works in one kind of market should be deployed
+  in that market and switched off in others). Judged by the market's state on each trade's own day across 2020-2026,
+  the 4-hour momentum strategy (+1.05% a trade in rising markets, -0.88% in falling ones) and the volume-spike strategy
+  (+1.13% vs -0.31%) are rising-market specialists; the 11 AM short is not a falling-market specialist (it lost in
+  falling markets too, incl. 2022). Added MS1/MS2 (rising markets only) and MS3 (rising and flat markets), flagged for
+  the 2-year and deep checks; the deep check now also runs strategies flagged deep_check. Retired D120801/D120802 and
+  one more weak strategy. New lab setting "states" (bot/lab/regime.py): trade only in the named market states, the
+  same measure the deep check judges by, in every test and in the live lab.

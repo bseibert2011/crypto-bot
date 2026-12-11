@@ -107,6 +107,7 @@ def finalists(lab, ids=None):
     n2y = {r["id"]: r.get("closed") for r in lc.get("results", []) + lc.get("rescue", [])}
     pool.update({x["id"]: x["strategy"] for x in lc.get("rescue", []) if x.get("rescued") and x.get("strategy")})
     edge = [e["id"] for e in lc.get("edge_check", []) if "the entry adds" in e.get("verdict", "")]
+    edge += [x["id"] for x in load()["strategies"] if x.get("deep_check") and x.get("status") == "active"]   # asked for by name
     held = [r["id"] for r in lc.get("results", []) if r.get("holds_up") and r["id"] not in CONTROLS]
     resc = [x["id"] for x in lc.get("rescue", []) if x.get("rescued")]
     slow = []                     # entries whose 48-hour version beat random entries in every period (P12100101)
@@ -232,7 +233,7 @@ def main():
     for y, y0, y1 in yrs:
         print(f"year {y}", flush=True)
         res.append(run_parallel(slice_bars(bars, y0 - timedelta(days=WARMUP_DAYS), y1), base_p, strats + tw,
-                                timeline=tl, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS))
+                                timeline=tl, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS, states=reg))
     btc = [btc_change(bars.get("BTC/USD") or [], y0, y1) for _, y0, y1 in yrs]
     rows = []
     for s in strats:

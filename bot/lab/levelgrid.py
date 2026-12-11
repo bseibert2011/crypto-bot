@@ -133,7 +133,7 @@ def main():
         print(f"period {k + 1}: {p0.date()} to {p1.date()}, {len(vs)} strategies", flush=True)
         # daily lines need ~60 days of history before each period starts
         res.append(run_parallel(slice_bars(bars, p0 - timedelta(days=60), p1), base_p, vs, timeline=None,
-                                candle=timedelta(minutes=15), warmup_days=60))
+                                candle=timedelta(minutes=15), warmup_days=60, states=reg))
     rows = []
     for v in vs:
         rr = [{x["id"]: x for x in pr["results"]}.get(v["id"]) or {} for pr in res]
