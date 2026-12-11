@@ -36,10 +36,10 @@
    "status": "active",
    "about": "Settings sweep of X121103: the same strategy with time limit x2.",
    "past_test": {
-    "return_pct": 50.33,
+    "return_pct": 52.11,
     "closed": 34,
     "win_rate": 64.7,
-    "profit_factor": 2.74,
+    "profit_factor": 2.75,
     "max_drawdown_pct": -11.55
    }
   },
@@ -92,10 +92,10 @@
    "status": "active",
    "about": "Same buys as R121001. After its sales in the 90-day test, 48.1% were too early (missing 7.95% on those) and 26.9% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "past_test": {
-    "return_pct": 40.35,
+    "return_pct": 50.51,
     "closed": 49,
-    "win_rate": 57.1,
-    "profit_factor": 2.25,
+    "win_rate": 59.2,
+    "profit_factor": 2.55,
     "max_drawdown_pct": -7.59
    }
   },
@@ -131,7 +131,7 @@
    "added": "2026-12-11",
    "status": "active",
    "past_test": {
-    "return_pct": 38.04,
+    "return_pct": 38.02,
     "closed": 21,
     "win_rate": 76.2,
     "profit_factor": 4.9,
@@ -139,8 +139,8 @@
    }
   },
   {
-   "id": "R121108",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
+   "id": "T121102",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only \u00b7 looser exits",
    "family": "early_signs",
    "check_every": 5,
    "set": {
@@ -151,34 +151,55 @@
       -0.001151462630659017
      ],
      [
-      "mom_1h",
-      0.005623125438608101,
+      "mom_4h",
+      0.011583624246271018,
       1e+18
      ]
     ],
     "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
+    "trail_start_r": 3.0,
+    "time_stop_hours": 72,
     "time_stop_min_gain": 1.0,
-    "take_profit_r": 1.5,
-    "stop_atr": 3.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.5,
     "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.92716
+     ]
+    ],
     "regime": [
      "down",
      "chop"
+    ],
+    "trail_atr": [
+     [
+      0.0,
+      4.0
+     ],
+     [
+      0.1,
+      5.0
+     ],
+     [
+      0.25,
+      6.0
+     ]
     ]
    },
    "origin": "learned",
-   "parent": "N120912",
+   "parent": "R121101",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Same as N120912, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "about": "Same buys as R121101. After its sales in the 90-day test, 50.0% were too early (missing 8.77% on those) and 15.9% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "past_test": {
-    "return_pct": 35.66,
-    "closed": 57,
-    "win_rate": 61.4,
-    "profit_factor": 2.03,
-    "max_drawdown_pct": -7.07
+    "return_pct": 26.96,
+    "closed": 41,
+    "win_rate": 51.2,
+    "profit_factor": 1.8,
+    "max_drawdown_pct": -9.09
    }
   },
   {
@@ -211,7 +232,7 @@
     "max_positions": 3,
     "side": "short"
    },
-   "about": "Passed the quick test after review (+9.1% in 90 days, 48 trades, profit factor 1.31); next: the 2-year check. Idea rescuer's fix: room for 3 trades at once. Review round 1 of 'Short: Daily trend: new 20-day high \u00b7 15m' (exits or costs): room for 3 trades at once. Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; buys with a limit order 0.5% under the bid, waiting up to 5 min; bets 45% a trade, up to 1 at once; stop 4.8 ATR (max 19%), trails from 1.3x risk at 7.7 ATR, gives up after 336h under +0.4%.",
+   "about": "Passed the quick test after review (+9.0% in 90 days, 48 trades, profit factor 1.31); next: the 2-year check. Idea rescuer's fix: room for 3 trades at once. Review round 1 of 'Short: Daily trend: new 20-day high \u00b7 15m' (exits or costs): room for 3 trades at once. Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; buys with a limit order 0.5% under the bid, waiting up to 5 min; bets 45% a trade, up to 1 at once; stop 4.8 ATR (max 19%), trails from 1.3x risk at 7.7 ATR, gives up after 336h under +0.4%.",
    "origin": "review",
    "added": "2026-12-11",
    "status": "active",
@@ -220,60 +241,11 @@
    "long_check": true,
    "parent": "S121124",
    "past_test": {
-    "return_pct": 9.05,
+    "return_pct": 9.03,
     "closed": 48,
     "win_rate": 56.2,
     "profit_factor": 1.31,
     "max_drawdown_pct": -10.9
-   }
-  },
-  {
-   "id": "RV26121178",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower \u00b7 fix: let winners run (trailing stop)",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.02,
-    "spike_vol": 5.0,
-    "stop_atr": 1.6,
-    "stop_max": 0.1,
-    "trail_start_r": 1.0,
-    "trail_atr": [
-     [
-      0.0,
-      3.5
-     ],
-     [
-      0.1,
-      4.5
-     ],
-     [
-      0.25,
-      5.5
-     ]
-    ],
-    "time_stop_hours": 168,
-    "time_stop_min_gain": 0.0,
-    "position_pct": 0.33,
-    "max_positions": 1,
-    "entry_order": "limit",
-    "limit_offset": 0.005,
-    "limit_wait_min": 60
-   },
-   "about": "Passed the quick test after review (+16.2% in 90 days, 42 trades, profit factor 1.65); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower' (exits or costs): let winners run (trailing stop). Same as S120708, but buys with a limit order instead of a market order (waits up to 1 hour for a 0.5% dip): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "root": "L2",
-   "round": 1,
-   "long_check": true,
-   "parent": "L2",
-   "past_test": {
-    "return_pct": 16.18,
-    "closed": 42,
-    "win_rate": 50.0,
-    "profit_factor": 1.65,
-    "max_drawdown_pct": -6.75
    }
   },
   {
@@ -317,7 +289,7 @@
    "long_check": true,
    "parent": "T120703",
    "past_test": {
-    "return_pct": 18.24,
+    "return_pct": 18.22,
     "closed": 53,
     "win_rate": 50.9,
     "profit_factor": 1.61,
@@ -327,29 +299,24 @@
  ],
  "retire": [
   {
-   "id": "L1",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "S120823",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
    "id": "G3",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "G4",
    "retired_at": "2026-12-11",
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "S120708",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.81% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.82% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)"
   },
   {
-   "id": "G4",
+   "id": "S120823",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.29% vs random -0.14%) but its exits or costs give it back; entries went its way first 64% of the time (random 43%)"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+3.02% vs random -0.14%) but its exits or costs give it back; entries went its way first 63% of the time (random 43%); exit 'hold 24h, stop x2' would have done +1.98% a trade vs -1.41% on unseen days"
   },
   {
    "id": "T120801",
@@ -359,7 +326,7 @@
   {
    "id": "N120805",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.53% vs random -0.14%) but its exits or costs give it back; entries went its way first 72% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.53% vs random -0.14%) but its exits or costs give it back; entries went its way first 72% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.43% on unseen days"
   }
  ],
  "changes": [
@@ -368,7 +335,7 @@
    "action": "retired",
    "id": "N120805",
    "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x0.5",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.53% vs random -0.14%) but its exits or costs give it back; entries went its way first 72% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.53% vs random -0.14%) but its exits or costs give it back; entries went its way first 72% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.43% on unseen days",
    "by": "daily lab job"
   },
   {
@@ -376,23 +343,7 @@
    "action": "added",
    "id": "N121104",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 75.9 points in the 90-day test; live trial (+50.3%, 34 trades, profit factor 2.74; last 30 days on its own: $+2861.64 over 13 trades, profit factor 4.65)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "S120708",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.81% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "T121101",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down/chop market only \u00b7 looser exits",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 65.9 points in the 90-day test; live trial (+40.4%, 49 trades, profit factor 2.25; last 30 days on its own: $+3477.08 over 23 trades, profit factor 3.33)",
+   "reason": "one of today's best new ideas: made money and beat the contest rules by 77.9 points in the 90-day test; live trial (+52.1%, 34 trades, profit factor 2.75; last 30 days on its own: $+2873.16 over 13 trades, profit factor 4.72)",
    "by": "daily lab job"
   },
   {
@@ -406,25 +357,25 @@
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "U121101",
-   "name": "Short: 1.5R-in-a-week signs: 10-year Treasury yield today +0.4% to +0.7% and coin vs its 50-day average under \u00b7 5m",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 63.6 points in the 90-day test; live trial (+38.0%, 21 trades, profit factor 4.9; last 30 days on its own: $+3256.53 over 10 trades, profit factor 158.8)",
+   "id": "T121101",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down/chop market only \u00b7 looser exits",
+   "reason": "one of today's best new ideas: made money and beat the contest rules by 76.3 points in the 90-day test; live trial (+50.5%, 49 trades, profit factor 2.55; last 30 days on its own: $+3630.43 over 23 trades, profit factor 3.24)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "retired",
-   "id": "G4",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.29% vs random -0.14%) but its exits or costs give it back; entries went its way first 64% of the time (random 43%)",
+   "id": "S120708",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.82% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "R121108",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2 \u00b7 down/chop market only",
-   "reason": "one of today's best new ideas: made money and beat the contest rules by 61.2 points in the 90-day test; live trial (+35.7%, 57 trades, profit factor 2.03; last 30 days on its own: $+1889.67 over 27 trades, profit factor 2.16)",
+   "id": "U121101",
+   "name": "Short: 1.5R-in-a-week signs: 10-year Treasury yield today +0.4% to +0.7% and coin vs its 50-day average under \u00b7 5m",
+   "reason": "one of today's best new ideas: made money and beat the contest rules by 63.8 points in the 90-day test; live trial (+38.0%, 21 trades, profit factor 4.9; last 30 days on its own: $+3255.24 over 10 trades, profit factor 158.44)",
    "by": "daily lab job"
   },
   {
@@ -432,6 +383,22 @@
    "action": "retired",
    "id": "S120823",
    "name": "Bounce after a 7% drop \u00b7 5m",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+3.02% vs random -0.14%) but its exits or costs give it back; entries went its way first 63% of the time (random 43%); exit 'hold 24h, stop x2' would have done +1.98% a trade vs -1.41% on unseen days",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "T121102",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only \u00b7 looser exits",
+   "reason": "one of today's best new ideas: made money and beat the contest rules by 52.8 points in the 90-day test; live trial (+27.0%, 41 trades, profit factor 1.8; last 30 days on its own: $+1995.31 over 19 trades, profit factor 2.45)",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "G4",
+   "name": "Grok exit on volume spike (futures fees), 2.5x target",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
@@ -440,23 +407,7 @@
    "action": "added",
    "id": "RV26121166",
    "name": "Short: Daily trend: new 20-day high \u00b7 15m \u00b7 fix: room for 3 trades at once",
-   "reason": "Passed the quick test after review (+9.1% in 90 days, 48 trades, profit factor 1.31); next: the 2-year check. Idea rescuer's fix: room for 3 trades at once. Review round 1 of 'Short: Daily trend: new 20-day high \u00b7 15m' (exits or costs): room for 3 trades at once. Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; buys with a limit order 0.5% under the bid, waiting up to 5 min; bets 45% a trade, up to 1 at once; stop 4.8 ATR (max 19%), trails from 1.3x risk at 7.7 ATR, gives up after 336h under +0.4%.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "L1",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV26121178",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower \u00b7 fix: let winners run (trailing stop)",
-   "reason": "Passed the quick test after review (+16.2% in 90 days, 42 trades, profit factor 1.65); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower' (exits or costs): let winners run (trailing stop). Same as S120708, but buys with a limit order instead of a market order (waits up to 1 hour for a 0.5% dip): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+   "reason": "Passed the quick test after review (+9.0% in 90 days, 48 trades, profit factor 1.31); next: the 2-year check. Idea rescuer's fix: room for 3 trades at once. Review round 1 of 'Short: Daily trend: new 20-day high \u00b7 15m' (exits or costs): room for 3 trades at once. Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin that closed at a new 20-day high above its 50-day average, with Bitcoin not in a downtrend; holds for days; buys with a limit order 0.5% under the bid, waiting up to 5 min; bets 45% a trade, up to 1 at once; stop 4.8 ATR (max 19%), trails from 1.3x risk at 7.7 ATR, gives up after 336h under +0.4%.",
    "by": "daily lab job (idea pipeline)"
   },
   {

@@ -2787,14 +2787,14 @@
      "id": "RV26121161",
      "by": "review",
      "result": {
-      "return_pct": 1.89,
+      "return_pct": 1.88,
       "closed": 13,
       "pf": 1.15,
       "gross": -2.203,
       "passed": false,
       "halves": [
-       3.2,
-       -1.27
+       3.35,
+       -1.42
       ],
       "half_trades": [
        10,
@@ -2849,14 +2849,14 @@
      "id": "RV26121163",
      "by": "review",
      "result": {
-      "return_pct": -8.04,
+      "return_pct": -8.53,
       "closed": 14,
       "pf": 0.07,
       "gross": -2.127,
       "passed": false,
       "halves": [
        0.0,
-       -8.04
+       -8.53
       ],
       "half_trades": [
        0,
@@ -2886,8 +2886,8 @@
       "gross": -2.461,
       "passed": false,
       "halves": [
-       -8.44,
-       -0.32
+       -8.29,
+       -0.5
       ],
       "half_trades": [
        7,
@@ -2911,14 +2911,14 @@
      "id": "RV26121165",
      "by": "review",
      "result": {
-      "return_pct": 12.29,
+      "return_pct": 13.06,
       "closed": 13,
       "pf": 2.6,
       "gross": 2.384,
       "passed": false,
       "halves": [
-       4.79,
-       7.16
+       4.74,
+       7.94
       ],
       "half_trades": [
        6,
@@ -2986,14 +2986,14 @@
      "id": "RV26121166",
      "by": "rescuer",
      "result": {
-      "return_pct": 9.05,
+      "return_pct": 9.03,
       "closed": 48,
       "pf": 1.31,
       "gross": 1.105,
       "passed": true,
       "halves": [
-       1.56,
-       7.37
+       1.05,
+       7.9
       ],
       "half_trades": [
        6,
@@ -3037,14 +3037,14 @@
      "id": "RV26121168",
      "by": "review",
      "result": {
-      "return_pct": 16.07,
+      "return_pct": 16.06,
       "closed": 19,
       "pf": 2.1,
       "gross": 3.016,
       "passed": false,
       "halves": [
        -0.77,
-       16.97
+       16.96
       ],
       "half_trades": [
        3,
@@ -3071,8 +3071,8 @@
       "gross": 1.511,
       "passed": false,
       "halves": [
-       2.22,
-       14.8
+       2.07,
+       14.97
       ],
       "half_trades": [
        4,
@@ -3107,14 +3107,14 @@
      "id": "RV26121170",
      "by": "review",
      "result": {
-      "return_pct": 22.41,
+      "return_pct": 22.4,
       "closed": 15,
       "pf": 2.9,
       "gross": 3.266,
       "passed": false,
       "halves": [
-       1.06,
-       21.12
+       0.91,
+       21.29
       ],
       "half_trades": [
        3,
@@ -3169,14 +3169,14 @@
      "id": "RV26121171",
      "by": "review",
      "result": {
-      "return_pct": -8.99,
+      "return_pct": -9.14,
       "closed": 341,
       "pf": 0.93,
-      "gross": 0.066,
+      "gross": 0.068,
       "passed": false,
       "halves": [
-       9.05,
-       -16.55
+       9.21,
+       -16.81
       ],
       "half_trades": [
        171,
@@ -3194,14 +3194,14 @@
      "id": "RV26121172",
      "by": "review",
      "result": {
-      "return_pct": 11.33,
+      "return_pct": 10.85,
       "closed": 251,
       "pf": 1.08,
       "gross": 1.096,
       "passed": false,
       "halves": [
-       27.11,
-       -12.41
+       27.68,
+       -13.18
       ],
       "half_trades": [
        132,
@@ -3222,14 +3222,14 @@
      "id": "RV26121173",
      "by": "review",
      "result": {
-      "return_pct": 8.11,
+      "return_pct": 7.88,
       "closed": 298,
       "pf": 1.06,
       "gross": 0.401,
       "passed": false,
       "halves": [
-       20.48,
-       -10.27
+       21.02,
+       -10.86
       ],
       "half_trades": [
        152,
@@ -3264,14 +3264,14 @@
      "id": "RV26121174",
      "by": "review",
      "result": {
-      "return_pct": -6.09,
+      "return_pct": -6.56,
       "closed": 237,
       "pf": 0.94,
-      "gross": 0.317,
+      "gross": 0.304,
       "passed": false,
       "halves": [
-       10.48,
-       -15.0
+       10.87,
+       -15.73
       ],
       "half_trades": [
        116,
@@ -3289,18 +3289,18 @@
      "id": "RV26121175",
      "by": "review",
      "result": {
-      "return_pct": -17.22,
+      "return_pct": -17.67,
       "closed": 142,
       "pf": 0.74,
-      "gross": -0.113,
+      "gross": -0.107,
       "passed": false,
       "halves": [
-       11.61,
-       -25.83
+       12.01,
+       -26.5
       ],
       "half_trades": [
-       62,
-       80
+       63,
+       79
       ]
      },
      "queued": "2026-12-11",
@@ -3362,7 +3362,7 @@
     "reason": "made room for a strategy the 2-year check rescued"
    },
    "round": 1,
-   "status": "promoted",
+   "status": "reviewing",
    "fixes": [
     {
      "round": 1,
@@ -3370,14 +3370,14 @@
      "id": "RV26121176",
      "by": "review",
      "result": {
-      "return_pct": 10.21,
+      "return_pct": 10.19,
       "closed": 66,
       "pf": 1.45,
-      "gross": 0.495,
+      "gross": 0.509,
       "passed": false,
       "halves": [
        12.05,
-       -1.64
+       -1.66
       ],
       "half_trades": [
        36,
@@ -3395,14 +3395,14 @@
      "id": "RV26121177",
      "by": "review",
      "result": {
-      "return_pct": 9.19,
+      "return_pct": 9.27,
       "closed": 47,
       "pf": 1.29,
-      "gross": 1.66,
+      "gross": 1.679,
       "passed": false,
       "halves": [
-       12.59,
-       -3.02
+       12.71,
+       -3.05
       ],
       "half_trades": [
        28,
@@ -3423,14 +3423,14 @@
      "id": "RV26121178",
      "by": "review",
      "result": {
-      "return_pct": 16.18,
+      "return_pct": 16.16,
       "closed": 42,
       "pf": 1.65,
-      "gross": 1.259,
-      "passed": true,
+      "gross": 1.28,
+      "passed": false,
       "halves": [
-       16.08,
-       0.08
+       16.26,
+       -0.08
       ],
       "half_trades": [
        21,
@@ -3465,14 +3465,14 @@
      "id": "RV26121179",
      "by": "review",
      "result": {
-      "return_pct": 7.41,
+      "return_pct": 7.51,
       "closed": 40,
       "pf": 1.48,
-      "gross": 1.246,
+      "gross": 1.268,
       "passed": false,
       "halves": [
-       10.14,
-       -2.48
+       10.13,
+       -2.38
       ],
       "half_trades": [
        23,
@@ -3490,14 +3490,14 @@
      "id": "RV26121180",
      "by": "review",
      "result": {
-      "return_pct": 4.28,
+      "return_pct": 4.39,
       "closed": 23,
       "pf": 1.35,
-      "gross": -0.222,
+      "gross": -0.185,
       "passed": false,
       "halves": [
-       13.65,
-       -8.24
+       13.64,
+       -8.14
       ],
       "half_trades": [
        9,
@@ -3510,9 +3510,7 @@
      }
     }
    ],
-   "reopened": 0,
-   "promoted_at": "2026-12-11",
-   "verdict": "fix 'let winners run (trailing stop)' passed the quick test"
+   "reopened": 0
   },
   "T120703": {
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits",
@@ -3572,14 +3570,14 @@
      "id": "RV26121181",
      "by": "review",
      "result": {
-      "return_pct": 9.77,
+      "return_pct": 9.85,
       "closed": 62,
       "pf": 1.31,
-      "gross": 0.414,
+      "gross": 0.428,
       "passed": false,
       "halves": [
-       11.17,
-       -1.26
+       11.06,
+       -1.09
       ],
       "half_trades": [
        35,
@@ -3597,14 +3595,14 @@
      "id": "RV26121182",
      "by": "review",
      "result": {
-      "return_pct": 1.89,
+      "return_pct": 1.97,
       "closed": 59,
       "pf": 1.06,
-      "gross": 1.504,
+      "gross": 1.519,
       "passed": false,
       "halves": [
-       11.29,
-       -8.45
+       11.92,
+       -8.89
       ],
       "half_trades": [
        31,
@@ -3625,14 +3623,14 @@
      "id": "RV26121183",
      "by": "review",
      "result": {
-      "return_pct": 18.24,
+      "return_pct": 18.22,
       "closed": 53,
       "pf": 1.61,
-      "gross": 1.154,
+      "gross": 1.171,
       "passed": true,
       "halves": [
-       13.96,
-       3.75
+       14.13,
+       3.58
       ],
       "half_trades": [
        27,
@@ -3667,14 +3665,14 @@
      "id": "RV26121184",
      "by": "review",
      "result": {
-      "return_pct": -3.29,
+      "return_pct": -3.2,
       "closed": 39,
       "pf": 0.89,
-      "gross": 1.689,
+      "gross": 1.711,
       "passed": false,
       "halves": [
-       8.34,
-       -10.73
+       8.33,
+       -10.65
       ],
       "half_trades": [
        18,
@@ -3692,14 +3690,14 @@
      "id": "RV26121185",
      "by": "review",
      "result": {
-      "return_pct": 1.73,
+      "return_pct": 1.84,
       "closed": 19,
       "pf": 1.17,
-      "gross": 1.318,
+      "gross": 1.362,
       "passed": false,
       "halves": [
        11.36,
-       -8.65
+       -8.55
       ],
       "half_trades": [
        7,
@@ -3766,18 +3764,18 @@
      "id": "RV26121186",
      "by": "review",
      "result": {
-      "return_pct": 8.04,
-      "closed": 84,
-      "pf": 1.17,
-      "gross": 1.156,
+      "return_pct": 15.04,
+      "closed": 81,
+      "pf": 1.33,
+      "gross": 1.212,
       "passed": false,
       "halves": [
-       -5.81,
-       14.7
+       -2.75,
+       18.29
       ],
       "half_trades": [
-       39,
-       45
+       37,
+       44
       ]
      },
      "queued": "2026-12-11",
@@ -3791,17 +3789,17 @@
      "id": "RV26121187",
      "by": "review",
      "result": {
-      "return_pct": 23.86,
-      "closed": 74,
-      "pf": 1.52,
-      "gross": 0.85,
+      "return_pct": 26.59,
+      "closed": 72,
+      "pf": 1.58,
+      "gross": 0.751,
       "passed": false,
       "halves": [
-       -9.79,
-       37.29
+       -5.96,
+       34.62
       ],
       "half_trades": [
-       35,
+       33,
        39
       ]
      },
@@ -3819,18 +3817,18 @@
      "id": "RV26121188",
      "by": "review",
      "result": {
-      "return_pct": 17.15,
-      "closed": 79,
-      "pf": 1.42,
-      "gross": 0.496,
+      "return_pct": 21.25,
+      "closed": 74,
+      "pf": 1.57,
+      "gross": 0.616,
       "passed": false,
       "halves": [
-       -9.63,
-       29.63
+       -7.26,
+       30.75
       ],
       "half_trades": [
-       39,
-       40
+       37,
+       37
       ]
      },
      "queued": "2026-12-11",
@@ -3861,17 +3859,17 @@
      "id": "RV26121189",
      "by": "review",
      "result": {
-      "return_pct": 10.01,
-      "closed": 69,
-      "pf": 1.17,
-      "gross": 0.448,
+      "return_pct": 15.74,
+      "closed": 67,
+      "pf": 1.29,
+      "gross": 0.37,
       "passed": false,
       "halves": [
-       -8.97,
-       20.85
+       -5.14,
+       22.01
       ],
       "half_trades": [
-       34,
+       32,
        35
       ]
      },
@@ -3887,17 +3885,17 @@
      "id": "RV26121190",
      "by": "review",
      "result": {
-      "return_pct": 10.69,
-      "closed": 69,
-      "pf": 1.19,
-      "gross": 0.448,
+      "return_pct": 17.17,
+      "closed": 67,
+      "pf": 1.33,
+      "gross": 0.405,
       "passed": false,
       "halves": [
-       -8.48,
-       20.95
+       -4.21,
+       22.32
       ],
       "half_trades": [
-       34,
+       32,
        35
       ]
      },
@@ -4007,118 +4005,14 @@
    "fixes": [],
    "reopened": 0
   },
-  "L1": {
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys",
-   "family": "vol_spike",
-   "entered": "2026-12-11",
-   "reason": "retired: made room for a strategy the 2-year check rescued",
-   "why": "exits or costs",
-   "gross": 0.858,
-   "random_gross": -0.1435,
-   "best_exit": "hold 12h",
-   "base": {
-    "id": "L1",
-    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys",
-    "family": "vol_spike",
-    "check_every": 5,
-    "set": {
-     "spike_pct": 0.02,
-     "spike_vol": 5.0,
-     "stop_atr": 1.6,
-     "stop_max": 0.1,
-     "trail_start_r": 2.2,
-     "trail_atr": [
-      [
-       0.0,
-       3.9
-      ],
-      [
-       0.1,
-       4.9
-      ],
-      [
-       0.25,
-       5.9
-      ]
-     ],
-     "time_stop_hours": 12,
-     "time_stop_min_gain": 0.034,
-     "position_pct": 0.33,
-     "max_positions": 1,
-     "entry_order": "limit",
-     "limit_wait_min": 15
-    },
-    "about": "Same as S120708, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-    "origin": "claude",
-    "parent": "S120708",
-    "added": "2026-12-07",
-    "status": "retired",
-    "retired_at": "2026-12-11",
-    "reason": "made room for a strategy the 2-year check rescued"
-   },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
-  },
-  "S120823": {
-   "name": "Bounce after a 7% drop \u00b7 5m",
-   "family": "drop_bounce",
-   "entered": "2026-12-11",
-   "reason": "retired: made room for a strategy the 2-year check rescued",
-   "why": "exits or costs",
-   "gross": 3.017,
-   "random_gross": -0.1435,
-   "best_exit": "hold 24h, stop x2",
-   "base": {
-    "id": "S120823",
-    "name": "Bounce after a 7% drop \u00b7 5m",
-    "family": "drop_bounce",
-    "check_every": 5,
-    "set": {
-     "drop_bars": 2,
-     "drop_pct": 0.073,
-     "bounce_vol": 2.3,
-     "stop_atr": 4.0,
-     "stop_max": 0.16,
-     "trail_start_r": 2.7,
-     "trail_atr": [
-      [
-       0.0,
-       2.8
-      ],
-      [
-       0.1,
-       3.8
-      ],
-      [
-       0.25,
-       4.8
-      ]
-     ],
-     "time_stop_hours": 12,
-     "time_stop_min_gain": 0.023
-    },
-    "about": "After a 7%+ drop over 2 candles, buys the first up candle on 2.3x volume; stop 4.0 ATR (max 16%), trails from 2.7x risk at 2.8 ATR, gives up after 12h under +2.3%.",
-    "origin": "search",
-    "added": "2026-12-08",
-    "status": "retired",
-    "retired_at": "2026-12-11",
-    "reason": "made room for a strategy the 2-year check rescued"
-   },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
-  },
   "G3": {
    "name": "Grok exit on our best short: down market, 2.5x target",
    "family": "breakout",
    "entered": "2026-12-11",
    "reason": "retired: made room for a strategy the 2-year check rescued",
    "why": "exits or costs",
-   "gross": 2.213,
-   "random_gross": -0.1435,
+   "gross": 2.009,
+   "random_gross": -0.14450000000000002,
    "best_exit": "target 3R, stop x2",
    "base": {
     "id": "G3",
@@ -4147,14 +4041,53 @@
    "fixes": [],
    "reopened": 0
   },
+  "G4": {
+   "name": "Grok exit on volume spike (futures fees), 2.5x target",
+   "family": "vol_spike",
+   "entered": "2026-12-11",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 1.313,
+   "random_gross": -0.14450000000000002,
+   "best_exit": "hold 12h",
+   "base": {
+    "id": "G4",
+    "name": "Grok exit on volume spike (futures fees), 2.5x target",
+    "family": "vol_spike",
+    "check_every": 5,
+    "set": {
+     "spike_pct": 0.02,
+     "spike_vol": 5.0,
+     "stop_atr": 1.6,
+     "stop_max": 0.1,
+     "position_pct": 0.33,
+     "max_positions": 1,
+     "fee": 0.0005,
+     "take_profit_r": 2.5,
+     "trail_start_r": 99,
+     "time_stop_hours": 96,
+     "time_stop_min_gain": 1.0
+    },
+    "about": "PF1 with Grok's fixed 2.5x-risk target instead of our trailing stop.",
+    "origin": "grok",
+    "added": "2026-12-08",
+    "status": "retired",
+    "retired_at": "2026-12-11",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
   "S120708": {
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m",
    "family": "vol_spike",
    "entered": "2026-12-11",
-   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+0.81% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)",
+   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+0.82% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)",
    "why": "exits or costs",
-   "gross": 0.805,
-   "random_gross": -0.1435,
+   "gross": 0.82,
+   "random_gross": -0.14450000000000002,
    "best_exit": "hold 4h",
    "base": {
     "id": "S120708",
@@ -4191,7 +4124,57 @@
     "added": "2026-12-07",
     "status": "retired",
     "retired_at": "2026-12-11",
-    "reason": "made room for a stronger new strategy. Why: picks the right side (+0.81% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)"
+    "reason": "made room for a stronger new strategy. Why: picks the right side (+0.82% vs random -0.14%) but its exits or costs give it back; entries went its way first 58% of the time (random 43%)"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "S120823": {
+   "name": "Bounce after a 7% drop \u00b7 5m",
+   "family": "drop_bounce",
+   "entered": "2026-12-11",
+   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+3.02% vs random -0.14%) but its exits or costs give it back; entries went its way first 63% of the time (random 43%); exit 'hold 24h,",
+   "why": "exits or costs",
+   "gross": 3.017,
+   "random_gross": -0.14450000000000002,
+   "best_exit": "hold 24h, stop x2",
+   "base": {
+    "id": "S120823",
+    "name": "Bounce after a 7% drop \u00b7 5m",
+    "family": "drop_bounce",
+    "check_every": 5,
+    "set": {
+     "drop_bars": 2,
+     "drop_pct": 0.073,
+     "bounce_vol": 2.3,
+     "stop_atr": 4.0,
+     "stop_max": 0.16,
+     "trail_start_r": 2.7,
+     "trail_atr": [
+      [
+       0.0,
+       2.8
+      ],
+      [
+       0.1,
+       3.8
+      ],
+      [
+       0.25,
+       4.8
+      ]
+     ],
+     "time_stop_hours": 12,
+     "time_stop_min_gain": 0.023
+    },
+    "about": "After a 7%+ drop over 2 candles, buys the first up candle on 2.3x volume; stop 4.0 ATR (max 16%), trails from 2.7x risk at 2.8 ATR, gives up after 12h under +2.3%.",
+    "origin": "search",
+    "added": "2026-12-08",
+    "status": "retired",
+    "retired_at": "2026-12-11",
+    "reason": "made room for a stronger new strategy. Why: picks the right side (+3.02% vs random -0.14%) but its exits or costs give it back; entries went its way first 63% of the time (random 43%); exit 'hold 24h, stop x2' would have done +1.98% a trade vs -1.41% on unseen days"
    },
    "round": 0,
    "status": "reviewing",
@@ -4205,7 +4188,7 @@
    "reason": "retired: made room for a stronger new strategy",
    "why": "unknown",
    "gross": null,
-   "random_gross": -0.1435,
+   "random_gross": -0.14450000000000002,
    "best_exit": null,
    "base": {
     "id": "SF",
@@ -4234,45 +4217,6 @@
    "live_only_at": "2026-12-11",
    "verdict": "no past-price test can replay it (live trader feeds or 1-minute looks); only live trading can judge it"
   },
-  "G4": {
-   "name": "Grok exit on volume spike (futures fees), 2.5x target",
-   "family": "vol_spike",
-   "entered": "2026-12-11",
-   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+1.29% vs random -0.14%) but its exits or costs give it back; entries went its way first 64% of the time (random 43%)",
-   "why": "exits or costs",
-   "gross": 1.295,
-   "random_gross": -0.1435,
-   "best_exit": "hold 12h",
-   "base": {
-    "id": "G4",
-    "name": "Grok exit on volume spike (futures fees), 2.5x target",
-    "family": "vol_spike",
-    "check_every": 5,
-    "set": {
-     "spike_pct": 0.02,
-     "spike_vol": 5.0,
-     "stop_atr": 1.6,
-     "stop_max": 0.1,
-     "position_pct": 0.33,
-     "max_positions": 1,
-     "fee": 0.0005,
-     "take_profit_r": 2.5,
-     "trail_start_r": 99,
-     "time_stop_hours": 96,
-     "time_stop_min_gain": 1.0
-    },
-    "about": "PF1 with Grok's fixed 2.5x-risk target instead of our trailing stop.",
-    "origin": "grok",
-    "added": "2026-12-08",
-    "status": "retired",
-    "retired_at": "2026-12-11",
-    "reason": "made room for a stronger new strategy. Why: picks the right side (+1.29% vs random -0.14%) but its exits or costs give it back; entries went its way first 64% of the time (random 43%)"
-   },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
-  },
   "T120801": {
    "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits",
    "family": "vol_spike",
@@ -4280,7 +4224,7 @@
    "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+2.35% vs random -0.14%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)",
    "why": "exits or costs",
    "gross": 2.346,
-   "random_gross": -0.1435,
+   "random_gross": -0.14450000000000002,
    "best_exit": "hold 12h",
    "base": {
     "id": "T120801",
@@ -4324,6 +4268,38 @@
     "about": "Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
     "retired_at": "2026-12-11",
     "reason": "made room for a stronger new strategy. Why: picks the right side (+2.35% vs random -0.14%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "SK3": {
+   "name": "Short: stocks falling, coin turning down",
+   "family": "stocks_follow",
+   "entered": "2026-12-11",
+   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+1.46% vs random -0.11%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)",
+   "why": "unknown",
+   "gross": null,
+   "random_gross": -0.14450000000000002,
+   "best_exit": null,
+   "base": {
+    "id": "SK3",
+    "name": "Short: stocks falling, coin turning down",
+    "family": "stocks_follow",
+    "check_every": 5,
+    "set": {
+     "side": "short",
+     "ndx_min": 0.008,
+     "spx_min": 0.002,
+     "need_lag": true
+    },
+    "about": "SK1 upside down: the Nasdaq is down 0.8%+ today and the S&P 500 fell in the last hour; shorts a coin that turns down but hasn't fallen as much yet.",
+    "origin": "claude",
+    "added": "2026-12-08",
+    "status": "retired",
+    "retired_at": "2026-12-11",
+    "reason": "made room for a stronger new strategy. Why: picks the right side (+1.46% vs random -0.11%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)"
    },
    "round": 0,
    "status": "reviewing",
