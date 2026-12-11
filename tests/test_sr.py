@@ -100,3 +100,11 @@ def test_flip_retest_only_after_a_real_flip():
     p = {"sr_mode": "flip_retest", "sr_touches": 2, "lvl_chart": 1440}
     bar = {"t": "x", "o": 99.0, "h": 112.0, "l": 98.0, "c": 111.5, "v": 1.0}
     assert sr.signal({"b15": [bar] * 4}, p, hist) is None             # resistance below price but never flipped
+
+
+def test_a_flipped_zone_flips_back_when_the_price_falls_through_again():
+    up = [(111, 113.5, 110.8, 113.2, 30), (113, 114.5, 112.9, 114.2, 20), (114, 115, 113.5, 114.5, 10)]
+    down = [(108, 108.5, 104, 104.5, 10), (104, 104.5, 101, 101.5, 10), (101, 102, 100.5, 101.0, 10)]
+    a = sr.analyze(_b(_range(64) + up + down), 5)
+    res = [z for z in a["zones"] if z["from"] == "high"][0]
+    assert res["role"] == "resistance" and res["flipped_at"] is None              # back to resistance, price below it

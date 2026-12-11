@@ -3870,8 +3870,10 @@
    "about": "After 1 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 4-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "made room for SR1-SR2 (Brandon's support/resistance rules); level grids showed this pattern losing in most ways (-26.7% in 90 days)"
   },
   {
    "id": "LV4",
@@ -3944,8 +3946,10 @@
    "about": "After 3 swing lows at about the same price, buys when the close breaks above the highest high between them (the classic confirmation); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "made room for SR1-SR2 (Brandon's support/resistance rules); level grids showed this pattern losing in most ways (-11.8% in 90 days)"
   },
   {
    "id": "LV6",
@@ -5788,6 +5792,88 @@
     "profit_factor": 1.61,
     "max_drawdown_pct": -6.61
    }
+  },
+  {
+   "id": "SR1",
+   "name": "Resistance zone break, lines on daily chart, 2+ touches (Brandon's rules) \u00b7 1-hour chart",
+   "family": "sr",
+   "check_every": 15,
+   "set": {
+    "chart": 60,
+    "lvl_look": 200,
+    "lvl_recent": 24,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "sr_mode": "zone_break",
+    "sr_touches": 2,
+    "lvl_chart": 1440
+   },
+   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (2+ touches), trailing stop. 2-year grid 2026-12-11: +7.1% per 6 months (-6.2%, -0.8%, +18.3%, +17.2%), 178 trades, +0.51% a trade, made money on 13 of 21 coins; random entries with the same exit lost 16% per 6 months. Same finding as the older level grid (breaks of lines drawn on bigger charts). 1 of 60 ways tried: next the 2-year edge check and the deep check.",
+   "origin": "claude",
+   "added": "2026-12-11",
+   "status": "active",
+   "long_check": true,
+   "deep_check": true
+  },
+  {
+   "id": "SR2",
+   "name": "Resistance zone break, lines on daily chart, 3+ touches (Brandon's rules) \u00b7 1-hour chart",
+   "family": "sr",
+   "check_every": 15,
+   "set": {
+    "chart": 60,
+    "lvl_look": 200,
+    "lvl_recent": 24,
+    "use_btc_filter": false,
+    "stop_atr": 2.5,
+    "stop_min": 0.01,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "sr_mode": "zone_break",
+    "sr_touches": 3,
+    "lvl_chart": 1440
+   },
+   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (3+ touches), trailing stop. 2-year grid 2026-12-11: +2.7% per 6 months (-1.5%, +6.4%, +3.3%, +2.5%), 65 trades, +0.56% a trade, made money on 5 of 11 coins; random entries with the same exit lost 16% per 6 months. Same finding as the older level grid (breaks of lines drawn on bigger charts). 1 of 60 ways tried: next the 2-year edge check and the deep check.",
+   "origin": "claude",
+   "added": "2026-12-11",
+   "status": "active",
+   "long_check": true,
+   "deep_check": true
   }
  ]
 }

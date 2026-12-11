@@ -88,25 +88,23 @@ def zones(b, piv, tol):
 
 
 def roles(b, zs, tol):
-    """Current role of each zone. A zone the price closed beyond by more than tol for 2+ candles in a row after its
-    last touch flips (role reversal); otherwise support below the price, resistance above."""
-    px = b[-1]["c"]
+    """Current role of each zone. Starting from what it was made of (lows: support, highs: resistance), every time the
+    price closes beyond it by more than tol for 2+ candles in a row the role flips (role reversal); it can flip back
+    and forth. flipped_at = the candle of the latest flip, None when the zone is back in (or never left) its first role."""
     for z in zs:
+        role = start = "support" if z["from"] == "low" else "resistance"
         up = down = 0
         flip_at = None
         for k in range(z["last"] + 1, len(b)):
             c = b[k]["c"]
             up = up + 1 if c > z["high"] + tol else 0
             down = down + 1 if c < z["low"] - tol else 0
-            if z["from"] == "high" and up == 2 and flip_at is None:
-                flip_at = k
-            if z["from"] == "low" and down == 2 and flip_at is None:
-                flip_at = k
-        z["flipped_at"] = flip_at
-        if flip_at is not None:
-            z["role"] = "support" if z["from"] == "high" else "resistance"
-        else:
-            z["role"] = "support" if z["high"] <= px else "resistance" if z["low"] >= px else z["kind"]
+            if role == "resistance" and up >= 2:
+                role, flip_at, up = "support", k, 0
+            elif role == "support" and down >= 2:
+                role, flip_at, down = "resistance", k, 0
+        z["role"] = role
+        z["flipped_at"] = flip_at if role != start else None
     return zs
 
 

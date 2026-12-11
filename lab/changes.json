@@ -1702,5 +1702,37 @@
   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
   "reason": "Passed the quick test after review (+18.2% in 90 days, 53 trades, profit factor 1.61); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as L1. After its sales in the 90-day test, 43.0% were too early (missing 9.69% on those) and 39.5% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV3",
+  "name": "Double bottom \u00b7 4-hour chart",
+  "reason": "made room for SR1-SR2 (Brandon's support/resistance rules); level grids showed this pattern losing in most ways (-26.7% in 90 days)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV5",
+  "name": "Triple-bottom neckline break \u00b7 1-hour chart",
+  "reason": "made room for SR1-SR2 (Brandon's support/resistance rules); level grids showed this pattern losing in most ways (-11.8% in 90 days)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "SR1",
+  "name": "Resistance zone break, lines on daily chart, 2+ touches (Brandon's rules) \u00b7 1-hour chart",
+  "reason": "best of Brandon's support/resistance rules in the 2-year grid",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "SR2",
+  "name": "Resistance zone break, lines on daily chart, 3+ touches (Brandon's rules) \u00b7 1-hour chart",
+  "reason": "best of Brandon's support/resistance rules in the 2-year grid",
+  "by": "Claude"
  }
 ]

@@ -242,3 +242,8 @@
   numbers, log-scale trend lines no close goes through. New lab family "sr" (bot/lab/sr.py); bot/lab/srgrid.py tests
   60 ways over 2 years (5 entries x lines on 1-hour/4-hour/daily x 2+/3+ touches x long/short) next to random entries,
   and lab/srgrid/levels-now.md lists today's lines for BTC/ETH/SOL with every pivot (date and price).
+- 2026-12-11 (afternoon): Brandon's support/resistance rules, 2-year grid: bounces (support zone, uptrend line,
+  retest) lost in every way, long and short; the only steady result again is buying a break of a resistance zone drawn
+  on the daily chart (+7.1% per 6 months with 2+ touches, +2.7% with 3+; random entries -16%). Added SR1/SR2 for the
+  2-year edge check and deep check; retired the two weakest LV strategies. Fixed: a zone that flipped (role reversal)
+  stayed flipped when the price crossed back; zones now flip back and forth. Grid re-running with the fix.
