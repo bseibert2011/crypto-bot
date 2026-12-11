@@ -259,6 +259,10 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
 - **Contest: $428.85 at 9 AM ET (from $500).** The SUSHI stop (Dec 10, 6:00 PM ET) sold 6.4% below entry against a 4% stop:
   the price fell fast right at 6 PM (AAVE stopped the same minute) and the stop check sells at the bid, which was 2.4% under the
   stop. The other 6 stop sales filled within 0.6% of their stops. That's how the stop is designed to work (like a real order in a fast market). No change: the contest bot is Brandon's call.
+- **Stop fills in our lab tests are close to real (checked after the SUSHI case; Grok's 7 AM audit now checks the same in its lab).**
+  Our 90-day test already fills a stop at the worse price when a 5-minute candle opens past it. Our live lab's 59 stop
+  sales so far filled on average 0.21% past the stop (worst 0.85%, none over 1%), in line with the costs the tests charge.
+  The one gap: a crash inside a single 5-minute candle fills at the stop in tests. Rare so far; no change.
 - **Our big-moves study is up to date:** its learn/check cut moves forward with each run. The one stuck at Dec 8 is Grok's.
 
 Last checked: grok-lab-feed manifest updated_at 2026-12-11T13:01:50Z (2026-12-11 8:01 AM ET).
