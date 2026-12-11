@@ -330,6 +330,16 @@
    "result": "Killed before testing: our own data shows the opposite after the 4 PM close (UC2, short after a 1% rise into 4 PM, moved +0.52% its way after 24 h before costs, i.e. the move reverses); the flow is ~$150M a day, under 1% of BTC volume, mostly through CME.",
    "added": "2026-12-10",
    "updated": "2026-12-10"
+  },
+  {
+   "id": "C12101101",
+   "idea": "US-open fade detector: short the 11 AM rise only while recent 11 AM rises have actually been fading",
+   "why": "lab/whychanged (2026-12-11): after a 1% rise from 10 to 11 AM ET, BTC/ETH/SOL/XRP rose further over the next 48 h in 2020-2024 (+1.71, +3.11, -0.77, +1.51, +0.73%) but fell in 2025-26 (-0.64, -1.30%), while other hours didn't flip the same way. The US open went from 'rises continue' to 'rises fade' around 2024-25 (the US spot Bitcoin funds era). If that's a lasting change in who trades the US morning, a rule that waits until the fade shows up in recent data, and stops when it goes away, trades only when it works.",
+   "data": "candles",
+   "status": "collecting",
+   "rule": "Fixed before testing (Claude, 2026-12-11): each day, from hourly closes known before that day, take every 1% rise in the 10-11 AM ET candle (NYSE days, BTC/ETH/SOL/XRP, XRP skipped Jan 2021-Jul 2023) whose 48 h window ended within the last 120 days; open_fade = their average 48 h move. Trade the 11 AM short (UC4 rules with the rescue exit) only on days with open_fade < 0 and at least 15 such rises. Judge: deep check 2020-2026 year by year vs the same short without the detector and vs random entries; plus forward paper trades from 2026-12-11. The detector was designed after seeing the yearly table, so only forward trades are clean evidence.",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
   }
  ]
 }
