@@ -803,12 +803,32 @@ def rescued_from_longcheck(doc, today, taken):
                     "origin": "rescue", "parent": s.get("parent"), "added": today, "status": "active",
                     "about": f"Rescued by the 2-year check: {s.get('parent')} with one fix ({s.get('fix')}), chosen on its first "
                              "year of prices, that also made money on the second year it wasn't chosen on."})
+        if s.get("chosen_on"):            # picked on past data: only the years outside that window judge it (G1)
+            out[-1]["chosen_on"] = s["chosen_on"]
     return out
 
 
 # the contest rules and the random-entry controls: never retired (SR = random shorts and L7 = random limit buys added
 # 2026-12-10, after L7 was retired "to make room": a control that can be retired is no yardstick)
 CONTROLS = ("A", "Y", "Z", "SR", "L7")
+
+
+LIVE_ONLY_GRACE_DAYS = 14   # panel G8 (2026-12-11): live-only strategies get this long before they can be retired to make room
+LIVE_ONLY_PROTECTED = 4      # at most this many at a time (the youngest)
+
+
+def live_only(s):
+    """No 90-day test can judge it (follows live trader feeds, or looks every minute): only live trades can."""
+    return s.get("family") == "smart_money" or s.get("check_every") not in (5, 15)
+
+
+def protected(strategies, today):
+    """Ids of live-only strategies still in their grace period (the LIVE_ONLY_PROTECTED youngest)."""
+    now = datetime.fromisoformat(today)
+    young = [s for s in strategies if s.get("status", "active") == "active" and live_only(s)
+             and (now - datetime.fromisoformat(s.get("added", today))).days < LIVE_ONLY_GRACE_DAYS]
+    young.sort(key=lambda s: (s.get("added", today), s["id"]), reverse=True)
+    return {s["id"] for s in young[:LIVE_ONLY_PROTECTED]}
 
 
 def weakest(strategies, live_by, past, today):
@@ -822,8 +842,9 @@ def weakest(strategies, live_by, past, today):
         if (L.get("closed") or 0) >= RETIRE_MIN_TRADES:
             return L.get("return_pct", 0)
         return (past.get(s["id"]) or {}).get("return_pct", 0)
+    safe = protected(strategies, today)
     pool = [s for s in strategies if s.get("status", "active") == "active" and s["id"] not in CONTROLS
-            and (now - datetime.fromisoformat(s.get("added", today))).days >= 3]
+            and s["id"] not in safe and (now - datetime.fromisoformat(s.get("added", today))).days >= 3]
     return min(pool, key=score) if pool else None
 
 

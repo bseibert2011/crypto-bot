@@ -70,13 +70,24 @@ def unjudgeable(s):
     return None
 
 
-def pick(doc, results, top):
+def kept_from(prev):
+    """Panel G6 (2026-12-11): the strategies the previous run found holding up, rescued or with a real entry edge (the
+    deep check's finalists) stay in the next run, even when their 90-day result drops them from the top. Chart, exit
+    and rescue versions (BE1@4h, X~exit) keep their base strategy (BE1, X), which brings the versions back."""
+    ids = [r["id"] for r in prev.get("results", []) if r.get("holds_up")]
+    ids += [x.get("parent") or x["id"] for x in prev.get("rescue", []) if x.get("rescued")]
+    ids += [e["id"] for e in prev.get("edge_check", []) if "the entry adds" in e.get("verdict", "")]
+    return list(dict.fromkeys(i.split("@")[0].split("~")[0] for i in ids if i))
+
+
+def pick(doc, results, top, keep=()):
     """The contest rules, the random controls, strategies marked "long_check": true (rare-trade ideas the 90 days
     can't judge, tested here whatever their 90-day result) and the daily job's best active strategies: one per entry
     idea (the best 90-day one), up to `top`. Returns (strategies to test, [(strategy, why it can't be checked)])."""
     act = {s["id"]: s for s in doc["strategies"] if s.get("status", "active") == "active"}
     skipped = [(s, unjudgeable(s)) for s in act.values() if unjudgeable(s)]
     forced = [i for i, s in act.items() if s.get("long_check") and i not in CONTROLS and not unjudgeable(s)]
+    forced += [i for i in keep if i in act and i not in forced and i not in CONTROLS and not unjudgeable(act[i])]
     seen, ids = {entry_key(act[i]) for i in forced}, []
     for r in sorted(results, key=lambda r: -r.get("return_pct", -999)):
         s = act.get(r["id"])
@@ -152,16 +163,49 @@ def verdict(per, pf, closed):
             "status": "holds up" if ok else ("too few trades to judge yet" if not judged else "fails")}
 
 
-def holds(per, pf, closed):
+def in_sample(per, chosen):
+    """Marks each period that overlaps the data the strategy was picked on (its "chosen_on" window) and returns the
+    periods left to judge it on (Brandon/panel G1, 2026-12-11)."""
+    if not chosen or not chosen.get("from") or not chosen.get("to"):
+        return per
+    a, z = chosen["from"], chosen["to"] + "T23:59:59Z"
+    for c in per:
+        c["in_sample"] = c["from"] < z and c["to"] > a
+    return [c for c in per if not c["in_sample"]]
+
+
+def without_best(per):
+    """Panel G2 (2026-12-11): the average 6-month return over the unseen periods it traded in, with its single best one
+    removed; with fewer than 2 such periods, over all the periods it traded in, best removed. None if under 2."""
+    act = [c for c in per if c.get("n", SAT_OUT) >= SAT_OUT]
+    pool = [c for c in act if not c.get("overlaps_90d")]
+    if len(pool) < 2:
+        pool = act
+    if len(pool) < 2:
+        return None
+    xs = sorted(c["return_pct"] for c in pool)[:-1]
+    return round(sum(xs) / len(xs), 1)
+
+
+def holds(per, pf, closed, chosen=None):
     """The full rule: verdict() AND, over the periods that don't overlap the 90-day test the strategy was picked on
     (and that it traded in): profit in all but one and a profit on average (two tiny wins and one big loss don't
-    pass), so a strategy can't pass just by fitting the recent market (Claude's decision 2026-12-09)."""
-    v, u = verdict(per, pf, closed), unseen(per)
-    if v["holds_up"]:
+    pass), so a strategy can't pass just by fitting the recent market (Claude's decision 2026-12-09); AND still a
+    profit on average with its single best period removed (panel G2, 2026-12-11: one +149% half-year carried BE1@4h).
+    chosen: the strategy's "chosen_on" window; periods inside it are left out (G1); under 2 left: forward test only."""
+    judged = in_sample(per, chosen)
+    v, u = verdict(judged, pf, closed), unseen(judged)
+    v["best_removed_avg_pct"] = without_best(judged)
+    v["in_sample_periods"] = len(per) - len(judged)
+    if len(judged) < 2:
+        v.update(holds_up=False, status="in-sample: forward test only")
+    elif v["holds_up"]:
         if u["unseen_periods"] == 0:
             v.update(holds_up=False, status="only traded in the period it was picked on")
         elif not (u["unseen_profitable"] >= max(1, u["unseen_periods"] - 1) and (u["unseen_avg_pct"] or 0) > 0):
             v.update(holds_up=False, status="fails on the periods it wasn't picked on")
+        elif (v["best_removed_avg_pct"] or 0) <= 0:
+            v.update(holds_up=False, status="loses without its best period")
     return {**v, **u}
 
 
@@ -265,9 +309,45 @@ TWIN_HOURS = (3, 7, 14, 16, 20)
 EDGE_MARGIN = 0.2            # % per trade the entry must add over random entries with the same exit
 
 
-def twins(s, n_trades, n_coins, days):
+STEP_MIN = 15                # the 2-year and deep checks step every 15 minutes: 5-minute strategies look every 15 too
+TWIN_MIN = 20                # a period/year whose random twin closed fewer trades isn't judged for "beats random"
+
+
+def coin_days(bars, start, end):
+    """{coin: set of UTC days with a candle in [start, end)}: when the engine can look at each coin."""
+    a, z = iso(start), iso(end)
+    return {s: {x["t"][:10] for x in v if a <= x["t"] < z} for s, v in bars.items()}
+
+
+def tradable(s, symbols, base_p=None):
+    """The coins this strategy can trade (engine.step): its own coin list, and only coins with a Coinbase perpetual
+    when its venue is cb_futures (the house venue)."""
+    from bot.lab import venue
+    from bot.lab.variants import params_for
+    p = params_for(s, base_p or {})
+    return [c for c in symbols if (not p.get("coins") or c in p["coins"])
+            and (p.get("venue") != "cb_futures" or venue.listed(c))]
+
+
+def twin_looks(s, days_by_coin, states=None, base_p=None):
+    """How many times the engine lets this strategy look for an entry: one look per tradable coin per 15-minute step
+    on days the coin has candles, only on days in its market states ("states") and in its trading hours. Not
+    counted: "when", "regime" and the family's own gates (the twin's saved trade count shows what's left)."""
+    from bot.lab.sessions import SESSIONS
+    st = s.get("set") or {}
+    ok = None if not st.get("states") else {d for d, x in (states or {}).items() if x in st["states"]}
+    can = set(tradable(s, list(days_by_coin), base_p))
+    days = sum(len(d if ok is None else d & ok) for c, d in days_by_coin.items() if c in can)
+    hrs = st.get("hours")
+    share = 1.0 if not hrs else sum(b - a for k, _, a, b in SESSIONS if k in hrs) / 24
+    return days * 1440 / STEP_MIN * share
+
+
+def twins(s, n_trades, n_coins=None, days=None, looks=None):
+    """looks: from twin_looks() (how the engine actually steps); else days x 96 steps x coins (no venue/state gates)."""
     st = s.get("set", {})
-    looks = days * 24 * 60 / s.get("check_every", 15) * (len(st.get("coins") or []) or n_coins)
+    if looks is None:
+        looks = days * 1440 / STEP_MIN * (len(st.get("coins") or []) or n_coins)
     out = [{**s, "id": f"{s['id']}~random", "name": f"{s['name']} · random entries", "family": "random",
             "twin_of": s["id"], "twin": "random entries, same exit",
             "set": {**st, "rand_pct": max(n_trades / max(looks, 1), 1e-5), "rand_seed": 7}}]
@@ -278,25 +358,38 @@ def twins(s, n_trades, n_coins, days):
     return out
 
 
+def closed_n(trs):
+    """Closed trades with a result (what per_trade averages over)."""
+    return sum(1 for t in trs if t.get("side") in ("sell", "cover") and t.get("pnl_pct") is not None)
+
+
 def per_trade(trs):
     """Average result per closed trade, in % after costs (None if none)."""
     xs = [t["pnl_pct"] for t in trs if t.get("side") in ("sell", "cover") and t.get("pnl_pct") is not None]
     return round(sum(xs) / len(xs) * 100, 2) if xs else None
 
 
-def edge_verdict(own, rand, own_per, rand_per, hours):
-    """own/rand: per-trade % over all periods; own_per/rand_per: per period; hours: per-trade % of the other hours."""
-    if own is None or rand is None:
+def edge_verdict(own, rand, own_per, rand_per, hours, rand_n=None):
+    """own/rand: per-trade % over all periods; own_per/rand_per: per period; hours: per-trade % of the other hours.
+    rand_n: the random twin's closed trades per period (None: all judged); a period where the twin closed fewer than
+    TWIN_MIN isn't judged for "beats random" (panel G3, 2026-12-11)."""
+    if own is None or rand is None or (rand_n is not None and sum(rand_n) < TWIN_MIN):
         return "not enough trades to compare"
-    beats = sum(1 for a, b in zip(own_per, rand_per) if a is not None and b is not None and a > b)
+    ok = [rand_n is None or (k < len(rand_n) and rand_n[k] >= TWIN_MIN) for k in range(len(own_per))]
+    pairs = [(a, b) for (a, b), j in zip(zip(own_per, rand_per), ok) if j and a is not None and b is not None]
+    beats, nj = sum(1 for a, b in pairs if a > b), len(pairs)
     msg = []
     if own <= 0:
         msg.append(f"loses {own:+.2f}% a trade here (random entries with the same exit: {rand:+.2f}%)")
-    elif own - rand >= EDGE_MARGIN and beats >= len(own_per) - 1:
-        msg.append(f"the entry adds {own - rand:+.2f}% a trade over random entries with the same exit (better in {beats} of {len(own_per)} periods)")
+    elif own - rand >= EDGE_MARGIN and nj >= 2 and beats >= nj - 1:
+        msg.append(f"the entry adds {own - rand:+.2f}% a trade over random entries with the same exit (better in {beats} of {nj} periods"
+                   + (")" if nj == len(own_per) else f" judged; {len(own_per) - nj} with under {TWIN_MIN} random trades not judged)"))
+    elif own - rand >= EDGE_MARGIN and nj < 2:
+        msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but the random "
+                   f"twin made {TWIN_MIN}+ trades in only {nj} of {len(own_per)} periods: not judged")
     elif own - rand >= EDGE_MARGIN:          # wording fixed 2026-12-10: it does beat random on average, just not steadily
         msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but only in "
-                   f"{beats} of {len(own_per)} periods: not steady enough to call an edge")
+                   f"{beats} of {nj} periods: not steady enough to call an edge")
     else:
         msg.append(f"random entries with the same exit do about as well ({rand:+.2f}% vs {own:+.2f}% a trade): the profit comes "
                    "from the exit or the market's direction, not the entry")
@@ -431,8 +524,10 @@ def write(out, folder):
     (folder / "results.json").write_text(json.dumps(out, indent=1, default=str))
     rows = out["results"]
     nc = out.get("n_coins", out.get("coins"))
+    nc = f"{out['n_listed']} coins with a Coinbase perpetual (of {nc} watched; the rest only feed market context)" \
+        if out.get("n_listed") is not None else f"{nc} coins"
     lines = ["# The 2-year check", "",
-             f"{out['days']} days of 15-minute Coinbase prices ({out['from'][:10]} to {out['to'][:10]}), {nc} coins, "
+             f"{out['days']} days of 15-minute Coinbase prices ({out['from'][:10]} to {out['to'][:10]}), {nc}, "
              "same engine, fees and slippage as the daily 90-day test, split into four 6-month periods. Each period starts "
              "fresh with $500 (otherwise the house rules end a strategy for good after one bad stretch). A strategy holds "
              "up if, among the periods it traded in (5+ trades; a strategy for one kind of market may sit some out "
@@ -451,7 +546,8 @@ def write(out, folder):
              + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Holds up |", "|---" * (9 + PERIODS) + "|"]
     for r in rows:
         r90 = "—" if r.get("return_90d") is None else f"{r['return_90d']:+.1f}%"
-        per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){'*' if c.get('overlaps_90d') else ''}" for c in r["periods"])
+        per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){'*' if c.get('overlaps_90d') else ''}"
+                         f"{' in-sample' if c.get('in_sample') else ''}" for c in r["periods"])
         un = "—" if r.get("unseen_avg_pct") is None else f"{r['unseen_avg_pct']:+.1f}% / {r['unseen_profitable']} of {r['unseen_periods']}"
         ev = f"{r.get('evidence', '—')} ({r['unseen_t']})" if r.get("unseen_t") is not None else r.get("evidence", "—")
         cw = f"{r['coins_won']} of {r['coins_traded']}" if r.get("coins_traded") else "—"
@@ -499,9 +595,12 @@ def write(out, folder):
                   "| Strategy | Per trade | Random entries, same exit | Per period: it / random | Other hours | Beta to BTC | Costs doubled: per 6 months / per trade | Verdict |",
                   "|---|---|---|---|---|---|---|---|"]
         for e in out["edge_check"]:
-            per = ", ".join(f"{pc(a)} / {pc(b)}" for a, b in zip(e["own_periods"], e["random_periods"]))
+            rn = e.get("random_periods_n") or [None] * len(e["own_periods"])
+            per = ", ".join(f"{pc(a)} / {pc(b)}" + ("" if n is None else f" ({n}{'' if n >= TWIN_MIN else ', not judged'})")
+                            for a, b, n in zip(e["own_periods"], e["random_periods"], rn))
             hrs = ", ".join(f"{k.split('at ')[-1]}: {pc(v)}" for k, v in e["hours"].items()) or "—"
-            lines.append(f"| {e['id']}. {e['name'][:60]} | {pc(e['own'])} | {pc(e['random'])} | {per} | {hrs} | "
+            lines.append(f"| {e['id']}. {e['name'][:60]} | {pc(e['own'])} | {pc(e['random'])}"
+                         f"{'' if e.get('random_n') is None else ' (' + str(e['random_n']) + ' trades)'} | {per} | {hrs} | "
                          f"{'—' if e['beta_btc'] is None else e['beta_btc']} | "
                          f"{'—' if e.get('double_cost_avg') is None else format(e['double_cost_avg'], '+.1f') + '%'} / "
                          f"{pc(e.get('double_cost_per_trade'))} | {e['verdict']} |")
@@ -552,7 +651,11 @@ def main():
         window = (b90.get("from"), b90.get("to"))
     except (OSError, ValueError):
         window = None
-    variants, skipped = pick(doc, past, a.top)
+    try:
+        prev = json.loads((lab / "longcheck" / "results.json").read_text())
+    except (OSError, ValueError):
+        prev = {}
+    variants, skipped = pick(doc, past, a.top, keep=kept_from(prev))
     variants += chart_versions(variants)
     ret90 = {r["id"]: r.get("return_pct") for r in past}
     base_p = json.loads((ROOT / "config" / "params.json").read_text())
@@ -608,7 +711,7 @@ def main():
                      "unseen_t": ut, "evidence": scorecard.evidence(ut), "coins_won": cw, "coins_traded": ct,
                      "regimes": br, "regime_note": regime.summary(br),
                      "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
-                     "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n)})
+                     "closed": n, "profit_factor": pf, "periods": per, **holds(per, pf, n, v.get("chosen_on"))})
     rows.sort(key=lambda r: (not r["holds_up"], -r["avg_period_return_pct"]))
     # why the failures fail, and one honest rescue attempt each: the fix is chosen on periods 1-2 only, then the
     # fixed version must pass the full rule AND make money on average in periods 3-4, which it wasn't fixed on
@@ -661,19 +764,20 @@ def main():
             for c, o in zip(per, overlaps(per, window)):
                 c["overlaps_90d"] = o
             pf, n = pooled([pr["trades"][v["id"]] for pr in rp])
-            h = holds(per, pf, n)
-            later = [c["return_pct"] for c in per[2:] if c["n"] >= SAT_OUT]
+            h = holds(per, pf, n, v.get("chosen_on"))
+            later = [c["return_pct"] for c in per[2:] if c["n"] >= SAT_OUT and not c.get("in_sample")]
             ok = h["holds_up"] and bool(later) and sum(later) / len(later) > 0
             rescued_rows.append({"id": v["id"], "parent": v["parent"], "fix": v["fix"], "periods": per, "closed": n,
                                  "profit_factor": pf, "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
-                                 **h, "rescued": ok, "strategy": {k: v[k] for k in ("id", "name", "family", "check_every", "set", "parent", "fix")}})
+                                 **h, "rescued": ok, "strategy": {k: v[k] for k in ("id", "name", "family", "check_every", "set", "parent", "fix", "chosen_on") if k in v}})
     # the winners (holding up or rescued) next to their twins
     cands = [by_id[r["id"]] for r in rows if r["holds_up"] and r["id"] not in CONTROLS] + \
             [x["strategy"] for x in rescued_rows if x["rescued"]]
     edge_rows = []
     if cands:
         n_of = {r["id"]: r["closed"] for r in rows} | {x["id"]: x["closed"] for x in rescued_rows}
-        tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), len(bars), a.days)]
+        days_by = coin_days(bars, first, end)
+        tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), looks=twin_looks(c, days_by, reg, base_p))]
         tw += [{**c, "id": f"{c['id']}~2xcost", "name": f"{c['name']} · costs doubled", "twin_of": c["id"],
                 "twin": "costs doubled", "family": c["family"], "set": {**c.get("set", {}), "cost_x": 2.0}} for c in cands]
         print(f"edge check: {len(cands)} winners, {len(tw)} twins", flush=True)
@@ -686,6 +790,7 @@ def main():
             trs = lambda vid: [pr["trades"].get(vid, []) for pr in ep]
             own_per, rid = [per_trade(t) for t in trs(c["id"])], f"{c['id']}~random"
             rand_per = [per_trade(t) for t in trs(rid)]
+            rand_n = [closed_n(t) for t in trs(rid)]
             own, rand = per_trade(sum(trs(c["id"]), [])), per_trade(sum(trs(rid), []))
             hrs = [t for t in tw if t["twin_of"] == c["id"] and t["family"] != "random" and t["twin"] != "costs doubled"]
             dbl = [pr["results"] for pr in ep]
@@ -695,13 +800,15 @@ def main():
             betas = [((({x["id"]: x for x in pr["results"]}.get(c["id"]) or {}).get("score") or {}).get("beta_btc")) for pr in ep]
             betas = [b for b in betas if b is not None]
             edge_rows.append({"id": c["id"], "name": c["name"], "own": own, "random": rand, "own_periods": own_per,
+                              "random_n": sum(rand_n), "random_periods_n": rand_n,
                               "random_periods": rand_per, "hours": hours,
                               "beta_btc": round(sum(betas) / len(betas), 2) if betas else None,
                               "double_cost_avg": round(sum(dbl) / len(dbl), 1) if dbl else None,
                               "double_cost_per_trade": per_trade(sum(trs(f"{c['id']}~2xcost"), [])),
-                              "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()))})
+                              "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()), rand_n)})
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
-           "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars), "venue": venue.info(),
+           "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars),
+           "n_listed": len(tradable({"id": "_", "set": {}}, sorted(bars), base_p)), "venue": venue.info(),
            "costly_coins": costly(sorted(bars)), "commit": code_commit(), "window_90d": list(window) if window else None,
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
            "rescue": rescued_rows, "edge_check": edge_rows,

@@ -54,6 +54,12 @@ can't be fitted after the fact), builds it, and logs it.
     coin and every year?
 20. Who is on the other side of our exits? Do our stops and trails sell into dips that come back (random entries must
     lose only their costs; ours lost 0.6% a trade more)? Is an exit "improvement" picked on the same data it's shown on?
+21. Does a pass rest on one lucky stretch, or on a yardstick that barely traded? Would it still make money with its
+    best period removed, and did the random twin it "beat" make enough trades to compare (panel 2026-12-11: BE1@4h's
+    2-year pass was one +149% half-year on 22 trades; MS1's random twin made +10.13% a trade on a handful of trades)?
+22. How much of a strategy's profit is just the market's direction? Would it make money in a year Bitcoin went nowhere,
+    and does it beat random entries of the same side, in the same kinds of market (panel 2026-12-11: between half and
+    all of our long strategies' since-2020 profit is the years Bitcoin rose)?
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

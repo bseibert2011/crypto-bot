@@ -185,34 +185,6 @@
   "fix": "only in up markets"
  },
  {
-  "id": "MS3~exit",
-  "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets \u00b7 exit: target 3R, stop x2",
-  "family": "vol_spike",
-  "check_every": 5,
-  "set": {
-   "spike_pct": 0.02,
-   "spike_vol": 5.0,
-   "stop_atr": 0.0,
-   "stop_max": 0.16,
-   "position_pct": 0.165,
-   "max_positions": 2,
-   "fee": 0.0005,
-   "take_profit_r": 3.0,
-   "trail_start_r": 99,
-   "time_stop_hours": 48,
-   "time_stop_min_gain": 1.0,
-   "stop_min": 0.08,
-   "fixed_stop": true,
-   "breakeven_r": null,
-   "states": [
-    "bull",
-    "sideways"
-   ]
-  },
-  "parent": "MS3",
-  "fix": "exit: target 3R, stop x2"
- },
- {
   "id": "BE1@4h",
   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart",
   "family": "momentum",

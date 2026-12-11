@@ -1342,5 +1342,21 @@
   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only",
   "reason": "made money in both halves of the 90-day test (+27.8%, 73 trades, profit factor 1.58; last 30 days on its own: $+2399.73 over 38 trades, profit factor 1.93)",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "RS121103",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart",
+  "reason": "idea panel: its 2-year pass rested on one +149% half-year (22 trades); without it the other periods average -6.7% per 6 months, and since 2020 it made money in only 2 of 7 years. New rule: a strategy must still make money with its best period removed.",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "changed",
+  "id": "MS1, MS2, MS3, G6",
+  "name": "market specialists and the flush-bounce filter",
+  "reason": "idea panel: their filters were chosen after seeing the deep check's 2020-2026 results, then judged by that same check (MS2 'lasts 6 of 6 years'). They now carry chosen_on, so those years don't count for them: forward trades and an unseen-coins test (P12110101) decide.",
+  "by": "Claude (idea panel)"
  }
 ]

@@ -239,9 +239,9 @@
    "data": "cached 15-minute candles before the 90-day window",
    "status": "proposed",
    "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days).",
-   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued.",
+   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued. 2026-12-11: the skeptic folded the auditor's calibration test in here: run ~20 random-seed copies of Y and SR through the same 2-year rules with the same number of tries a real strategy gets (3 chart sizes, up to 2 rescues, H48), with and without costs, and raise the bar until under 5% of them pass. Queued; today's build first fixes the random twins it would rely on.",
    "added": "2026-12-09",
-   "updated": "2026-12-10"
+   "updated": "2026-12-11"
   },
   {
    "id": "P12100101",
@@ -250,9 +250,9 @@
    "data": "existing 15-minute candles (no new data)",
    "status": "testing",
    "rule": "Frozen 2026-12-10 before any result, one setting only (no 36/72 h or 6/10% stops before the verdict): stop_min = stop_max = 8% (fixed_stop: a family's own stop is ignored), trail_start_r 99 (no trailing), no take_profit_r, no breakeven, time_stop_hours 48 with time_stop_min_gain 9.99 (always closes at 48 h), position_pct halved, max_positions doubled. Applied in the 2-year check as '<ID>~H48' to one version per entry idea among the checked strategies, plus random controls Y~H48 (longs) and SR~H48 (shorts). Verdict: (a) exits are the leak if the average of Y~H48 and SR~H48 loses no more than 0.55% a trade (costs + 0.15%) over 2 years, vs Y's -1.03% today; (b) H48 is the better default exit if it beats the same entry's own exits per trade in at least 2/3 of entries, by +0.30% a trade or more on average, over the unseen periods 1-3; (c) an entry counts as real only if its H48 version beats the same-side random twin with H48 by +0.20% a trade or more in 4 of 4 periods (4, not 3: a placebo cleared 3 of 4).",
-   "result": "First 2-year run (2026-12-10 13:12Z, code b490e7a, with the corrected costs), verdicts by the frozen rules: (a) FAILED narrowly: random entries held 48 h lose -0.57% a trade (longs -0.74%, shorts -0.40%) vs the -0.55% line. Note: with the PEPE/SHIB cost fix, random longs with the normal exits now lose -0.55% a trade, not -1.03%, so the panel's 'exits lose 0.6% beyond costs' was partly the cost bug; the default exits are not the big leak for random entries. (b) FAILED: H48 beat the own exits on the unseen periods for 11 of 19 entries (need 2/3), +0.15% a trade on average; it helps long entries (+0.34% on average, 10 entries: flush bounce +0.92%, volume spikes +0.79%/+1.16%, momentum +0.58%) and not shorts (-0.06%, 9 entries). (c) 4 entries beat random entries held the same way by +0.20%+ in all 4 periods: W120901 (volume spike when the VIX falls) +0.78% a trade (238 trades, unseen +0.83%), BE1 (momentum) +0.69% (429, +0.73%), S120708 (volume spike) +0.38% (350, +0.43%) and UC4 (the 11 AM placebo short) +1.08% (201, +0.74%). With ~19 entries tried, ~1 would pass by luck; a placebo passing is a warning. These four go to the deep check since 2020 next.",
+   "result": "First 2-year run (2026-12-10 13:12Z, code b490e7a, with the corrected costs), verdicts by the frozen rules: (a) FAILED narrowly: random entries held 48 h lose -0.57% a trade (longs -0.74%, shorts -0.40%) vs the -0.55% line. Note: with the PEPE/SHIB cost fix, random longs with the normal exits now lose -0.55% a trade, not -1.03%, so the panel's 'exits lose 0.6% beyond costs' was partly the cost bug; the default exits are not the big leak for random entries. (b) FAILED: H48 beat the own exits on the unseen periods for 11 of 19 entries (need 2/3), +0.15% a trade on average; it helps long entries (+0.34% on average, 10 entries: flush bounce +0.92%, volume spikes +0.79%/+1.16%, momentum +0.58%) and not shorts (-0.06%, 9 entries). (c) 4 entries beat random entries held the same way by +0.20%+ in all 4 periods: W120901 (volume spike when the VIX falls) +0.78% a trade (238 trades, unseen +0.83%), BE1 (momentum) +0.69% (429, +0.73%), S120708 (volume spike) +0.38% (350, +0.43%) and UC4 (the 11 AM placebo short) +1.08% (201, +0.74%). With ~19 entries tried, ~1 would pass by luck; a placebo passing is a warning. These four go to the deep check since 2020 next. 2026-12-11 rerun (2-year check 05:04Z, window shifted by a day): (a) random longs held 48 h -0.71% a trade, random shorts -0.29%, average -0.50%: now inside the 0.55% line. The verdict stays as first recorded (failed narrowly); a line crossed by a one-day shift means 'too close to call', not a pass. (c) 3 entries beat their same-side random twin by +0.20% in 4 of 4 periods: BE1, W120901 and UC4/RS121004 (the 11 AM placebo, which lost every year 2020-2024 in the deep check). W121002 missed by 0.03% in period 1; S120708 wasn't in the run (dropped by the 90-day ranking: fixed today, panel G6).",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-11"
   },
   {
    "id": "P12100102",
@@ -338,6 +338,83 @@
    "data": "candles",
    "status": "collecting",
    "rule": "Fixed before testing (Claude, 2026-12-11): each day, from hourly closes known before that day, take every 1% rise in the 10-11 AM ET candle (NYSE days, BTC/ETH/SOL/XRP, XRP skipped Jan 2021-Jul 2023) whose 48 h window ended within the last 120 days; open_fade = their average 48 h move. Trade the 11 AM short (UC4 rules with the rescue exit) only on days with open_fade < 0 and at least 15 such rises. Judge: deep check 2020-2026 year by year vs the same short without the detector and vs random entries; plus forward paper trades from 2026-12-11. The detector was designed after seeing the yearly table, so only forward trades are clean evidence.",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110101",
+   "idea": "Unseen-coins and unseen-years test of the market-state switches (MS1-MS3: bull-only gates chosen from the deep check's 2020-2026 split)",
+   "why": "Root-cause analysis 2026-12-11: MS1-MS3 were judged 'lasts'/'holds up' on the same data their gates were picked on. MS2's bull-day trades are its parent's bull-day trades (+1.13% vs +1.12% a trade), so the deep check pass is close to guaranteed by construction; on the 2-year check's other coins MS2 loses on bull days (-0.10% a trade, 141 trades).",
+   "data": "cached Coinbase 15-minute candles; bot/lab/regime.py states (Bitcoin closes before each day only)",
+   "status": "proposed",
+   "rule": "Frozen 2026-12-11 before any result (analyst, corrected by the skeptic). Strategies: MS1, MS2, MS3 with their gates, next to their un-gated parents (BE1@4h, S120720@4h~exit, W120901~H48~no-vix_day) and random twins with the same exit and the same gate (seed 7, twin rate from twin_looks). Data A: 2020-01-10 to 2024-12-10 on the coins of the 2-year check that are not in the deep check and have a listed Coinbase perpetual (BNB, ENA, HBAR, HYPE, NEAR, ONDO, PEPE, SHIB, SUI, XLM, ZEC; each joins when its history starts). Data B (unseen in time): mid-2017 to 2019-12-31 on BTC, ETH, LTC, BCH. Pass for each MS strategy, on A and on B separately: (a) 100+ closed trades (fewer: 'untestable, forward only', not a pass); (b) a profit per trade after costs; (c) beats its gated random twin by +0.30% a trade overall and in 3+ of the years it traded (5+ trades and 20+ twin trades that year); (d) t-score of its trades vs the twin's average >= 2.4; (e) the parent makes at least +0.50% a trade more in the kept states than in the dropped states; (f) still a profit per trade with its best year removed. Otherwise fails: the gate is labelled 'picked on the deep check, not confirmed' and gets no single-state pass under docs/lab.md. No other coins, gates or thresholds before the verdict. Needs the twin-rate fix built 2026-12-11 first.",
+   "result": "",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110102",
+   "idea": "Agreement across our own strategy families: a coin where 3+ different entry families signalled the same side within 4 hours",
+   "why": "Several unrelated reasons at once may mean a forced or informed move. 90-day hint: shorts where 2+ other families also shorted moved +4.82% (36) / +9.78% (15) before costs, vs +0.47% / +1.81% alone.",
+   "data": "live lab entries (lab/live-trades.csv), no new source",
+   "status": "proposed",
+   "rule": "Frozen 2026-12-11: forward only (the 90-day hint comes from strategies picked on those same days, from only 22 separate days, so it is not evidence). Log at each live entry the number of distinct families (family field) that opened the same side on the same coin in the previous 4 hours. Judge after 30+ separate coin-days with 3+ families: shorts with 3+ families, held 48 h with a fixed 8% stop, must beat the coin's plain 4-hour-move baseline (shorts after a 4-hour fall of the same size) by +0.5% a trade before costs. Not built today.",
+   "result": "",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110103",
+   "idea": "Coinbase US margin switch: leveraged perp holders must cut size 3:30-4 PM ET on weekdays and before the weekend; buy BTC/ETH/SOL/XRP perps Friday 4 PM, sell Monday 10 AM",
+   "why": "Coinbase raises margin to the overnight level from 3:30 PM ET (help.coinbase.com, US derivatives leverage & margin): a fixed clock of forced selling on our own venue.",
+   "data": "Coinbase perp and spot candles",
+   "status": "failed",
+   "rule": "Not frozen (killed before testing).",
+   "result": "Killed by the skeptic 2026-12-11: one bet per weekend, ~70 events since the perps launched (mid-2025); our own random longs entered 4-6 PM ET lost 0.64% before costs (n=65); the US-close fade at 4 PM (P12090101) failed; weekday x New York hour is already a big-move feature (P12090102). Needs perp price history we don't collect.",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110104",
+   "idea": "Year-end tax-loss selling: short the 8 worst coins of the year from Dec 17 to Dec 31, then buy them to Jan 10",
+   "why": "US holders sell losers in late December, less in early January (Cong, Landsman, Maydew & Rabetti, J. Accounting & Economics 2023). Bitcoin is down ~46% this year.",
+   "data": "daily closes",
+   "status": "parked",
+   "rule": "Not frozen.",
+   "result": "Parked by the skeptic 2026-12-11: 6 events since 2020 and the 8 coins of a year are one bet; crypto has no wash-sale rule as far as we know, so sellers can buy straight back; many of the worst coins have no listed perpetual. Could be a calendar feature later (days to Dec 31 with year-to-date rank).",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110105",
+   "idea": "CME monthly expiry / CF Benchmarks hour (10-11 AM ET, last Friday of the month): buy BTC/ETH at 11 AM after a 0.5% fall in that hour",
+   "why": "Cash-and-carry funds settle at the benchmark rate at a fixed hour.",
+   "data": "candles + CME calendar",
+   "status": "failed",
+   "rule": "Not frozen (killed before testing).",
+   "result": "Killed by the skeptic 2026-12-11: ~1 event a month; splitting RS121004 (the 11 AM placebo short) by expiry Fridays leaves ~10 of 217 trades and would be data mining of a failed placebo; the 11 AM hour is already being forward-tested in C12101101.",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110106",
+   "idea": "Funding-time timing: a long that fires in the 30 minutes before 00/08/16 UTC waits until 10 minutes after",
+   "why": "traders who'd pay funding close before the funding time and reopen after",
+   "data": "calendar",
+   "status": "failed",
+   "rule": "Not frozen (killed before testing).",
+   "result": "Killed by the skeptic 2026-12-11: ~1/16 of entries fall in that window and the effect is 2-10 bp, so 0.1-0.6 bp a trade on average: can't change any verdict. Funding levels are Grok's ground.",
+   "added": "2026-12-11",
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "P12110107",
+   "idea": "Capital-gains overhang (disposition effect): short coins far below their 60-day volume-weighted average price after an 8%+ 3-day rise; buy the mirror",
+   "why": "holders sell at breakeven (Grinblatt & Han 2005; same effect reported for Bitcoin, arXiv 2010.12415)",
+   "data": "daily candles",
+   "status": "parked",
+   "rule": "Not frozen.",
+   "result": "Parked by the skeptic 2026-12-11: close to the existing price-vs-50-day-average feature combined with the 3-day change (ma50 + ret3), testable as conditions without new code; not a new strategy.",
    "added": "2026-12-11",
    "updated": "2026-12-11"
   }

@@ -16,7 +16,8 @@ from pathlib import Path
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
-from bot.lab.longcheck import CONTROLS, H48, chart_versions, per_trade, slice_bars, slow_entry_real, twins, unjudgeable
+from bot.lab.longcheck import (CONTROLS, H48, TWIN_MIN, chart_versions, closed_n, coin_days, per_trade, slice_bars,
+                                slow_entry_real, tradable, twin_looks, twins, unjudgeable)
 from bot.lab.variants import load
 from bot.lab import context, regime
 
@@ -145,24 +146,35 @@ def btc_change(rows, a, b):
     return round((xs[-1] / xs[0] - 1) * 100, 1) if len(xs) > 1 else None
 
 
-def verdict(yrs):
-    """yrs: [{"ret", "n", "own", "rand", "btc"}] per year."""
+def verdict(yrs, chosen=None):
+    """yrs: [{"year", "ret", "n", "own", "rand", "rand_n", "btc"}] per year. A year whose random twin closed fewer than
+    TWIN_MIN trades isn't judged for "beats random" (rand_n missing: judged). chosen: the strategy's "chosen_on"
+    window; years overlapping it are marked "in_sample" and left out (panel G1, 2026-12-11)."""
+    if chosen and chosen.get("from") and chosen.get("to"):
+        for y in yrs:
+            y["in_sample"] = str(y["year"]) <= chosen["to"][:4] and str(y["year"]) >= chosen["from"][:4]
+        n_in = sum(1 for y in yrs if y["in_sample"])
+        yrs = [y for y in yrs if not y["in_sample"]]
+        if len(yrs) < 2:
+            return f"in-sample: forward test only (picked on {chosen['from']} to {chosen['to']}, {n_in} years in it)"
     if yrs and all(y["n"] == 0 for y in yrs) and any(y.get("rand") is not None for y in yrs):
         return "never fired here while its random twin traded: missing data or context in this test, not a result"
     act = [y for y in yrs if y["n"] >= MIN_TRADES]
     if len(act) < 3:
         return "too few years with trades to judge"
     won = [y for y in act if y["ret"] > 0]
-    beat = sum(1 for y in act if y["own"] is not None and y["rand"] is not None and y["own"] > y["rand"])
+    judged = [y for y in act if y["own"] is not None and y["rand"] is not None and y.get("rand_n", TWIN_MIN) >= TWIN_MIN]
+    beat = sum(1 for y in judged if y["own"] > y["rand"])
+    nj = "" if len(judged) == len(act) else f" (of {len(judged)} years with {TWIN_MIN}+ random trades)"
     up = [y for y in act if (y["btc"] or 0) > 0]
     down = [y for y in act if (y["btc"] or 0) <= 0]
     w_up, w_down = sum(1 for y in up if y["ret"] > 0), sum(1 for y in down if y["ret"] > 0)
     mood = f"made money in {w_up} of {len(up)} years Bitcoin rose and {w_down} of {len(down)} years it fell"
-    if len(won) >= len(act) - 1 and beat >= len(act) - 1:
-        return f"lasts: made money in {len(won)} of {len(act)} years and beat random entries in {beat}; {mood}"
+    if len(won) >= len(act) - 1 and len(judged) >= 2 and beat >= len(judged) - 1:
+        return f"lasts: made money in {len(won)} of {len(act)} years and beat random entries in {beat}{nj}; {mood}"
     if len(won) <= len(act) / 2:
-        return f"doesn't last: made money in only {len(won)} of {len(act)} years, beat random entries in {beat}; {mood}"
-    return f"fits some markets only: made money in {len(won)} of {len(act)} years, beat random entries in {beat}; {mood}"
+        return f"doesn't last: made money in only {len(won)} of {len(act)} years, beat random entries in {beat}{nj}; {mood}"
+    return f"fits some markets only: made money in {len(won)} of {len(act)} years, beat random entries in {beat}{nj}; {mood}"
 
 
 def write(out, folder):
@@ -174,7 +186,9 @@ def write(out, folder):
              f"Run {out['at']} (code {out.get('commit', '?')}). The finalists (strategies of the 2-year check that hold "
              "up, were rescued, or whose entry beat random entries with the same exit) replayed year by year on 15-minute Coinbase prices since "
              f"{out['from'][:10]}, starting fresh each year, next to random entries with the same exit. Coins: "
-             f"{', '.join(out['coins'])} (a strategy with its own coin list uses only those; coins join the year they "
+             f"{', '.join(out.get('listed_coins') or out['coins'])} (with a Coinbase perpetual; "
+             f"{', '.join(sorted(set(out['coins']) - set(out.get('listed_coins') or out['coins']))) or 'none'} watched "
+             "for market context only; a strategy with its own coin list uses only those; coins join the year they "
              "were listed; coins that died are missing, which flatters old years a little). A year with fewer than "
              f"{MIN_TRADES} trades counts as sat out. Lasts = made money in all active years but one and beat random "
              "entries in all but one. Two years can be one kind of market; this is the test for that.", ""]
@@ -182,9 +196,13 @@ def write(out, folder):
     lines += [f"Bitcoin each year: " + ", ".join(f"{y}: {pc(b)}" for y, b in zip(out["years"], out["btc"])), "",
               f"| Strategy | {hdr} | Verdict |", "|---" * (len(out["years"]) + 2) + "|"]
     for r in out["rows"]:
-        cells = " | ".join(f"{pc(y['ret'])} ({y['n']}) · {pt(y['own'])} vs {pt(y['rand'])}" for y in r["years"])
+        cells = " | ".join(f"{pc(y['ret'])} ({y['n']}) · {pt(y['own'])} vs {pt(y['rand'])}"
+                           + ("" if y.get("rand_n") is None else f" ({y['rand_n']}{'' if y['rand_n'] >= TWIN_MIN else ', not judged'})")
+                           + (" in-sample" if y.get("in_sample") else "") for y in r["years"])
         lines.append(f"| {r['id']}. {r['name'][:60]} | {cells} | {r['verdict']} |")
-    lines += ["", "Each cell: the year's return (trades) · per trade vs random entries with the same exit, after costs.", "",
+    lines += ["", "Each cell: the year's return (trades) · per trade vs random entries with the same exit, after costs "
+              f"(random trades; under {TWIN_MIN}: not judged for beating random). In-sample: the year overlaps the data the "
+              "strategy was picked on (its chosen_on), left out of the verdict.", "",
               "## Bull, bear and sideways markets", "",
               "Per trade after costs (trades), by the market's state the day the trade was opened (bot/lab/regime.py; the "
               "first 200 days of history have no state).", "", "| Strategy | Bull / Bear / Sideways | Note |", "|---|---|---|"]
@@ -222,12 +240,16 @@ def main():
     bars = cache.bars(md, coins, START - timedelta(days=WARMUP_DAYS + 2), end, "15Min",
                       lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15)
     strats = [s for s, _ in cands]
-    tw = [t for s, n in cands for t in twins({**s, "family": s["family"]}, n / 2, len(coins), 365)
-          if t["family"] == "random"]                 # random entries with the same exit (hours are the 2-year check's job)
     yrs = years(START + timedelta(days=WARMUP_DAYS), end)
+    days_by = coin_days(bars, yrs[0][1], end)
+    span = sum((y1 - y0).days for _, y0, y1 in yrs) / 365
+    # random entries with the same exit (hours are the 2-year check's job): its 2-year trades / 2 a year, spread over the
+    # looks the engine really gives it (15-minute steps, coins with a perpetual, its market states; panel G4)
     btc_long = cache.bars(md, ["BTC/USD"], START - timedelta(days=WARMUP_DAYS + 212), end, "15Min",
                           lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15).get("BTC/USD")
     reg = regime.daily(btc_long or bars.get("BTC/USD") or [])
+    tw = [t for s, n in cands for t in twins(s, n / 2 * span, looks=twin_looks(s, days_by, reg, base_p))
+          if t["family"] == "random"]
     tl = deep_timeline(md, coins, bars, START, end, log=lambda m: print(m, flush=True))
     res = []
     for y, y0, y1 in yrs:
@@ -242,9 +264,10 @@ def main():
             r = {x["id"]: x for x in pr["results"]}.get(s["id"]) or {}
             per.append({"year": y, "ret": round(r.get("return_pct") or 0.0, 1), "n": r.get("closed") or 0,
                         "pf": r.get("profit_factor"), "own": per_trade(pr["trades"].get(s["id"], [])),
-                        "rand": per_trade(pr["trades"].get(f"{s['id']}~random", [])), "btc": b})
+                        "rand": per_trade(pr["trades"].get(f"{s['id']}~random", [])),
+                        "rand_n": closed_n(pr["trades"].get(f"{s['id']}~random", [])), "btc": b})
         br = regime.by_regime([pr["trades"].get(s["id"], []) for pr in res], reg)
-        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": verdict(per), "regimes": br,
+        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": verdict(per, s.get("chosen_on")), "regimes": br,
                      "regime_note": regime.summary(br)})
         print(f"  {s['id']}: {rows[-1]['verdict']}", flush=True)
     try:
@@ -253,6 +276,7 @@ def main():
     except OSError:
         commit = "?"
     out = {"at": iso(datetime.now(timezone.utc)), "from": iso(yrs[0][1]), "to": iso(end), "coins": coins,
+           "listed_coins": tradable({"id": "_", "set": {}}, coins, base_p),
            "years": [y for y, _, _ in yrs], "btc": btc, "rows": rows, "commit": commit,
            "longcheck": longcheck_source(lab),
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped]}

@@ -190,6 +190,10 @@ Every number uses finished days only, so the past test never peeks ahead. How it
   and also losing in the 90-day test (profit factor under 1). At 90 strategies (MAX_ACTIVE), the weakest one 3+ days old makes
   room for a better newcomer.
 
+- **Live-only strategies get 14 days** (idea panel 2026-12-11): strategies no past-price test can judge (top-trader
+  followers, family smart_money) can't be retired to make room until 14 days live (the 4 youngest at most); before,
+  SM1-SM4 were retired after 1.5 days with 0-1 trades.
+
 Claude can also add or retire strategies by hand (edit `lab/strategies.json`, note it in `lab/changes.json` with
 "by": "Claude"), and add new entry ideas in `bot/lab/signals.py`.
 
@@ -216,6 +220,21 @@ Since 2026-12-10 (idea panel): random shorts (SR) are a control in the 2-year ch
 them, not against random longs; every entry idea is also run with one pre-set slow exit ("~H48": held 48 hours, fixed
 8% stop, no trailing stop or target, half the size), next to random entries held the same way, to test whether our
 exits give back what our entries find (idea P12100101; verdict rules frozen in lab/panel/ideas.json).
+Since 2026-12-11 (idea panel):
+- **Best period removed.** A strategy that holds up must also make money on average over its unseen periods with its
+  single best one removed (with fewer than 2 unseen periods it traded in: over all of them). One +149% half-year on 22
+  trades carried BE1@4h. The same rule covers rescues and chart-size joins.
+- **No judging on the data a strategy was picked on.** A strategy may carry "chosen_on" ({"by", "from", "to"}): periods
+  (and deep-check years) overlapping that window are marked "in-sample" and left out of its verdict; with fewer than 2
+  left it is "in-sample: forward test only". Chart, exit, H48 and rescue versions inherit it. MS1-MS3 and G6 carry it
+  (their filters were chosen from the deep check's 2020-2026 results).
+- **Random twins at the rate the engine really looks.** Both checks step every 15 minutes and trade only coins with a
+  Coinbase perpetual (24 of the 40 watched in the 2-year check, 12 of 14 in the deep check), so the twin's chance per
+  look is set from those looks (and only on days in a strategy's market states and in its hours). Before, 5-minute
+  strategies' twins made about a third of the trades they should, and state-gated twins almost none. The twin's trade
+  count is saved and shown; a period or year where it closed fewer than 20 trades isn't counted for "beats random".
+- **Finalists stay.** The strategies the previous run found holding up, rescued or with a real entry edge stay in the
+  next run even if their 90-day result drops them from the top 12.
 
 ## The deep check (since 2020)
 bot/lab/deepcheck.py, started when the 2-year check finishes (GitHub workflow_run, since 2026-12-10; the 2-year check

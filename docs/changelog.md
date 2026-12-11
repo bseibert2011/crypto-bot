@@ -214,3 +214,11 @@
   moves continue or reverse, the 10-11 AM hour before and after the US spot Bitcoin funds, weekdays vs weekends.
 - 2026-12-10 (night): fixed: Coinbase's stock-index contracts (US 500, tech, AI, defense, China; ids ending -CDE) took
   5 of the lab's extra coin slots and then dropped out for lack of price history. They're skipped now; BNB joins.
+- 2026-12-11 (idea panel): honest verdicts. (1) A strategy that holds up over 2 years must still make money with its
+  best period removed: BE1@4h (one +149% half-year), MS1, W121002 and BE1 no longer hold up; RS121004, LV11 and G5@4h
+  still do; RS121103 (BE1@4h) retired, MS3~exit dropped from the rescue list. (2) "chosen_on": years and periods a
+  strategy was picked on don't count for it; MS1-MS3 and G6 (filters chosen from the deep check's 2020-2026 results)
+  become forward tests only. (3) Random twins now trade at the rate the engine really looks (15-minute steps, coins with
+  a perpetual, market states); their trade counts are shown and under 20 trades a period/year isn't judged. (4) Last
+  run's finalists stay in the 2-year check. (5) Live-only strategies (top-trader followers) get 14 days before they can
+  be retired to make room. Two new standing questions (21, 22). Report: lab/panel/2026-12-11.md.

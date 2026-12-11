@@ -3516,11 +3516,16 @@
      ]
     ]
    },
-   "about": "Forward-only test. Grok's flush bounce (-15% in 3 days) on 4-hour candles made money in 4 of 7 years since 2020 and beat random entries in 5, but lost in bear markets (-1.4% a trade on 96 trades vs +6.2% bull, +3.5% sideways; deep check 2026-12-10). This version skips days when Bitcoin is 5%+ below its 50-day average. The filter was chosen after seeing all the history, so past tests can't judge it: only live paper trades from today count.",
+   "about": "Forward-only test. Grok's flush bounce (-15% in 3 days) on 4-hour candles made money in 4 of 7 years since 2020 and beat random entries in 5, but lost in bear markets (-1.4% a trade on 96 trades vs +6.2% bull, +3.5% sideways; deep check 2026-12-10). This version skips days when Bitcoin is 5%+ below its 50-day average. The filter was chosen after seeing all the history, so past tests can't judge it: only live paper trades from today count. Idea panel 2026-12-11: its gate was picked on the deep check's 2020-2026 data (chosen_on), so the deep and 2-year checks no longer count those years for it; only forward trades and the unseen-coins test (P12110101) can judge it.",
    "origin": "grok",
    "added": "2026-12-10",
    "status": "active",
-   "parent": "G5"
+   "parent": "G5",
+   "chosen_on": {
+    "by": "deepcheck",
+    "from": "2020-01-10",
+    "to": "2026-12-10"
+   }
   },
   {
    "id": "R121001",
@@ -4534,13 +4539,18 @@
      "bull"
     ]
    },
-   "about": "Market specialist (Brandon, 2026-12-10: a strategy that only works in one kind of market should be deployed in that market and switched off in others). From BE1@4h: in the deep check since 2020 it made money per trade in rising markets and lost in falling ones, judged by the market's state on each trade's own day. This version trades only in rising markets (an uptrend). The gate was chosen after seeing that history, so the deep check shows whether it holds year by year, and live paper trades are the clean test. S120734 (the only strategy that holds up in the 2-year check) with one change: once a trade is up 1x its risk, the stop moves to the buy price +0.3%. Tests Grok's exit finding (44% of its trades that were up 1R closed at break-even or worse) and our own (18% of S120734's losers had been up 1R first). Runs beside S120734, its twin. Switch: trades only on days the market is rising (Bitcoin above its 200-day average and up over the last 30 days, known before the day starts; bot/lab/regime.py), the same measure the deep check judged it by.",
+   "about": "Market specialist (Brandon, 2026-12-10: a strategy that only works in one kind of market should be deployed in that market and switched off in others). From BE1@4h: in the deep check since 2020 it made money per trade in rising markets and lost in falling ones, judged by the market's state on each trade's own day. This version trades only in rising markets (an uptrend). The gate was chosen after seeing that history, so the deep check shows whether it holds year by year, and live paper trades are the clean test. S120734 (the only strategy that holds up in the 2-year check) with one change: once a trade is up 1x its risk, the stop moves to the buy price +0.3%. Tests Grok's exit finding (44% of its trades that were up 1R closed at break-even or worse) and our own (18% of S120734's losers had been up 1R first). Runs beside S120734, its twin. Switch: trades only on days the market is rising (Bitcoin above its 200-day average and up over the last 30 days, known before the day starts; bot/lab/regime.py), the same measure the deep check judged it by. Idea panel 2026-12-11: its gate was picked on the deep check's 2020-2026 data (chosen_on), so the deep and 2-year checks no longer count those years for it; only forward trades and the unseen-coins test (P12110101) can judge it.",
    "origin": "claude",
    "added": "2026-12-10",
    "status": "active",
    "chart_of": "BE1",
    "long_check": true,
-   "deep_check": true
+   "deep_check": true,
+   "chosen_on": {
+    "by": "deepcheck",
+    "from": "2020-01-10",
+    "to": "2026-12-10"
+   }
   },
   {
    "id": "MS2",
@@ -4582,7 +4592,12 @@
    "added": "2026-12-10",
    "long_check": true,
    "deep_check": true,
-   "about": "Market specialist (Brandon, 2026-12-10: a strategy that only works in one kind of market should be deployed in that market and switched off in others). From S120720@4h~exit: in the deep check since 2020 it made money per trade in rising markets and lost in falling ones, judged by the market's state on each trade's own day. This version trades only in rising markets (an uptrend). The gate was chosen after seeing that history, so the deep check shows whether it holds year by year, and live paper trades are the clean test.  Switch: trades only on days the market is rising (Bitcoin above its 200-day average and up over the last 30 days, known before the day starts; bot/lab/regime.py), the same measure the deep check judged it by."
+   "about": "Market specialist (Brandon, 2026-12-10: a strategy that only works in one kind of market should be deployed in that market and switched off in others). From S120720@4h~exit: in the deep check since 2020 it made money per trade in rising markets and lost in falling ones, judged by the market's state on each trade's own day. This version trades only in rising markets (an uptrend). The gate was chosen after seeing that history, so the deep check shows whether it holds year by year, and live paper trades are the clean test.  Switch: trades only on days the market is rising (Bitcoin above its 200-day average and up over the last 30 days, known before the day starts; bot/lab/regime.py), the same measure the deep check judged it by. Idea panel 2026-12-11: its gate was picked on the deep check's 2020-2026 data (chosen_on), so the deep and 2-year checks no longer count those years for it; only forward trades and the unseen-coins test (P12110101) can judge it.",
+   "chosen_on": {
+    "by": "deepcheck",
+    "from": "2020-01-10",
+    "to": "2026-12-10"
+   }
   },
   {
    "id": "MS3",
@@ -4612,9 +4627,14 @@
    "origin": "claude",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Deep check 2020-2026: +0.41% a trade in rising markets and +0.74% in flat ones (614 trades), -0.28% in falling ones. This version trades only on rising or flat days (bot/lab/regime.py, known before the day starts). G4, switched on only when VIX fear gauge today -1.6% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+671.54 vs $-60.07 for all its trades.",
+   "about": "Deep check 2020-2026: +0.41% a trade in rising markets and +0.74% in flat ones (614 trades), -0.28% in falling ones. This version trades only on rising or flat days (bot/lab/regime.py, known before the day starts). G4, switched on only when VIX fear gauge today -1.6% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+671.54 vs $-60.07 for all its trades. Idea panel 2026-12-11: its gate was picked on the deep check's 2020-2026 data (chosen_on), so the deep and 2-year checks no longer count those years for it; only forward trades and the unseen-coins test (P12110101) can judge it.",
    "long_check": true,
-   "deep_check": true
+   "deep_check": true,
+   "chosen_on": {
+    "by": "deepcheck",
+    "from": "2020-01-10",
+    "to": "2026-12-10"
+   }
   },
   {
    "id": "R121101",
@@ -4849,8 +4869,10 @@
    "origin": "rescue",
    "parent": "BE1",
    "added": "2026-12-11",
-   "status": "active",
-   "about": "Rescued by the 2-year check: BE1 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "status": "retired",
+   "about": "Rescued by the 2-year check: BE1 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "retired_at": "2026-12-11",
+   "reason": "idea panel 2026-12-11 (rule G2): BE1@4h's 2-year pass came from one +149% half-year on 22 trades; with its best period removed the other periods average -6.7%. The deep check agrees: made money in 2 of 7 years since 2020."
   },
   {
    "id": "R121103",
