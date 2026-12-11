@@ -252,7 +252,7 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
 - **Reused ids: true for test rows, not for lab strategies.** No lab strategy changed its rules under the same id since
   Dec 9 (0 of 156). But in the 90-day test table, a candidate that didn't join frees its id and a later run gives it to a
   different rule (28 ids since Dec 10, e.g. N121009 and R121003). So a jump in a test row from one day to the next can
-  be a different rule. This happens because only lab members reserve ids. Left as is.
+  be a different rule. Fixed the same day (Brandon left it to Claude): a run now skips every id tested earlier that day.
 - **LV11: both claims are right, on different tests.** 2 years: +7.8% per 6 months, beat random entries (-16%). Last 90 days:
   -13.8% on 35 trades (PF 0.44, -0.39% a trade), worse per trade than our random-entry control (PF 0.63, -0.12% a trade).
   The 2-year edge check and deep check decide it; no change.
