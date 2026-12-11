@@ -1,12 +1,12 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 11, 01:45 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 11, 02:00 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$435.78** (-12.8% vs $500.00 start) |
+| **Total value** | **$435.31** (-12.9% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $432.90 (stops opening trades if total value falls to $250.00) |
+| Trading money | $432.43 (stops opening trades if total value falls to $250.00) |
 | Cash | $262.78 |
 | Closed trades | 10 (2 wins, 20% win rate), net -$59.16 |
 
@@ -14,7 +14,7 @@ _Paper money. Updated every 15 minutes. Last update: Dec 11, 01:45 AM ET_
 
 | Coin | Entry | Now | Gain | Stop | Opened |
 |---|---|---|---|---|---|
-| PEPE/USD | 3.73373e-06 | 3.635e-06 | -2.6% | 3.58438e-06 | Dec 10 08:00 PM |
+| PEPE/USD | 3.73373e-06 | 3.625e-06 | -2.9% | 3.58438e-06 | Dec 10 08:00 PM |
 
 ## Last 15 closed trades
 
