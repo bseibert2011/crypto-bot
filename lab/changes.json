@@ -1894,5 +1894,77 @@
   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 fix: let winners run (trailing stop)",
   "reason": "Passed the quick test after review (+15.2% in 90 days, 53 trades, profit factor 1.5); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m' (exits or costs): let winners run (trailing stop). Buys a 15-minute candle up 2.0%+ on 5.0x volume; bets 33% a trade, up to 1 at once; stop 1.6 ATR (max 10%), trails from 2.2x risk at 3.9 ATR, gives up after 12h under +3.4%.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV2",
+  "name": "Short: Triple top \u00b7 1-hour chart",
+  "reason": "hopeless over 2 years: -15.2% per 6 months, profit factor 0.87 on 983 trades, lost in all 3 unseen periods and in every market state. Its +16% in the 90-day test is the falling market: random shorts (SR) made +21.6% in the same second half.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV6",
+  "name": "Short: Triple-top neckline break (down) \u00b7 1-hour chart",
+  "reason": "hopeless: -7.6% in the 90-day test (profit factor 0.83, 98 trades, no better than random shorts) and -20.2% per 6 months over 2 years (profit factor 0.74, 0 of 3 unseen periods), losing in every market state.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV7",
+  "name": "Resistance break (3+ touches) \u00b7 1-hour chart",
+  "reason": "hopeless over 2 years: -24.7% per 6 months, profit factor 0.72 on 738 trades, 0 of 3 unseen periods, losing in every market state. The level grid already found 1-hour resistance lines have no edge; LV11/LV12/SR1/SR2 keep testing the bigger-chart lines that do.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV8",
+  "name": "Short: Support break (down) (3+ touches) \u00b7 1-hour chart",
+  "reason": "hopeless: -3.7% in the 90-day test (profit factor 0.92, 92 trades) and -21.4% per 6 months over 2 years (profit factor 0.71, 0 of 3 unseen periods), losing in every market state.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LV10",
+  "name": "Short: Breakdown retest (2+ touches) \u00b7 1-hour chart",
+  "reason": "hopeless: -5.7% in the 90-day test (profit factor 0.90, 119 trades, about what random shorts do) and -10.1% per 6 months over 2 years (profit factor 0.91, 1 of 3 unseen periods).",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "changed",
+  "id": "lab",
+  "name": "Two new entry families: selling climax (capitulation) and Bitcoin leads (btc_lead)",
+  "reason": "capitulation: a big fall over the last hours ending in a volume climax, then the first up candle, stop just under the climax low, short holds (both labs: only big, fast flushes bounce; Grok: the bounce is given back between 24 and 48 hours). btc_lead: buys a coin that hasn't yet followed Bitcoin's move (Grok's 'BTC leads alts', the one order-flow rule still showing an edge). About 1 in 7 of the daily job's new ideas now tries one of them, and about a third of new flush-bounce ideas now sell within 24 hours.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "CP1",
+  "name": "Selling climax: -10% in 12h on 3x volume, 1.5x target, out within a day",
+  "reason": "New family capitulation (selling climax), hand-made 15-minute version; in the 2-year check from the start (long_check).",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "CP2",
+  "name": "Selling climax on the 1-hour chart: -12% in 24h on 2.5x volume, 2x target, out within a day",
+  "reason": "Same idea on 1-hour candles: our long tests find bounce entries work better on bigger charts; in the 2-year check from the start.",
+  "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "G7",
+  "name": "Grok idea: Bitcoin leads, laggard coin catches up (BTC +0.8% in 30 min)",
+  "reason": "Grok's 'Bitcoin leads alts' (+0.17% at 15 min, t 2.7, still collecting) as our own rule, new family btc_lead; borrowed ideas now 3 of 88 active.",
+  "by": "Claude (review)"
  }
 ]

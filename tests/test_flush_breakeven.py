@@ -96,7 +96,7 @@ def test_random_flush_ideas_get_their_own_multi_day_exits():
     for x in found:
         st = x["set"]
         assert set(st) <= set(P) | EXTRA_SETTINGS and x["about"]
-        assert st["trail_start_r"] == 99 and st["take_profit_r"] >= 1.5 and st["time_stop_hours"] >= 48
+        assert st["trail_start_r"] == 99 and st["take_profit_r"] >= 1.5 and st["time_stop_hours"] >= 24   # 24: review 2026-12-11
         assert 0.08 <= st["flush_pct"] <= 0.25
 
 

@@ -247,3 +247,12 @@
   on the daily chart (+7.1% per 6 months with 2+ touches, +2.7% with 3+; random entries -16%). Added SR1/SR2 for the
   2-year edge check and deep check; retired the two weakest LV strategies. Fixed: a zone that flipped (role reversal)
   stayed flipped when the price crossed back; zones now flip back and forth. Grid re-running with the fix.
+- 2026-12-11 (Claude review): the 90-day leaders (23 of 90 lab strategies are versions of one short, "S&P 500 up in the
+  last hour") all fail the 2-year check: they made money only in the latest two half-years, when crypto fell (random
+  shorts also made +21.6% in the 90-day test's second half). Over long history the real entry edges are momentum/volume
+  spikes on bigger charts (beat random entries in 6-7 of 7 years since 2020, but only make money in rising markets) and
+  big flush bounces. New entry families: capitulation (selling climax: a 10%+ fall in hours ending on 3x volume, then the
+  first up candle; held up to 24 hours) and btc_lead (buy a coin that hasn't yet followed Bitcoin's jump; Grok's
+  "Bitcoin leads alts"). Added CP1, CP2 (selling climax on 15-minute and 1-hour candles) and G7 (Bitcoin leads); retired
+  LV2, LV6, LV7, LV8, LV10 (level shorts and 1-hour resistance breaks: -10% to -25% per 6 months over 2 years). Some
+  new flush-bounce ideas now sell within 24 hours (Grok: the bounce is given back between 24 and 48 hours).

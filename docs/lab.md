@@ -298,6 +298,18 @@ real money pays them. Compared with the random control's raw signals (Y).
 - **2-year rescues** now retire the weakest strategy to get into a full lab; making room never retires A, Y or Z and
   only trusts live results after 8+ live trades.
 
+## Selling climax and Bitcoin leads (Claude review 2026-12-11)
+- **capitulation** (bot/lab/signals.py): a fall of cap_drop+ within the last cap_look candles (12 hours on 15-minute
+  candles, 1-2 days on 1-hour ones) whose low came on a volume climax (cap_vol x the window's usual volume), then the
+  first up candle while that low holds. Stop just under the climax low; short holds (6-24 h) with a fixed target. Why:
+  both labs find only big, fast flushes bounce for real, and Grok found the bounce is given back between 24 and 48
+  hours; our other bounce ideas look only at the last 2 hours (drop_bounce) or 3 whole days (flush_bounce). CP1 (15-minute)
+  and CP2 (1-hour) are hand-made versions, in the 2-year check from the start. The short mirror is a blow-off top.
+- **btc_lead**: when Bitcoin rose lead_btc+ over the last lead_bars candles and a coin moved no more than lag_frac of
+  that, buy the coin before it catches up (short: Bitcoin fell, the coin hasn't yet). From Grok's order-flow research
+  ("Bitcoin leads alts", the one rule there still showing an edge); G7 is the hand-made version.
+- About 1 in 7 of the daily job's new ideas tries one of the two; about a third of new flush-bounce ideas sell within 24 hours.
+
 ## When a strategy is good enough for the contest bot
 
 (Also required: stress test 80%+ chance of profit, bad case no worse than -15%.)

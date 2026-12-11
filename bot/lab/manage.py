@@ -51,7 +51,7 @@ RETIRE_BEHIND_A = 3.0
 RETIRE_BIG_LOSS = -50.0     # room to lose: only a strategy that halved its money is cut for that alone
 
 
-NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily"}   # chart size means nothing to these
+NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily", "btc_lead"}   # chart size means nothing to these
 
 
 LEVEL_WORDS = {
@@ -131,11 +131,70 @@ def sr_strategy(r, sid, today):
             "origin": "search", "added": today, "status": "candidate"}
 
 
+def capitulation_strategy(r, sid, today):
+    """Selling-climax bounces (Claude review 2026-12-11, signals.capitulation): a big fall over the last hours ending
+    in a volume climax, then the first up candle. Short holds with a fixed target: Grok's crash-basket study found the
+    bounce gives its gain back between 24 and 48 hours."""
+    ch = r.choice((15, 15, 60))
+    st = {"cap_look": r.choice((24, 32, 48)) if ch == 15 else r.choice((12, 24, 36)),
+          "cap_drop": round(r.uniform(0.06, 0.18), 3), "cap_recent": r.choice((2, 4, 6)),
+          "cap_vol": round(r.uniform(2.0, 5.0), 1), "max_rebound": r.choice((0.03, 0.05, 0.08)),
+          "stop_move_x": r.choice((1.0, 1.0, 1.5)), "stop_atr": 2.5, "stop_min": 0.015,
+          "stop_max": round(r.uniform(0.08, 0.15), 2), "take_profit_r": r.choice((1.0, 1.5, 2.0, 2.5)),
+          "trail_start_r": 99, "time_stop_hours": r.choice((6, 12, 24, 24)), "time_stop_min_gain": 1.0}
+    if ch != 15:
+        st["chart"] = ch
+    hrs = st["cap_look"] * ch / 60
+    cw = " · 1-hour chart" if ch == 60 else ""
+    return {"id": sid, "name": f"Selling climax: -{st['cap_drop'] * 100:.0f}% in {hrs:g}h on {st['cap_vol']}x volume{cw} · 15m",
+            "family": "capitulation", "check_every": 15, "set": st,
+            "about": (f"After a {st['cap_drop'] * 100:.0f}%+ fall within the last {hrs:g} hours that ended in a volume climax "
+                      f"({st['cap_vol']}x the usual volume, low within the last {st['cap_recent']} candles), buys the first "
+                      f"up candle while the low holds and the price is within {st['max_rebound'] * 100:.0f}% of it; stop just "
+                      f"under the climax low (max {st['stop_max'] * 100:.0f}%), sells at {st['take_profit_r']}x the risk or "
+                      f"after {st['time_stop_hours']}h. As a short: a blow-off top on climax volume that turns down."),
+            "origin": "search", "added": today, "status": "candidate"}
+
+
+def btc_lead_strategy(r, sid, today):
+    """Bitcoin leads, laggards follow (Claude review 2026-12-11, signals.btc_lead): buys a coin that hasn't yet
+    followed Bitcoin's move. Short holds: a catch-up is over in minutes to hours or not at all."""
+    st = {"lead_bars": r.choice((1, 2, 3, 4)), "lead_btc": round(r.uniform(0.004, 0.015), 4),
+          "lag_frac": r.choice((0.0, 0.25, 0.4, 0.6)), "lead_turn": r.random() < 0.5,
+          "stop_atr": round(r.uniform(1.5, 3.0), 1), "stop_min": 0.01, "stop_max": round(r.uniform(0.04, 0.10), 2)}
+    if r.random() < 0.6:
+        st.update(take_profit_r=r.choice((1.0, 1.5, 2.0)), trail_start_r=99, time_stop_hours=r.choice((1, 2, 4, 8)),
+                  time_stop_min_gain=1.0)
+        ex = f"sells at {st['take_profit_r']}x the risk or after {st['time_stop_hours']}h"
+    else:
+        k = round(r.uniform(2.0, 4.0), 1)
+        st.update(trail_start_r=round(r.uniform(0.5, 1.5), 1), trail_atr=[[0.0, k], [0.10, k + 1], [0.25, k + 2]],
+                  time_stop_hours=r.choice((4, 8, 12)), time_stop_min_gain=round(r.uniform(0.0, 0.02), 3))
+        ex = f"trails at {k} ATR from {st['trail_start_r']}x the risk, gives up after {st['time_stop_hours']}h"
+    every = r.choice((5, 15))
+    mins = st["lead_bars"] * 15
+    return {"id": sid, "name": f"Bitcoin leads: BTC +{st['lead_btc'] * 100:.1f}% in {mins} min, coin lagging · {every}m",
+            "family": "btc_lead", "check_every": every, "set": st,
+            "about": (f"When Bitcoin rose {st['lead_btc'] * 100:.1f}%+ over the last {mins} minutes and the coin moved no "
+                      f"more than {st['lag_frac'] * 100:.0f}% of that, buys the coin before it catches up"
+                      + (" (once its own candle is up)" if st["lead_turn"] else "") + f"; stop {st['stop_atr']} ATR (max "
+                      f"{st['stop_max'] * 100:.0f}%), {ex}. Idea from Grok's order-flow research (Bitcoin leads alts), our "
+                      "own rule. As a short: Bitcoin fell and the coin hasn't yet."),
+            "origin": "search", "added": today, "status": "candidate"}
+
+
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
     rl = random.Random(f"levels|{sid}|{today}")   # its own dice: ~1 in 7 new ideas is a support/resistance idea
     if rl.random() < 0.15:
         s = sr_strategy(rl, sid, today) if rl.random() < 0.5 else levels_strategy(rl, sid, today)
+    rn = random.Random(f"review1211|{sid}|{today}")   # its own dice too: ~1 in 7 is a selling-climax or Bitcoin-leads idea
+    if rn.random() < 0.15:
+        s = capitulation_strategy(rn, sid, today) if rn.random() < 0.5 else btc_lead_strategy(rn, sid, today)
+    if s["family"] == "flush_bounce" and rn.random() < 0.35:     # Grok: the bounce gives its gain back after 24 h
+        old = s["set"]["time_stop_hours"]
+        s["set"]["time_stop_hours"] = 24
+        s["about"] = s["about"].replace(f"or after {old}h", "or after 24h")
     if r.random() < 0.2:                       # only trade in some market moods (Bitcoin up / down / choppy)
         moods = sorted(r.sample(["up", "down", "chop"], r.randint(1, 2)), key=["up", "down", "chop"].index)
         s["set"]["regime"] = moods
@@ -148,7 +207,7 @@ def random_strategy(r, sid, today):
         s["name"] += " · " + ", ".join(sessions.NAMES[h].split(" (")[0] for h in hours) + " only"
         s["about"] += f" Only opens trades in {sessions.describe(hours)}."
     rc = random.Random(f"chart|{sid}|{today}")   # its own dice, so the other choices stay as they were
-    if s["family"] not in NO_CHART and rc.random() < 0.3:   # read 1-hour or 4-hour candles (Brandon, 2026-12-09)
+    if s["family"] not in NO_CHART and "chart" not in s["set"] and rc.random() < 0.3:   # read 1-hour or 4-hour candles (Brandon, 2026-12-09)
         ch = rc.choice((60, 240))
         s["set"]["chart"] = ch
         s["name"] += f" · {'1-hour' if ch == 60 else '4-hour'} chart"
@@ -453,7 +512,8 @@ SWEEP_KEYS = {"breakout": ["breakout_lookback", "vol_mult"], "vol_spike": ["spik
               "momentum": ["mom_bars", "mom_pct", "mom_vol"], "drop_bounce": ["drop_bars", "drop_pct", "bounce_vol"],
               "rsi_dip": ["rsi_max"], "strength": ["rank_min"], "crowded_fade": ["fund_max"], "fear_buy": ["fng_max"],
               "stocks_follow": ["ndx_min", "spx_min"],
-              "levels": ["lvl_tol", "lvl_swing", "lvl_look"]}         # where the support/resistance line is drawn
+              "levels": ["lvl_tol", "lvl_swing", "lvl_look"],          # where the support/resistance line is drawn
+              "capitulation": ["cap_drop", "cap_vol", "cap_look"], "btc_lead": ["lead_btc", "lag_frac", "lead_bars"]}
 SWEEP_PARENTS = 3
 ROBUST_SHARE = 0.6           # a setting only counts if at least 60% of its neighbors also make money
 SWEEP_BEAT_PARENT = 3.0      # and a changed version must beat its parent by 3+ points to be worth a slot

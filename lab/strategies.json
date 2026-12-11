@@ -3860,8 +3860,10 @@
    "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After 2 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "Claude review 2026-12-11: hopeless over 2 years: -15.2% per 6 months, profit factor 0.87 on 983 trades, lost in all 3 unseen periods and in every market state. Its +16% in the 90-day test is the falling market: random shorts (SR) made +21.6% in the same second half."
   },
   {
    "id": "LV3",
@@ -4012,8 +4014,10 @@
    "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After 3 swing lows at about the same price, buys when the close breaks above the highest high between them (the classic confirmation); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "Claude review 2026-12-11: hopeless: -7.6% in the 90-day test (profit factor 0.83, 98 trades, no better than random shorts) and -20.2% per 6 months over 2 years (profit factor 0.74, 0 of 3 unseen periods), losing in every market state."
   },
   {
    "id": "LV7",
@@ -4055,8 +4059,10 @@
    "about": "Buys when the close breaks above a price level that stopped the rise 3+ times, on volume; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "Claude review 2026-12-11: hopeless over 2 years: -24.7% per 6 months, profit factor 0.72 on 738 trades, 0 of 3 unseen periods, losing in every market state. The level grid already found 1-hour resistance lines have no edge; LV11/LV12/SR1/SR2 keep testing the bigger-chart lines that do."
   },
   {
    "id": "LV8",
@@ -4099,8 +4105,10 @@
    "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. Buys when the close breaks above a price level that stopped the rise 3+ times, on volume; on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), trails at 3.5 ATR once up 1.0x the risk, out after 168h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "Claude review 2026-12-11: hopeless: -3.7% in the 90-day test (profit factor 0.92, 92 trades) and -21.4% per 6 months over 2 years (profit factor 0.71, 0 of 3 unseen periods), losing in every market state."
   },
   {
    "id": "LV9",
@@ -4162,8 +4170,10 @@
    "about": "The same rule upside down (bets on the price falling): a bottom becomes a top, support becomes resistance. After the close broke above a level that stopped the rise 2+ times, buys when the price comes back to it from above and the candle turns up (old resistance as new support); on 1-hour candles, levels from swing points over the last 60 candles, 1% apart at most; stop 2.5 ATR (1-10%), sells at 2.0x the risk or after 96h.",
    "origin": "claude",
    "added": "2026-12-10",
-   "status": "active",
-   "long_check": true
+   "status": "retired",
+   "long_check": true,
+   "retired_at": "2026-12-11",
+   "reason": "Claude review 2026-12-11: hopeless: -5.7% in the 90-day test (profit factor 0.90, 119 trades, about what random shorts do) and -10.1% per 6 months over 2 years (profit factor 0.91, 1 of 3 unseen periods)."
   },
   {
    "id": "R121005",
@@ -6309,6 +6319,88 @@
     "profit_factor": 1.5,
     "max_drawdown_pct": -7.87
    }
+  },
+  {
+   "id": "CP1",
+   "name": "Selling climax: -10% in 12h on 3x volume, 1.5x target, out within a day",
+   "family": "capitulation",
+   "check_every": 15,
+   "set": {
+    "cap_look": 48,
+    "cap_drop": 0.1,
+    "cap_recent": 4,
+    "cap_vol": 3.0,
+    "max_rebound": 0.05,
+    "stop_move_x": 1.0,
+    "stop_atr": 2.5,
+    "stop_min": 0.015,
+    "stop_max": 0.12,
+    "take_profit_r": 1.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 24,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 3
+   },
+   "about": "New entry idea (Claude review 2026-12-11). Both labs find that only big, fast flushes bounce for real (Grok's 3-year and raw-signal tests; our 2-year and deep checks: bounce entries beat random ones), but our bounce ideas look either at the last 2 hours or at 3 whole days. This one looks at the last 12 hours: a 10%+ fall whose low (in the last hour) came on a volume climax, 3x the usual volume. Buys the first up 15-minute candle while that low holds and the price is within 5% of it. Stop just under the climax low (1.5-12%), sells at 1.5x the risk or after 24 hours, because Grok's crash-basket study found the bounce gives its gain back between 24 and 48 hours.",
+   "origin": "claude",
+   "added": "2026-12-11",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "CP2",
+   "name": "Selling climax on the 1-hour chart: -12% in 24h on 2.5x volume, 2x target, out within a day",
+   "family": "capitulation",
+   "check_every": 15,
+   "set": {
+    "chart": 60,
+    "cap_look": 24,
+    "cap_drop": 0.12,
+    "cap_recent": 3,
+    "cap_vol": 2.5,
+    "max_rebound": 0.06,
+    "stop_move_x": 1.0,
+    "stop_atr": 2.5,
+    "stop_min": 0.02,
+    "stop_max": 0.15,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 24,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 3
+   },
+   "about": "CP1's idea on 1-hour candles (our 2-year and deep checks: bounce entries work better on bigger charts, e.g. the flush bounce on 4-hour candles). After a 12%+ fall within the last 24 hours whose low (in the last 3 hours) came on 2.5x the usual volume, buys the first up hourly candle while the low holds and the price is within 6% of it. Stop just under the climax low (2-15%), sells at 2x the risk or after 24 hours.",
+   "origin": "claude",
+   "added": "2026-12-11",
+   "status": "active",
+   "long_check": true
+  },
+  {
+   "id": "G7",
+   "name": "Grok idea: Bitcoin leads, laggard coin catches up (BTC +0.8% in 30 min)",
+   "family": "btc_lead",
+   "check_every": 5,
+   "set": {
+    "lead_bars": 2,
+    "lead_btc": 0.008,
+    "lag_frac": 0.3,
+    "stop_atr": 2.0,
+    "stop_min": 0.01,
+    "stop_max": 0.06,
+    "take_profit_r": 1.5,
+    "trail_start_r": 99,
+    "time_stop_hours": 4,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 3
+   },
+   "about": "Idea from Grok's order-flow research, where 'Bitcoin leads alts' is the one rule still showing an edge (+0.17% at 15 minutes, t 2.7 over 23 separate windows; still collecting, so one lab only), written as our own rule. Gets in before a move instead of after it: when Bitcoin rose 0.8%+ over the last 30 minutes and a coin has moved less than 30% as much, buys the coin before it catches up. Stop 2 ATR (1-6%), sells at 1.5x the risk or after 4 hours. Never trades Bitcoin itself.",
+   "origin": "grok",
+   "added": "2026-12-11",
+   "status": "active",
+   "long_check": true
   }
  ]
 }

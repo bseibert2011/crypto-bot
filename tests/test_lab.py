@@ -188,6 +188,7 @@ def test_new_ideas_are_varied_valid_and_repeatable():
     b = manage.make_candidates("2026-12-08", set())
     assert a == b and len({c["id"] for c in a}) == len(a) and len(a) >= manage.NEW_PER_DAY - 2
     days = a + manage.make_candidates("2026-12-09", set()) + manage.make_candidates("2026-12-10", set())
+    days += manage.make_candidates("2026-12-07", set())   # 4 days: with 18 families, 3 days held a single volume spike
     assert {c["family"] for c in days} == set(signals.FAMILIES) - {"random", "early_signs", "smart_money"}   # made elsewhere
     for c in a:
         assert set(c["set"]) <= set(P) | EXTRA_SETTINGS and c["check_every"] in (5, 15) and c["about"]

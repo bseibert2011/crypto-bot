@@ -34,7 +34,7 @@ GATES = {"not in a downtrend": [["btc_regime", -0.05, 1e18]], "only in an uptren
 BOUNCE_EXIT = {"take_profit_r": 2.0, "trail_start_r": 99, "time_stop_hours": 72, "time_stop_min_gain": 1.0}
 RUNNER_EXIT = {"trail_start_r": 1.0, "trail_atr": [[0.0, 3.5], [0.10, 4.5], [0.25, 5.5]], "time_stop_hours": 168,
                "time_stop_min_gain": 0.0, "take_profit_r": None}
-NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily"}
+NO_CHART = {"early_signs", "smart_money", "us_close_fade", "random", "trend_daily", "btc_lead"}
 
 
 def load(folder):

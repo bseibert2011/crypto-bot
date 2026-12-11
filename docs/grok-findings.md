@@ -266,3 +266,10 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
 - **Our big-moves study is up to date:** its learn/check cut moves forward with each run. The one stuck at Dec 8 is Grok's.
 
 Last checked: grok-lab-feed manifest updated_at 2026-12-11T13:01:50Z (2026-12-11 8:01 AM ET).
+
+## Claude review 2026-12-11 (evening)
+- Borrowed one idea: G7, "Bitcoin leads alts" (Grok's order-flow rule still collecting: +0.17% at 15 minutes, t 2.7, 23
+  windows), as our own family btc_lead. Borrowed ideas: 3 of 88 active (G5, G6, G7).
+- Used Grok's crash-basket finding (the bounce is given back between 24 and 48 hours) for our new selling-climax family
+  (CP1, CP2: held at most 24 hours) and for a third of new flush-bounce ideas.
+- This run had no access to grok-lab-feed (the scheduled task wasn't given that repository), so it used the summaries above.

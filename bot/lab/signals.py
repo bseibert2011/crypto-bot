@@ -448,11 +448,87 @@ def us_close_stop(m, p):
     return min(max(p.get("stop_move_x", 1.5) * abs(mv[0]), p["stop_min"]), p["stop_max"])
 
 
+# ---------- Claude review 2026-12-11
+def _flush(m, p):
+    """The selling climax behind capitulation (finished candles only): (top, low, climax volume / median volume), or
+    None. top = the highest high of the last cap_look finished candles, low = the lowest low after it; the fall must be
+    cap_drop+, the low no more than cap_recent candles ago, and the low candle (or one of the 2 before it) must have
+    traded cap_vol x the window's median volume."""
+    b = m["b15"]
+    win = b[-int(p.get("cap_look", 48)) - 1:-1]
+    if len(win) < 12 or len(b) < 22:
+        return None
+    i_top = max(range(len(win)), key=lambda i: (win[i]["h"], i))
+    i_low = min(range(i_top, len(win)), key=lambda i: (win[i]["l"], -i))
+    top, low = win[i_top]["h"], win[i_low]["l"]
+    if top <= 0 or low <= 0 or low / top - 1 > -p.get("cap_drop", 0.10):
+        return None
+    if len(win) - 1 - i_low > p.get("cap_recent", 4):
+        return None
+    vols = sorted(x["v"] for x in win)
+    med = vols[len(vols) // 2]
+    climax = max(x["v"] for x in win[max(0, i_low - 2):i_low + 1])
+    if med <= 0 or climax < p.get("cap_vol", 3.0) * med:
+        return None
+    return top, low, climax / med
+
+
+def capitulation(m, p):
+    """Selling climax (Claude review 2026-12-11). Both labs found that only big, fast flushes have a real bounce (Grok's
+    3-year and raw-signal tests, our 2-year and deep checks: drop-bounce entries beat random ones), but our two bounce
+    families sit at the ends: drop_bounce looks at the last 2 hours, flush_bounce at 3 finished days. This one looks at
+    the hours in between (cap_look candles, 12 hours on 15-minute candles, 2 days on 1-hour ones) and adds what a real
+    capitulation looks like: a cap_drop+ fall ending in a volume climax (cap_vol x the median volume). It buys the first
+    up candle after it, while the low still holds and the price is within max_rebound of it. Grok's crash-basket study:
+    the bounce gives its gain back between 24 and 48 hours, so it is meant for short holds with a fixed target.
+    As a short: a blow-off top on climax volume that turns down."""
+    f = _flush(m, p)
+    if f is None:
+        return None
+    top, low, ratio = f
+    last = m["b15"][-1]
+    if not _turning_up(m) or last["l"] < low or last["c"] / low - 1 > p.get("max_rebound", 0.05):
+        return None
+    return (1 - low / top) * 100 + ratio / 10
+
+
+def capitulation_stop(m, p):
+    """capitulation's stop: just under the climax low (stop_move_x x the distance to it, +0.3%), within stop_min-stop_max."""
+    f = _flush(m, p)
+    c = m["b15"][-1]["c"]
+    if f is None or c <= 0:
+        return None
+    return min(max(p.get("stop_move_x", 1.0) * (c / f[1] - 1) + 0.003, p["stop_min"]), p["stop_max"])
+
+
+def btc_lead(m, p):
+    """Bitcoin leads, the laggard follows (Claude review 2026-12-11, idea from Grok's order-flow research, where
+    "BTC leads alts" is the one rule still showing an edge: +0.17% at 15 minutes, t 2.7, 23 windows; our own code and
+    settings). Gets in before the move instead of after it: when Bitcoin rose lead_btc+ over the last lead_bars candles
+    (the forming one counts, both measured to the same moment) and this coin moved no more than lag_frac of that, buys
+    the coin before it catches up. lead_turn: only once the coin's own candle is up. Never trades Bitcoin itself.
+    As a short: Bitcoin fell and the coin hasn't followed yet."""
+    if m.get("symbol") == "BTC/USD" or (p.get("coins") and m.get("symbol") not in p["coins"]):
+        return None
+    b, bb, k = m["b15"], m.get("btc_b15") or [], int(p.get("lead_bars", 2))
+    if len(b) < k + 2 or len(bb) < k + 2 or b[-1]["t"] != bb[-1]["t"] or b[-k - 1]["t"] != bb[-k - 1]["t"]:
+        return None                                    # not the same candles: no comparison
+    if b[-k - 1]["c"] <= 0 or bb[-k - 1]["c"] <= 0:
+        return None
+    btc, coin = bb[-1]["c"] / bb[-k - 1]["c"] - 1, b[-1]["c"] / b[-k - 1]["c"] - 1
+    if btc < p.get("lead_btc", 0.008) or coin > p.get("lag_frac", 0.4) * btc:
+        return None
+    if p.get("lead_turn") and b[-1]["c"] <= b[-1]["o"]:
+        return None
+    return (btc - coin) * 100
+
+
 FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "vol_spike": vol_spike,
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
             "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow,
-            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce, "levels": levels, "sr": sr_rules}
+            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce, "levels": levels, "sr": sr_rules,
+            "capitulation": capitulation, "btc_lead": btc_lead}
 # families that set each trade's own stop distance (engine.step), and that need Bitcoin's candles in the snapshot
-STOPS = {"us_close_fade": us_close_stop}
-NEEDS_BTC = {"us_close_fade"}
+STOPS = {"us_close_fade": us_close_stop, "capitulation": capitulation_stop}
+NEEDS_BTC = {"us_close_fade", "btc_lead"}
