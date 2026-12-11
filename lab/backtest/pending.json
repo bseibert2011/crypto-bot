@@ -1,75 +1,33 @@
 {
  "add": [
   {
-   "id": "N121113",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x0.75",
-   "family": "early_signs",
-   "check_every": 5,
+   "id": "W121109",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only when funding rate per hour (+ = longs crowded) +0.10 bp or more",
+   "family": "ema_cross",
+   "check_every": 15,
    "set": {
-    "conds": [
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 1.9,
+    "stop_max": 0.11,
+    "trail_start_r": 2.9,
+    "trail_atr": [
      [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
+      0.0,
+      4.6
      ],
      [
-      "mom_1h",
-      0.005623125438608101,
-      1e+18
-     ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0,
-    "stop_atr": 4.5,
-    "stop_max": 0.3,
-    "regime": [
-     "down",
-     "chop"
-    ]
-   },
-   "origin": "sweep",
-   "parent": "N121104",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "Settings sweep of N121104: the same strategy with stop x0.75.",
-   "past_test": {
-    "return_pct": 58.96,
-    "closed": 36,
-    "win_rate": 66.7,
-    "profit_factor": 3.45,
-    "max_drawdown_pct": -8.3
-   }
-  },
-  {
-   "id": "W121101",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down",
-   "family": "early_signs",
-   "check_every": 5,
-   "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
+      0.1,
+      5.6
      ],
      [
-      "mom_1h",
-      0.005623125438608101,
-      1e+18
+      0.25,
+      6.6
      ]
     ],
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 0.037,
     "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0,
-    "regime": [
-     "down",
-     "chop"
-    ],
     "when": [
      [
       "funding",
@@ -79,305 +37,78 @@
     ]
    },
    "origin": "learned",
-   "parent": "R121001",
+   "parent": "S121015",
    "added": "2026-12-11",
    "status": "active",
-   "about": "R121001, switched on only when funding rate per hour (+ = longs crowded) +0.10 bp or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+2927.48 vs $+2423.19 for all its trades.",
+   "about": "S121015, switched on only when funding rate per hour (+ = longs crowded) +0.10 bp or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+684.34 vs $+674.76 for all its trades.",
    "past_test": {
-    "return_pct": 40.0,
-    "closed": 54,
-    "win_rate": 55.6,
-    "profit_factor": 2.27,
-    "max_drawdown_pct": -6.38
+    "return_pct": 32.76,
+    "closed": 65,
+    "win_rate": 46.2,
+    "profit_factor": 1.7,
+    "max_drawdown_pct": -8.74
    }
   },
   {
-   "id": "RS121107",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more \u00b7 1-hour chart",
-   "family": "momentum",
+   "id": "RV261211121",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: the exit its own trades liked best (hold 12h)",
+   "family": "vol_spike",
    "check_every": 5,
    "set": {
-    "mom_bars": 2,
-    "mom_pct": 0.027,
-    "mom_vol": 2.3,
-    "stop_atr": 3.4,
-    "stop_max": 0.12,
-    "trail_start_r": 2.0,
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 2.1,
+    "stop_max": 0.1,
+    "trail_start_r": 99,
     "trail_atr": [
      [
       0.0,
+      4.9
+     ],
+     [
+      0.1,
       5.9
      ],
      [
-      0.1,
+      0.25,
       6.9
-     ],
-     [
-      0.25,
-      7.9
-     ]
-    ],
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 0.029,
-    "position_pct": 0.27,
-    "max_positions": 1,
-    "when": [
-     [
-      "vix_day",
-      -0.01077,
-      1e+18
-     ]
-    ],
-    "chart": 60
-   },
-   "origin": "rescue",
-   "parent": "W121103",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "Rescued by the 2-year check: W121103 with one fix (1-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
-  },
-  {
-   "id": "RV26121191",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5 \u00b7 fix: the exit its own trades liked best (target 1R, stop x2)",
-   "family": "early_signs",
-   "check_every": 5,
-   "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
-     ],
-     [
-      "mom_4h",
-      0.011583624246271018,
-      1e+18
-     ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 1.0,
-    "stop_atr": 6.0,
-    "stop_max": 0.3
-   },
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "Passed the quick test after review (+30.0% in 90 days, 79 trades, profit factor 1.76); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5' (exits or costs): the exit its own trades liked best (target 1R, stop x2). Settings sweep of X120804: the same strategy with stop x1.5.",
-   "root": "N120802",
-   "round": 1,
-   "long_check": true,
-   "parent": "N120802",
-   "past_test": {
-    "return_pct": 29.96,
-    "closed": 79,
-    "win_rate": 57.0,
-    "profit_factor": 1.76,
-    "max_drawdown_pct": -11.28
-   }
-  },
-  {
-   "id": "RV26121198",
-   "name": "Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m \u00b7 fix: bet the other way, read 4-hour candles",
-   "family": "vol_spike",
-   "check_every": 15,
-   "set": {
-    "spike_pct": 0.021,
-    "spike_vol": 4.8,
-    "btc_daily": true,
-    "stop_atr": 3.2,
-    "stop_max": 0.11,
-    "trail_start_r": 1.5,
-    "trail_atr": [
-     [
-      0.0,
-      3.7
-     ],
-     [
-      0.1,
-      4.7
-     ],
-     [
-      0.25,
-      5.7
      ]
     ],
     "time_stop_hours": 12,
-    "time_stop_min_gain": 0.028,
-    "side": "short",
-    "chart": 240
-   },
-   "about": "Passed the quick test after review (+7.4% in 90 days, 30 trades, profit factor 1.56); next: the 2-year check. Review round 1 of 'Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m' (wrong side): bet the other way, read 4-hour candles. Buys a 15-minute candle up 2.1%+ on 4.8x volume; only while Bitcoin is above its 200-hour average; stop 3.2 ATR (max 11%), trails from 1.5x risk at 3.7 ATR, gives up after 12h under +2.8%.",
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "root": "S120834",
-   "round": 1,
-   "long_check": true,
-   "parent": "S120834",
-   "past_test": {
-    "return_pct": 7.44,
-    "closed": 30,
-    "win_rate": 53.3,
-    "profit_factor": 1.56,
-    "max_drawdown_pct": -8.56
-   }
-  },
-  {
-   "id": "RV261211103",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: read 4-hour candles",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "side": "short",
-    "regime": [
-     "down"
-    ],
-    "take_profit_r": 2.5,
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
     "time_stop_min_gain": 1.0,
-    "chart": 240
-   },
-   "about": "Passed the quick test after review (+3.5% in 90 days, 26 trades, profit factor 1.13); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): read 4-hour candles. MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "root": "G3",
-   "round": 1,
-   "long_check": true,
-   "parent": "G3",
-   "past_test": {
-    "return_pct": 3.45,
-    "closed": 26,
-    "win_rate": 42.3,
-    "profit_factor": 1.13,
-    "max_drawdown_pct": -11.92
-   }
-  },
-  {
-   "id": "RV261211104",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: wider stop (x1.5)",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "side": "short",
-    "regime": [
-     "down"
-    ],
-    "take_profit_r": 2.5,
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
-    "time_stop_min_gain": 1.0,
-    "stop_atr": 3.0,
-    "stop_max": 0.12
-   },
-   "about": "Passed the quick test after review (+10.5% in 90 days, 44 trades, profit factor 1.23); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): wider stop (x1.5). MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "root": "G3",
-   "round": 1,
-   "long_check": true,
-   "parent": "G3",
-   "past_test": {
-    "return_pct": 10.52,
-    "closed": 44,
-    "win_rate": 43.2,
-    "profit_factor": 1.23,
-    "max_drawdown_pct": -15.55
-   }
-  },
-  {
-   "id": "RV261211105",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: limit buys (cheaper, may not fill)",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "side": "short",
-    "regime": [
-     "down"
-    ],
-    "take_profit_r": 2.5,
-    "trail_start_r": 99,
-    "time_stop_hours": 96,
-    "time_stop_min_gain": 1.0,
-    "entry_order": "limit"
-   },
-   "about": "Passed the quick test after review (+13.3% in 90 days, 42 trades, profit factor 1.33); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): limit buys (cheaper, may not fill). MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "origin": "review",
-   "added": "2026-12-11",
-   "status": "active",
-   "root": "G3",
-   "round": 1,
-   "long_check": true,
-   "parent": "G3",
-   "past_test": {
-    "return_pct": 13.29,
-    "closed": 42,
-    "win_rate": 45.2,
-    "profit_factor": 1.33,
-    "max_drawdown_pct": -11.28
-   }
-  },
-  {
-   "id": "RV261211108",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 fix: let winners run (trailing stop)",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.02,
-    "spike_vol": 5.0,
-    "stop_atr": 1.6,
-    "stop_max": 0.1,
     "position_pct": 0.33,
     "max_positions": 1,
     "fee": 0.0005,
-    "trail_start_r": 1.0,
-    "time_stop_hours": 168,
-    "time_stop_min_gain": 0.0,
-    "trail_atr": [
-     [
-      0.0,
-      3.5
-     ],
-     [
-      0.1,
-      4.5
-     ],
-     [
-      0.25,
-      5.5
-     ]
+    "regime": [
+     "up",
+     "chop"
     ]
    },
-   "about": "Passed the quick test after review (+15.2% in 90 days, 53 trades, profit factor 1.5); next: the 2-year check. Review round 1 of 'Grok exit on volume spike (futures fees), 2.5x target' (exits or costs): let winners run (trailing stop). PF1 with Grok's fixed 2.5x-risk target instead of our trailing stop.",
    "origin": "review",
    "added": "2026-12-11",
    "status": "active",
-   "root": "G4",
+   "about": "Passed the quick test after review (+12.3% in 90 days, 38 trades, profit factor 1.62); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): the exit its own trades liked best (hold 12h). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+   "root": "T120801",
    "round": 1,
    "long_check": true,
-   "parent": "G4",
+   "parent": "T120801",
    "past_test": {
-    "return_pct": 15.17,
-    "closed": 53,
-    "win_rate": 49.1,
-    "profit_factor": 1.5,
-    "max_drawdown_pct": -7.87
+    "return_pct": 12.29,
+    "closed": 38,
+    "win_rate": 50.0,
+    "profit_factor": 1.62,
+    "max_drawdown_pct": -6.18
    }
   },
   {
-   "id": "RV261211113",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 fix: let winners run (trailing stop)",
+   "id": "RV261211123",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
    "family": "vol_spike",
    "check_every": 5,
    "set": {
     "spike_pct": 0.02,
     "spike_vol": 5.0,
-    "stop_atr": 1.6,
+    "stop_atr": 2.1,
     "stop_max": 0.1,
     "trail_start_r": 1.0,
     "trail_atr": [
@@ -397,236 +128,68 @@
     "time_stop_hours": 168,
     "time_stop_min_gain": 0.0,
     "position_pct": 0.33,
-    "max_positions": 1
+    "max_positions": 1,
+    "fee": 0.0005,
+    "regime": [
+     "up",
+     "chop"
+    ]
    },
-   "about": "Passed the quick test after review (+15.2% in 90 days, 53 trades, profit factor 1.5); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m' (exits or costs): let winners run (trailing stop). Buys a 15-minute candle up 2.0%+ on 5.0x volume; bets 33% a trade, up to 1 at once; stop 1.6 ATR (max 10%), trails from 2.2x risk at 3.9 ATR, gives up after 12h under +3.4%.",
    "origin": "review",
    "added": "2026-12-11",
    "status": "active",
-   "root": "S120708",
+   "about": "Passed the quick test after review (+17.3% in 90 days, 28 trades, profit factor 2.06); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+   "root": "T120801",
    "round": 1,
    "long_check": true,
-   "parent": "S120708",
+   "parent": "T120801",
    "past_test": {
-    "return_pct": 15.17,
-    "closed": 53,
-    "win_rate": 49.1,
-    "profit_factor": 1.5,
-    "max_drawdown_pct": -7.87
+    "return_pct": 17.31,
+    "closed": 28,
+    "win_rate": 53.6,
+    "profit_factor": 2.06,
+    "max_drawdown_pct": -5.59
    }
   }
  ],
  "retire": [
   {
-   "id": "S120720",
+   "id": "MD1",
    "retired_at": "2026-12-11",
    "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "S120734",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "R120801",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "R120803",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "X120801",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "N120804",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "N120816",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "N120806",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "M",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.73% vs random -0.12%) but its exits or costs give it back; entries went its way first 50% of the time (random 43%); exit 'hold 12h' would have done -3.38% a trade vs -4.26% on unseen days"
-  },
-  {
-   "id": "TD2",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.59% vs random -0.12%) but its exits or costs give it back; entries went its way first 71% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days"
   }
  ],
  "changes": [
   {
    "at": "2026-12-11",
-   "action": "retired",
-   "id": "M",
-   "name": "Big breakouts",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.73% vs random -0.12%) but its exits or costs give it back; entries went its way first 50% of the time (random 43%); exit 'hold 12h' would have done -3.38% a trade vs -4.26% on unseen days",
+   "action": "added",
+   "id": "W121109",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only when funding rate per hour (+ = longs crowded) +0.10 bp or more",
+   "reason": "made money in both halves of the 90-day test (+32.8%, 65 trades, profit factor 1.7; last 30 days on its own: $+1381.28 over 24 trades, profit factor 1.71)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "N121113",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x0.75",
-   "reason": "made money in both halves of the 90-day test (+59.0%, 36 trades, profit factor 3.45; last 30 days on its own: $+3228.26 over 17 trades, profit factor 3.46)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "TD2",
-   "name": "Short: daily downtrend, new 20-day low",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.59% vs random -0.12%) but its exits or costs give it back; entries went its way first 71% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "W121101",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 down",
-   "reason": "made money in both halves of the 90-day test (+40.0%, 54 trades, profit factor 2.27; last 30 days on its own: $+2534.75 over 25 trades, profit factor 2.38)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "N120806",
-   "name": "Short: daily downtrend, new 20-day low \u00b7 sweep: time limit x2",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RS121107",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more \u00b7 1-hour chart",
-   "reason": "Rescued by the 2-year check: W121103 with one fix (1-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
-   "by": "daily lab job (2-year rescue)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "R120801",
-   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV26121191",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5 \u00b7 fix: the exit its own trades liked best (target 1R, stop x2)",
-   "reason": "Passed the quick test after review (+30.0% in 90 days, 79 trades, profit factor 1.76); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5' (exits or costs): the exit its own trades liked best (target 1R, stop x2). Settings sweep of X120804: the same strategy with stop x1.5.",
+   "id": "RV261211121",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: the exit its own trades liked best (hold 12h)",
+   "reason": "Passed the quick test after review (+12.3% in 90 days, 38 trades, profit factor 1.62); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): the exit its own trades liked best (hold 12h). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "by": "daily lab job (idea pipeline)"
   },
   {
    "at": "2026-12-11",
    "action": "retired",
-   "id": "R120803",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 up/chop market only",
+   "id": "MD1",
+   "name": "Contest rules, up market only",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "RV26121198",
-   "name": "Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m \u00b7 fix: bet the other way, read 4-hour candles",
-   "reason": "Passed the quick test after review (+7.4% in 90 days, 30 trades, profit factor 1.56); next: the 2-year check. Review round 1 of 'Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m' (wrong side): bet the other way, read 4-hour candles. Buys a 15-minute candle up 2.1%+ on 4.8x volume; only while Bitcoin is above its 200-hour average; stop 3.2 ATR (max 11%), trails from 1.5x risk at 3.7 ATR, gives up after 12h under +2.8%.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "X120801",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV261211103",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: read 4-hour candles",
-   "reason": "Passed the quick test after review (+3.5% in 90 days, 26 trades, profit factor 1.13); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): read 4-hour candles. MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "N120804",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV261211104",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: wider stop (x1.5)",
-   "reason": "Passed the quick test after review (+10.5% in 90 days, 44 trades, profit factor 1.23); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): wider stop (x1.5). MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "S120734",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV261211105",
-   "name": "Grok exit on our best short: down market, 2.5x target \u00b7 fix: limit buys (cheaper, may not fill)",
-   "reason": "Passed the quick test after review (+13.3% in 90 days, 42 trades, profit factor 1.33); next: the 2-year check. Review round 1 of 'Grok exit on our best short: down market, 2.5x target' (exits or costs): limit buys (cheaper, may not fill). MD2 (short the contest setup in a down market) with Grok's exit instead of our trailing stop: a fixed target of 2.5x the risk. Grok's 3-year tests found fixed targets beat trailing stops.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "S120720",
-   "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV261211108",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 fix: let winners run (trailing stop)",
-   "reason": "Passed the quick test after review (+15.2% in 90 days, 53 trades, profit factor 1.5); next: the 2-year check. Review round 1 of 'Grok exit on volume spike (futures fees), 2.5x target' (exits or costs): let winners run (trailing stop). PF1 with Grok's fixed 2.5x-risk target instead of our trailing stop.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "N120816",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "RV261211113",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 fix: let winners run (trailing stop)",
-   "reason": "Passed the quick test after review (+15.2% in 90 days, 53 trades, profit factor 1.5); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m' (exits or costs): let winners run (trailing stop). Buys a 15-minute candle up 2.0%+ on 5.0x volume; bets 33% a trade, up to 1 at once; stop 1.6 ATR (max 10%), trails from 2.2x risk at 3.9 ATR, gives up after 12h under +3.4%.",
+   "id": "RV261211123",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
+   "reason": "Passed the quick test after review (+17.3% in 90 days, 28 trades, profit factor 2.06); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "by": "daily lab job (idea pipeline)"
   }
  ]

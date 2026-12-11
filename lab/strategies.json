@@ -1932,7 +1932,9 @@
    "about": "The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "MD2",
@@ -6401,6 +6403,157 @@
    "added": "2026-12-11",
    "status": "active",
    "long_check": true
+  },
+  {
+   "id": "W121109",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only when funding rate per hour (+ = longs crowded) +0.10 bp or more",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 1.9,
+    "stop_max": 0.11,
+    "trail_start_r": 2.9,
+    "trail_atr": [
+     [
+      0.0,
+      4.6
+     ],
+     [
+      0.1,
+      5.6
+     ],
+     [
+      0.25,
+      6.6
+     ]
+    ],
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 0.037,
+    "side": "short",
+    "when": [
+     [
+      "funding",
+      1e-05,
+      1e+18
+     ]
+    ]
+   },
+   "origin": "learned",
+   "parent": "S121015",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "S121015, switched on only when funding rate per hour (+ = longs crowded) +0.10 bp or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+684.34 vs $+674.76 for all its trades.",
+   "past_test": {
+    "return_pct": 32.76,
+    "closed": 65,
+    "win_rate": 46.2,
+    "profit_factor": 1.7,
+    "max_drawdown_pct": -8.74
+   }
+  },
+  {
+   "id": "RV261211121",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: the exit its own trades liked best (hold 12h)",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 2.1,
+    "stop_max": 0.1,
+    "trail_start_r": 99,
+    "trail_atr": [
+     [
+      0.0,
+      4.9
+     ],
+     [
+      0.1,
+      5.9
+     ],
+     [
+      0.25,
+      6.9
+     ]
+    ],
+    "time_stop_hours": 12,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "regime": [
+     "up",
+     "chop"
+    ]
+   },
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Passed the quick test after review (+12.3% in 90 days, 38 trades, profit factor 1.62); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): the exit its own trades liked best (hold 12h). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+   "root": "T120801",
+   "round": 1,
+   "long_check": true,
+   "parent": "T120801",
+   "past_test": {
+    "return_pct": 12.29,
+    "closed": 38,
+    "win_rate": 50.0,
+    "profit_factor": 1.62,
+    "max_drawdown_pct": -6.18
+   }
+  },
+  {
+   "id": "RV261211123",
+   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 2.1,
+    "stop_max": 0.1,
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "position_pct": 0.33,
+    "max_positions": 1,
+    "fee": 0.0005,
+    "regime": [
+     "up",
+     "chop"
+    ]
+   },
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Passed the quick test after review (+17.3% in 90 days, 28 trades, profit factor 2.06); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+   "root": "T120801",
+   "round": 1,
+   "long_check": true,
+   "parent": "T120801",
+   "past_test": {
+    "return_pct": 17.31,
+    "closed": 28,
+    "win_rate": 53.6,
+    "profit_factor": 2.06,
+    "max_drawdown_pct": -5.59
+   }
   }
  ]
 }

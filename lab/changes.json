@@ -1966,5 +1966,37 @@
   "name": "Grok idea: Bitcoin leads, laggard coin catches up (BTC +0.8% in 30 min)",
   "reason": "Grok's 'Bitcoin leads alts' (+0.17% at 15 min, t 2.7, still collecting) as our own rule, new family btc_lead; borrowed ideas now 3 of 88 active.",
   "by": "Claude (review)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "W121109",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only when funding rate per hour (+ = longs crowded) +0.10 bp or more",
+  "reason": "made money in both halves of the 90-day test (+32.8%, 65 trades, profit factor 1.7; last 30 days on its own: $+1381.28 over 24 trades, profit factor 1.71)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RV261211121",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: the exit its own trades liked best (hold 12h)",
+  "reason": "Passed the quick test after review (+12.3% in 90 days, 38 trades, profit factor 1.62); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): the exit its own trades liked best (hold 12h). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+  "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "MD1",
+  "name": "Contest rules, up market only",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RV261211123",
+  "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
+  "reason": "Passed the quick test after review (+17.3% in 90 days, 28 trades, profit factor 2.06); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
+  "by": "daily lab job (idea pipeline)"
  }
 ]
