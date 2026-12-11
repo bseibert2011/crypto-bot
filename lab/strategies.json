@@ -1158,7 +1158,9 @@
    "about": "Buys within a minute when one of the tracked Hyperliquid top traders opens a long of $25k+ on the coin (and they aren't net selling). Live only: the past-price test can't judge these fairly.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "SM2",
@@ -1175,7 +1177,9 @@
    "about": "Buys only when at least two different top traders opened longs on the same coin within an hour. Live only: the past-price test can't judge these fairly.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "SM3",
@@ -1194,7 +1198,9 @@
    "about": "Same as SM1, but waits at the bid with a limit order (cheaper; may not fill). Live only: the past-price test can't judge these fairly.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "SM4",
@@ -1227,7 +1233,9 @@
    "about": "Only follows buys of $250k+, takes profit sooner and gives up after 8 hours. Live only: the past-price test can't judge these fairly.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "S120823",
@@ -1692,14 +1700,16 @@
    "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. Buys a coin up 2.9%+ over the last 5 candles and still rising, on 2.3x volume; bets 46% a trade, up to 1 at once; stop 1.7 ATR (max 13%), trails from 2.8x risk at 5.0 ATR, gives up after 48h under +1.1%.",
    "origin": "search",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": 11.69,
     "closed": 46,
     "win_rate": 39.1,
     "profit_factor": 1.22,
     "max_drawdown_pct": -17.03
-   }
+   },
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days"
   },
   {
    "id": "TD1",
@@ -1978,7 +1988,9 @@
    "about": "Grok's only result that held up over 3 years (2023-2025, 107 coins): our 8% drop bounce, but sold at a fixed target of 2.5x the risk, no trailing stop, 96h limit, at futures fees. Grok: profit factor 1.24-1.36, every test period positive.",
    "origin": "grok",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.63% vs random -0.08%) but its exits or costs give it back; entries went its way first 41% of the time (random 43%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days"
   },
   {
    "id": "G2",
@@ -4601,6 +4613,242 @@
    "about": "Deep check 2020-2026: +0.41% a trade in rising markets and +0.74% in flat ones (614 trades), -0.28% in falling ones. This version trades only on rising or flat days (bot/lab/regime.py, known before the day starts). G4, switched on only when VIX fear gauge today -1.6% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+671.54 vs $-60.07 for all its trades.",
    "long_check": true,
    "deep_check": true
+  },
+  {
+   "id": "R121101",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.92716
+     ]
+    ],
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "W121006",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same as W121006, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 38.24,
+    "closed": 44,
+    "win_rate": 56.8,
+    "profit_factor": 2.46,
+    "max_drawdown_pct": -7.47
+   }
+  },
+  {
+   "id": "X121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R, stop x2",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 2.0,
+    "stop_atr": 6.0,
+    "stop_max": 0.3,
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "R121005",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same entries as R121005, but sells by 'target 2R, stop x2'. Replayed on R121005's own entries, that exit averaged +2.12% per trade on the learn days and +3.81% on the unseen check days, vs +1.85% with its own exits.",
+   "past_test": {
+    "return_pct": 37.98,
+    "closed": 47,
+    "win_rate": 63.8,
+    "profit_factor": 2.06,
+    "max_drawdown_pct": -10.19
+   }
+  },
+  {
+   "id": "W121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.90137
+     ]
+    ]
+   },
+   "origin": "learned",
+   "parent": "N120802",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "N120802, switched on only when daily swings, last 3 days vs last 30 under 0.90x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+1735.88 vs $+1650.41 for all its trades.",
+   "past_test": {
+    "return_pct": 31.47,
+    "closed": 64,
+    "win_rate": 50.0,
+    "profit_factor": 1.77,
+    "max_drawdown_pct": -13.94
+   }
+  },
+  {
+   "id": "RS121101",
+   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 1-hour chart \u00b7 only in up / down markets",
+   "family": "strength",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "rank_min": 0.85,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "when": [
+     [
+      "spx_day",
+      -0.00035,
+      1e+18
+     ]
+    ],
+    "chart": 60,
+    "regime": [
+     "up",
+     "down"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "W120903@1h",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W120903@1h with one fix (only in up / down markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121102",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 1-hour chart \u00b7 only in up markets",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 2.85,
+    "stop_max": 0.165,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "side": "short",
+    "take_profit_r": 3.0,
+    "chart": 60,
+    "regime": [
+     "up"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "X121003@1h",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: X121003@1h with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121103",
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart",
+   "family": "momentum",
+   "check_every": 5,
+   "set": {
+    "mom_bars": 2,
+    "mom_pct": 0.027,
+    "mom_vol": 2.3,
+    "stop_atr": 3.4,
+    "stop_max": 0.12,
+    "trail_start_r": 2.0,
+    "trail_atr": [
+     [
+      0.0,
+      5.9
+     ],
+     [
+      0.1,
+      6.9
+     ],
+     [
+      0.25,
+      7.9
+     ]
+    ],
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 0.029,
+    "position_pct": 0.27,
+    "max_positions": 1,
+    "breakeven_r": 1.0,
+    "breakeven_lock": 0.003,
+    "chart": 240
+   },
+   "origin": "rescue",
+   "parent": "BE1",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: BE1 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
   }
  ]
 }

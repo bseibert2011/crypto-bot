@@ -1230,5 +1230,101 @@
   "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets",
   "reason": "market specialist: wins in rising and flat markets since 2020",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "G1",
+  "name": "Grok: bounce after an 8% drop, 2.5x target, futures fees",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+1.63% vs random -0.08%) but its exits or costs give it back; entries went its way first 41% of the time (random 43%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "R121101",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
+  "reason": "made money in both halves of the 90-day test (+38.2%, 44 trades, profit factor 2.46; last 30 days on its own: $+2884.52 over 21 trades, profit factor 3.26)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "S120820",
+  "name": "Short: Momentum +2.9% in 5 candles \u00b7 15m",
+  "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "X121104",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R, stop x2",
+  "reason": "made money in both halves of the 90-day test (+38.0%, 47 trades, profit factor 2.06; last 30 days on its own: $+2008.63 over 19 trades, profit factor 2.23)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "W121104",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
+  "reason": "made money in both halves of the 90-day test (+31.5%, 64 trades, profit factor 1.77; last 30 days on its own: $+2595.33 over 21 trades, profit factor 3.27)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SM1",
+  "name": "Follow top traders: any one buys $25k+",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RS121101",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 1-hour chart \u00b7 only in up / down markets",
+  "reason": "Rescued by the 2-year check: W120903@1h with one fix (only in up / down markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SM2",
+  "name": "Follow top traders: 2+ agree within an hour",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RS121102",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 1-hour chart \u00b7 only in up markets",
+  "reason": "Rescued by the 2-year check: X121003@1h with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SM3",
+  "name": "Follow top traders, limit buys",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RS121103",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart",
+  "reason": "Rescued by the 2-year check: BE1 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SM4",
+  "name": "Follow top traders: big buys only, quick exits",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
  }
 ]
