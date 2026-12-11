@@ -5857,7 +5857,7 @@
     "sr_touches": 2,
     "lvl_chart": 1440
    },
-   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (2+ touches), trailing stop. 2-year grid 2026-12-11: +7.1% per 6 months (-6.2%, -0.8%, +18.3%, +17.2%), 178 trades, +0.51% a trade, made money on 13 of 21 coins; random entries with the same exit lost 16% per 6 months. Same finding as the older level grid (breaks of lines drawn on bigger charts). 1 of 60 ways tried: next the 2-year edge check and the deep check.",
+   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (2+ touches), trailing stop. 2-year grid after the role-reversal fix (2026-12-11): +1.9% per 6 months (-20.7%, -2.6%, +21.8%, +9.0%), 230 trades, +0.11% a trade, made money on 12 of 21 coins (before the fix: +7.1%). Weak but better than random entries with the same exit (-16% per 6 months). Next: the 2-year edge check and the deep check.",
    "origin": "claude",
    "added": "2026-12-11",
    "status": "active",
@@ -5898,7 +5898,7 @@
     "sr_touches": 3,
     "lvl_chart": 1440
    },
-   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (3+ touches), trailing stop. 2-year grid 2026-12-11: +2.7% per 6 months (-1.5%, +6.4%, +3.3%, +2.5%), 65 trades, +0.56% a trade, made money on 5 of 11 coins; random entries with the same exit lost 16% per 6 months. Same finding as the older level grid (breaks of lines drawn on bigger charts). 1 of 60 ways tried: next the 2-year edge check and the deep check.",
+   "about": "Brandon's support/resistance rules (docs/sr-rules.md): buys after 2 closes above a resistance zone drawn on the daily chart (3+ touches), trailing stop. 2-year grid after the role-reversal fix (2026-12-11): +1.2% per 6 months (-5.7%, +3.7%, +3.3%, +3.4%), 81 trades, +0.23% a trade, made money on 6 of 12 coins (before the fix: +2.7%). Weak but better than random entries with the same exit (-16% per 6 months). Next: the 2-year edge check and the deep check.",
    "origin": "claude",
    "added": "2026-12-11",
    "status": "active",

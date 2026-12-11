@@ -256,3 +256,6 @@
   "Bitcoin leads alts"). Added CP1, CP2 (selling climax on 15-minute and 1-hour candles) and G7 (Bitcoin leads); retired
   LV2, LV6, LV7, LV8, LV10 (level shorts and 1-hour resistance breaks: -10% to -25% per 6 months over 2 years). Some
   new flush-bounce ideas now sell within 24 hours (Grok: the bounce is given back between 24 and 48 hours).
+- 2026-12-11 (evening): S/R grid re-run with the role-reversal fix: still nothing works broadly; the daily-chart
+  resistance-zone break dropped from +7.1% to +1.9% per 6 months (2+ touches; -20.7, -2.6, +21.8, +9.0) and +1.2% (3+
+  touches; 3 of 4 periods up). SR1/SR2 descriptions updated; they stay for the edge and deep checks.
