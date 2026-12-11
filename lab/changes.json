@@ -1358,5 +1358,85 @@
   "name": "market specialists and the flush-bounce filter",
   "reason": "idea panel: their filters were chosen after seeing the deep check's 2020-2026 results, then judged by that same check (MS2 'lasts 6 of 6 years'). They now carry chosen_on, so those years don't count for them: forward trades and an unseen-coins test (P12110101) decide.",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SF",
+  "name": "Short when top traders short",
+  "reason": "made room for a stronger new strategy",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "X121103",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+  "reason": "made money in both halves of the 90-day test (+47.2%, 47 trades, profit factor 2.34; last 30 days on its own: $+2825.66 over 19 trades, profit factor 2.69)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "SG",
+  "name": "Short: 2+ top traders short within an hour",
+  "reason": "made room for a stronger new strategy",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "W121105",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only",
+  "reason": "made money in both halves of the 90-day test (+33.5%, 62 trades, profit factor 1.87; last 30 days on its own: $+2673.55 over 21 trades, profit factor 3.52)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "FG2",
+  "name": "Short: extreme greed (Fear & Greed over 80)",
+  "reason": "made room for a stronger new strategy",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "S121133",
+  "name": "Short: Double bottom \u00b7 15m",
+  "reason": "made money in both halves of the 90-day test (+21.0%, 33 trades, profit factor 2.15)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "TD1",
+  "name": "Daily trend: new 20-day high",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RS121104",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
+  "reason": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "MD2",
+  "name": "Short: contest rules upside down, down market only",
+  "reason": "made room for a strategy the 2-year check rescued",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "RS121105",
+  "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets \u00b7 exit: target 3R, stop x2",
+  "reason": "Rescued by the 2-year check: MS3 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+  "by": "daily lab job (2-year rescue)"
  }
 ]

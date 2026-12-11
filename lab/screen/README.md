@@ -2,9 +2,9 @@
 
 Every coin, every day: was there a chance at **+1.5R or better** (R = the distance to the bot's usual stop: 2x the 15-minute ATR, 4-12%), reached before the stop, within 24 hours? And every week, holding up to 7 days with a wider stop (2x the daily ATR, 6-25%)? Then: what showed up before those chances, found on the first 60 days and kept only if it still worked on the last 30 unseen days.
 
-**Daily:** 42.4% of coin-days had a long chance, 48.4% a short chance. **Weekly:** 11.2% of coin-weeks had a long chance, 45.2% a short chance.
+**Daily:** 42.8% of coin-days had a long chance, 48.8% a short chance. **Weekly:** 11.2% of coin-weeks had a long chance, 45.2% a short chance.
 
-Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.5% / 19.9%, 16:00 14.9% / 19.9%, 14:00 14.6% / 19.8%, 6:00 14.9% / 19.3%.
+Best starting hours (UTC; share of 15-minute closes that began a long / short chance): 15:00 15.5% / 19.9%, 16:00 14.9% / 19.9%, 14:00 14.6% / 19.8%, 6:00 14.7% / 19.5%.
 
 ## Daily screen, last 21 days
 
@@ -30,7 +30,7 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | 2026-12-07 | 40 | 13 (32%) | 10 (25%) |
 | 2026-12-08 | 40 | 12 (30%) | 12 (30%) |
 | 2026-12-09 | 40 | 25 (62%) | 18 (45%) |
-| 2026-12-10 | 40 | 2 (5%) | 9 (22%) |
+| 2026-12-10 | 40 | 2 (5%) | 23 (57%) |
 
 ## Weekly screen
 
@@ -53,42 +53,43 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | Coin | Periods | Long chance | Short chance |
 |---|---|---|---|
-| ENA | 99 | 72% | 78% |
-| NEAR | 99 | 76% | 74% |
-| ZEC | 99 | 71% | 77% |
-| ARB | 99 | 65% | 73% |
-| PEPE | 99 | 67% | 64% |
-| FIL | 99 | 57% | 68% |
-| BAT | 99 | 60% | 64% |
-| UNI | 99 | 54% | 64% |
-| LDO | 99 | 52% | 64% |
-| RENDER | 99 | 56% | 59% |
-| BONK | 99 | 52% | 61% |
-| CRV | 99 | 48% | 63% |
-| SOL | 99 | 20% | 30% |
-| ETH | 99 | 20% | 27% |
-| BTC | 99 | 16% | 16% |
-| BNB | 99 | 10% | 16% |
-| PAXG | 99 | 0% | 1% |
+| ENA | 98 | 72% | 78% |
+| NEAR | 98 | 76% | 74% |
+| ZEC | 98 | 70% | 78% |
+| ARB | 98 | 64% | 72% |
+| PEPE | 98 | 67% | 63% |
+| BAT | 98 | 60% | 65% |
+| FIL | 98 | 57% | 68% |
+| UNI | 98 | 54% | 63% |
+| RENDER | 98 | 56% | 59% |
+| LDO | 98 | 52% | 62% |
+| BONK | 98 | 52% | 60% |
+| CRV | 98 | 49% | 63% |
+| SOL | 98 | 20% | 31% |
+| ETH | 98 | 20% | 28% |
+| BTC | 98 | 16% | 16% |
+| BNB | 98 | 10% | 16% |
+| PAXG | 98 | 0% | 1% |
 
 ## What came before a daily long chance (1.5R within a day)
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| daily swings, last 3 days vs last 30 1.37x or more | 1.34x / 1.37x | 16.39% vs 14.91% | 16723 |
+| Dow today -0.7% to -0.4% and open interest (borrowed money in the coin) over the last 24 hours +3.8% or more | 1.65x / 2.14x | 25.61% vs 22.76% | 246 |
+| daily swings, last 3 days vs last 30 1.38x or more | 1.33x / 1.4x | 16.68% vs 14.86% | 16160 |
 
 ## What came before a daily short chance
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| 10-year Treasury yield today -0.7% to +0.2% and S&P 500 today -0.4% to +0.3% | 2.96x / 2.56x | 61.77% vs 4.88% | 2480 |
-| 10-year Treasury yield today -0.7% to +0.2% and day of the week (0 = Monday, UTC) 3 to 4 | 2.46x / 3.16x | 76.25% vs 2.75% | 1200 |
-| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.5x / 2.11x | 50.94% vs 2.81% | 320 |
-| yesterday's close vs the 20-day low +35.6% or more and S&P 500 today -0.4% to +0.3% | 1.97x / 2.26x | 54.55% vs 7.88% | 165 |
-| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.6% or more | 2.54x / 1.73x | 41.67% vs 0.0% | 144 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.28x / 1.54x | 37.14% vs 2.86% | 280 |
-| S&P 500 over the last hour (market open) -0.0% to +0.0% and S&P 500 today -0.4% to +0.3% | 1.86x / 1.54x | 37.14% vs 3.57% | 280 |
-| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.29x / 1.52x | 36.6% vs 3.24% | 2440 |
+| day of the week (0 = Monday, UTC) 2 to 3 and S&P 500 over the last hour (market open) -0.0% to +0.0% | 2.62x / 1.88x | 45.68% vs 2.05% | 440 |
+| 10-year Treasury yield today -0.7% to +0.2% and Dow today -0.4% to +0.1% | 2.29x / 1.72x | 41.8% vs 5.87% | 3440 |
+| day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.3% or more | 2.54x / 1.71x | 41.67% vs 0.0% | 144 |
+| S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.28x / 1.53x | 37.14% vs 2.86% | 280 |
+| day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.29x / 1.39x | 33.94% vs 3.56% | 2640 |
+| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +35.3% or more | 2.95x / 1.38x | 33.6% vs 13.36% | 247 |
+| yesterday's close vs the 20-day low +35.3% or more and Dow today -0.4% to +0.1% | 1.98x / 1.61x | 39.08% vs 22.99% | 174 |
+| yesterday's close vs the 20-day low +35.3% or more | 1.5x / 1.61x | 39.13% vs 11.41% | 552 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 

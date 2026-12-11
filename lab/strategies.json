@@ -1538,7 +1538,9 @@
    "about": "Bets on a fall within a minute of a tracked Hyperliquid top trader opening a $25k+ short. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy"
   },
   {
    "id": "SG",
@@ -1556,7 +1558,9 @@
    "about": "Bets on a fall only when two or more top traders opened shorts on the coin within an hour. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy"
   },
   {
    "id": "SR",
@@ -1744,7 +1748,9 @@
    "about": "Buys a coin that closed at a new 20-day high above its 50-day average, Bitcoin not in a downtrend; very wide stops, holds up to 2 weeks. The classic trend-following edge, slow and cheap on fees.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "TD2",
@@ -1889,7 +1895,9 @@
    "about": "Bets on a fall when Fear & Greed is 80 or higher and the price turns down.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy"
   },
   {
    "id": "MD1",
@@ -1920,7 +1928,9 @@
    "about": "SA, but only while Bitcoin is 3%+ below its 50-day average.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "R120801",
@@ -4906,6 +4916,203 @@
     "profit_factor": 1.58,
     "max_drawdown_pct": -7.41
    }
+  },
+  {
+   "id": "X121103",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 6.0,
+    "stop_max": 0.3,
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "X121104",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same entries as X121104, but sells by 'target 3R'. Replayed on X121104's own entries, that exit averaged +2.32% per trade on the learn days and +5.20% on the unseen check days, vs +3.17% with its own exits.",
+   "past_test": {
+    "return_pct": 47.25,
+    "closed": 47,
+    "win_rate": 63.8,
+    "profit_factor": 2.34,
+    "max_drawdown_pct": -10.03
+   }
+  },
+  {
+   "id": "W121105",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.90137
+     ]
+    ]
+   },
+   "origin": "learned",
+   "parent": "X120804",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "X120804, switched on only when daily swings, last 3 days vs last 30 under 0.90x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+2006.56 vs $+1757.47 for all its trades.",
+   "past_test": {
+    "return_pct": 33.48,
+    "closed": 62,
+    "win_rate": 50.0,
+    "profit_factor": 1.87,
+    "max_drawdown_pct": -11.39
+   }
+  },
+  {
+   "id": "S121133",
+   "name": "Short: Double bottom \u00b7 15m",
+   "family": "levels",
+   "check_every": 15,
+   "set": {
+    "lvl_mode": "bottom",
+    "lvl_touches": 2,
+    "lvl_swing": 5,
+    "lvl_tol": 0.006,
+    "lvl_look": 50,
+    "lvl_rally": 0.02,
+    "lvl_recent": 24,
+    "lvl_vol": 2.0,
+    "use_btc_filter": false,
+    "stop_atr": 2.7,
+    "stop_min": 0.01,
+    "stop_max": 0.12,
+    "take_profit_r": 3.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "lvl_chart": 1440,
+    "side": "short"
+   },
+   "about": "Bets on the price falling (a short): the same idea upside down, so a breakout is a break below the low and a dip is a spike. After 1 earlier swing lows at about the same price with a 3%+ rally between them, buys when the price tests that level again and the candle turns up; levels from swing points over the last 50 daily candles, 0.6% apart at most; stop 2.7 ATR, sells at 3.0x the risk or after 96h. As a short it is the same upside down (a double top, a support break).",
+   "origin": "search",
+   "added": "2026-12-11",
+   "status": "active",
+   "past_test": {
+    "return_pct": 20.96,
+    "closed": 33,
+    "win_rate": 48.5,
+    "profit_factor": 2.15,
+    "max_drawdown_pct": -9.91
+   }
+  },
+  {
+   "id": "RS121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.92716
+     ]
+    ],
+    "regime": [
+     "up"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "W121006",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RS121105",
+   "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets \u00b7 exit: target 3R, stop x2",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 0.0,
+    "stop_max": 0.16,
+    "position_pct": 0.165,
+    "max_positions": 2,
+    "fee": 0.0005,
+    "take_profit_r": 3.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "stop_min": 0.08,
+    "fixed_stop": true,
+    "breakeven_r": null,
+    "states": [
+     "bull",
+     "sideways"
+    ]
+   },
+   "origin": "rescue",
+   "parent": "MS3",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: MS3 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
   }
  ]
 }
