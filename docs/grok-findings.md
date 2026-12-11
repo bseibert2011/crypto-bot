@@ -245,4 +245,20 @@ that wasn't in our notes: Dec 9 7:40 AM [stock] the day-trade (PDT) count limit 
 
 Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
 
+## 2026-12-11 morning: Grok's notes on our lab (passed on by Brandon, checked on our side)
+- **Support/resistance (Grok's stock panel):** multi-touch support lost to random entries as a stock strategy and the
+  short-at-resistance version lost. Grok calls this unfinished: it used every swing low, not hand-picked, weekly or
+  intraday levels, and will test those next. Ours (LV ids) tests 1-hour, 4-hour and daily lines with 2-3+ touches, not weekly or hand-drawn.
+- **Reused ids: true for test rows, not for lab strategies.** No lab strategy changed its rules under the same id since
+  Dec 9 (0 of 156). But in the 90-day test table, a candidate that didn't join frees its id and a later run gives it to a
+  different rule (28 ids since Dec 10, e.g. N121009 and R121003). So a jump in a test row from one day to the next can
+  be a different rule. This happens because only lab members reserve ids. Left as is.
+- **LV11: both claims are right, on different tests.** 2 years: +7.8% per 6 months, beat random entries (-16%). Last 90 days:
+  -13.8% on 35 trades (PF 0.44, -0.39% a trade), worse per trade than our random-entry control (PF 0.63, -0.12% a trade).
+  The 2-year edge check and deep check decide it; no change.
+- **Contest: $428.85 at 9 AM ET (from $500).** The SUSHI stop (Dec 10, 6:00 PM ET) sold 6.4% below entry against a 4% stop:
+  the price fell fast right at 6 PM (AAVE stopped the same minute) and the stop check sells at the bid, which was 2.4% under the
+  stop. The other 6 stop sales filled within 0.6% of their stops. That's how the stop is designed to work (like a real order in a fast market). No change: the contest bot is Brandon's call.
+- **Our big-moves study is up to date:** its learn/check cut moves forward with each run. The one stuck at Dec 8 is Grok's.
+
 Last checked: grok-lab-feed manifest updated_at 2026-12-11T13:01:50Z (2026-12-11 8:01 AM ET).
