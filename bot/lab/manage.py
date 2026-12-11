@@ -323,6 +323,17 @@ EXIT_SUFFIXES = (" · looser exits", " · tighter exits")
 ENTRY_SUFFIXES = (" · patient buys", " · quicker buys")
 
 
+def ids_used_today(folder, today):
+    """Ids an earlier run today already tested (kept in lab/backtest/results.json as "ids_today"). A new idea must
+    not take one of them: otherwise the same id in the results table means a different rule from run to run
+    (Grok's lab audit, 2026-12-11: 28 ids changed rules in a day)."""
+    try:
+        got = json.loads((folder / "results.json").read_text()).get("ids_today") or {}
+    except (OSError, ValueError, AttributeError):
+        return set()
+    return set(got.get("ids") or []) if got.get("date") == today else set()
+
+
 def _new_id(prefix, today, taken, start=1):
     n = start
     while f"{prefix}{today[5:7]}{today[8:10]}{n:02d}" in taken:
@@ -977,7 +988,8 @@ def main():
     lab = ROOT / "lab"
     doc = json.loads((lab / "strategies.json").read_text())
     today = datetime.now(timezone.utc).date().isoformat()
-    taken = {s["id"] for s in doc["strategies"]}
+    used_earlier = ids_used_today(lab / "backtest", today)
+    taken = {s["id"] for s in doc["strategies"]} | used_earlier     # never reuse an id tested earlier today
     known = {fingerprint(s) for s in doc["strategies"]}
     cands = make_candidates(today, taken, known=known)
     act = [s for s in doc["strategies"] if s.get("status", "active") == "active"]
@@ -1127,6 +1139,7 @@ def main():
     # report: active strategies plus the 10 best new ideas; trades only for active ones
     active_ids = {s["id"] for s in new_doc["strategies"] if s.get("status", "active") == "active"}
     cand_ids = {c["id"] for c in cands}
+    out["ids_today"] = {"date": today, "ids": sorted(used_earlier | {r["id"] for r in out["results"]} | cand_ids)}
     for r in out["results"]:
         r["status"] = "active" if r["id"] in active_ids else "new idea (not added)" if r["id"] in cand_ids else "retired"
     top_new = [r for r in out["results"] if r["status"] == "new idea (not added)"][:10]

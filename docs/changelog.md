@@ -233,3 +233,7 @@
   buy-backs and none had an exit verdict, so learned exits never acted on a short. Report: lab/pipeline/audit/2026-12-11.md.
 - 2026-12-11: "lab daily" now runs at 07:47 UTC (about 2:45 AM Eastern) instead of 10:17 UTC (Brandon's OK). GitHub
   started the 10:17 run at 11:50 today, after the idea panel began, so the panel read the previous day's test.
+- 2026-12-11: lab ids are no longer reused the same day. Before, an idea that didn't join the lab freed its id and a later
+  run that day gave it to a different rule (28 ids in a day, found by Grok's lab audit), so a row in the 90-day test could
+  change rules between runs. The test now keeps the day's tested ids in lab/backtest/results.json ("ids_today") and new
+  ideas skip them. Lab strategies never had this problem (0 of 156 changed rules). No strategy or setting changed.
