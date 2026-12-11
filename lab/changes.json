@@ -1454,5 +1454,13 @@
   "name": "Short: 2+ top traders short within an hour",
   "reason": "idea panel: back after being retired to make room at 1.9 days live with 1 trade; strategies only live trades can judge now get 14 days.",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "W121103",
+  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more",
+  "reason": "made money in both halves of the 90-day test (+25.4%, 34 trades, profit factor 2.25; last 30 days on its own: $+786.70 over 12 trades, profit factor 1.94)",
+  "by": "daily lab job"
  }
 ]

@@ -75,8 +75,8 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 
 | When... | Chance this much likelier (learn / check) | Long vs short chance (check) | Times seen (check) |
 |---|---|---|---|
-| Dow today -0.7% to -0.4% and open interest (borrowed money in the coin) over the last 24 hours +3.8% or more | 1.65x / 2.14x | 25.61% vs 22.76% | 246 |
-| daily swings, last 3 days vs last 30 1.38x or more | 1.33x / 1.4x | 16.68% vs 14.86% | 16160 |
+| Dow today -0.7% to -0.4% and open interest (borrowed money in the coin) over the last 24 hours +3.8% or more | 1.65x / 2.17x | 25.93% vs 22.63% | 243 |
+| daily swings, last 3 days vs last 30 1.38x or more | 1.32x / 1.4x | 16.69% vs 14.85% | 16146 |
 
 ## What came before a daily short chance
 
@@ -87,9 +87,9 @@ Best starting hours (UTC; share of 15-minute closes that began a long / short ch
 | day of the week (0 = Monday, UTC) 2 to 3 and yesterday's close vs the 20-day low +35.3% or more | 2.54x / 1.71x | 41.67% vs 0.0% | 144 |
 | S&P 500 over the last hour (market open) -0.0% to +0.0% and Nasdaq 100 today -1.1% to -0.0% | 2.28x / 1.53x | 37.14% vs 2.86% | 280 |
 | day of the week (0 = Monday, UTC) 2 to 3 and Bitcoin ETF (IBIT) today +0.9% or more | 2.29x / 1.39x | 33.94% vs 3.56% | 2640 |
-| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +35.3% or more | 2.95x / 1.38x | 33.6% vs 13.36% | 247 |
-| yesterday's close vs the 20-day low +35.3% or more and Dow today -0.4% to +0.1% | 1.98x / 1.61x | 39.08% vs 22.99% | 174 |
-| yesterday's close vs the 20-day low +35.3% or more | 1.5x / 1.61x | 39.13% vs 11.41% | 552 |
+| 10-year Treasury yield today -0.7% to +0.2% and yesterday's close vs the 20-day low +35.3% or more | 2.94x / 1.38x | 33.6% vs 13.36% | 247 |
+| yesterday's close vs the 20-day low +35.3% or more and Dow today -0.4% to +0.1% | 1.97x / 1.6x | 38.86% vs 22.86% | 175 |
+| yesterday's close vs the 20-day low +35.3% or more | 1.49x / 1.61x | 39.06% vs 11.39% | 553 |
 
 ## What came before a weekly long chance (1.5R within a week, from the day's close)
 
