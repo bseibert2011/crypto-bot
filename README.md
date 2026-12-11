@@ -1,18 +1,20 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 11, 05:45 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 11, 06:00 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$432.15** (-13.6% vs $500.00 start) |
+| **Total value** | **$431.36** (-13.7% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $429.28 (stops opening trades if total value falls to $250.00) |
-| Cash | $429.28 |
+| Trading money | $428.49 (stops opening trades if total value falls to $250.00) |
+| Cash | $257.57 |
 | Closed trades | 11 (2 wins, 18% win rate), net -$67.85 |
 
 ## Open trades
 
-None right now - waiting for a breakout.
+| Coin | Entry | Now | Gain | Stop | Opened |
+|---|---|---|---|---|---|
+| YFI/USD | 1410.28 | 1407.34 | -0.2% | 1353.87 | Dec 11 06:00 AM |
 
 ## Last 15 closed trades
 
