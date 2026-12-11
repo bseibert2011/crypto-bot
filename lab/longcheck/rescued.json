@@ -1,40 +1,5 @@
 [
  {
-  "id": "S120720@4h~exit",
-  "name": "Volume spike +2.4% on 3.2x volume \u00b7 5m \u00b7 4-hour chart \u00b7 exit: target 3R, stop x1.5",
-  "family": "vol_spike",
-  "check_every": 5,
-  "set": {
-   "spike_pct": 0.024,
-   "spike_vol": 3.2,
-   "stop_atr": 5.25,
-   "stop_max": 0.15,
-   "trail_start_r": 99,
-   "trail_atr": [
-    [
-     0.0,
-     5.1
-    ],
-    [
-     0.1,
-     6.1
-    ],
-    [
-     0.25,
-     7.1
-    ]
-   ],
-   "time_stop_hours": 48,
-   "time_stop_min_gain": 1.0,
-   "position_pct": 0.5,
-   "max_positions": 2,
-   "chart": 240,
-   "take_profit_r": 3.0
-  },
-  "parent": "S120720@4h",
-  "fix": "exit: target 3R, stop x1.5"
- },
- {
   "id": "R121103@1h~market",
   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only \u00b7 1-hour chart \u00b7 only in up markets",
   "family": "ema_cross",
@@ -129,36 +94,6 @@
   },
   "parent": "W121002@1h",
   "fix": "exit: target 3R"
- },
- {
-  "id": "N120816~market",
-  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
-  "family": "early_signs",
-  "check_every": 5,
-  "set": {
-   "conds": [
-    [
-     "spx_1h",
-     -1e+18,
-     -0.001151462630659017
-    ],
-    [
-     "mom_4h",
-     0.011583624246271018,
-     1e+18
-    ]
-   ],
-   "side": "short",
-   "trail_start_r": 99,
-   "time_stop_hours": 96,
-   "time_stop_min_gain": 1.0,
-   "take_profit_r": 2.0,
-   "regime": [
-    "up"
-   ]
-  },
-  "parent": "N120816",
-  "fix": "only in up markets"
  },
  {
   "id": "S121015~market",
