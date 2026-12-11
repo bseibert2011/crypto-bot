@@ -209,3 +209,6 @@
   the 2-year and deep checks; the deep check now also runs strategies flagged deep_check. Retired D120801/D120802 and
   one more weak strategy. New lab setting "states" (bot/lab/regime.py): trade only in the named market states, the
   same measure the deep check judges by, in every test and in the live lab.
+- 2026-12-10 (night): "what changed in 2025-26?" study (bot/lab/whychanged.py, lab-whychanged.yml, on demand): the
+  market itself year by year since 2020 - typical hourly move, what happens after a 1% rise by hour of day, whether
+  moves continue or reverse, the 10-11 AM hour before and after the US spot Bitcoin funds, weekdays vs weekends.
