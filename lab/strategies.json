@@ -1555,12 +1555,10 @@
     "max_positions": 3,
     "position_pct": 0.33
    },
-   "about": "Bets on a fall only when two or more top traders opened shorts on the coin within an hour. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+   "about": "Bets on a fall only when two or more top traders opened shorts on the coin within an hour. Live only. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding. Idea panel 2026-12-11: back after being retired 'to make room' at 1.9 days live; live-only strategies now get 14 days.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "retired",
-   "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy"
+   "status": "active"
   },
   {
    "id": "SR",
@@ -5111,8 +5109,10 @@
    "origin": "rescue",
    "parent": "MS3",
    "added": "2026-12-11",
-   "status": "active",
-   "about": "Rescued by the 2-year check: MS3 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "status": "retired",
+   "about": "Rescued by the 2-year check: MS3 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "retired_at": "2026-12-11",
+   "reason": "idea panel 2026-12-11: MS3~exit was added by the daily run that started before today's rules. MS3's filter was picked on the deep check (chosen_on), and with its best period removed it loses (-1.0% per 6 months)."
   }
  ]
 }

@@ -1438,5 +1438,21 @@
   "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets \u00b7 exit: target 3R, stop x2",
   "reason": "Rescued by the 2-year check: MS3 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
   "by": "daily lab job (2-year rescue)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "RS121105",
+  "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets \u00b7 exit: target 3R, stop x2",
+  "reason": "idea panel: added by the daily run that started before today's rules; MS3's filter was picked on the deep check and this rescue loses with its best period removed (-1.0% per 6 months).",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "SG",
+  "name": "Short: 2+ top traders short within an hour",
+  "reason": "idea panel: back after being retired to make room at 1.9 days live with 1 trade; strategies only live trades can judge now get 14 days.",
+  "by": "Claude (idea panel)"
  }
 ]
