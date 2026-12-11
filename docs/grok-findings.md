@@ -208,4 +208,23 @@ falling Bitcoin months alike. Our deep check reruns our exact rules on 2020-2024
 
 Grok changed: nothing since the last check. Its change log's newest entry is still 5:59 PM Dec 9 (listed above).
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-10T13:00:25Z (2026-12-10 8:00 AM ET).
+## Feed check 2026-12-10 night (9:15 PM ET)
+- **Grok's tape: 6,706 closed (1,439 new, 752 coin-hours), -1.2% a trade (PF 0.47). Longs -2.2% (832, PF 0.19, 13% wins);
+  shorts +0.3% (607, PF 1.19).** Most were Dec 10 entries stopped out (983 of 1,439 hit the stop). Best on 100+ new trades:
+  RSI-2 shorts +1.9% (108, PF 3.0) and hammer-sweep shorts +1.0% (102, PF 1.6); shorts won only in choppy markets
+  (+0.6%, PF 1.45) and lost when coins were already trending down (-1.2%, PF 0.30). Random-entry longs lost too (-2.4%, 30).
+- **Our lab agrees on the day:** since this morning 44 long closes averaged -1.4% (PF 0.18, 20% wins) and 15 short closes
+  +0.1% (PF 1.09). Both labs: long setups were stopped out all day, shorts roughly broke even.
+- **One day flips the picture, so it's a hypothesis, not a finding.** This morning Grok's shorts were the worst side (-1.5%,
+  PF 0.36). Over the whole tape every strategy with 100+ closes still loses (longs -1.45% on 3,487, shorts -1.27% on 3,219;
+  RSI-2 shorts -0.6%, PF 0.65 on 629).
+- Grok's live paper bot: $489 (was $488 this morning), still only DOT open, no new trades. Its frozen entry/exit
+  candidates: 0 closed signals. No new backtest report, order-flow, Hyperliquid-trader or meme-wallet review since Dec 9.
+- Our borrowed ideas live: G3 and G4 one loss each (unchanged); G1, G5, G6 (added today, forward-only) no trades yet.
+- Borrowed nothing: nothing new passes Grok's 3-year gate, and the lab is at its 90-strategy cap.
+
+Grok changed: nothing since the last check. Its change log's newest entry is still 5:59 PM Dec 9. One older entry now shows
+that wasn't in our notes: Dec 9 7:40 AM [stock] the day-trade (PDT) count limit was turned off after FINRA replaced it
+(Brandon approved). Stock bot only, not the contest.
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-11T02:01:12Z (2026-12-10 9:01 PM ET).
