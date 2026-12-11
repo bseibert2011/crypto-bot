@@ -1,25 +1,24 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 11, 02:30 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 11, 02:45 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$433.67** (-13.3% vs $500.00 start) |
+| **Total value** | **$432.15** (-13.6% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $430.80 (stops opening trades if total value falls to $250.00) |
-| Cash | $262.78 |
-| Closed trades | 10 (2 wins, 20% win rate), net -$59.16 |
+| Trading money | $429.28 (stops opening trades if total value falls to $250.00) |
+| Cash | $429.28 |
+| Closed trades | 11 (2 wins, 18% win rate), net -$67.85 |
 
 ## Open trades
 
-| Coin | Entry | Now | Gain | Stop | Opened |
-|---|---|---|---|---|---|
-| PEPE/USD | 3.73373e-06 | 3.59e-06 | -3.8% | 3.58438e-06 | Dec 10 08:00 PM |
+None right now - waiting for a breakout.
 
 ## Last 15 closed trades
 
 | Closed | Coin | Result | Why it closed | Held |
 |---|---|---|---|---|
+| Dec 11 02:33 AM | PEPE/USD | -$8.69 (-5.0%) | stop | 6.6h |
 | Dec 10 06:00 PM | SUSHI/USD | -$12.73 (-6.9%) | stop | 9.0h |
 | Dec 10 06:00 PM | AAVE/USD | -$8.60 (-4.6%) | stop | 16.8h |
 | Dec 10 08:31 AM | GRT/USD | -$8.87 (-4.7%) | stop | 5.8h |
