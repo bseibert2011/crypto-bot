@@ -772,7 +772,9 @@
    "origin": "claude",
    "parent": "A",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)"
   },
   {
    "id": "LB",
@@ -4849,6 +4851,39 @@
    "added": "2026-12-11",
    "status": "active",
    "about": "Rescued by the 2-year check: BE1 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "R121103",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only",
+   "family": "ema_cross",
+   "check_every": 15,
+   "set": {
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 2.85,
+    "stop_max": 0.165,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "side": "short",
+    "take_profit_r": 3.0,
+    "regime": [
+     "up",
+     "down"
+    ]
+   },
+   "origin": "learned",
+   "parent": "X121003",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same as X121003, but only opens trades in a up market or down market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 27.8,
+    "closed": 73,
+    "win_rate": 50.7,
+    "profit_factor": 1.58,
+    "max_drawdown_pct": -7.41
+   }
   }
  ]
 }

@@ -34,10 +34,10 @@
      "id": "RV26121101",
      "by": "review",
      "result": {
-      "return_pct": 12.35,
+      "return_pct": 12.89,
       "closed": 118,
-      "pf": 1.13,
-      "gross": 0.835,
+      "pf": 1.14,
+      "gross": 0.691,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -51,10 +51,10 @@
      "id": "RV26121102",
      "by": "review",
      "result": {
-      "return_pct": 3.91,
-      "closed": 132,
-      "pf": 1.04,
-      "gross": 1.092,
+      "return_pct": 1.23,
+      "closed": 131,
+      "pf": 1.01,
+      "gross": 0.929,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -71,10 +71,10 @@
      "id": "RV26121103",
      "by": "review",
      "result": {
-      "return_pct": 1.95,
-      "closed": 136,
-      "pf": 1.02,
-      "gross": 0.512,
+      "return_pct": 3.14,
+      "closed": 134,
+      "pf": 1.04,
+      "gross": 0.497,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -105,10 +105,10 @@
      "id": "RV26121104",
      "by": "review",
      "result": {
-      "return_pct": -0.51,
-      "closed": 129,
-      "pf": 0.99,
-      "gross": -0.163,
+      "return_pct": 1.81,
+      "closed": 128,
+      "pf": 1.02,
+      "gross": -0.01,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -122,10 +122,10 @@
      "id": "RV26121105",
      "by": "review",
      "result": {
-      "return_pct": -21.63,
-      "closed": 70,
-      "pf": 0.63,
-      "gross": -1.468,
+      "return_pct": -20.86,
+      "closed": 72,
+      "pf": 0.64,
+      "gross": -1.365,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -185,10 +185,10 @@
      "id": "RV26121106",
      "by": "review",
      "result": {
-      "return_pct": -11.09,
+      "return_pct": -10.56,
       "closed": 151,
       "pf": 0.89,
-      "gross": -0.29,
+      "gross": -0.242,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -202,10 +202,10 @@
      "id": "RV26121107",
      "by": "review",
      "result": {
-      "return_pct": -15.41,
-      "closed": 105,
-      "pf": 0.82,
-      "gross": 0.104,
+      "return_pct": -19.0,
+      "closed": 110,
+      "pf": 0.79,
+      "gross": -0.209,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -222,10 +222,10 @@
      "id": "RV26121108",
      "by": "review",
      "result": {
-      "return_pct": -1.46,
+      "return_pct": -1.92,
       "closed": 111,
-      "pf": 0.99,
-      "gross": 0.016,
+      "pf": 0.98,
+      "gross": -0.226,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -256,10 +256,10 @@
      "id": "RV26121109",
      "by": "review",
      "result": {
-      "return_pct": -3.48,
+      "return_pct": -3.15,
       "closed": 85,
       "pf": 0.97,
-      "gross": 0.495,
+      "gross": 0.441,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -273,7 +273,7 @@
      "id": "RV26121110",
      "by": "review",
      "result": {
-      "return_pct": -21.37,
+      "return_pct": -21.38,
       "closed": 39,
       "pf": 0.59,
       "gross": -1.488,
@@ -320,10 +320,10 @@
      "id": "RV26121111",
      "by": "review",
      "result": {
-      "return_pct": -6.09,
+      "return_pct": -5.12,
       "closed": 67,
-      "pf": 0.88,
-      "gross": 0.041,
+      "pf": 0.9,
+      "gross": 0.149,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -337,10 +337,10 @@
      "id": "RV26121112",
      "by": "review",
      "result": {
-      "return_pct": -2.52,
-      "closed": 64,
-      "pf": 0.96,
-      "gross": 2.272,
+      "return_pct": -1.69,
+      "closed": 63,
+      "pf": 0.97,
+      "gross": 2.508,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -357,10 +357,10 @@
      "id": "RV26121113",
      "by": "review",
      "result": {
-      "return_pct": -4.19,
-      "closed": 47,
-      "pf": 0.9,
-      "gross": 1.554,
+      "return_pct": -16.42,
+      "closed": 46,
+      "pf": 0.6,
+      "gross": 1.164,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -391,10 +391,10 @@
      "id": "RV26121114",
      "by": "review",
      "result": {
-      "return_pct": -14.96,
-      "closed": 63,
-      "pf": 0.68,
-      "gross": -0.225,
+      "return_pct": -14.8,
+      "closed": 64,
+      "pf": 0.69,
+      "gross": -0.235,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -408,10 +408,10 @@
      "id": "RV26121115",
      "by": "review",
      "result": {
-      "return_pct": -26.65,
-      "closed": 45,
+      "return_pct": -26.8,
+      "closed": 46,
       "pf": 0.34,
-      "gross": -1.018,
+      "gross": -1.0,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -458,10 +458,10 @@
      "id": "RV26121116",
      "by": "review",
      "result": {
-      "return_pct": -14.16,
+      "return_pct": -14.2,
       "closed": 106,
       "pf": 0.85,
-      "gross": -0.174,
+      "gross": -0.19,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -475,10 +475,10 @@
      "id": "RV26121117",
      "by": "review",
      "result": {
-      "return_pct": -17.91,
+      "return_pct": -17.96,
       "closed": 116,
-      "pf": 0.82,
-      "gross": -0.406,
+      "pf": 0.81,
+      "gross": -0.417,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -495,10 +495,10 @@
      "id": "RV26121118",
      "by": "review",
      "result": {
-      "return_pct": 12.11,
-      "closed": 120,
-      "pf": 1.13,
-      "gross": 0.099,
+      "return_pct": 15.29,
+      "closed": 118,
+      "pf": 1.16,
+      "gross": 0.286,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -529,7 +529,7 @@
      "id": "RV26121119",
      "by": "review",
      "result": {
-      "return_pct": 4.15,
+      "return_pct": 4.13,
       "closed": 111,
       "pf": 1.06,
       "gross": -0.355,
@@ -546,10 +546,10 @@
      "id": "RV26121120",
      "by": "review",
      "result": {
-      "return_pct": -6.91,
-      "closed": 50,
-      "pf": 0.87,
-      "gross": -2.006,
+      "return_pct": -7.25,
+      "closed": 51,
+      "pf": 0.86,
+      "gross": -1.984,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -591,10 +591,10 @@
      "id": "RV26121121",
      "by": "review",
      "result": {
-      "return_pct": -7.13,
-      "closed": 124,
-      "pf": 0.91,
-      "gross": -0.264,
+      "return_pct": -7.74,
+      "closed": 125,
+      "pf": 0.9,
+      "gross": -0.338,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -608,10 +608,10 @@
      "id": "RV26121122",
      "by": "review",
      "result": {
-      "return_pct": -19.77,
-      "closed": 54,
+      "return_pct": -19.96,
+      "closed": 55,
       "pf": 0.62,
-      "gross": -2.076,
+      "gross": -2.041,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -625,10 +625,10 @@
      "id": "RV26121123",
      "by": "review",
      "result": {
-      "return_pct": 17.26,
-      "closed": 110,
-      "pf": 1.23,
-      "gross": 1.388,
+      "return_pct": 13.62,
+      "closed": 109,
+      "pf": 1.18,
+      "gross": 1.145,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -648,10 +648,10 @@
      "id": "RV26121124",
      "by": "review",
      "result": {
-      "return_pct": 26.86,
-      "closed": 72,
-      "pf": 1.53,
-      "gross": 1.884,
+      "return_pct": 22.31,
+      "closed": 71,
+      "pf": 1.43,
+      "gross": 1.646,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -671,10 +671,10 @@
      "id": "RV26121125",
      "by": "review",
      "result": {
-      "return_pct": -37.64,
-      "closed": 76,
+      "return_pct": -37.43,
+      "closed": 77,
       "pf": 0.23,
-      "gross": -1.551,
+      "gross": -1.498,
       "passed": false
      },
      "queued": "2026-12-11",
@@ -799,7 +799,7 @@
    "reason": "retired: made room for a strategy the 2-year check rescued",
    "why": "unknown",
    "gross": null,
-   "random_gross": -0.0805,
+   "random_gross": -0.1325,
    "best_exit": null,
    "base": {
     "id": "SM1",
@@ -832,7 +832,7 @@
    "reason": "retired: made room for a strategy the 2-year check rescued",
    "why": "unknown",
    "gross": null,
-   "random_gross": -0.0805,
+   "random_gross": -0.1325,
    "best_exit": null,
    "base": {
     "id": "SM2",
@@ -865,7 +865,7 @@
    "reason": "retired: made room for a strategy the 2-year check rescued",
    "why": "unknown",
    "gross": null,
-   "random_gross": -0.0805,
+   "random_gross": -0.1325,
    "best_exit": null,
    "base": {
     "id": "SM3",
@@ -900,7 +900,7 @@
    "reason": "retired: made room for a strategy the 2-year check rescued",
    "why": "unknown",
    "gross": null,
-   "random_gross": -0.0805,
+   "random_gross": -0.1325,
    "best_exit": null,
    "base": {
     "id": "SM4",
@@ -942,34 +942,31 @@
    "fixes": [],
    "reopened": 0
   },
-  "SC": {
-   "name": "Short: volume dump",
-   "family": "vol_spike",
+  "LA": {
+   "name": "Contest bot rules, limit buys",
+   "family": "breakout",
    "entered": "2026-12-11",
-   "reason": "retired: made room for a stronger new strategy. Why: no edge before costs (+0.03% vs random -0.08%): costs decide; entries went its way first 53% of the time (random 43%)",
+   "reason": "retired: made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)",
    "why": "no edge",
-   "gross": 0.027,
-   "random_gross": -0.0805,
-   "best_exit": "target 1R, stop x2",
+   "gross": 0.017,
+   "random_gross": -0.1325,
+   "best_exit": "hold 24h, stop x1.5",
    "base": {
-    "id": "SC",
-    "name": "Short: volume dump",
-    "family": "vol_spike",
-    "check_every": 5,
+    "id": "LA",
+    "name": "Contest bot rules, limit buys",
+    "family": "breakout",
+    "check_every": 15,
     "set": {
-     "side": "short",
-     "spike_pct": 0.02,
-     "spike_vol": 3.0,
-     "use_btc_filter": false,
-     "max_positions": 3,
-     "position_pct": 0.33
+     "entry_order": "limit",
+     "limit_wait_min": 15
     },
-    "about": "Bets on a further fall after a 15-minute candle drops 2%+ on 3x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
+    "about": "Same as A, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
     "origin": "claude",
-    "added": "2026-12-08",
+    "parent": "A",
+    "added": "2026-12-07",
     "status": "retired",
     "retired_at": "2026-12-11",
-    "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.03% vs random -0.08%): costs decide; entries went its way first 53% of the time (random 43%)"
+    "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)"
    },
    "round": 0,
    "status": "reviewing",
@@ -980,10 +977,10 @@
    "name": "Short: Momentum +2.9% in 5 candles \u00b7 15m",
    "family": "momentum",
    "entered": "2026-12-11",
-   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R",
+   "reason": "retired: made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.13%) but its exits or costs give it back; entries went its way first 56% of the time (random 42%); exit 'target 3R",
    "why": "exits or costs",
    "gross": 0.401,
-   "random_gross": -0.0805,
+   "random_gross": -0.1325,
    "best_exit": "target 3R",
    "base": {
     "id": "S120820",
@@ -1022,7 +1019,7 @@
     "added": "2026-12-08",
     "status": "retired",
     "retired_at": "2026-12-11",
-    "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days"
+    "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.13%) but its exits or costs give it back; entries went its way first 56% of the time (random 42%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days"
    },
    "round": 0,
    "status": "reviewing",

@@ -43,15 +43,15 @@
    "status": "active",
    "about": "Same as W121006, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
    "past_test": {
-    "return_pct": 38.24,
+    "return_pct": 39.92,
     "closed": 44,
     "win_rate": 56.8,
-    "profit_factor": 2.46,
-    "max_drawdown_pct": -7.47
+    "profit_factor": 2.54,
+    "max_drawdown_pct": -6.35
    }
   },
   {
-   "id": "X121104",
+   "id": "X121103",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R, stop x2",
    "family": "early_signs",
    "check_every": 5,
@@ -84,59 +84,46 @@
    "parent": "R121005",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Same entries as R121005, but sells by 'target 2R, stop x2'. Replayed on R121005's own entries, that exit averaged +2.12% per trade on the learn days and +3.81% on the unseen check days, vs +1.85% with its own exits.",
+   "about": "Same entries as R121005, but sells by 'target 2R, stop x2'. Replayed on R121005's own entries, that exit averaged +2.12% per trade on the learn days and +3.84% on the unseen check days, vs +1.85% with its own exits.",
    "past_test": {
-    "return_pct": 37.98,
+    "return_pct": 37.96,
     "closed": 47,
     "win_rate": 63.8,
     "profit_factor": 2.06,
-    "max_drawdown_pct": -10.19
+    "max_drawdown_pct": -10.2
    }
   },
   {
-   "id": "W121104",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
-   "family": "early_signs",
-   "check_every": 5,
+   "id": "R121103",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only",
+   "family": "ema_cross",
+   "check_every": 15,
    "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
-     ],
-     [
-      "mom_4h",
-      0.011583624246271018,
-      1e+18
-     ]
-    ],
-    "side": "short",
+    "use_trend": false,
+    "btc_daily": true,
+    "stop_atr": 2.85,
+    "stop_max": 0.165,
     "trail_start_r": 99,
     "time_stop_hours": 48,
     "time_stop_min_gain": 1.0,
+    "side": "short",
     "take_profit_r": 3.0,
-    "stop_atr": 3.0,
-    "stop_max": 0.18,
-    "when": [
-     [
-      "vol_d",
-      -1e+18,
-      0.90137
-     ]
+    "regime": [
+     "up",
+     "down"
     ]
    },
    "origin": "learned",
-   "parent": "N120802",
+   "parent": "X121003",
    "added": "2026-12-11",
    "status": "active",
-   "about": "N120802, switched on only when daily swings, last 3 days vs last 30 under 0.90x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+1735.88 vs $+1650.41 for all its trades.",
+   "about": "Same as X121003, but only opens trades in a up market or down market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
    "past_test": {
-    "return_pct": 31.47,
-    "closed": 64,
-    "win_rate": 50.0,
-    "profit_factor": 1.77,
-    "max_drawdown_pct": -13.94
+    "return_pct": 27.8,
+    "closed": 73,
+    "win_rate": 50.7,
+    "profit_factor": 1.58,
+    "max_drawdown_pct": -7.41
    }
   },
   {
@@ -306,19 +293,19 @@
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "SC",
+   "id": "LA",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.03% vs random -0.08%): costs decide; entries went its way first 53% of the time (random 43%)"
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)"
   },
   {
    "id": "S120820",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.13%) but its exits or costs give it back; entries went its way first 56% of the time (random 42%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days"
   },
   {
    "id": "G1",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.63% vs random -0.08%) but its exits or costs give it back; entries went its way first 41% of the time (random 43%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days"
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.71% vs random -0.13%) but its exits or costs give it back; entries went its way first 44% of the time (random 42%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days"
   }
  ],
  "changes": [
@@ -327,7 +314,7 @@
    "action": "retired",
    "id": "G1",
    "name": "Grok: bounce after an 8% drop, 2.5x target, futures fees",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.63% vs random -0.08%) but its exits or costs give it back; entries went its way first 41% of the time (random 43%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.71% vs random -0.13%) but its exits or costs give it back; entries went its way first 44% of the time (random 42%); exit 'target 1.5R, stop x1.5' would have done -0.56% a trade vs -0.95% on unseen days",
    "by": "daily lab job"
   },
   {
@@ -335,7 +322,23 @@
    "action": "added",
    "id": "R121101",
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
-   "reason": "made money in both halves of the 90-day test (+38.2%, 44 trades, profit factor 2.46; last 30 days on its own: $+2884.52 over 21 trades, profit factor 3.26)",
+   "reason": "made money in both halves of the 90-day test (+39.9%, 44 trades, profit factor 2.54; last 30 days on its own: $+2979.50 over 21 trades, profit factor 3.38)",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "LA",
+   "name": "Contest bot rules, limit buys",
+   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "X121103",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R, stop x2",
+   "reason": "made money in both halves of the 90-day test (+38.0%, 47 trades, profit factor 2.06; last 30 days on its own: $+2007.81 over 19 trades, profit factor 2.23)",
    "by": "daily lab job"
   },
   {
@@ -343,31 +346,15 @@
    "action": "retired",
    "id": "S120820",
    "name": "Short: Momentum +2.9% in 5 candles \u00b7 15m",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.08%) but its exits or costs give it back; entries went its way first 56% of the time (random 43%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+0.40% vs random -0.13%) but its exits or costs give it back; entries went its way first 56% of the time (random 42%); exit 'target 3R' would have done -0.14% a trade vs -0.64% on unseen days",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "X121104",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R, stop x2",
-   "reason": "made money in both halves of the 90-day test (+38.0%, 47 trades, profit factor 2.06; last 30 days on its own: $+2008.63 over 19 trades, profit factor 2.23)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "retired",
-   "id": "SC",
-   "name": "Short: volume dump",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.03% vs random -0.08%): costs decide; entries went its way first 53% of the time (random 43%)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
-   "action": "added",
-   "id": "W121104",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee",
-   "reason": "made money in both halves of the 90-day test (+31.5%, 64 trades, profit factor 1.77; last 30 days on its own: $+2595.33 over 21 trades, profit factor 3.27)",
+   "id": "R121103",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only",
+   "reason": "made money in both halves of the 90-day test (+27.8%, 73 trades, profit factor 1.58; last 30 days on its own: $+2399.73 over 38 trades, profit factor 1.93)",
    "by": "daily lab job"
   },
   {

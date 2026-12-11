@@ -12,13 +12,13 @@ Reviewing 12 · promoted 0 · shelved 0
 | SM2. Follow top traders: 2+ agree within an hour | unknown | 0 | — |  |
 | SM3. Follow top traders, limit buys | unknown | 0 | — |  |
 | SM4. Follow top traders: big buys only, quick exits | unknown | 0 | — |  |
-| SC. Short: volume dump | no edge | 0 | — |  |
+| LA. Contest bot rules, limit buys | no edge | 0 | — |  |
 | S120820. Short: Momentum +2.9% in 5 candles · 15m | exits or costs | 0 | — |  |
-| E. Looser breakout, every 5 min | exits or costs | 1 | the exit its own trades liked best (target 3R, stop x2) (+12.3%); sell at 2x the risk (fixed target) (+3.9%); let winners run (trailing stop) (+1.9%); read 1-hour candles (-0.5%); read 4-hour candles (-21.6%) |  |
-| K. Current entries, wide exits | exits or costs | 1 | the exit its own trades liked best (hold 24h, stop x1.5) (-11.1%); sell at 2x the risk (fixed target) (-15.4%); let winners run (trailing stop) (-1.5%); read 1-hour candles (-3.5%); read 4-hour candles (-21.4%) |  |
-| L. Current bot, only when Bitcoin is trending up | exits or costs | 1 | the exit its own trades liked best (hold 24h, stop x1.5) (-6.1%); sell at 2x the risk (fixed target) (-2.5%); let winners run (trailing stop) (-4.2%); read 1-hour candles (-15.0%); read 4-hour candles (-26.6%) |  |
-| LB. Contest bot rules, limit buys 0.5% lower | exits or costs | 1 | the exit its own trades liked best (target 3R, stop x2) (-14.2%); sell at 2x the risk (fixed target) (-17.9%); let winners run (trailing stop) (+12.1%); read 1-hour candles (+4.2%); read 4-hour candles (-6.9%) |  |
-| B. Current bot, looks every 5 min | unknown | 1 | read 1-hour candles (-7.1%); read 4-hour candles (-19.8%); trade not in a downtrend (+17.3%); trade only in an uptrend (+26.9%); trade only in a downtrend (-37.6%) |  |
+| E. Looser breakout, every 5 min | exits or costs | 1 | the exit its own trades liked best (target 3R, stop x2) (+12.9%); sell at 2x the risk (fixed target) (+1.2%); let winners run (trailing stop) (+3.1%); read 1-hour candles (+1.8%); read 4-hour candles (-20.9%) |  |
+| K. Current entries, wide exits | exits or costs | 1 | the exit its own trades liked best (hold 24h, stop x1.5) (-10.6%); sell at 2x the risk (fixed target) (-19.0%); let winners run (trailing stop) (-1.9%); read 1-hour candles (-3.1%); read 4-hour candles (-21.4%) |  |
+| L. Current bot, only when Bitcoin is trending up | exits or costs | 1 | the exit its own trades liked best (hold 24h, stop x1.5) (-5.1%); sell at 2x the risk (fixed target) (-1.7%); let winners run (trailing stop) (-16.4%); read 1-hour candles (-14.8%); read 4-hour candles (-26.8%) |  |
+| LB. Contest bot rules, limit buys 0.5% lower | exits or costs | 1 | the exit its own trades liked best (target 3R, stop x2) (-14.2%); sell at 2x the risk (fixed target) (-18.0%); let winners run (trailing stop) (+15.3%); read 1-hour candles (+4.1%); read 4-hour candles (-7.2%) |  |
+| B. Current bot, looks every 5 min | unknown | 1 | read 1-hour candles (-7.7%); read 4-hour candles (-20.0%); trade not in a downtrend (+13.6%); trade only in an uptrend (+22.3%); trade only in a downtrend (-37.4%) |  |
 | C. Current bot, looks every 1 min | unknown | 1 | read 1-hour candles (testing); read 4-hour candles (testing); trade not in a downtrend (testing); trade only in an uptrend (testing); trade only in a downtrend (testing) |  |
 
 ## Passed the quick test (on to the 2-year check)

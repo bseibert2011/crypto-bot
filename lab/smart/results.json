@@ -7,10 +7,10 @@
    "beat_costs_share": 20.8
   },
   "4h": {
-   "n": 428,
-   "avg_pct": 0.219,
+   "n": 430,
+   "avg_pct": 0.218,
    "up_share": 59.1,
-   "beat_costs_share": 34.3
+   "beat_costs_share": 34.2
   },
   "24h": {
    "n": 424,
@@ -21,15 +21,15 @@
  },
  "after_their_sells": {
   "1h": {
-   "n": 2729,
-   "avg_pct": -0.083,
-   "up_share": 47.4,
+   "n": 2734,
+   "avg_pct": -0.085,
+   "up_share": 47.2,
    "beat_costs_share": 15.0
   },
   "4h": {
-   "n": 2712,
-   "avg_pct": -0.158,
-   "up_share": 46.1,
+   "n": 2710,
+   "avg_pct": -0.159,
+   "up_share": 46.0,
    "beat_costs_share": 27.6
   },
   "24h": {
@@ -61,34 +61,34 @@
  },
  "normal": {
   "1h": {
-   "n": 23166,
-   "avg_pct": -0.044,
-   "up_share": 47.7,
-   "beat_costs_share": 15.9
+   "n": 23760,
+   "avg_pct": 0.001,
+   "up_share": 49.6,
+   "beat_costs_share": 15.6
   },
   "4h": {
-   "n": 23127,
-   "avg_pct": -0.048,
-   "up_share": 46.9,
-   "beat_costs_share": 27.4
+   "n": 23720,
+   "avg_pct": -0.051,
+   "up_share": 46.6,
+   "beat_costs_share": 27.1
   },
   "24h": {
-   "n": 22932,
-   "avg_pct": -0.304,
-   "up_share": 45.0,
-   "beat_costs_share": 36.5
+   "n": 23520,
+   "avg_pct": -0.311,
+   "up_share": 44.6,
+   "beat_costs_share": 36.1
   }
  },
  "cost_pct": 0.7,
  "lag_min": 2,
  "timing": {
   "their_buys": {
-   "judged": 428,
-   "good_pct": 21.7,
+   "judged": 430,
+   "good_pct": 21.6,
    "late_pct": 1.6,
-   "wait_pct": 13.6,
-   "flat_pct": 63.1,
-   "median_run_up_pct": 0.71
+   "wait_pct": 13.5,
+   "flat_pct": 63.3,
+   "median_run_up_pct": 0.7
   },
   "their_exits": {
    "judged": 296,
@@ -121,18 +121,18 @@
   "they_bought_first_pct": 10.3,
   "median_minutes_ahead_on_buys": 1148.2,
   "we_paid_more_pct_median": 6.3,
-  "our_sells": 110,
-  "they_sold_first": 12,
+  "our_sells": 111,
+  "they_sold_first": 11,
   "median_minutes_ahead_on_sells": 708.2,
   "lookback_hours": 24
  },
- "updated": "2026-12-11T02:16:38.697792+00:00",
+ "updated": "2026-12-11T02:59:12.939557+00:00",
  "traders": 40,
- "events": 6053,
+ "events": 6056,
  "events_on_our_coins_by_action": {
-  "buy": 433,
-  "sell": 2746,
-  "close long": 338,
-  "close short": 2536
+  "buy": 434,
+  "sell": 2749,
+  "close long": 335,
+  "close short": 2538
  }
 }

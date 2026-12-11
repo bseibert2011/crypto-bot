@@ -1326,5 +1326,21 @@
   "name": "Follow top traders: big buys only, quick exits",
   "reason": "made room for a strategy the 2-year check rescued",
   "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "retired",
+  "id": "LA",
+  "name": "Contest bot rules, limit buys",
+  "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.02% vs random -0.13%): costs decide; entries went its way first 47% of the time (random 42%)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "added",
+  "id": "R121103",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only",
+  "reason": "made money in both halves of the 90-day test (+27.8%, 73 trades, profit factor 1.58; last 30 days on its own: $+2399.73 over 38 trades, profit factor 1.93)",
+  "by": "daily lab job"
  }
 ]
