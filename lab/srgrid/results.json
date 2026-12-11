@@ -1,7 +1,7 @@
 {
- "at": "2026-12-11T16:54:14Z",
- "from": "2024-12-11T14:00:00Z",
- "to": "2026-12-11T14:00:00Z",
+ "at": "2026-12-11T19:15:09Z",
+ "from": "2024-12-11T17:00:00Z",
+ "to": "2026-12-11T17:00:00Z",
  "rows": [
   {
    "id": "S-zone_bounce-1-hour-2-long",
@@ -11,28 +11,28 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -49.7,
-    -4.7,
-    -30.0,
-    -14.9
+    -50.5,
+    -22.7,
+    -50.1,
+    -29.0
    ],
-   "avg": -24.8,
+   "avg": -38.1,
    "periods_won": 0,
-   "trades": 1155,
-   "per_trade": -0.53,
-   "coins_won": 6,
+   "trades": 1066,
+   "per_trade": -0.86,
+   "coins_won": 3,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 363,
-     "avg": -0.59
+     "n": 326,
+     "avg": -1.0
     },
     "bear": {
-     "n": 343,
-     "avg": -0.44
+     "n": 327,
+     "avg": -1.13
     },
     "sideways": {
-     "n": 449,
+     "n": 413,
      "avg": -0.54
     }
    },
@@ -61,29 +61,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -19.1,
-    -12.8,
-    -9.2,
-    -28.8
+    -14.3,
+    -36.0,
+    -10.6,
+    -32.5
    ],
-   "avg": -17.5,
+   "avg": -23.4,
    "periods_won": 0,
-   "trades": 1148,
-   "per_trade": -0.24,
-   "coins_won": 8,
+   "trades": 1081,
+   "per_trade": -0.42,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 348,
-     "avg": -0.4
+     "n": 342,
+     "avg": -0.6
     },
     "bear": {
-     "n": 361,
-     "avg": -0.28
+     "n": 325,
+     "avg": -0.59
     },
     "sideways": {
-     "n": 439,
-     "avg": -0.09
+     "n": 414,
+     "avg": -0.13
     }
    },
    "set": {
@@ -112,29 +112,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -45.6,
-    -23.8,
-    -37.0,
-    -21.1
+    -41.1,
+    -32.1,
+    -28.2,
+    -10.3
    ],
-   "avg": -31.9,
+   "avg": -27.9,
    "periods_won": 0,
-   "trades": 956,
-   "per_trade": -0.73,
+   "trades": 880,
+   "per_trade": -0.7,
    "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 305,
-     "avg": -0.77
+     "n": 272,
+     "avg": -0.85
     },
     "bear": {
-     "n": 299,
-     "avg": -0.4
+     "n": 277,
+     "avg": -0.74
     },
     "sideways": {
-     "n": 352,
-     "avg": -0.97
+     "n": 331,
+     "avg": -0.54
     }
    },
    "set": {
@@ -162,29 +162,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    8.0,
-    -15.3,
-    -8.5,
-    -18.9
+    2.1,
+    -30.9,
+    -8.4,
+    -11.5
    ],
-   "avg": -8.7,
+   "avg": -12.2,
    "periods_won": 1,
-   "trades": 946,
-   "per_trade": -0.07,
-   "coins_won": 7,
+   "trades": 840,
+   "per_trade": -0.17,
+   "coins_won": 12,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 287,
-     "avg": -0.04
+     "n": 260,
+     "avg": -0.25
     },
     "bear": {
-     "n": 303,
-     "avg": -0.03
+     "n": 266,
+     "avg": -0.23
     },
     "sideways": {
-     "n": 356,
-     "avg": -0.13
+     "n": 314,
+     "avg": -0.05
     }
    },
    "set": {
@@ -213,29 +213,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -38.4,
-    -34.6,
-    -43.9,
-    -22.8
+    -53.3,
+    -31.5,
+    -47.4,
+    -38.7
    ],
-   "avg": -34.9,
+   "avg": -42.7,
    "periods_won": 0,
-   "trades": 1010,
-   "per_trade": -0.71,
+   "trades": 945,
+   "per_trade": -0.99,
    "coins_won": 2,
-   "coins_traded": 24,
+   "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 297,
-     "avg": -0.56
+     "n": 273,
+     "avg": -1.13
     },
     "bear": {
-     "n": 307,
-     "avg": -0.89
+     "n": 301,
+     "avg": -1.06
     },
     "sideways": {
-     "n": 406,
-     "avg": -0.68
+     "n": 371,
+     "avg": -0.83
     }
    },
    "set": {
@@ -263,28 +263,28 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    1.6,
-    14.4,
-    -21.9,
-    -31.2
+    -5.3,
+    -19.3,
+    -12.5,
+    -10.0
    ],
-   "avg": -9.3,
-   "periods_won": 2,
-   "trades": 1024,
-   "per_trade": -0.1,
-   "coins_won": 8,
+   "avg": -11.8,
+   "periods_won": 0,
+   "trades": 908,
+   "per_trade": -0.19,
+   "coins_won": 7,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 322,
-     "avg": -0.01
+     "n": 290,
+     "avg": -0.49
     },
     "bear": {
-     "n": 294,
-     "avg": -0.14
+     "n": 246,
+     "avg": 0.11
     },
     "sideways": {
-     "n": 408,
+     "n": 372,
      "avg": -0.15
     }
    },
@@ -314,29 +314,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -30.6,
-    -21.3,
-    -27.0,
-    -19.0
+    -29.2,
+    -30.5,
+    -37.4,
+    -35.8
    ],
-   "avg": -24.5,
+   "avg": -33.2,
    "periods_won": 0,
-   "trades": 687,
-   "per_trade": -0.6,
-   "coins_won": 6,
-   "coins_traded": 24,
+   "trades": 679,
+   "per_trade": -0.83,
+   "coins_won": 2,
+   "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 209,
-     "avg": -0.32
+     "n": 187,
+     "avg": -0.92
     },
     "bear": {
-     "n": 207,
-     "avg": -1.09
+     "n": 225,
+     "avg": -1.12
     },
     "sideways": {
-     "n": 271,
-     "avg": -0.43
+     "n": 267,
+     "avg": -0.53
     }
    },
    "set": {
@@ -364,29 +364,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -21.0,
-    -7.1,
-    -11.5,
-    -12.2
+    0.2,
+    -16.6,
+    -9.6,
+    -6.8
    ],
-   "avg": -12.9,
-   "periods_won": 0,
-   "trades": 678,
-   "per_trade": -0.24,
-   "coins_won": 7,
+   "avg": -8.2,
+   "periods_won": 1,
+   "trades": 628,
+   "per_trade": -0.17,
+   "coins_won": 8,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 205,
-     "avg": -0.21
+     "n": 179,
+     "avg": -0.46
     },
     "bear": {
-     "n": 196,
-     "avg": -0.15
+     "n": 187,
+     "avg": -0.26
     },
     "sideways": {
-     "n": 277,
-     "avg": -0.32
+     "n": 262,
+     "avg": 0.09
     }
    },
    "set": {
@@ -415,29 +415,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -13.6,
-    -35.3,
-    -41.0,
-    -8.7
+    -16.5,
+    -18.8,
+    -42.0,
+    -20.7
    ],
-   "avg": -24.7,
+   "avg": -24.5,
    "periods_won": 0,
-   "trades": 481,
-   "per_trade": -0.79,
-   "coins_won": 5,
+   "trades": 572,
+   "per_trade": -0.66,
+   "coins_won": 4,
    "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 128,
-     "avg": -0.67
+     "n": 139,
+     "avg": -0.37
     },
     "bear": {
-     "n": 181,
-     "avg": -0.68
+     "n": 219,
+     "avg": -0.73
     },
     "sideways": {
-     "n": 172,
-     "avg": -0.99
+     "n": 214,
+     "avg": -0.78
     }
    },
    "set": {
@@ -465,29 +465,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    7.9,
-    -7.5,
-    4.1,
-    -24.6
+    -6.7,
+    -18.2,
+    12.3,
+    -22.7
    ],
-   "avg": -5.0,
-   "periods_won": 2,
-   "trades": 424,
-   "per_trade": -0.11,
-   "coins_won": 10,
+   "avg": -8.8,
+   "periods_won": 1,
+   "trades": 381,
+   "per_trade": -0.32,
+   "coins_won": 9,
    "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 153,
-     "avg": -0.97
+     "n": 186,
+     "avg": -1.11
     },
     "bear": {
-     "n": 113,
-     "avg": -0.02
+     "n": 54,
+     "avg": 0.61
     },
     "sideways": {
-     "n": 158,
-     "avg": 0.65
+     "n": 141,
+     "avg": 0.37
     }
    },
    "set": {
@@ -516,29 +516,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -6.3,
-    -4.0,
+    -9.7,
+    1.2,
     -21.7,
-    -9.2
+    -16.8
    ],
-   "avg": -10.3,
-   "periods_won": 0,
-   "trades": 186,
-   "per_trade": -0.68,
-   "coins_won": 5,
-   "coins_traded": 19,
+   "avg": -11.8,
+   "periods_won": 1,
+   "trades": 222,
+   "per_trade": -0.58,
+   "coins_won": 6,
+   "coins_traded": 20,
    "regimes": {
     "bull": {
-     "n": 35,
-     "avg": -1.04
+     "n": 44,
+     "avg": 0.02
     },
     "bear": {
-     "n": 82,
-     "avg": -0.25
+     "n": 92,
+     "avg": -0.18
     },
     "sideways": {
-     "n": 69,
-     "avg": -1.0
+     "n": 86,
+     "avg": -1.32
     }
    },
    "set": {
@@ -566,29 +566,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -2.5,
-    -5.5,
-    -2.9,
-    -6.4
+    1.1,
+    -4.5,
+    -3.6,
+    -12.1
    ],
-   "avg": -4.3,
-   "periods_won": 0,
-   "trades": 120,
-   "per_trade": -0.36,
-   "coins_won": 7,
-   "coins_traded": 18,
+   "avg": -4.8,
+   "periods_won": 1,
+   "trades": 109,
+   "per_trade": -0.48,
+   "coins_won": 8,
+   "coins_traded": 16,
    "regimes": {
     "bull": {
-     "n": 36,
-     "avg": -0.65
+     "n": 46,
+     "avg": -0.93
     },
     "bear": {
-     "n": 30,
-     "avg": 0.93
+     "n": 14,
+     "avg": 2.25
     },
     "sideways": {
-     "n": 54,
-     "avg": -0.88
+     "n": 49,
+     "avg": -0.84
     }
    },
    "set": {
@@ -617,29 +617,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -48.4,
-    0.8,
-    -37.1,
-    -1.7
+    -55.5,
+    -9.6,
+    -9.2,
+    7.9
    ],
-   "avg": -21.6,
+   "avg": -16.6,
    "periods_won": 1,
-   "trades": 911,
-   "per_trade": -0.49,
+   "trades": 940,
+   "per_trade": -0.41,
    "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 262,
-     "avg": -0.01
+     "n": 275,
+     "avg": -0.21
     },
     "bear": {
-     "n": 274,
-     "avg": -0.3
+     "n": 282,
+     "avg": -0.14
     },
     "sideways": {
-     "n": 375,
-     "avg": -0.97
+     "n": 383,
+     "avg": -0.74
     }
    },
    "set": {
@@ -680,29 +680,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -27.9,
+    -13.5,
     -26.7,
-    14.5,
-    -21.6
+    6.2,
+    -14.9
    ],
-   "avg": -15.4,
+   "avg": -12.2,
    "periods_won": 1,
-   "trades": 795,
-   "per_trade": -0.25,
-   "coins_won": 8,
+   "trades": 872,
+   "per_trade": -0.22,
+   "coins_won": 7,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 237,
-     "avg": -0.4
+     "n": 257,
+     "avg": -0.3
     },
     "bear": {
-     "n": 244,
-     "avg": -0.41
+     "n": 265,
+     "avg": -0.23
     },
     "sideways": {
-     "n": 314,
-     "avg": -0.02
+     "n": 350,
+     "avg": -0.17
     }
    },
    "set": {
@@ -744,29 +744,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -47.5,
-    -3.9,
-    -5.3,
-    1.2
+    -50.6,
+    -22.8,
+    11.2,
+    -5.7
    ],
-   "avg": -13.9,
+   "avg": -17.0,
    "periods_won": 1,
-   "trades": 784,
-   "per_trade": -0.37,
+   "trades": 822,
+   "per_trade": -0.43,
    "coins_won": 9,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 243,
-     "avg": -0.24
+     "n": 251,
+     "avg": -0.38
     },
     "bear": {
-     "n": 232,
-     "avg": -0.29
+     "n": 253,
+     "avg": -0.27
     },
     "sideways": {
-     "n": 309,
-     "avg": -0.54
+     "n": 318,
+     "avg": -0.6
     }
    },
    "set": {
@@ -807,29 +807,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -29.1,
-    -27.5,
-    -4.3,
-    -23.3
+    -3.0,
+    -19.4,
+    -11.8,
+    -25.1
    ],
-   "avg": -21.1,
+   "avg": -14.8,
    "periods_won": 0,
-   "trades": 709,
-   "per_trade": -0.37,
-   "coins_won": 7,
+   "trades": 762,
+   "per_trade": -0.26,
+   "coins_won": 8,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 208,
-     "avg": -0.51
+     "n": 220,
+     "avg": -0.27
     },
     "bear": {
-     "n": 210,
-     "avg": -0.33
+     "n": 235,
+     "avg": -0.43
     },
     "sideways": {
-     "n": 291,
-     "avg": -0.31
+     "n": 307,
+     "avg": -0.11
     }
    },
    "set": {
@@ -871,29 +871,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -32.7,
-    7.5,
-    -16.1,
-    -15.5
+    -47.0,
+    -26.8,
+    -15.4,
+    -18.7
    ],
-   "avg": -14.2,
-   "periods_won": 1,
-   "trades": 581,
-   "per_trade": -0.41,
-   "coins_won": 9,
+   "avg": -27.0,
+   "periods_won": 0,
+   "trades": 653,
+   "per_trade": -0.73,
+   "coins_won": 5,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 184,
-     "avg": -0.41
+     "n": 213,
+     "avg": -0.84
     },
     "bear": {
-     "n": 164,
-     "avg": -0.36
+     "n": 183,
+     "avg": -0.61
     },
     "sideways": {
-     "n": 233,
-     "avg": -0.44
+     "n": 257,
+     "avg": -0.72
     }
    },
    "set": {
@@ -934,29 +934,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -25.7,
-    -24.5,
-    -2.6,
-    -18.3
+    -20.8,
+    -21.0,
+    -5.3,
+    -15.1
    ],
-   "avg": -17.8,
+   "avg": -15.5,
    "periods_won": 0,
-   "trades": 568,
-   "per_trade": -0.39,
-   "coins_won": 5,
+   "trades": 626,
+   "per_trade": -0.38,
+   "coins_won": 9,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 147,
-     "avg": -0.6
+     "n": 166,
+     "avg": -0.4
     },
     "bear": {
-     "n": 190,
+     "n": 203,
      "avg": -0.46
     },
     "sideways": {
-     "n": 231,
-     "avg": -0.2
+     "n": 257,
+     "avg": -0.29
     }
    },
    "set": {
@@ -998,29 +998,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -27.8,
-    -7.9,
-    6.5,
-    -6.8
+    -29.8,
+    -10.5,
+    20.2,
+    -6.9
    ],
-   "avg": -9.0,
+   "avg": -6.8,
    "periods_won": 1,
-   "trades": 440,
-   "per_trade": -0.37,
-   "coins_won": 10,
+   "trades": 471,
+   "per_trade": -0.3,
+   "coins_won": 11,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 140,
-     "avg": -0.74
+     "n": 145,
+     "avg": -0.41
     },
     "bear": {
-     "n": 108,
-     "avg": 0.67
+     "n": 126,
+     "avg": 0.52
     },
     "sideways": {
-     "n": 192,
-     "avg": -0.67
+     "n": 200,
+     "avg": -0.73
     }
    },
    "set": {
@@ -1061,29 +1061,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -6.2,
-    -10.6,
-    -24.4,
-    -7.5
+    -2.6,
+    -8.2,
+    -19.5,
+    -6.8
    ],
-   "avg": -12.2,
+   "avg": -9.3,
    "periods_won": 0,
-   "trades": 454,
-   "per_trade": -0.29,
+   "trades": 490,
+   "per_trade": -0.18,
    "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 114,
-     "avg": -0.28
+     "n": 123,
+     "avg": -0.05
     },
     "bear": {
-     "n": 146,
-     "avg": -0.14
+     "n": 156,
+     "avg": -0.26
     },
     "sideways": {
-     "n": 194,
-     "avg": -0.41
+     "n": 211,
+     "avg": -0.2
     }
    },
    "set": {
@@ -1125,29 +1125,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -6.2,
-    -0.8,
-    18.3,
-    17.2
+    -20.7,
+    -2.6,
+    21.8,
+    9.0
    ],
-   "avg": 7.1,
+   "avg": 1.9,
    "periods_won": 2,
-   "trades": 178,
-   "per_trade": 0.51,
-   "coins_won": 13,
+   "trades": 230,
+   "per_trade": 0.11,
+   "coins_won": 12,
    "coins_traded": 21,
    "regimes": {
     "bull": {
-     "n": 81,
-     "avg": 0.3
+     "n": 96,
+     "avg": 0.09
     },
     "bear": {
-     "n": 24,
-     "avg": 1.95
+     "n": 36,
+     "avg": 0.31
     },
     "sideways": {
-     "n": 73,
-     "avg": 0.25
+     "n": 98,
+     "avg": 0.05
     }
    },
    "set": {
@@ -1188,29 +1188,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -2.9,
-    -1.9,
-    8.6,
-    -11.4
+    -13.8,
+    -4.8,
+    1.3,
+    -11.8
    ],
-   "avg": -1.9,
+   "avg": -7.3,
    "periods_won": 1,
-   "trades": 251,
-   "per_trade": -0.04,
-   "coins_won": 11,
+   "trades": 304,
+   "per_trade": -0.25,
+   "coins_won": 10,
    "coins_traded": 22,
    "regimes": {
     "bull": {
-     "n": 43,
-     "avg": 0.99
+     "n": 55,
+     "avg": 0.35
     },
     "bear": {
-     "n": 101,
-     "avg": -0.29
+     "n": 123,
+     "avg": -0.67
     },
     "sideways": {
-     "n": 107,
-     "avg": -0.22
+     "n": 126,
+     "avg": -0.1
     }
    },
    "set": {
@@ -1252,29 +1252,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -1.5,
-    6.4,
+    -5.7,
+    3.7,
     3.3,
-    2.5
+    3.4
    ],
-   "avg": 2.7,
+   "avg": 1.2,
    "periods_won": 3,
-   "trades": 65,
-   "per_trade": 0.56,
-   "coins_won": 5,
-   "coins_traded": 11,
+   "trades": 81,
+   "per_trade": 0.23,
+   "coins_won": 6,
+   "coins_traded": 12,
    "regimes": {
     "bull": {
-     "n": 27,
-     "avg": 0.95
+     "n": 36,
+     "avg": 0.28
     },
     "bear": {
-     "n": 7,
-     "avg": 2.19
+     "n": 9,
+     "avg": 2.1
     },
     "sideways": {
-     "n": 31,
-     "avg": -0.15
+     "n": 36,
+     "avg": -0.3
     }
    },
    "set": {
@@ -1315,29 +1315,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -3.3,
-    -12.4,
-    12.3,
-    -4.1
+    -7.8,
+    -14.4,
+    10.6,
+    -4.5
    ],
-   "avg": -1.9,
+   "avg": -4.0,
    "periods_won": 1,
-   "trades": 126,
-   "per_trade": -0.16,
+   "trades": 139,
+   "per_trade": -0.33,
    "coins_won": 8,
-   "coins_traded": 18,
+   "coins_traded": 19,
    "regimes": {
     "bull": {
-     "n": 25,
-     "avg": -0.72
+     "n": 28,
+     "avg": -1.0
     },
     "bear": {
-     "n": 55,
-     "avg": 0.05
+     "n": 60,
+     "avg": -0.05
     },
     "sideways": {
-     "n": 46,
-     "avg": -0.1
+     "n": 51,
+     "avg": -0.29
     }
    },
    "set": {
@@ -1379,29 +1379,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -26.5,
-    -23.1,
-    -29.7,
-    -4.8
+    -24.8,
+    -13.3,
+    -26.6,
+    -9.8
    ],
-   "avg": -21.0,
+   "avg": -18.6,
    "periods_won": 0,
-   "trades": 938,
-   "per_trade": -0.5,
-   "coins_won": 8,
+   "trades": 947,
+   "per_trade": -0.46,
+   "coins_won": 7,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 298,
-     "avg": -0.35
+     "n": 291,
+     "avg": -0.21
     },
     "bear": {
-     "n": 287,
-     "avg": -0.35
+     "n": 290,
+     "avg": -0.49
     },
     "sideways": {
-     "n": 353,
-     "avg": -0.75
+     "n": 366,
+     "avg": -0.63
     }
    },
    "set": {
@@ -1429,29 +1429,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -9.4,
-    -30.3,
-    -9.9,
-    -16.7
+    -10.0,
+    -31.2,
+    -6.0,
+    -20.3
    ],
-   "avg": -16.6,
+   "avg": -16.9,
    "periods_won": 0,
-   "trades": 974,
-   "per_trade": -0.26,
-   "coins_won": 8,
+   "trades": 996,
+   "per_trade": -0.24,
+   "coins_won": 7,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 291,
-     "avg": -0.28
+     "n": 300,
+     "avg": -0.08
     },
     "bear": {
-     "n": 301,
-     "avg": -0.44
+     "n": 313,
+     "avg": -0.35
     },
     "sideways": {
-     "n": 382,
-     "avg": -0.11
+     "n": 383,
+     "avg": -0.27
     }
    },
    "set": {
@@ -1480,29 +1480,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -27.8,
-    -19.6,
-    -16.0,
-    -13.6
+    -37.7,
+    -21.5,
+    -20.3,
+    -10.6
    ],
-   "avg": -19.2,
+   "avg": -22.5,
    "periods_won": 0,
-   "trades": 822,
-   "per_trade": -0.5,
-   "coins_won": 5,
+   "trades": 851,
+   "per_trade": -0.6,
+   "coins_won": 8,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 259,
-     "avg": -0.68
+     "n": 256,
+     "avg": -0.62
     },
     "bear": {
-     "n": 239,
-     "avg": -0.01
+     "n": 255,
+     "avg": -0.27
     },
     "sideways": {
-     "n": 324,
-     "avg": -0.72
+     "n": 340,
+     "avg": -0.83
     }
    },
    "set": {
@@ -1530,29 +1530,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -0.6,
-    -24.0,
-    -5.4,
-    -20.6
+    2.4,
+    -26.1,
+    -6.1,
+    -21.8
    ],
-   "avg": -12.7,
-   "periods_won": 0,
-   "trades": 842,
-   "per_trade": -0.16,
-   "coins_won": 9,
+   "avg": -12.9,
+   "periods_won": 1,
+   "trades": 862,
+   "per_trade": -0.2,
+   "coins_won": 10,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 263,
-     "avg": -0.21
+     "n": 261,
+     "avg": -0.18
     },
     "bear": {
-     "n": 250,
-     "avg": 0.02
+     "n": 261,
+     "avg": -0.11
     },
     "sideways": {
-     "n": 329,
-     "avg": -0.25
+     "n": 340,
+     "avg": -0.28
     }
    },
    "set": {
@@ -1581,29 +1581,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -29.4,
-    8.7,
-    -38.4,
-    -30.0
+    -39.6,
+    14.9,
+    -40.9,
+    -25.3
    ],
-   "avg": -22.3,
+   "avg": -22.7,
    "periods_won": 1,
-   "trades": 719,
-   "per_trade": -0.61,
-   "coins_won": 5,
+   "trades": 784,
+   "per_trade": -0.68,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 241,
-     "avg": -0.61
+     "n": 257,
+     "avg": -0.64
     },
     "bear": {
-     "n": 181,
-     "avg": -0.8
+     "n": 210,
+     "avg": -0.77
     },
     "sideways": {
-     "n": 297,
-     "avg": -0.5
+     "n": 317,
+     "avg": -0.65
     }
    },
    "set": {
@@ -1631,29 +1631,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -26.6,
-    -19.8,
-    -6.1,
-    -6.5
+    -20.5,
+    -19.2,
+    -4.4,
+    -19.4
    ],
-   "avg": -14.8,
+   "avg": -15.9,
    "periods_won": 0,
-   "trades": 822,
-   "per_trade": -0.23,
-   "coins_won": 8,
+   "trades": 848,
+   "per_trade": -0.25,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 226,
-     "avg": -0.34
+     "n": 232,
+     "avg": -0.58
     },
     "bear": {
-     "n": 288,
-     "avg": -0.35
+     "n": 293,
+     "avg": -0.23
     },
     "sideways": {
-     "n": 308,
-     "avg": -0.03
+     "n": 323,
+     "avg": -0.04
     }
    },
    "set": {
@@ -1682,29 +1682,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -29.9,
-    -23.5,
-    -30.6,
-    -24.6
+    -32.9,
+    -21.4,
+    -36.0,
+    -19.9
    ],
-   "avg": -27.1,
+   "avg": -27.5,
    "periods_won": 0,
-   "trades": 583,
-   "per_trade": -0.83,
-   "coins_won": 4,
+   "trades": 613,
+   "per_trade": -0.84,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 196,
-     "avg": -0.82
+     "n": 202,
+     "avg": -0.98
     },
     "bear": {
-     "n": 133,
-     "avg": -1.45
+     "n": 149,
+     "avg": -1.05
     },
     "sideways": {
-     "n": 254,
-     "avg": -0.51
+     "n": 262,
+     "avg": -0.61
     }
    },
    "set": {
@@ -1732,29 +1732,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -12.1,
-    -11.1,
-    -9.7,
-    -7.2
+    -14.7,
+    -12.4,
+    1.9,
+    -20.2
    ],
-   "avg": -10.0,
-   "periods_won": 0,
-   "trades": 626,
+   "avg": -11.4,
+   "periods_won": 1,
+   "trades": 647,
    "per_trade": -0.18,
    "coins_won": 9,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 164,
-     "avg": -0.21
+     "n": 168,
+     "avg": -0.35
     },
     "bear": {
-     "n": 213,
-     "avg": -0.4
+     "n": 218,
+     "avg": -0.2
     },
     "sideways": {
-     "n": 249,
-     "avg": 0.02
+     "n": 261,
+     "avg": -0.06
     }
    },
    "set": {
@@ -1783,29 +1783,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -21.8,
-    -19.6,
-    -24.1,
-    -3.1
+    -27.9,
+    -21.1,
+    -21.9,
+    -4.4
    ],
-   "avg": -17.1,
+   "avg": -18.8,
    "periods_won": 0,
-   "trades": 360,
-   "per_trade": -0.71,
+   "trades": 384,
+   "per_trade": -0.68,
    "coins_won": 5,
-   "coins_traded": 20,
+   "coins_traded": 21,
    "regimes": {
     "bull": {
-     "n": 209,
-     "avg": -0.57
+     "n": 212,
+     "avg": -0.4
     },
     "bear": {
-     "n": 46,
-     "avg": -1.18
+     "n": 50,
+     "avg": -1.42
     },
     "sideways": {
-     "n": 105,
-     "avg": -0.77
+     "n": 122,
+     "avg": -0.86
     }
    },
    "set": {
@@ -1833,29 +1833,29 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -3.9,
+    -4.8,
     -2.9,
-    -3.0,
-    1.7
+    1.4,
+    -2.9
    ],
-   "avg": -2.0,
+   "avg": -2.3,
    "periods_won": 1,
-   "trades": 480,
-   "per_trade": 0.03,
-   "coins_won": 8,
+   "trades": 505,
+   "per_trade": 0.02,
+   "coins_won": 11,
    "coins_traded": 22,
    "regimes": {
     "bull": {
-     "n": 84,
-     "avg": -0.22
+     "n": 106,
+     "avg": -0.73
     },
     "bear": {
-     "n": 208,
-     "avg": -0.05
+     "n": 206,
+     "avg": 0.13
     },
     "sideways": {
-     "n": 188,
-     "avg": 0.23
+     "n": 193,
+     "avg": 0.32
     }
    },
    "set": {
@@ -1884,29 +1884,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -8.9,
     -10.1,
-    -18.3,
-    6.3
+    -11.2,
+    -17.5,
+    3.8
    ],
-   "avg": -7.7,
+   "avg": -8.8,
    "periods_won": 1,
-   "trades": 129,
-   "per_trade": -0.78,
-   "coins_won": 4,
-   "coins_traded": 14,
+   "trades": 150,
+   "per_trade": -0.71,
+   "coins_won": 5,
+   "coins_traded": 15,
    "regimes": {
     "bull": {
      "n": 66,
-     "avg": -0.49
+     "avg": -0.28
     },
     "bear": {
-     "n": 23,
-     "avg": -0.8
+     "n": 27,
+     "avg": -0.51
     },
     "sideways": {
-     "n": 40,
-     "avg": -1.25
+     "n": 57,
+     "avg": -1.31
     }
    },
    "set": {
@@ -1934,29 +1934,29 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    11.6,
-    -11.8,
-    0.1,
-    14.0
+    11.8,
+    -5.3,
+    -1.6,
+    13.4
    ],
-   "avg": 3.5,
-   "periods_won": 3,
-   "trades": 236,
-   "per_trade": 0.12,
-   "coins_won": 11,
+   "avg": 4.6,
+   "periods_won": 2,
+   "trades": 245,
+   "per_trade": 0.21,
+   "coins_won": 12,
    "coins_traded": 20,
    "regimes": {
     "bull": {
      "n": 38,
-     "avg": -0.53
+     "avg": -0.54
     },
     "bear": {
-     "n": 103,
-     "avg": 0.07
+     "n": 104,
+     "avg": 0.28
     },
     "sideways": {
-     "n": 95,
-     "avg": 0.43
+     "n": 103,
+     "avg": 0.41
     }
    },
    "set": {
@@ -1985,29 +1985,29 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -50.5,
-    -38.2,
-    -38.2,
+    -43.0,
+    -31.4,
+    -35.7,
     -27.3
    ],
-   "avg": -38.6,
+   "avg": -34.4,
    "periods_won": 0,
-   "trades": 1099,
-   "per_trade": -0.75,
+   "trades": 1086,
+   "per_trade": -0.68,
    "coins_won": 4,
-   "coins_traded": 23,
+   "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 339,
-     "avg": -0.88
+     "n": 329,
+     "avg": -0.67
     },
     "bear": {
-     "n": 318,
-     "avg": -0.8
+     "n": 314,
+     "avg": -0.79
     },
     "sideways": {
-     "n": 442,
-     "avg": -0.62
+     "n": 443,
+     "avg": -0.6
     }
    },
    "set": {
@@ -2035,28 +2035,28 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -18.7,
-    -41.0,
     -11.5,
-    -11.6
+    -41.0,
+    -9.0,
+    -11.4
    ],
-   "avg": -20.7,
+   "avg": -18.2,
    "periods_won": 0,
-   "trades": 1151,
-   "per_trade": -0.33,
-   "coins_won": 7,
+   "trades": 1156,
+   "per_trade": -0.29,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 334,
-     "avg": -0.61
+     "n": 340,
+     "avg": -0.51
     },
     "bear": {
      "n": 368,
-     "avg": -0.2
+     "avg": -0.17
     },
     "sideways": {
-     "n": 449,
+     "n": 448,
      "avg": -0.23
     }
    },
@@ -2086,29 +2086,29 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -50.5,
-    -38.2,
-    -38.2,
+    -43.0,
+    -31.4,
+    -35.7,
     -27.3
    ],
-   "avg": -38.6,
+   "avg": -34.4,
    "periods_won": 0,
-   "trades": 1099,
-   "per_trade": -0.75,
+   "trades": 1086,
+   "per_trade": -0.68,
    "coins_won": 4,
-   "coins_traded": 23,
+   "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 339,
-     "avg": -0.88
+     "n": 329,
+     "avg": -0.67
     },
     "bear": {
-     "n": 318,
-     "avg": -0.8
+     "n": 314,
+     "avg": -0.79
     },
     "sideways": {
-     "n": 442,
-     "avg": -0.62
+     "n": 443,
+     "avg": -0.6
     }
    },
    "set": {
@@ -2136,28 +2136,28 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -18.7,
-    -41.0,
     -11.5,
-    -11.6
+    -41.0,
+    -9.0,
+    -11.4
    ],
-   "avg": -20.7,
+   "avg": -18.2,
    "periods_won": 0,
-   "trades": 1151,
-   "per_trade": -0.33,
-   "coins_won": 7,
+   "trades": 1156,
+   "per_trade": -0.29,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 334,
-     "avg": -0.61
+     "n": 340,
+     "avg": -0.51
     },
     "bear": {
      "n": 368,
-     "avg": -0.2
+     "avg": -0.17
     },
     "sideways": {
-     "n": 449,
+     "n": 448,
      "avg": -0.23
     }
    },
@@ -2187,15 +2187,15 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -29.6,
-    -39.8,
-    -37.1,
-    -30.4
+    -29.8,
+    -40.2,
+    -34.3,
+    -27.4
    ],
-   "avg": -34.2,
+   "avg": -32.9,
    "periods_won": 0,
-   "trades": 1085,
-   "per_trade": -0.73,
+   "trades": 1084,
+   "per_trade": -0.72,
    "coins_won": 5,
    "coins_traded": 24,
    "regimes": {
@@ -2204,8 +2204,8 @@
      "avg": -0.97
     },
     "bear": {
-     "n": 329,
-     "avg": -0.89
+     "n": 328,
+     "avg": -0.83
     },
     "sideways": {
      "n": 416,
@@ -2237,28 +2237,28 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -12.9,
-    -19.1,
-    -5.3,
-    -36.5
+    -12.4,
+    -19.2,
+    -0.0,
+    -35.4
    ],
-   "avg": -18.4,
+   "avg": -16.8,
    "periods_won": 0,
-   "trades": 1083,
-   "per_trade": -0.23,
+   "trades": 1086,
+   "per_trade": -0.22,
    "coins_won": 10,
    "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 337,
-     "avg": -0.61
+     "n": 341,
+     "avg": -0.58
     },
     "bear": {
-     "n": 328,
-     "avg": -0.08
+     "n": 326,
+     "avg": -0.04
     },
     "sideways": {
-     "n": 418,
+     "n": 419,
      "avg": -0.06
     }
    },
@@ -2288,15 +2288,15 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -29.6,
-    -39.8,
-    -37.1,
-    -30.4
+    -29.8,
+    -40.2,
+    -34.3,
+    -27.4
    ],
-   "avg": -34.2,
+   "avg": -32.9,
    "periods_won": 0,
-   "trades": 1085,
-   "per_trade": -0.73,
+   "trades": 1084,
+   "per_trade": -0.72,
    "coins_won": 5,
    "coins_traded": 24,
    "regimes": {
@@ -2305,8 +2305,8 @@
      "avg": -0.97
     },
     "bear": {
-     "n": 329,
-     "avg": -0.89
+     "n": 328,
+     "avg": -0.83
     },
     "sideways": {
      "n": 416,
@@ -2338,28 +2338,28 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -12.9,
-    -19.1,
-    -5.3,
-    -36.5
+    -12.4,
+    -19.2,
+    -0.0,
+    -35.4
    ],
-   "avg": -18.4,
+   "avg": -16.8,
    "periods_won": 0,
-   "trades": 1083,
-   "per_trade": -0.23,
+   "trades": 1086,
+   "per_trade": -0.22,
    "coins_won": 10,
    "coins_traded": 23,
    "regimes": {
     "bull": {
-     "n": 337,
-     "avg": -0.61
+     "n": 341,
+     "avg": -0.58
     },
     "bear": {
-     "n": 328,
-     "avg": -0.08
+     "n": 326,
+     "avg": -0.04
     },
     "sideways": {
-     "n": 418,
+     "n": 419,
      "avg": -0.06
     }
    },
@@ -2389,15 +2389,15 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -33.4,
-    -25.4,
-    -23.8,
-    -22.4
+    -33.6,
+    -25.6,
+    -24.3,
+    -23.2
    ],
-   "avg": -26.2,
+   "avg": -26.7,
    "periods_won": 0,
-   "trades": 834,
-   "per_trade": -0.61,
+   "trades": 836,
+   "per_trade": -0.62,
    "coins_won": 4,
    "coins_traded": 23,
    "regimes": {
@@ -2406,8 +2406,8 @@
      "avg": -0.65
     },
     "bear": {
-     "n": 251,
-     "avg": -0.49
+     "n": 253,
+     "avg": -0.51
     },
     "sideways": {
      "n": 363,
@@ -2439,25 +2439,25 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -21.1,
-    11.0,
-    -10.3,
-    -8.9
+    -21.0,
+    10.9,
+    -4.6,
+    -9.1
    ],
-   "avg": -7.3,
+   "avg": -5.9,
    "periods_won": 1,
-   "trades": 841,
+   "trades": 837,
    "per_trade": -0.09,
-   "coins_won": 9,
+   "coins_won": 10,
    "coins_traded": 23,
    "regimes": {
     "bull": {
      "n": 285,
-     "avg": -0.28
+     "avg": -0.3
     },
     "bear": {
-     "n": 231,
-     "avg": 0.1
+     "n": 227,
+     "avg": 0.16
     },
     "sideways": {
      "n": 325,
@@ -2490,15 +2490,15 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -33.4,
-    -25.4,
-    -23.8,
-    -22.4
+    -33.6,
+    -25.6,
+    -24.3,
+    -23.2
    ],
-   "avg": -26.2,
+   "avg": -26.7,
    "periods_won": 0,
-   "trades": 834,
-   "per_trade": -0.61,
+   "trades": 836,
+   "per_trade": -0.62,
    "coins_won": 4,
    "coins_traded": 23,
    "regimes": {
@@ -2507,8 +2507,8 @@
      "avg": -0.65
     },
     "bear": {
-     "n": 251,
-     "avg": -0.49
+     "n": 253,
+     "avg": -0.51
     },
     "sideways": {
      "n": 363,
@@ -2540,25 +2540,25 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -21.1,
-    11.0,
-    -10.3,
-    -8.9
+    -21.0,
+    10.9,
+    -4.6,
+    -9.1
    ],
-   "avg": -7.3,
+   "avg": -5.9,
    "periods_won": 1,
-   "trades": 841,
+   "trades": 837,
    "per_trade": -0.09,
-   "coins_won": 9,
+   "coins_won": 10,
    "coins_traded": 23,
    "regimes": {
     "bull": {
      "n": 285,
-     "avg": -0.28
+     "avg": -0.3
     },
     "bear": {
-     "n": 231,
-     "avg": 0.1
+     "n": 227,
+     "avg": 0.16
     },
     "sideways": {
      "n": 325,
@@ -2591,25 +2591,25 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -11.4,
-    -1.6,
+    -19.3,
+    -1.7,
     -53.2,
-    -16.3
+    -14.8
    ],
-   "avg": -20.6,
+   "avg": -22.2,
    "periods_won": 0,
-   "trades": 1128,
-   "per_trade": -0.37,
+   "trades": 1132,
+   "per_trade": -0.39,
    "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 340,
-     "avg": -0.14
+     "n": 344,
+     "avg": -0.24
     },
     "bear": {
      "n": 359,
-     "avg": -0.65
+     "avg": -0.63
     },
     "sideways": {
      "n": 429,
@@ -2654,24 +2654,24 @@
    "line": "1-hour",
    "touches": 2,
    "periods": [
-    -36.6,
-    -33.2,
-    8.2,
-    -7.0
+    -36.5,
+    -33.7,
+    8.9,
+    -7.1
    ],
-   "avg": -17.2,
+   "avg": -17.1,
    "periods_won": 1,
-   "trades": 1045,
+   "trades": 1044,
    "per_trade": -0.33,
    "coins_won": 4,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 322,
+     "n": 323,
      "avg": -0.62
     },
     "bear": {
-     "n": 318,
+     "n": 316,
      "avg": -0.25
     },
     "sideways": {
@@ -2718,25 +2718,25 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -7.9,
-    -19.2,
-    -48.3,
-    -18.9
+    -12.9,
+    -19.4,
+    -48.8,
+    -16.7
    ],
-   "avg": -23.6,
+   "avg": -24.4,
    "periods_won": 0,
-   "trades": 1124,
-   "per_trade": -0.4,
+   "trades": 1127,
+   "per_trade": -0.42,
    "coins_won": 5,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 338,
-     "avg": -0.3
+     "n": 341,
+     "avg": -0.39
     },
     "bear": {
      "n": 360,
-     "avg": -0.55
+     "avg": -0.53
     },
     "sideways": {
      "n": 426,
@@ -2781,28 +2781,28 @@
    "line": "1-hour",
    "touches": 3,
    "periods": [
-    -46.7,
+    -46.4,
     -30.2,
-    -2.3,
-    -8.7
+    -0.7,
+    -8.9
    ],
-   "avg": -22.0,
+   "avg": -21.6,
    "periods_won": 0,
-   "trades": 1037,
-   "per_trade": -0.39,
+   "trades": 1036,
+   "per_trade": -0.38,
    "coins_won": 5,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 317,
-     "avg": -0.72
+     "n": 319,
+     "avg": -0.71
     },
     "bear": {
-     "n": 315,
+     "n": 313,
      "avg": -0.35
     },
     "sideways": {
-     "n": 405,
+     "n": 404,
      "avg": -0.15
     }
    },
@@ -2845,29 +2845,29 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -36.8,
+    -50.7,
     21.2,
     -17.6,
-    18.8
+    21.1
    ],
-   "avg": -3.6,
+   "avg": -6.5,
    "periods_won": 2,
-   "trades": 858,
-   "per_trade": -0.11,
-   "coins_won": 9,
+   "trades": 861,
+   "per_trade": -0.16,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 254,
-     "avg": 0.17
+     "n": 258,
+     "avg": -0.01
     },
     "bear": {
-     "n": 268,
-     "avg": 0.01
+     "n": 267,
+     "avg": 0.02
     },
     "sideways": {
      "n": 336,
-     "avg": -0.42
+     "avg": -0.43
     }
    },
    "set": {
@@ -2908,25 +2908,25 @@
    "line": "4-hour",
    "touches": 2,
    "periods": [
-    -3.8,
+    -3.6,
     -33.0,
-    2.6,
-    -12.1
+    3.1,
+    -15.6
    ],
-   "avg": -11.6,
+   "avg": -12.3,
    "periods_won": 1,
-   "trades": 824,
+   "trades": 822,
    "per_trade": -0.24,
-   "coins_won": 8,
+   "coins_won": 7,
    "coins_traded": 24,
    "regimes": {
     "bull": {
      "n": 259,
-     "avg": -0.7
+     "avg": -0.69
     },
     "bear": {
-     "n": 246,
-     "avg": -0.17
+     "n": 244,
+     "avg": -0.19
     },
     "sideways": {
      "n": 319,
@@ -2972,29 +2972,29 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    -36.2,
-    20.4,
-    -16.6,
-    4.6
+    -50.0,
+    20.0,
+    -16.9,
+    6.3
    ],
-   "avg": -7.0,
+   "avg": -10.2,
    "periods_won": 2,
-   "trades": 849,
-   "per_trade": -0.16,
-   "coins_won": 9,
+   "trades": 851,
+   "per_trade": -0.21,
+   "coins_won": 6,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 251,
-     "avg": -0.01
+     "n": 254,
+     "avg": -0.19
     },
     "bear": {
-     "n": 267,
-     "avg": -0.0
+     "n": 266,
+     "avg": 0.01
     },
     "sideways": {
      "n": 331,
-     "avg": -0.39
+     "avg": -0.4
     }
    },
    "set": {
@@ -3035,25 +3035,25 @@
    "line": "4-hour",
    "touches": 3,
    "periods": [
-    0.3,
-    -32.6,
-    1.0,
-    -10.3
+    0.5,
+    -32.7,
+    2.9,
+    -13.6
    ],
-   "avg": -10.4,
+   "avg": -10.7,
    "periods_won": 2,
-   "trades": 810,
-   "per_trade": -0.2,
-   "coins_won": 10,
+   "trades": 808,
+   "per_trade": -0.21,
+   "coins_won": 11,
    "coins_traded": 24,
    "regimes": {
     "bull": {
      "n": 254,
-     "avg": -0.59
+     "avg": -0.6
     },
     "bear": {
-     "n": 238,
-     "avg": -0.09
+     "n": 236,
+     "avg": -0.11
     },
     "sideways": {
      "n": 318,
@@ -3099,9 +3099,9 @@
    "line": "daily",
    "touches": 2,
    "periods": [
-    -8.0,
+    -8.1,
     -10.5,
-    4.6,
+    4.5,
     -13.2
    ],
    "avg": -6.8,
@@ -3117,7 +3117,7 @@
     },
     "bear": {
      "n": 126,
-     "avg": 0.12
+     "avg": 0.11
     },
     "sideways": {
      "n": 183,
@@ -3163,11 +3163,11 @@
    "touches": 2,
    "periods": [
     -33.2,
-    -20.5,
+    -20.4,
     4.8,
-    -5.5
+    -4.8
    ],
-   "avg": -13.6,
+   "avg": -13.4,
    "periods_won": 1,
    "trades": 477,
    "per_trade": -0.43,
@@ -3226,12 +3226,12 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -7.6,
-    -5.1,
-    5.7,
-    -10.9
+    -7.7,
+    -5.2,
+    5.5,
+    -11.0
    ],
-   "avg": -4.5,
+   "avg": -4.6,
    "periods_won": 1,
    "trades": 413,
    "per_trade": -0.07,
@@ -3240,7 +3240,7 @@
    "regimes": {
     "bull": {
      "n": 108,
-     "avg": -0.28
+     "avg": -0.29
     },
     "bear": {
      "n": 125,
@@ -3289,15 +3289,15 @@
    "line": "daily",
    "touches": 3,
    "periods": [
-    -32.9,
-    -12.4,
-    4.9,
-    -7.8
+    -33.0,
+    -12.0,
+    4.8,
+    -7.2
    ],
-   "avg": -12.0,
+   "avg": -11.9,
    "periods_won": 1,
    "trades": 468,
-   "per_trade": -0.39,
+   "per_trade": -0.4,
    "coins_won": 6,
    "coins_traded": 23,
    "regimes": {
@@ -3307,7 +3307,7 @@
     },
     "bear": {
      "n": 124,
-     "avg": -0.46
+     "avg": -0.47
     },
     "sideways": {
      "n": 205,
@@ -3353,20 +3353,20 @@
    "line": "\u2014",
    "touches": null,
    "periods": [
-    -40.3,
-    -5.0,
+    -40.4,
+    -4.7,
     -40.1,
-    -21.3
+    -21.4
    ],
-   "avg": -26.7,
+   "avg": -26.6,
    "periods_won": 0,
-   "trades": 843,
+   "trades": 845,
    "per_trade": -0.6,
    "coins_won": 8,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 256,
+     "n": 258,
      "avg": -0.38
     },
     "bear": {
@@ -3402,20 +3402,20 @@
    "line": "\u2014",
    "touches": null,
    "periods": [
-    7.5,
-    -40.1,
-    1.1,
-    -26.8
+    7.4,
+    -40.4,
+    0.9,
+    -27.1
    ],
-   "avg": -14.6,
+   "avg": -14.8,
    "periods_won": 2,
-   "trades": 825,
+   "trades": 826,
    "per_trade": -0.3,
    "coins_won": 10,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 265,
+     "n": 266,
      "avg": -0.58
     },
     "bear": {
@@ -3424,7 +3424,7 @@
     },
     "sideways": {
      "n": 316,
-     "avg": -0.12
+     "avg": -0.13
     }
    },
    "set": {
@@ -3452,20 +3452,20 @@
    "line": "\u2014",
    "touches": null,
    "periods": [
-    -35.9,
-    4.7,
-    -26.4,
-    -7.9
+    -35.5,
+    4.2,
+    -26.2,
+    -7.8
    ],
-   "avg": -16.4,
+   "avg": -16.3,
    "periods_won": 1,
-   "trades": 868,
+   "trades": 869,
    "per_trade": -0.29,
-   "coins_won": 9,
+   "coins_won": 10,
    "coins_traded": 24,
    "regimes": {
     "bull": {
-     "n": 264,
+     "n": 265,
      "avg": -0.13
     },
     "bear": {
@@ -3514,21 +3514,21 @@
    "line": "\u2014",
    "touches": null,
    "periods": [
-    -27.4,
+    -31.3,
     -35.3,
-    -3.5,
-    -23.9
+    -3.7,
+    -23.8
    ],
-   "avg": -22.5,
+   "avg": -23.5,
    "periods_won": 0,
    "trades": 901,
-   "per_trade": -0.39,
+   "per_trade": -0.41,
    "coins_won": 4,
    "coins_traded": 24,
    "regimes": {
     "bull": {
      "n": 306,
-     "avg": -0.86
+     "avg": -0.89
     },
     "bear": {
      "n": 262,
@@ -3577,19 +3577,19 @@
    "ways": 6,
    "won": 2,
    "steady": 1,
-   "median": -9.0,
+   "median": -6.8,
    "best": "Resistance zone break, lines on daily chart, 2+ touches",
-   "best_avg": 7.1
+   "best_avg": 1.9
   },
   {
    "pattern": "Role-reversal retest",
    "side": "short",
    "ways": 6,
    "won": 1,
-   "steady": 1,
-   "median": -10.0,
+   "steady": 0,
+   "median": -11.4,
    "best": "Short: Role-reversal retest, lines on daily chart, 3+ touches",
-   "best_avg": 3.5
+   "best_avg": 4.6
   },
   {
    "pattern": "Downtrend-line break",
@@ -3598,8 +3598,8 @@
    "won": 0,
    "steady": 0,
    "median": -6.8,
-   "best": "Downtrend-line break, lines on 4-hour chart, 2+ touches",
-   "best_avg": -3.6
+   "best": "Downtrend-line break, lines on daily chart, 3+ touches",
+   "best_avg": -4.6
   },
   {
    "pattern": "Support zone bounce",
@@ -3607,19 +3607,9 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -8.7,
+   "median": -8.8,
    "best": "Short: Support zone bounce, lines on daily chart, 3+ touches",
-   "best_avg": -4.3
-  },
-  {
-   "pattern": "Downtrend-line break",
-   "side": "short",
-   "ways": 6,
-   "won": 0,
-   "steady": 0,
-   "median": -12.0,
-   "best": "Short: Downtrend-line break, lines on 4-hour chart, 3+ touches",
-   "best_avg": -10.4
+   "best_avg": -4.8
   },
   {
    "pattern": "Resistance zone break",
@@ -3627,9 +3617,19 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -12.2,
-   "best": "Short: Resistance zone break, lines on daily chart, 2+ touches",
-   "best_avg": -1.9
+   "median": -9.3,
+   "best": "Short: Resistance zone break, lines on daily chart, 3+ touches",
+   "best_avg": -4.0
+  },
+  {
+   "pattern": "Downtrend-line break",
+   "side": "short",
+   "ways": 6,
+   "won": 0,
+   "steady": 0,
+   "median": -12.3,
+   "best": "Short: Downtrend-line break, lines on 4-hour chart, 3+ touches",
+   "best_avg": -10.7
   },
   {
    "pattern": "Uptrend-line bounce",
@@ -3637,9 +3637,9 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -18.4,
+   "median": -16.8,
    "best": "Short: Uptrend-line bounce, lines on daily chart, 2+ touches",
-   "best_avg": -7.3
+   "best_avg": -5.9
   },
   {
    "pattern": "Role-reversal retest",
@@ -3647,9 +3647,9 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -19.2,
+   "median": -18.8,
    "best": "Role-reversal retest, lines on daily chart, 3+ touches",
-   "best_avg": -7.7
+   "best_avg": -8.8
   },
   {
    "pattern": "Support zone bounce",
@@ -3657,9 +3657,9 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -24.7,
+   "median": -27.9,
    "best": "Support zone bounce, lines on daily chart, 3+ touches",
-   "best_avg": -10.3
+   "best_avg": -11.8
   },
   {
    "pattern": "Uptrend-line bounce",
@@ -3667,9 +3667,9 @@
    "ways": 6,
    "won": 0,
    "steady": 0,
-   "median": -34.2,
+   "median": -32.9,
    "best": "Uptrend-line bounce, lines on daily chart, 2+ touches",
-   "best_avg": -26.2
+   "best_avg": -26.7
   }
  ]
 }
