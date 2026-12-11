@@ -74,17 +74,17 @@ def split_forming(agg, minutes, now):
 CHARTS = (15, 60, 240)        # chart sizes a strategy can read (setting "chart", minutes; default 15)
 
 
-def chart_view(m, minutes, now, p):
+def chart_view(m, minutes, now, p, n=60):
     """The snapshot as seen on a `minutes`-wide chart (Brandon, 2026-12-09: a strategy may only work on one chart size,
     on many coins): its signal, stop size (ATR) and trailing stop use these candles; stops are still checked on the
     fine candles. Past tests get the candles from the coin's history (m["_c"].chart); the live lab builds them from its
     1-hour and 15-minute candles."""
     cache = m.setdefault("_cv", {})
-    if (minutes, now) in cache:
-        return cache[(minutes, now)]
+    if (minutes, now, n) in cache:
+        return cache[(minutes, now, n)]
     c = m.get("_c")
     if c is not None and hasattr(c, "chart"):
-        bars, frac = c.chart(now, minutes)
+        bars, frac = c.chart(now, minutes, n)
     else:
         done15 = m.get("_done") or m.get("b15") or []
         h1 = m.get("_1h") or []
@@ -97,12 +97,12 @@ def chart_view(m, minutes, now, p):
         if m.get("_forming"):
             src.append(m["_forming"])
         done, forming, frac = split_forming(aggregate(src, minutes), minutes, now)
-        bars = done[-60:] + ([forming] if forming else [])
+        bars = done[-n:] + ([forming] if forming else [])
     fin = bars[:-1] if frac < 1 else bars
     a = atr(fin[-15:], p["atr_period"]) if len(fin) >= 3 else None
     view = {**m, "b15": bars, "frac": frac, "atr": a or m.get("atr")}
     view.pop("_cv", None)
-    cache[(minutes, now)] = view
+    cache[(minutes, now, n)] = view
     return view
 
 
@@ -147,7 +147,7 @@ def step(ledger, variant, p, now, market, btc_4h, look, btc_trend=None, pending=
     if p.get("lvl_chart"):              # support/resistance drawn on a bigger chart than the one the strategy trades on
         lv = {}
         for sym, m in market.items():
-            v = chart_view(m, p["lvl_chart"], now, p)
+            v = chart_view(m, p["lvl_chart"], now, p, min(250, max(60, p.get("lvl_look", 60))))
             lv[sym] = v["b15"] if v["frac"] >= 1 else v["b15"][:-1]       # finished candles only
     if p.get("chart", 15) != 15:
         market = {sym: chart_view(m, p["chart"], now, p) for sym, m in market.items()}

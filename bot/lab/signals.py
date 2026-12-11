@@ -352,6 +352,13 @@ def levels(m, p):
     return None
 
 
+def sr_rules(m, p):
+    """Support, resistance and trend lines by Brandon's rules (bot/lab/sr.py, docs/sr-rules.md), drawn on the
+    lvl_chart candles (finished ones only)."""
+    from bot.lab import sr
+    return sr.signal(m, p, m.get("_lvl") or m["b15"][:-1])
+
+
 # NYSE full-day closures 2020-2027 (published years ahead, so using them is no peek at the future; 2020-23 added
 # 2026-12-10 for the deep check)
 NYSE_HOLIDAYS = frozenset("""
@@ -445,7 +452,7 @@ FAMILIES = {"breakout": breakout, "rsi_dip": rsi_dip, "ema_cross": ema_cross, "v
             "momentum": momentum, "drop_bounce": drop_bounce, "random": random_entry, "early_signs": early_signs,
             "smart_money": smart_money, "trend_daily": trend_daily, "strength": strength,
             "crowded_fade": crowded_fade, "fear_buy": fear_buy, "stocks_follow": stocks_follow,
-            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce, "levels": levels}
+            "us_close_fade": us_close_fade, "flush_bounce": flush_bounce, "levels": levels, "sr": sr_rules}
 # families that set each trade's own stop distance (engine.step), and that need Bitcoin's candles in the snapshot
 STOPS = {"us_close_fade": us_close_stop}
 NEEDS_BTC = {"us_close_fade"}

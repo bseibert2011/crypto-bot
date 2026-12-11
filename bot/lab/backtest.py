@@ -116,8 +116,8 @@ class Coin:
     def last_close(self):
         return self.b5[self.i5 - 1]["c"] if self.i5 else None
 
-    def chart(self, now, minutes):
-        """Finished `minutes`-wide candles (last 60) plus the one forming, built from the 15-min candles known at `now`.
+    def chart(self, now, minutes, n=60):
+        """Finished `minutes`-wide candles (last n) plus the one forming, built from the 15-min candles known at `now`.
         Returns (candles, frac of the forming one; 1.0 if none is forming)."""
         if minutes not in self._charts:
             agg = [{k: v for k, v in b.items() if k != "_end"} for b in aggregate(self.b15, minutes)]
@@ -127,7 +127,7 @@ class Coin:
             return [], 1.0
         upto = self.t15[self.k15 - 1] + timedelta(minutes=15)          # end of the last finished 15-min candle
         j = bisect.bisect_right(starts, upto - timedelta(minutes=minutes))
-        done = bars[max(0, j - 60):j]
+        done = bars[max(0, j - n):j]
         if j < len(starts) and starts[j] < upto:
             part = self.b15[bisect.bisect_left(self.t15, starts[j]):self.k15]
             if part:

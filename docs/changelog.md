@@ -237,3 +237,8 @@
   run that day gave it to a different rule (28 ids in a day, found by Grok's lab audit), so a row in the 90-day test could
   change rules between runs. The test now keeps the day's tested ids in lab/backtest/results.json ("ids_today") and new
   ideas skip them. Lab strategies never had this problem (0 of 156 changed rules). No strategy or setting changed.
+- 2026-12-11: support and resistance by Brandon's rules (docs/sr-rules.md): pivots with N candles each side, zones of
+  0.5 x ATR with 2+ touches ranked by touches/volume/recency/closing holds, role reversal after 2 closes beyond, round
+  numbers, log-scale trend lines no close goes through. New lab family "sr" (bot/lab/sr.py); bot/lab/srgrid.py tests
+  60 ways over 2 years (5 entries x lines on 1-hour/4-hour/daily x 2+/3+ touches x long/short) next to random entries,
+  and lab/srgrid/levels-now.md lists today's lines for BTC/ETH/SOL with every pivot (date and price).
