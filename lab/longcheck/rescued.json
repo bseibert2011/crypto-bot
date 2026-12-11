@@ -35,6 +35,57 @@
   "fix": "exit: target 3R, stop x1.5"
  },
  {
+  "id": "R121103@1h~market",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only \u00b7 1-hour chart \u00b7 only in up markets",
+  "family": "ema_cross",
+  "check_every": 15,
+  "set": {
+   "use_trend": false,
+   "btc_daily": true,
+   "stop_atr": 2.85,
+   "stop_max": 0.165,
+   "trail_start_r": 99,
+   "time_stop_hours": 48,
+   "time_stop_min_gain": 1.0,
+   "side": "short",
+   "take_profit_r": 3.0,
+   "regime": [
+    "up"
+   ],
+   "chart": 60
+  },
+  "parent": "R121103@1h",
+  "fix": "only in up markets"
+ },
+ {
+  "id": "W120903@1h~market",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 1-hour chart \u00b7 only in up / down markets",
+  "family": "strength",
+  "check_every": 15,
+  "set": {
+   "side": "short",
+   "rank_min": 0.85,
+   "time_stop_hours": 168,
+   "time_stop_min_gain": 0.0,
+   "max_positions": 3,
+   "position_pct": 0.33,
+   "when": [
+    [
+     "spx_day",
+     -0.00035,
+     1e+18
+    ]
+   ],
+   "chart": 60,
+   "regime": [
+    "up",
+    "down"
+   ]
+  },
+  "parent": "W120903@1h",
+  "fix": "only in up / down markets"
+ },
+ {
   "id": "W121002@1h~exit",
   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more \u00b7 1-hour chart \u00b7 exit: target 3R",
   "family": "momentum",
@@ -80,179 +131,61 @@
   "fix": "exit: target 3R"
  },
  {
-  "id": "N120816~market",
-  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
-  "family": "early_signs",
-  "check_every": 5,
-  "set": {
-   "conds": [
-    [
-     "spx_1h",
-     -1e+18,
-     -0.001151462630659017
-    ],
-    [
-     "mom_4h",
-     0.011583624246271018,
-     1e+18
-    ]
-   ],
-   "side": "short",
-   "trail_start_r": 99,
-   "time_stop_hours": 96,
-   "time_stop_min_gain": 1.0,
-   "take_profit_r": 2.0,
-   "regime": [
-    "up"
-   ]
-  },
-  "parent": "N120816",
-  "fix": "only in up markets"
- },
- {
-  "id": "S121015~market",
-  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
+  "id": "R121103~market",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only \u00b7 only in up markets",
   "family": "ema_cross",
   "check_every": 15,
   "set": {
    "use_trend": false,
    "btc_daily": true,
-   "stop_atr": 1.9,
-   "stop_max": 0.11,
-   "trail_start_r": 2.9,
-   "trail_atr": [
-    [
-     0.0,
-     4.6
-    ],
-    [
-     0.1,
-     5.6
-    ],
-    [
-     0.25,
-     6.6
-    ]
-   ],
-   "time_stop_hours": 72,
-   "time_stop_min_gain": 0.037,
-   "side": "short",
-   "regime": [
-    "up",
-    "chop"
-   ]
-  },
-  "parent": "S121015",
-  "fix": "only in up / chop markets"
- },
- {
-  "id": "W121006~market",
-  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
-  "family": "early_signs",
-  "check_every": 5,
-  "set": {
-   "conds": [
-    [
-     "spx_1h",
-     -1e+18,
-     -0.001151462630659017
-    ],
-    [
-     "mom_4h",
-     0.011583624246271018,
-     1e+18
-    ]
-   ],
-   "side": "short",
+   "stop_atr": 2.85,
+   "stop_max": 0.165,
    "trail_start_r": 99,
    "time_stop_hours": 48,
    "time_stop_min_gain": 1.0,
+   "side": "short",
    "take_profit_r": 3.0,
-   "stop_atr": 3.0,
-   "stop_max": 0.18,
-   "when": [
-    [
-     "vol_d",
-     -1e+18,
-     0.92716
-    ]
-   ],
    "regime": [
     "up"
    ]
   },
-  "parent": "W121006",
+  "parent": "R121103",
   "fix": "only in up markets"
  },
  {
-  "id": "BE1@4h",
-  "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 4-hour chart",
-  "family": "momentum",
-  "check_every": 5,
-  "set": {
-   "mom_bars": 2,
-   "mom_pct": 0.027,
-   "mom_vol": 2.3,
-   "stop_atr": 3.4,
-   "stop_max": 0.12,
-   "trail_start_r": 2.0,
-   "trail_atr": [
-    [
-     0.0,
-     5.9
-    ],
-    [
-     0.1,
-     6.9
-    ],
-    [
-     0.25,
-     7.9
-    ]
-   ],
-   "time_stop_hours": 48,
-   "time_stop_min_gain": 0.029,
-   "position_pct": 0.27,
-   "max_positions": 1,
-   "breakeven_r": 1.0,
-   "breakeven_lock": 0.003,
-   "chart": 240
-  },
-  "about": "S120734 (the only strategy that holds up in the 2-year check) with one change: once a trade is up 1x its risk, the stop moves to the buy price +0.3%. Tests Grok's exit finding (44% of its trades that were up 1R closed at break-even or worse) and our own (18% of S120734's losers had been up 1R first). Runs beside S120734, its twin.",
-  "origin": "claude",
-  "parent": "BE1",
-  "added": "2026-12-09",
-  "status": "active",
-  "chart_of": "BE1",
-  "fix": "4-hour chart"
- },
- {
-  "id": "G5@4h",
-  "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days \u00b7 4-hour chart",
-  "family": "flush_bounce",
+  "id": "W120903@4h",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
+  "family": "strength",
   "check_every": 15,
   "set": {
-   "flush_pct": 0.15,
-   "max_rebound": 0.06,
-   "fb_vol": 1.0,
-   "stop_atr": 6.0,
-   "stop_min": 0.04,
-   "stop_max": 0.2,
-   "take_profit_r": 2.5,
-   "trail_start_r": 99,
-   "time_stop_hours": 96,
-   "time_stop_min_gain": 1.0,
-   "position_pct": 0.25,
+   "side": "short",
+   "rank_min": 0.85,
+   "time_stop_hours": 168,
+   "time_stop_min_gain": 0.0,
    "max_positions": 3,
+   "position_pct": 0.33,
+   "when": [
+    [
+     "spx_day",
+     -0.00035,
+     1e+18
+    ]
+   ],
    "chart": 240
   },
-  "about": "From Grok's 3-year test (big, fast flushes: a 3-day fall of 15%+ held for days, profit factor 1.88 on 277 unseen trades, but only break-even in its held-back year), written as our own rule. After a coin fell 15%+ over the last 3 finished days, buys the first up 15-minute candle while it is still within 6% of its 12-hour low. Stop 6 ATR (4-20%), sells at 2.5x the risk or after 4 days. Our 2-year check agrees bounce entries have a real edge, mostly in falling markets.",
-  "origin": "grok",
+  "origin": "learned",
+  "parent": "W120903",
   "added": "2026-12-09",
   "status": "active",
-  "long_check": true,
-  "chart_of": "G5",
-  "parent": "G5",
+  "about": "ST2, switched on only when S&P 500 today -0.0% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+868.36 vs $+354.64 for all its trades.",
+  "past_test": {
+   "return_pct": 10.62,
+   "closed": 106,
+   "win_rate": 50.9,
+   "profit_factor": 1.2,
+   "max_drawdown_pct": -23.99
+  },
+  "chart_of": "W120903",
   "fix": "4-hour chart"
  }
 ]
