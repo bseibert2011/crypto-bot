@@ -35,34 +35,6 @@
   "fix": "exit: target 3R, stop x1.5"
  },
  {
-  "id": "W120903@1h~market",
-  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 1-hour chart \u00b7 only in up / down markets",
-  "family": "strength",
-  "check_every": 15,
-  "set": {
-   "side": "short",
-   "rank_min": 0.85,
-   "time_stop_hours": 168,
-   "time_stop_min_gain": 0.0,
-   "max_positions": 3,
-   "position_pct": 0.33,
-   "when": [
-    [
-     "spx_day",
-     -0.00035,
-     1e+18
-    ]
-   ],
-   "chart": 60,
-   "regime": [
-    "up",
-    "down"
-   ]
-  },
-  "parent": "W120903@1h",
-  "fix": "only in up / down markets"
- },
- {
   "id": "N120816~market",
   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
   "family": "early_signs",
@@ -93,27 +65,141 @@
   "fix": "only in up markets"
  },
  {
-  "id": "X121003@1h~market",
-  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 1-hour chart \u00b7 only in up markets",
+  "id": "W121006~market",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
+  "family": "early_signs",
+  "check_every": 5,
+  "set": {
+   "conds": [
+    [
+     "spx_1h",
+     -1e+18,
+     -0.001151462630659017
+    ],
+    [
+     "mom_4h",
+     0.011583624246271018,
+     1e+18
+    ]
+   ],
+   "side": "short",
+   "trail_start_r": 99,
+   "time_stop_hours": 48,
+   "time_stop_min_gain": 1.0,
+   "take_profit_r": 3.0,
+   "stop_atr": 3.0,
+   "stop_max": 0.18,
+   "when": [
+    [
+     "vol_d",
+     -1e+18,
+     0.92716
+    ]
+   ],
+   "regime": [
+    "up"
+   ]
+  },
+  "parent": "W121006",
+  "fix": "only in up markets"
+ },
+ {
+  "id": "S121015~market",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
   "family": "ema_cross",
   "check_every": 15,
   "set": {
    "use_trend": false,
    "btc_daily": true,
-   "stop_atr": 2.85,
-   "stop_max": 0.165,
-   "trail_start_r": 99,
-   "time_stop_hours": 48,
-   "time_stop_min_gain": 1.0,
+   "stop_atr": 1.9,
+   "stop_max": 0.11,
+   "trail_start_r": 2.9,
+   "trail_atr": [
+    [
+     0.0,
+     4.6
+    ],
+    [
+     0.1,
+     5.6
+    ],
+    [
+     0.25,
+     6.6
+    ]
+   ],
+   "time_stop_hours": 72,
+   "time_stop_min_gain": 0.037,
    "side": "short",
-   "take_profit_r": 3.0,
+   "regime": [
+    "up",
+    "chop"
+   ]
+  },
+  "parent": "S121015",
+  "fix": "only in up / chop markets"
+ },
+ {
+  "id": "W120901@1h~market",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 only in chop / up markets",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 1.6,
+   "stop_max": 0.1,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.5,
+   "trail_start_r": 99,
+   "time_stop_hours": 96,
+   "time_stop_min_gain": 1.0,
+   "when": [
+    [
+     "vix_day",
+     -0.01628,
+     1e+18
+    ]
+   ],
    "chart": 60,
    "regime": [
+    "chop",
     "up"
    ]
   },
-  "parent": "X121003@1h",
-  "fix": "only in up markets"
+  "parent": "W120901@1h",
+  "fix": "only in chop / up markets"
+ },
+ {
+  "id": "W120901@1h~exit",
+  "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5",
+  "family": "vol_spike",
+  "check_every": 5,
+  "set": {
+   "spike_pct": 0.02,
+   "spike_vol": 5.0,
+   "stop_atr": 2.4,
+   "stop_max": 0.15,
+   "position_pct": 0.33,
+   "max_positions": 1,
+   "fee": 0.0005,
+   "take_profit_r": 2.5,
+   "trail_start_r": 99,
+   "time_stop_hours": 24,
+   "time_stop_min_gain": 1.0,
+   "when": [
+    [
+     "vix_day",
+     -0.01628,
+     1e+18
+    ]
+   ],
+   "chart": 60
+  },
+  "parent": "W120901@1h",
+  "fix": "exit: hold 24h, stop x1.5"
  },
  {
   "id": "BE1@4h",
