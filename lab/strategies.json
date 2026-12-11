@@ -409,7 +409,9 @@
    "about": "Buys a coin up 1.5%+ over the last two 15-minute candles and still rising, on 1.5x volume. No trend check.",
    "origin": "claude",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "R",
@@ -869,7 +871,9 @@
    "origin": "claude",
    "parent": "S120708",
    "added": "2026-12-07",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "L3",
@@ -1087,7 +1091,7 @@
    "origin": "learned",
    "parent": "L1",
    "added": "2026-12-07",
-   "status": "active",
+   "status": "retired",
    "about": "Same buys as L1. After its sales in the 90-day test, 43.0% were too early (missing 9.69% on those) and 39.5% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
    "past_test": {
     "return_pct": -4.55,
@@ -1095,7 +1099,9 @@
     "win_rate": 36.6,
     "profit_factor": 0.91,
     "max_drawdown_pct": -17.52
-   }
+   },
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "T120702",
@@ -1312,14 +1318,16 @@
    "about": "Buys a 15-minute candle up 2.1%+ on 4.8x volume; only while Bitcoin is above its 200-hour average; stop 3.2 ATR (max 11%), trails from 1.5x risk at 3.7 ATR, gives up after 12h under +2.8%.",
    "origin": "search",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "past_test": {
     "return_pct": -2.25,
     "closed": 49,
     "win_rate": 38.8,
     "profit_factor": 0.95,
     "max_drawdown_pct": -17.5
-   }
+   },
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the wrong side (-1.44% its way after 24 h before costs, random -0.11%); entries went its way first 46% of the time (random 43%)"
   },
   {
    "id": "S120825",
@@ -2200,7 +2208,9 @@
    "about": "SK1 upside down: the Nasdaq is down 0.8%+ today and the S&P 500 fell in the last hour; shorts a coin that turns down but hasn't fallen as much yet.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.46% vs random -0.11%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)"
   },
   {
    "id": "D120801",
@@ -2366,7 +2376,7 @@
    "origin": "learned",
    "parent": "X120801",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "about": "Same entries as X120801, but sells by 'target 3R'. Replayed on X120801's own entries, that exit averaged +1.05% per trade on the learn days and +4.28% on the unseen check days, vs +2.63% with its own exits.",
    "past_test": {
     "return_pct": 46.68,
@@ -2374,7 +2384,9 @@
     "win_rate": 51.9,
     "profit_factor": 1.85,
     "max_drawdown_pct": -13.08
-   }
+   },
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "D120803",
@@ -2623,7 +2635,7 @@
    "origin": "sweep",
    "parent": "X120804",
    "added": "2026-12-08",
-   "status": "active",
+   "status": "retired",
    "about": "Settings sweep of X120804: the same strategy with stop x1.5.",
    "past_test": {
     "return_pct": 38.98,
@@ -2631,7 +2643,9 @@
     "win_rate": 52.0,
     "profit_factor": 1.79,
     "max_drawdown_pct": -13.69
-   }
+   },
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
    "id": "N120806",
@@ -5163,6 +5177,278 @@
     "win_rate": 47.1,
     "profit_factor": 2.25,
     "max_drawdown_pct": -5.37
+   }
+  },
+  {
+   "id": "R121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 3.0,
+    "stop_max": 0.18,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.90137
+     ]
+    ],
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "W121104",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same as W121104, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 38.75,
+    "closed": 44,
+    "win_rate": 56.8,
+    "profit_factor": 2.49,
+    "max_drawdown_pct": -6.37
+   }
+  },
+  {
+   "id": "R121107",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.90137
+     ]
+    ],
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "W121105",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same as W121105, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 36.58,
+    "closed": 44,
+    "win_rate": 54.5,
+    "profit_factor": 2.41,
+    "max_drawdown_pct": -6.49
+   }
+  },
+  {
+   "id": "RS121106",
+   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
+   "family": "strength",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "rank_min": 0.85,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "when": [
+     [
+      "spx_day",
+      -0.00035,
+      1e+18
+     ]
+    ],
+    "chart": 240
+   },
+   "origin": "rescue",
+   "parent": "W120903",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W120903 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RV26121134",
+   "name": "Contest bot rules, limit buys \u00b7 fix: trade only in an uptrend",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "entry_order": "limit",
+    "limit_wait_min": 15,
+    "when": [
+     [
+      "btc_regime",
+      0.03,
+      1e+18
+     ]
+    ]
+   },
+   "about": "Passed the quick test after review (+35.6% in 90 days, 57 trades, profit factor 1.94); next: the 2-year check. Review round 1 of 'Contest bot rules, limit buys' (no edge): trade only in an uptrend. Same as A, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "LA",
+   "round": 1,
+   "long_check": true,
+   "parent": "LA",
+   "past_test": {
+    "return_pct": 35.56,
+    "closed": 57,
+    "win_rate": 40.4,
+    "profit_factor": 1.94,
+    "max_drawdown_pct": -9.7
+   }
+  },
+  {
+   "id": "RV26121142",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: only the 11 biggest coins",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "about": "Passed the quick test after review (+12.4% in 90 days, 66 trades, profit factor 1.4); next: the 2-year check. Idea rescuer's fix: only the 11 biggest coins. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): only the 11 biggest coins. SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 12.45,
+    "closed": 66,
+    "win_rate": 48.5,
+    "profit_factor": 1.4,
+    "max_drawdown_pct": -13.25
+   }
+  },
+  {
+   "id": "RV26121144",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: sell at 2x the risk (fixed target)",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "Passed the quick test after review (+6.8% in 90 days, 57 trades, profit factor 1.15); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): sell at 2x the risk (fixed target). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 6.79,
+    "closed": 57,
+    "win_rate": 42.1,
+    "profit_factor": 1.15,
+    "max_drawdown_pct": -11.35
+   }
+  },
+  {
+   "id": "RV26121145",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: let winners run (trailing stop)",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Passed the quick test after review (+12.6% in 90 days, 51 trades, profit factor 1.37); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): let winners run (trailing stop). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 12.58,
+    "closed": 51,
+    "win_rate": 62.7,
+    "profit_factor": 1.37,
+    "max_drawdown_pct": -10.58
    }
   }
  ]

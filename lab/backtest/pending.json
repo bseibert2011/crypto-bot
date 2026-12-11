@@ -1,146 +1,8 @@
 {
  "add": [
   {
-   "id": "X121103",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
-   "family": "early_signs",
-   "check_every": 5,
-   "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
-     ],
-     [
-      "mom_1h",
-      0.005623125438608101,
-      1e+18
-     ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0,
-    "stop_atr": 6.0,
-    "stop_max": 0.3,
-    "regime": [
-     "down",
-     "chop"
-    ]
-   },
-   "origin": "learned",
-   "parent": "X121104",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "Same entries as X121104, but sells by 'target 3R'. Replayed on X121104's own entries, that exit averaged +2.32% per trade on the learn days and +5.19% on the unseen check days, vs +3.17% with its own exits.",
-   "past_test": {
-    "return_pct": 46.87,
-    "closed": 47,
-    "win_rate": 63.8,
-    "profit_factor": 2.34,
-    "max_drawdown_pct": -10.03
-   }
-  },
-  {
-   "id": "W121105",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only",
-   "family": "early_signs",
-   "check_every": 5,
-   "set": {
-    "conds": [
-     [
-      "spx_1h",
-      -1e+18,
-      -0.001151462630659017
-     ],
-     [
-      "mom_4h",
-      0.011583624246271018,
-      1e+18
-     ]
-    ],
-    "side": "short",
-    "trail_start_r": 99,
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0,
-    "when": [
-     [
-      "vol_d",
-      -1e+18,
-      0.90137
-     ]
-    ]
-   },
-   "origin": "learned",
-   "parent": "X120804",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "X120804, switched on only when daily swings, last 3 days vs last 30 under 0.90x. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+2006.48 vs $+1757.36 for all its trades.",
-   "past_test": {
-    "return_pct": 33.41,
-    "closed": 62,
-    "win_rate": 50.0,
-    "profit_factor": 1.87,
-    "max_drawdown_pct": -11.38
-   }
-  },
-  {
-   "id": "W121103",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more",
-   "family": "momentum",
-   "check_every": 5,
-   "set": {
-    "mom_bars": 2,
-    "mom_pct": 0.027,
-    "mom_vol": 2.3,
-    "stop_atr": 3.4,
-    "stop_max": 0.12,
-    "trail_start_r": 2.0,
-    "trail_atr": [
-     [
-      0.0,
-      5.9
-     ],
-     [
-      0.1,
-      6.9
-     ],
-     [
-      0.25,
-      7.9
-     ]
-    ],
-    "time_stop_hours": 48,
-    "time_stop_min_gain": 0.029,
-    "position_pct": 0.27,
-    "max_positions": 1,
-    "when": [
-     [
-      "vix_day",
-      -0.01077,
-      1e+18
-     ]
-    ]
-   },
-   "origin": "learned",
-   "parent": "S120734",
-   "added": "2026-12-11",
-   "status": "active",
-   "about": "S120734, switched on only when VIX fear gauge today -1.1% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+801.05 vs $+457.80 for all its trades.",
-   "past_test": {
-    "return_pct": 25.43,
-    "closed": 34,
-    "win_rate": 47.1,
-    "profit_factor": 2.25,
-    "max_drawdown_pct": -5.37
-   }
-  },
-  {
-   "id": "RS121104",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
+   "id": "R121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
    "family": "early_signs",
    "check_every": 5,
    "set": {
@@ -167,93 +29,399 @@
      [
       "vol_d",
       -1e+18,
-      0.92716
+      0.90137
      ]
     ],
     "regime": [
-     "up"
+     "down",
+     "chop"
     ]
    },
-   "origin": "rescue",
-   "parent": "W121006",
+   "origin": "learned",
+   "parent": "W121104",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Same as W121104, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 38.75,
+    "closed": 44,
+    "win_rate": 56.8,
+    "profit_factor": 2.49,
+    "max_drawdown_pct": -6.37
+   }
+  },
+  {
+   "id": "R121107",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only \u00b7 down/chop market only",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "when": [
+     [
+      "vol_d",
+      -1e+18,
+      0.90137
+     ]
+    ],
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "learned",
+   "parent": "W121105",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Same as W121105, but only opens trades in a down market or choppy market (Bitcoin vs its 50-day average), where it made money on the first 60 of the last 90 days. Kept only if it also beat the all-moods version on the last 30 days.",
+   "past_test": {
+    "return_pct": 36.58,
+    "closed": 44,
+    "win_rate": 54.5,
+    "profit_factor": 2.41,
+    "max_drawdown_pct": -6.49
+   }
+  },
+  {
+   "id": "RS121106",
+   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
+   "family": "strength",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "rank_min": 0.85,
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0,
+    "max_positions": 3,
+    "position_pct": 0.33,
+    "when": [
+     [
+      "spx_day",
+      -0.00035,
+      1e+18
+     ]
+    ],
+    "chart": 240
+   },
+   "origin": "rescue",
+   "parent": "W120903",
+   "added": "2026-12-11",
+   "status": "active",
+   "about": "Rescued by the 2-year check: W120903 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+  },
+  {
+   "id": "RV26121134",
+   "name": "Contest bot rules, limit buys \u00b7 fix: trade only in an uptrend",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "entry_order": "limit",
+    "limit_wait_min": 15,
+    "when": [
+     [
+      "btc_regime",
+      0.03,
+      1e+18
+     ]
+    ]
+   },
+   "about": "Passed the quick test after review (+35.6% in 90 days, 57 trades, profit factor 1.94); next: the 2-year check. Review round 1 of 'Contest bot rules, limit buys' (no edge): trade only in an uptrend. Same as A, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "LA",
+   "round": 1,
+   "long_check": true,
+   "parent": "LA",
+   "past_test": {
+    "return_pct": 35.56,
+    "closed": 57,
+    "win_rate": 40.4,
+    "profit_factor": 1.94,
+    "max_drawdown_pct": -9.7
+   }
+  },
+  {
+   "id": "RV26121142",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: only the 11 biggest coins",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "about": "Passed the quick test after review (+12.4% in 90 days, 66 trades, profit factor 1.4); next: the 2-year check. Idea rescuer's fix: only the 11 biggest coins. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): only the 11 biggest coins. SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 12.45,
+    "closed": 66,
+    "win_rate": 48.5,
+    "profit_factor": 1.4,
+    "max_drawdown_pct": -13.25
+   }
+  },
+  {
+   "id": "RV26121144",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: sell at 2x the risk (fixed target)",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 72,
+    "time_stop_min_gain": 1.0
+   },
+   "about": "Passed the quick test after review (+6.8% in 90 days, 57 trades, profit factor 1.15); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): sell at 2x the risk (fixed target). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 6.79,
+    "closed": 57,
+    "win_rate": 42.1,
+    "profit_factor": 1.15,
+    "max_drawdown_pct": -11.35
+   }
+  },
+  {
+   "id": "RV26121145",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: let winners run (trailing stop)",
+   "family": "breakout",
+   "check_every": 15,
+   "set": {
+    "side": "short",
+    "regime": [
+     "down"
+    ],
+    "trail_start_r": 1.0,
+    "trail_atr": [
+     [
+      0.0,
+      3.5
+     ],
+     [
+      0.1,
+      4.5
+     ],
+     [
+      0.25,
+      5.5
+     ]
+    ],
+    "time_stop_hours": 168,
+    "time_stop_min_gain": 0.0
+   },
+   "about": "Passed the quick test after review (+12.6% in 90 days, 51 trades, profit factor 1.37); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): let winners run (trailing stop). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "origin": "review",
+   "added": "2026-12-11",
+   "status": "active",
+   "root": "MD2",
+   "round": 1,
+   "long_check": true,
+   "parent": "MD2",
+   "past_test": {
+    "return_pct": 12.58,
+    "closed": 51,
+    "win_rate": 62.7,
+    "profit_factor": 1.37,
+    "max_drawdown_pct": -10.58
+   }
   }
  ],
  "retire": [
   {
-   "id": "MD2",
+   "id": "Q",
    "retired_at": "2026-12-11",
    "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "TD1",
+   "id": "L2",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.04% vs random -0.13%): costs decide; entries went its way first 46% of the time (random 43%)"
+   "reason": "made room for a strategy the 2-year check rescued"
   },
   {
-   "id": "FG2",
+   "id": "T120703",
    "retired_at": "2026-12-11",
-   "reason": "made room for a stronger new strategy"
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "X120804",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "N120802",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a strategy the 2-year check rescued"
+  },
+  {
+   "id": "S120834",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the wrong side (-1.44% its way after 24 h before costs, random -0.11%); entries went its way first 46% of the time (random 43%)"
+  },
+  {
+   "id": "SK3",
+   "retired_at": "2026-12-11",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.46% vs random -0.11%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)"
   }
  ],
  "changes": [
   {
    "at": "2026-12-11",
-   "action": "added",
-   "id": "X121103",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
-   "reason": "made money in both halves of the 90-day test (+46.9%, 47 trades, profit factor 2.34; last 30 days on its own: $+2825.98 over 19 trades, profit factor 2.69)",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-11",
    "action": "retired",
-   "id": "FG2",
-   "name": "Short: extreme greed (Fear & Greed over 80)",
-   "reason": "made room for a stronger new strategy",
+   "id": "S120834",
+   "name": "Volume spike +2.1% on 4.8x volume, Bitcoin-up only \u00b7 15m",
+   "reason": "made room for a stronger new strategy. Why: picks the wrong side (-1.44% its way after 24 h before costs, random -0.11%); entries went its way first 46% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "W121105",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only",
-   "reason": "made money in both halves of the 90-day test (+33.4%, 62 trades, profit factor 1.87; last 30 days on its own: $+2673.87 over 21 trades, profit factor 3.52)",
+   "id": "R121104",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 down/chop market only",
+   "reason": "made money in both halves of the 90-day test (+38.8%, 44 trades, profit factor 2.49; last 30 days on its own: $+2920.59 over 21 trades, profit factor 3.35)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "retired",
-   "id": "TD1",
-   "name": "Daily trend: new 20-day high",
-   "reason": "made room for a stronger new strategy. Why: no edge before costs (+0.04% vs random -0.13%): costs decide; entries went its way first 46% of the time (random 43%)",
+   "id": "SK3",
+   "name": "Short: stocks falling, coin turning down",
+   "reason": "made room for a stronger new strategy. Why: picks the right side (+1.46% vs random -0.11%) but its exits or costs give it back; entries went its way first 62% of the time (random 43%)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "W121103",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 only when VIX fear gauge today -1.1% or more",
-   "reason": "made money in both halves of the 90-day test (+25.4%, 34 trades, profit factor 2.25; last 30 days on its own: $+786.70 over 12 trades, profit factor 1.94)",
+   "id": "R121107",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 only \u00b7 down/chop market only",
+   "reason": "made money in both halves of the 90-day test (+36.6%, 44 trades, profit factor 2.41; last 30 days on its own: $+2957.23 over 21 trades, profit factor 3.65)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "retired",
-   "id": "MD2",
-   "name": "Short: contest rules upside down, down market only",
+   "id": "L2",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys lower",
    "reason": "made room for a strategy the 2-year check rescued",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-11",
    "action": "added",
-   "id": "RS121104",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 swee \u00b7 only in up markets",
-   "reason": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "id": "RS121106",
+   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
+   "reason": "Rescued by the 2-year check: W120903 with one fix (4-hour chart), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
    "by": "daily lab job (2-year rescue)"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "T120703",
+   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 looser exits",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "RV26121134",
+   "name": "Contest bot rules, limit buys \u00b7 fix: trade only in an uptrend",
+   "reason": "Passed the quick test after review (+35.6% in 90 days, 57 trades, profit factor 1.94); next: the 2-year check. Review round 1 of 'Contest bot rules, limit buys' (no edge): trade only in an uptrend. Same as A, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
+   "by": "daily lab job (idea pipeline)"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "Q",
+   "name": "Momentum burst",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "RV26121142",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: only the 11 biggest coins",
+   "reason": "Passed the quick test after review (+12.4% in 90 days, 66 trades, profit factor 1.4); next: the 2-year check. Idea rescuer's fix: only the 11 biggest coins. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): only the 11 biggest coins. SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "by": "daily lab job (idea pipeline)"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "N120802",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "RV26121144",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: sell at 2x the risk (fixed target)",
+   "reason": "Passed the quick test after review (+6.8% in 90 days, 57 trades, profit factor 1.15); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): sell at 2x the risk (fixed target). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "by": "daily lab job (idea pipeline)"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "retired",
+   "id": "X120804",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R",
+   "reason": "made room for a strategy the 2-year check rescued",
+   "by": "daily lab job"
+  },
+  {
+   "at": "2026-12-11",
+   "action": "added",
+   "id": "RV26121145",
+   "name": "Short: contest rules upside down, down market only \u00b7 fix: let winners run (trailing stop)",
+   "reason": "Passed the quick test after review (+12.6% in 90 days, 51 trades, profit factor 1.37); next: the 2-year check. Review round 1 of 'Short: contest rules upside down, down market only' (exits or costs): let winners run (trailing stop). SA, but only while Bitcoin is 3%+ below its 50-day average.",
+   "by": "daily lab job (idea pipeline)"
   }
  ]
 }

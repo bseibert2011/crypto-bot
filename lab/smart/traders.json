@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T12:29:37.792454+00:00",
- "leaderboard_size": 47730,
+ "updated": "2026-12-11T13:43:16.161499+00:00",
+ "leaderboard_size": 47729,
  "rules": {
   "min_account": 100000,
   "min_month_volume": 1000000,
@@ -15,207 +15,207 @@
   {
    "address": "0xaea8e3bd369217cc6e3e6abddf0da318fba8e59b",
    "name": null,
-   "account": 2123495.926382,
-   "pnl_month": 1937416.4014080002,
-   "roi_month": 4.1290730049,
-   "pnl_allTime": 10561941.005745,
+   "account": 2121848.241783,
+   "pnl_month": 1937639.721505,
+   "roi_month": 4.1295489506,
+   "pnl_allTime": 10562164.325842,
    "vlm_month": 8891319.23,
-   "pnl_week": 324115.704717
+   "pnl_week": 311890.194728
   },
   {
    "address": "0xed48b856556a69c7c40229c9c4c829b909257c9b",
    "name": null,
-   "account": 1168918.453322,
-   "pnl_month": 1255561.14885,
-   "roi_month": 4.1249342694,
-   "pnl_allTime": 3747810.709434,
+   "account": 1145025.378427,
+   "pnl_month": 1231668.017014,
+   "roi_month": 4.0464374169,
+   "pnl_allTime": 3723917.577598,
    "vlm_month": 25197761.03,
-   "pnl_week": 318701.961577
+   "pnl_week": 294808.829741
   },
   {
    "address": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
    "name": null,
-   "account": 9842990.808485001,
-   "pnl_month": 8566342.981061,
-   "roi_month": 3.0609567911,
-   "pnl_allTime": 34411924.618484996,
-   "vlm_month": 48897138.35,
-   "pnl_week": 2091731.197374
+   "account": 9823593.540257,
+   "pnl_month": 8569290.760669,
+   "roi_month": 3.0620101024,
+   "pnl_allTime": 34392527.350257,
+   "vlm_month": 48897149.65,
+   "pnl_week": 1920484.070998
   },
   {
    "address": "0xbc26aa64cdb55f160ccbbc4ee31aeb7e4609bde1",
    "name": "thank u jefe",
-   "account": 717564.270676,
-   "pnl_month": 348971.762198,
-   "roi_month": 3.53012735,
-   "pnl_allTime": 4632369.550676,
+   "account": 717831.369674,
+   "pnl_month": 349364.271734,
+   "roi_month": 3.5340978966,
+   "pnl_allTime": 4632636.649674,
    "vlm_month": 51012932.85,
-   "pnl_week": 68632.874787
+   "pnl_week": 69025.384323
   },
   {
    "address": "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
    "name": null,
-   "account": 3097491.975443,
-   "pnl_month": 6622625.569005,
-   "roi_month": 3.1001860325,
-   "pnl_allTime": 8912620.865443,
+   "account": 3218333.016103,
+   "pnl_month": 6743468.491807,
+   "roi_month": 3.1567550681,
+   "pnl_allTime": 9033461.906103,
    "vlm_month": 23610521.48,
-   "pnl_week": 999450.141091
+   "pnl_week": 1120293.063893
   },
   {
    "address": "0xdfe5195e7cc1a2eca9b0df09d4646472a8c4a402",
    "name": null,
-   "account": 1019822.933922,
-   "pnl_month": 2258797.609458,
-   "roi_month": 3.1333991271,
-   "pnl_allTime": 3051349.61655,
+   "account": 1026810.852054,
+   "pnl_month": 2265785.674387,
+   "roi_month": 3.1430929555,
+   "pnl_allTime": 3058337.681479,
    "vlm_month": 2419844.13,
-   "pnl_week": 347496.498543
+   "pnl_week": 354484.563472
   },
   {
    "address": "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
    "name": null,
-   "account": 9187267.904326,
-   "pnl_month": 2897394.722942,
-   "roi_month": 2.6191131285,
-   "pnl_allTime": 23809430.274326,
+   "account": 9193957.256916,
+   "pnl_month": 2903185.787838,
+   "roi_month": 2.6243479879,
+   "pnl_allTime": 23816119.626916,
    "vlm_month": 26070954.12,
-   "pnl_week": 859484.373463
+   "pnl_week": 910233.476143
   },
   {
    "address": "0xb245ed242d9f9a86e75cdb30892d9d922cd568ba",
    "name": null,
-   "account": 322580.24393,
-   "pnl_month": 239001.235428,
-   "roi_month": 2.8561671524,
-   "pnl_allTime": 1625585.88393,
+   "account": 324471.981404,
+   "pnl_month": 240892.972902,
+   "roi_month": 2.8787742256,
+   "pnl_allTime": 1627477.6214039999,
    "vlm_month": 15532534.75,
-   "pnl_week": 33481.157942
+   "pnl_week": 35372.895416
   },
   {
    "address": "0x461cc78cc9ddd66b0778aea759bdf0866a5ad2f2",
    "name": null,
-   "account": 640572.015351,
-   "pnl_month": 502801.145886,
-   "roi_month": 3.6196602817,
-   "pnl_allTime": 1223810.135886,
+   "account": 656070.37913,
+   "pnl_month": 518323.648573,
+   "roi_month": 3.731406619,
+   "pnl_allTime": 1239332.638573,
    "vlm_month": 59703997.96,
-   "pnl_week": 357211.877542
-  },
-  {
-   "address": "0xccf135ab352d561a15eb7be2a243cc4fcb7f0ab1",
-   "name": null,
-   "account": 1251278.593812,
-   "pnl_month": 860500.222572,
-   "roi_month": 3.1489933266,
-   "pnl_allTime": 2567271.963812,
-   "vlm_month": 30410313.53,
-   "pnl_week": 16165.44126
+   "pnl_week": 372734.380229
   },
   {
    "address": "0x404ca2035b37bf2e83505134ebcf8d03babb5f03",
    "name": null,
-   "account": 1203387.040036,
-   "pnl_month": 2975913.939341,
-   "roi_month": 2.332469856,
-   "pnl_allTime": 7568759.460036,
-   "vlm_month": 3111729.43,
-   "pnl_week": 601169.957086
+   "account": 1204625.200936,
+   "pnl_month": 2977152.359718,
+   "roi_month": 2.3334405085,
+   "pnl_allTime": 7569997.620936,
+   "vlm_month": 3111749.67,
+   "pnl_week": 602408.377463
   },
   {
    "address": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
    "name": null,
-   "account": 15682501.008634,
-   "pnl_month": 25451859.086753,
-   "roi_month": 2.2601434832,
-   "pnl_allTime": 38453552.557648,
+   "account": 15614187.670909,
+   "pnl_month": 25380749.212121,
+   "roi_month": 2.2538288749,
+   "pnl_allTime": 38382442.683016,
    "vlm_month": 7085510.03,
-   "pnl_week": 3458367.386129
-  },
-  {
-   "address": "0xf899937184168b1d9dee75acbaa3fef0f52888db",
-   "name": null,
-   "account": 710499.970351,
-   "pnl_month": 1808526.435406,
-   "roi_month": 2.3343970514,
-   "pnl_allTime": 5288421.900351,
-   "vlm_month": 5111778.81,
-   "pnl_week": 636728.496784
+   "pnl_week": 3387257.511497
   },
   {
    "address": "0xfeec88b13fc0be31695069f02bac18538a154e9c",
    "name": null,
-   "account": 1028794.465851,
-   "pnl_month": 1129243.361753,
-   "roi_month": 2.2634263614,
-   "pnl_allTime": 13508914.415851,
+   "account": 1059834.05379,
+   "pnl_month": 1160282.949692,
+   "roi_month": 2.3256413134,
+   "pnl_allTime": 13539954.00379,
    "vlm_month": 4791748.57,
-   "pnl_week": 280040.502002
+   "pnl_week": 311080.089941
+  },
+  {
+   "address": "0xf899937184168b1d9dee75acbaa3fef0f52888db",
+   "name": null,
+   "account": 728087.578709,
+   "pnl_month": 1826114.043764,
+   "roi_month": 2.357098661,
+   "pnl_allTime": 5306009.508709,
+   "vlm_month": 5111778.81,
+   "pnl_week": 654316.105142
   },
   {
    "address": "0xd9012a0c82242b04ee09e45e98b24903f982d975",
    "name": null,
-   "account": 4299711.770875,
-   "pnl_month": 1977424.186335,
-   "roi_month": 3.1237542397,
-   "pnl_allTime": 6811567.3108749995,
+   "account": 4321811.3327049995,
+   "pnl_month": 1999713.363302,
+   "roi_month": 3.158964647,
+   "pnl_allTime": 6833666.8727049995,
    "vlm_month": 236044716.86999997,
-   "pnl_week": 39958.701563
+   "pnl_week": 62247.87853
   },
   {
    "address": "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
    "name": "\u61a8\u5df4\u5c0f\u9f99",
-   "account": 3965698.548107,
-   "pnl_month": 5703902.720314,
-   "roi_month": 1.9870388643,
-   "pnl_allTime": 65267591.288107,
+   "account": 4002946.738521,
+   "pnl_month": 5741397.301775,
+   "roi_month": 2.0001006563,
+   "pnl_allTime": 65304839.478521,
    "vlm_month": 39695075.9,
-   "pnl_week": 1477213.893934
-  },
-  {
-   "address": "0xdd97539fe9a912166f037d81dcf35b3f0ce5c610",
-   "name": null,
-   "account": 2287430.225875,
-   "pnl_month": 590929.625224,
-   "roi_month": 2.1709879194,
-   "pnl_allTime": 6187757.345875,
-   "vlm_month": 9152509.91,
-   "pnl_week": 57196.328225
+   "pnl_week": 2303664.141616
   },
   {
    "address": "0xfce053a5e461683454bf37ad66d20344c0e3f4c0",
    "name": null,
-   "account": 4853812.400889,
-   "pnl_month": 2420323.652648,
-   "roi_month": 2.0691452742,
-   "pnl_allTime": 12882477.853066,
+   "account": 4890078.989379,
+   "pnl_month": 2464195.846628,
+   "roi_month": 2.1066518047,
+   "pnl_allTime": 12926350.047046,
    "vlm_month": 11339142.5,
-   "pnl_week": 310850.738606
+   "pnl_week": 354722.932586
   },
   {
-   "address": "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
+   "address": "0xdd97539fe9a912166f037d81dcf35b3f0ce5c610",
    "name": null,
-   "account": 13479093.62644,
-   "pnl_month": 10479092.876362,
-   "roi_month": 3.4930300854,
-   "pnl_allTime": 13531550.29,
-   "vlm_month": 79902509.3,
-   "pnl_week": 2401841.789377
+   "account": 2287112.998722,
+   "pnl_month": 590692.292526,
+   "roi_month": 2.1701159943,
+   "pnl_allTime": 6187440.118722,
+   "vlm_month": 9152509.91,
+   "pnl_week": 56958.995527
   },
   {
    "address": "0x08bf75d17046412ae08c95b6106993f714487872",
    "name": null,
-   "account": 2368409.644819,
-   "pnl_month": 5082898.170849,
-   "roi_month": 2.288746889,
-   "pnl_allTime": 5707685.514819,
+   "account": 2443857.221642,
+   "pnl_month": 5158345.747672,
+   "roi_month": 2.3227197133,
+   "pnl_allTime": 5783133.091642,
    "vlm_month": 3525737.19,
-   "pnl_week": 1129468.493975
+   "pnl_week": 1204916.070798
+  },
+  {
+   "address": "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
+   "name": null,
+   "account": 13479093.626058,
+   "pnl_month": 10479092.87598,
+   "roi_month": 3.4930300853,
+   "pnl_allTime": 13531550.29,
+   "vlm_month": 79902509.3,
+   "pnl_week": 2401841.788995
+  },
+  {
+   "address": "0x300bd559cd7c8653ebd7fb3aa82e309a227b060f",
+   "name": null,
+   "account": 204854.924251,
+   "pnl_month": 181826.544482,
+   "roi_month": 4.6905021218,
+   "pnl_allTime": 197267.364251,
+   "vlm_month": 5868342.47,
+   "pnl_week": 55585.738188
   },
   {
    "address": "0x83dbc7524ece5a0ce2c8233c93745d6c58cdf50b",
    "name": null,
-   "account": 138235.215127,
+   "account": 138235.392996,
    "pnl_month": 68045.85,
    "roi_month": 2.3668451039,
    "pnl_allTime": 546280.66,
@@ -223,194 +223,194 @@
    "pnl_week": 27660.03
   },
   {
-   "address": "0x300bd559cd7c8653ebd7fb3aa82e309a227b060f",
-   "name": null,
-   "account": 203557.756423,
-   "pnl_month": 180529.376654,
-   "roi_month": 4.6570396344,
-   "pnl_allTime": 195970.196423,
-   "vlm_month": 5868342.47,
-   "pnl_week": 54288.57036
-  },
-  {
    "address": "0xbfc79c444c41a74516bf31237ebf586a231480b4",
    "name": null,
-   "account": 4945596.127318,
-   "pnl_month": 5358794.98518,
-   "roi_month": 1.8027641488,
-   "pnl_allTime": 20232187.357318,
+   "account": 4948428.479996,
+   "pnl_month": 5363543.064472,
+   "roi_month": 1.8043614607,
+   "pnl_allTime": 20235019.709996,
    "vlm_month": 12364820.86,
-   "pnl_week": 1233367.14784
-  },
-  {
-   "address": "0x369daedbefcb30b82154338c8fd613a70c60d251",
-   "name": null,
-   "account": 1872689.615979,
-   "pnl_month": 253753.37815,
-   "roi_month": 1.8486413497,
-   "pnl_allTime": 5666422.522354,
-   "vlm_month": 2744659.58,
-   "pnl_week": 74144.899286
+   "pnl_week": 1186233.802767
   },
   {
    "address": "0x7688b399c3237d098be4688d222d586ab5236451",
    "name": null,
-   "account": 407542.761915,
-   "pnl_month": 148006.013117,
-   "roi_month": 3.2104686239,
-   "pnl_allTime": 639120.361915,
+   "account": 408213.515619,
+   "pnl_month": 148517.719552,
+   "roi_month": 3.2215682908,
+   "pnl_allTime": 639791.115619,
    "vlm_month": 15684473.94,
-   "pnl_week": 23628.184909
+   "pnl_week": 24139.891344
   },
   {
-   "address": "0x7d5c17cddaabc227c7d1a34ac7f6cdfda6985d48",
+   "address": "0x369daedbefcb30b82154338c8fd613a70c60d251",
    "name": null,
-   "account": 488320.985897,
-   "pnl_month": 237221.637887,
-   "roi_month": 3.991136496,
-   "pnl_allTime": 469885.792635,
-   "vlm_month": 8977857.17,
-   "pnl_week": 68111.202288
-  },
-  {
-   "address": "0xb0fbfefc6c325964d0ffc3f909bdda80b8421326",
-   "name": null,
-   "account": 698655.667057,
-   "pnl_month": 1425460.570611,
-   "roi_month": 1.8889796811,
-   "pnl_allTime": 7900837.877057,
-   "vlm_month": 4366710.37,
-   "pnl_week": 247090.931509
+   "account": 1872730.151866,
+   "pnl_month": 253798.222463,
+   "roi_month": 1.848968049,
+   "pnl_allTime": 5666467.366667,
+   "vlm_month": 2744659.58,
+   "pnl_week": 74189.743599
   },
   {
    "address": "0xb2b7e6563c2eba9113979aa04ad1b77313701a8c",
    "name": null,
-   "account": 162438.664503,
-   "pnl_month": 748552.870206,
-   "roi_month": 2.1181331524,
-   "pnl_allTime": 931274.938609,
+   "account": 170045.889028,
+   "pnl_month": 756160.094731,
+   "roi_month": 2.139658839,
+   "pnl_allTime": 938882.163134,
    "vlm_month": 34991088.16,
-   "pnl_week": 205516.451226
+   "pnl_week": 213123.675751
+  },
+  {
+   "address": "0x7d5c17cddaabc227c7d1a34ac7f6cdfda6985d48",
+   "name": null,
+   "account": 488644.936734,
+   "pnl_month": 237572.492554,
+   "roi_month": 3.9970394519,
+   "pnl_allTime": 470236.647302,
+   "vlm_month": 8977857.17,
+   "pnl_week": 65424.14041
+  },
+  {
+   "address": "0xb0fbfefc6c325964d0ffc3f909bdda80b8421326",
+   "name": null,
+   "account": 700219.512047,
+   "pnl_month": 1428536.322316,
+   "roi_month": 1.8930555795,
+   "pnl_allTime": 7902401.722047,
+   "vlm_month": 4366710.37,
+   "pnl_week": 250166.683214
   },
   {
    "address": "0x5e9eadc22514f35af45de3ea4c3c9e56d21435ee",
    "name": null,
-   "account": 933706.787098,
-   "pnl_month": 2876308.730861,
-   "roi_month": 2.878880383,
-   "pnl_allTime": 1437827.858811,
-   "vlm_month": 5152614.36,
-   "pnl_week": 462692.075801
+   "account": 963022.886005,
+   "pnl_month": 2905624.820258,
+   "roi_month": 2.9082226834,
+   "pnl_allTime": 1467143.948208,
+   "vlm_month": 5299691.74,
+   "pnl_week": 492008.174708
   },
   {
    "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
    "name": "BobbyBigSize",
-   "account": 22966661.123956,
-   "pnl_month": 38769794.114081,
-   "roi_month": 1.4617675762,
-   "pnl_allTime": 205406225.003956,
-   "vlm_month": 2112834226.71,
-   "pnl_week": 15279646.411658
+   "account": 22885770.222642,
+   "pnl_month": 38687387.869743,
+   "roi_month": 1.4586605498,
+   "pnl_allTime": 205325334.102642,
+   "vlm_month": 2116236500.09,
+   "pnl_week": 15197240.489123
   },
   {
    "address": "0x6df99d59cdada18ade521e05edd5e6a2ec91b734",
    "name": null,
-   "account": 4406392.956418,
-   "pnl_month": 8204562.625349,
-   "roi_month": 1.6008284082,
-   "pnl_allTime": 14194911.958743002,
+   "account": 4395881.267955,
+   "pnl_month": 8193994.849016,
+   "roi_month": 1.5987664827,
+   "pnl_allTime": 14184344.182410002,
    "vlm_month": 43395916.91,
-   "pnl_week": 1660494.240765
+   "pnl_week": 1415039.72088
   },
   {
    "address": "0xa739f36c8223c49ee49c688f8679cd0335d279d6",
    "name": null,
-   "account": 155132.151516,
-   "pnl_month": 363622.396528,
-   "roi_month": 2.0033190823,
-   "pnl_allTime": 469544.171516,
+   "account": 158544.349566,
+   "pnl_month": 367034.594578,
+   "roi_month": 2.0221180384,
+   "pnl_allTime": 472956.369566,
    "vlm_month": 4129708.65,
-   "pnl_week": 78386.144625
+   "pnl_week": 81798.342675
   },
   {
    "address": "0x84e303e09239550c35e21f6ebef34190fcafdfb8",
    "name": null,
-   "account": 504081.400817,
-   "pnl_month": 374763.023701,
-   "roi_month": 4.2353075829,
-   "pnl_allTime": 361449.040817,
+   "account": 504115.995794,
+   "pnl_month": 375761.318691,
+   "roi_month": 4.2465896093,
+   "pnl_allTime": 361483.635794,
    "vlm_month": 1706993.76,
-   "pnl_week": 96505.552129
-  },
-  {
-   "address": "0xd494766856cb00bbe141c34a952ac6cb7db4a4e2",
-   "name": null,
-   "account": 667712.764306,
-   "pnl_month": 176750.699328,
-   "roi_month": 3.3604564219,
-   "pnl_allTime": 736774.264306,
-   "vlm_month": 2204350.58,
-   "pnl_week": 77246.159328
+   "pnl_week": 96715.669913
   },
   {
    "address": "0x45d26f28196d226497130c4bac709d808fed4029",
    "name": null,
-   "account": 48862099.690857,
-   "pnl_month": 36890111.168244,
-   "roi_month": 1.5796435841,
-   "pnl_allTime": 116192795.100857,
+   "account": 49115662.397226,
+   "pnl_month": 37163918.109934,
+   "roi_month": 1.5913680643,
+   "pnl_allTime": 116446357.807226,
    "vlm_month": 9793913.05,
-   "pnl_week": 8422651.616546
+   "pnl_week": 8107754.569925
+  },
+  {
+   "address": "0xd494766856cb00bbe141c34a952ac6cb7db4a4e2",
+   "name": null,
+   "account": 665888.69487,
+   "pnl_month": 175327.460591,
+   "roi_month": 3.3333972263,
+   "pnl_allTime": 734950.19487,
+   "vlm_month": 2204350.58,
+   "pnl_week": 75822.920591
   },
   {
    "address": "0xc84b3f4b3fa29d38e60b318e5d8a84802ef7cbeb",
    "name": null,
-   "account": 1306353.286545,
-   "pnl_month": 518440.179324,
-   "roi_month": 4.3308083976,
-   "pnl_allTime": 707323.286545,
+   "account": 1306336.685505,
+   "pnl_month": 518427.636826,
+   "roi_month": 4.3307036234,
+   "pnl_allTime": 707306.685505,
    "vlm_month": 9187010.27,
-   "pnl_week": 179456.313769
-  },
-  {
-   "address": "0x9b5ae497fd1bf885a40d6f99d0c57245761e053c",
-   "name": null,
-   "account": 481463.60428,
-   "pnl_month": 400699.74,
-   "roi_month": 3.116422609,
-   "pnl_allTime": 614428.30428,
-   "vlm_month": 3242528.88,
-   "pnl_week": 0.0
+   "pnl_week": 179443.771271
   },
   {
    "address": "0xb3fe34bfb501665f4329915a7024ba5a6bec495f",
    "name": null,
-   "account": 520340.289891,
-   "pnl_month": 185579.421524,
-   "roi_month": 3.1441521946,
-   "pnl_allTime": 641367.459891,
+   "account": 521752.752705,
+   "pnl_month": 186727.027353,
+   "roi_month": 3.1635953384,
+   "pnl_allTime": 642779.922705,
    "vlm_month": 8260326.42,
-   "pnl_week": 71800.801862
+   "pnl_week": 72948.407691
+  },
+  {
+   "address": "0x9b5ae497fd1bf885a40d6f99d0c57245761e053c",
+   "name": null,
+   "account": 480282.398697,
+   "pnl_month": 400699.74,
+   "roi_month": 3.116422609,
+   "pnl_allTime": 613247.098697,
+   "vlm_month": 3242528.88,
+   "pnl_week": 0.0
   },
   {
    "address": "0x0a776abbaae0e2161d0e131f57e605efbea4b99b",
    "name": null,
-   "account": 4881125.03328,
-   "pnl_month": 5660552.567218,
-   "roi_month": 2.8592214727,
-   "pnl_allTime": 5187858.77328,
-   "vlm_month": 44445873.809999995,
-   "pnl_week": 1372934.832747
+   "account": 4905698.13182,
+   "pnl_month": 5685697.364402001,
+   "roi_month": 2.871922449,
+   "pnl_allTime": 5212431.87182,
+   "vlm_month": 44479003.32,
+   "pnl_week": 1398079.6299309998
   },
   {
    "address": "0x63088e34cc6440e93c9c2bba1f369ae953941a85",
    "name": null,
-   "account": 343716.25469,
+   "account": 343152.063651,
    "pnl_month": 214637.879657,
    "roi_month": 3.9344596986,
    "pnl_allTime": 278621.07,
    "vlm_month": 1425509.63,
    "pnl_week": 62214.932363
+  },
+  {
+   "address": "0x7f70f12185d44067d45d1ebb21b497f311c7d67d",
+   "name": null,
+   "account": 599663.290672,
+   "pnl_month": 470353.892774,
+   "roi_month": 3.6374300741,
+   "pnl_allTime": 522734.260672,
+   "vlm_month": 67251798.36,
+   "pnl_week": 532371.021383
   }
  ]
 }
