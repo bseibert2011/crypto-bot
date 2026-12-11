@@ -131,6 +131,72 @@
   "fix": "exit: target 3R"
  },
  {
+  "id": "N120816~market",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 only in up markets",
+  "family": "early_signs",
+  "check_every": 5,
+  "set": {
+   "conds": [
+    [
+     "spx_1h",
+     -1e+18,
+     -0.001151462630659017
+    ],
+    [
+     "mom_4h",
+     0.011583624246271018,
+     1e+18
+    ]
+   ],
+   "side": "short",
+   "trail_start_r": 99,
+   "time_stop_hours": 96,
+   "time_stop_min_gain": 1.0,
+   "take_profit_r": 2.0,
+   "regime": [
+    "up"
+   ]
+  },
+  "parent": "N120816",
+  "fix": "only in up markets"
+ },
+ {
+  "id": "S121015~market",
+  "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
+  "family": "ema_cross",
+  "check_every": 15,
+  "set": {
+   "use_trend": false,
+   "btc_daily": true,
+   "stop_atr": 1.9,
+   "stop_max": 0.11,
+   "trail_start_r": 2.9,
+   "trail_atr": [
+    [
+     0.0,
+     4.6
+    ],
+    [
+     0.1,
+     5.6
+    ],
+    [
+     0.25,
+     6.6
+    ]
+   ],
+   "time_stop_hours": 72,
+   "time_stop_min_gain": 0.037,
+   "side": "short",
+   "regime": [
+    "up",
+    "chop"
+   ]
+  },
+  "parent": "S121015",
+  "fix": "only in up / chop markets"
+ },
+ {
   "id": "R121103~market",
   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 exit: target 3R, stop x1.5 \u00b7 up/down market only \u00b7 only in up markets",
   "family": "ema_cross",
@@ -151,42 +217,6 @@
   },
   "parent": "R121103",
   "fix": "only in up markets"
- },
- {
-  "id": "W120903@4h",
-  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
-  "family": "strength",
-  "check_every": 15,
-  "set": {
-   "side": "short",
-   "rank_min": 0.85,
-   "time_stop_hours": 168,
-   "time_stop_min_gain": 0.0,
-   "max_positions": 3,
-   "position_pct": 0.33,
-   "when": [
-    [
-     "spx_day",
-     -0.00035,
-     1e+18
-    ]
-   ],
-   "chart": 240
-  },
-  "origin": "learned",
-  "parent": "W120903",
-  "added": "2026-12-09",
-  "status": "active",
-  "about": "ST2, switched on only when S&P 500 today -0.0% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+868.36 vs $+354.64 for all its trades.",
-  "past_test": {
-   "return_pct": 10.62,
-   "closed": 106,
-   "win_rate": 50.9,
-   "profit_factor": 1.2,
-   "max_drawdown_pct": -23.99
-  },
-  "chart_of": "W120903",
-  "fix": "4-hour chart"
  },
  {
   "id": "W121103@1h",
@@ -241,5 +271,41 @@
   },
   "chart_of": "W121103",
   "fix": "1-hour chart"
+ },
+ {
+  "id": "W120903@4h",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more \u00b7 4-hour chart",
+  "family": "strength",
+  "check_every": 15,
+  "set": {
+   "side": "short",
+   "rank_min": 0.85,
+   "time_stop_hours": 168,
+   "time_stop_min_gain": 0.0,
+   "max_positions": 3,
+   "position_pct": 0.33,
+   "when": [
+    [
+     "spx_day",
+     -0.00035,
+     1e+18
+    ]
+   ],
+   "chart": 240
+  },
+  "origin": "learned",
+  "parent": "W120903",
+  "added": "2026-12-09",
+  "status": "active",
+  "about": "ST2, switched on only when S&P 500 today -0.0% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+868.36 vs $+354.64 for all its trades.",
+  "past_test": {
+   "return_pct": 10.62,
+   "closed": 106,
+   "win_rate": 50.9,
+   "profit_factor": 1.2,
+   "max_drawdown_pct": -23.99
+  },
+  "chart_of": "W120903",
+  "fix": "4-hour chart"
  }
 ]
