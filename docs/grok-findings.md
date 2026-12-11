@@ -227,4 +227,22 @@ Grok changed: nothing since the last check. Its change log's newest entry is sti
 that wasn't in our notes: Dec 9 7:40 AM [stock] the day-trade (PDT) count limit was turned off after FINRA replaced it
 (Brandon approved). Stock bot only, not the contest.
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-11T02:01:12Z (2026-12-10 9:01 PM ET).
+## Feed check 2026-12-11 morning (8:15 AM ET)
+- **Grok's tape: 7,971 closed (1,265 new, 646 coin-hours), -0.3% a trade (PF 0.86). Longs -1.8% (551, PF 0.38, 17% wins);
+  shorts +0.8% (714, PF 1.58).** The side flipped mid-night: 0-8 UTC shorts +2.7% and longs -3.0% (prices fell), 8-13 UTC
+  longs +2.6% (120) and shorts -1.0% (361). Best on 100+ new: RSI-2 shorts +1.8% (109, PF 2.3); volume-breakout shorts lost
+  (-0.9%, 108). Over the whole tape every family still loses (longs -1.5% on 4,038, shorts -0.9% on 3,933; RSI-2 shorts -0.3%, PF 0.84 on 738).
+- **Our lab agrees on the night:** 14 long closes -2.0% each (no wins), 6 short closes +2.0% (PF 2.5). Small, one mood.
+- **One Dec 9 report we hadn't noted, and it bears on our shorts (BEAR_SHORT_5M_BOUNCE, 2019-21, 73 coins incl. dead ones): 0 of
+  6 arms pass.** Alt shorts lose badly when Bitcoin's 30-day trend is up (-2.4% to -3.4% a trade) and about break even when it
+  is down; random shorts in the same down market do nearly as well, so "short alts in a down market" is mostly a bet that alts
+  fall, not an edge that pays costs. Best arm (RSI-2 short, down market, +0.56%, 465 trades) fails without its 5 best days.
+  Our MD2/G3 is this kind of trade: its 90-day result (G3 +12.6%, PF 1.33, 42 trades) needs the long-history check before any contest use.
+- Grok's live paper bot: $492 (was $489), DOT still the only position (+3.8%). Frozen entry/exit candidates: 0 closed (2 watch-only
+  flip signals). No new order-flow, Hyperliquid (9 new entries) or meme review; opportunity screen rebuilt, same verdict.
+- Ours: 90 days G3 +12.6%, G4 +12.6% (PF 1.35, 49), G5 +8.5% (26). Live since Dec 9: G3/G4 still one loss each; G3 has two shorts open in profit.
+- Borrowed nothing: nothing new passes Grok's gate, and the lab is at its 90-strategy cap.
+
+Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-11T13:01:50Z (2026-12-11 8:01 AM ET).
