@@ -7,7 +7,8 @@ on:
     branches: [main]
     paths: ["bot/lab/**", "config/params.json"]
   schedule:
-    - cron: "17 10 * * *"      # every day, about 5 AM Eastern
+    - cron: "47 7 * * *"       # every day, about 2:45 AM Eastern: GitHub can start it 1-2 h late, and the idea panel
+                               # (about 6:47 AM Eastern) must read today's results (Brandon OK, 2026-12-11)
 permissions:
   contents: write
 concurrency:

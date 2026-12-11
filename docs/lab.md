@@ -16,7 +16,7 @@ Claude may add and remove lab strategies on its own judgment. Switching the **co
    checks stops every 10 seconds. It reloads the strategy file every minute (the server pulls it from GitHub every
    15 minutes), so added strategies start with a fresh account and retired ones stop and keep their final score.
    Runs apart from the contest bot, so it can't touch its trades.
-2. **Daily lab job** (`bot/lab/manage.py`, GitHub workflow "lab daily", about 5 AM Eastern and whenever lab code
+2. **Daily lab job** (`bot/lab/manage.py`, GitHub workflow "lab daily", about 2:45 AM Eastern and whenever lab code
    changes). Makes 30 new random strategies, replays 90 days of real prices through them and every active one,
    then adds and retires strategies by the rules below. Writes `lab/strategies.json`, `lab/changes.json` (what
    changed and why) and `lab/backtest/` (today's test).
