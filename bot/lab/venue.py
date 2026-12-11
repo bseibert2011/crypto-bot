@@ -119,7 +119,9 @@ def lab_symbols(symbols):
     """The coins the lab watches: the contest bot's list plus the busiest coins with a Coinbase US perpetual-style
     contract (at most MAX_EXTRA more; ones without a Coinbase price history simply drop out)."""
     have = set(symbols)
-    extra = sorted((b for b in contracts() if f"{b}/USD" not in have),
+    # Coinbase's stock-index contracts (US 500, tech, AI, ... ids like TEK-...-CDE, stored as CDETEK) are not coins and
+    # have no Coinbase price history: they used to take 5 of the 12 extra slots and then drop out (2026-12-10)
+    extra = sorted((b for b in contracts() if f"{b}/USD" not in have and not b.startswith("CDE")),
                    key=lambda b: -((contracts()[b] or {}).get("volume_usd") or 0))
     return sorted(have | {f"{b}/USD" for b in extra[:MAX_EXTRA]})
 

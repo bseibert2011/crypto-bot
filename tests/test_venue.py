@@ -101,3 +101,12 @@ def test_returns_are_measured_against_each_strategys_own_account():
     out = run_backtest(bars, P, variants=v)
     r = {x["id"]: x for x in out["results"]}
     assert r["Q"]["value"] == 10000 and r["Q"]["return_pct"] == 0 and r["A"]["value"] == 500
+
+
+def test_stock_index_contracts_dont_take_coin_slots(monkeypatch):
+    from bot.lab import venue
+    fake = {f"C{i}": {"volume_usd": 100 - i} for i in range(20)}
+    fake.update({"CDEUS5": {"volume_usd": 1e9}, "CDETEK": {"volume_usd": 1e9}})
+    monkeypatch.setattr(venue, "contracts", lambda path=None: fake)
+    got = venue.lab_symbols(["BTC/USD"])
+    assert not any(s.startswith("CDE") for s in got) and len(got) == 1 + venue.MAX_EXTRA
