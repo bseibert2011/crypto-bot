@@ -1214,5 +1214,21 @@
   "name": "Volume spike +2.4% on 3.2x volume \u00b7 market specialist: bull",
   "reason": "market specialists: trade only in the market they win in",
   "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "retired",
+  "id": "SC",
+  "name": "Short: volume dump",
+  "reason": "made room for MS3 (market specialist); one of the weakest active strategies (-0.1% in 90 days)",
+  "by": "Claude"
+ },
+ {
+  "at": "2026-12-10",
+  "action": "added",
+  "id": "MS3",
+  "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets",
+  "reason": "market specialist: wins in rising and flat markets since 2020",
+  "by": "Claude"
  }
 ]

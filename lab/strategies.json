@@ -1452,7 +1452,9 @@
    "about": "Bets on a further fall after a 15-minute candle drops 2%+ on 3x volume. Modelled as a 1x futures short: 0.05% fees, slippage and hourly funding.",
    "origin": "claude",
    "added": "2026-12-08",
-   "status": "active"
+   "status": "retired",
+   "retired_at": "2026-12-10",
+   "reason": "made room for MS3 (market specialist); one of the weakest active strategies (-0.1% in 90 days)"
   },
   {
    "id": "SD",
@@ -4567,6 +4569,38 @@
    "long_check": true,
    "deep_check": true,
    "about": "Market specialist (Brandon, 2026-12-10: a strategy that only works in one kind of market should be deployed in that market and switched off in others). From S120720@4h~exit: in the deep check since 2020 it made money per trade in rising markets and lost in falling ones, judged by the market's state on each trade's own day. This version trades only in rising markets (an uptrend). The gate was chosen after seeing that history, so the deep check shows whether it holds year by year, and live paper trades are the clean test.  Switch: trades only on days the market is rising (Bitcoin above its 200-day average and up over the last 30 days, known before the day starts; bot/lab/regime.py), the same measure the deep check judged it by."
+  },
+  {
+   "id": "MS3",
+   "name": "Volume spike, Grok-style exit, held 48 h \u00b7 market specialist: rising and flat markets",
+   "family": "vol_spike",
+   "check_every": 5,
+   "set": {
+    "spike_pct": 0.02,
+    "spike_vol": 5.0,
+    "stop_atr": 0.0,
+    "stop_max": 0.08,
+    "position_pct": 0.165,
+    "max_positions": 2,
+    "fee": 0.0005,
+    "take_profit_r": null,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 9.99,
+    "stop_min": 0.08,
+    "fixed_stop": true,
+    "breakeven_r": null,
+    "states": [
+     "bull",
+     "sideways"
+    ]
+   },
+   "origin": "claude",
+   "added": "2026-12-10",
+   "status": "active",
+   "about": "Deep check 2020-2026: +0.41% a trade in rising markets and +0.74% in flat ones (614 trades), -0.28% in falling ones. This version trades only on rising or flat days (bot/lab/regime.py, known before the day starts). G4, switched on only when VIX fear gauge today -1.6% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+671.54 vs $-60.07 for all its trades.",
+   "long_check": true,
+   "deep_check": true
   }
  ]
 }
