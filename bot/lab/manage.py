@@ -104,11 +104,38 @@ def levels_strategy(r, sid, today, mode=None, touches=None, chart=None):
             "origin": "search", "added": today, "status": "candidate"}
 
 
+SR_WORDS = {"zone_bounce": "Support zone bounce", "zone_break": "Resistance zone break (2 closes beyond)",
+            "flip_retest": "Role-reversal retest", "trend_bounce": "Uptrend-line bounce", "trend_break": "Downtrend-line break"}
+
+
+def sr_strategy(r, sid, today):
+    """Support/resistance and trend lines by Brandon's rules (docs/sr-rules.md, bot/lab/sr.py), random settings."""
+    mode = r.choice(list(SR_WORDS))
+    lc = r.choice((60, 240, 1440))
+    st = {"sr_mode": mode, "sr_touches": r.choice((2, 3)), "lvl_chart": lc, "chart": 60, "lvl_look": 200,
+          "lvl_recent": r.choice((12, 24, 48)), "use_btc_filter": False, "stop_atr": round(r.uniform(1.5, 3.5), 1),
+          "stop_min": 0.01, "stop_max": round(r.uniform(0.06, 0.15), 2)}
+    if mode in ("zone_break", "trend_break"):
+        k = round(r.uniform(2.5, 5.0), 1)
+        st.update(trail_start_r=round(r.uniform(0.8, 2.0), 1), trail_atr=[[0.0, k], [0.10, k + 1], [0.25, k + 2]],
+                  time_stop_hours=r.choice((48, 96, 168)), time_stop_min_gain=0.0)
+    else:
+        st.update(take_profit_r=r.choice((1.5, 2.0, 3.0)), trail_start_r=99, time_stop_hours=r.choice((24, 48, 96)),
+                  time_stop_min_gain=1.0)
+    cname = {60: "1-hour", 240: "4-hour", 1440: "daily"}[lc]
+    return {"id": sid, "name": f"{SR_WORDS[mode]} (Brandon's rules), lines on {cname} chart · 15m", "family": "sr",
+            "check_every": 15, "set": st,
+            "about": (f"{SR_WORDS[mode]} by Brandon's support/resistance rules (docs/sr-rules.md): pivots with N candles "
+                      f"each side, zones 0.5 ATR wide with {st['sr_touches']}+ touches, log-scale trend lines; lines drawn on "
+                      f"the {cname} chart (200 candles), entries on the 1-hour chart."),
+            "origin": "search", "added": today, "status": "candidate"}
+
+
 def random_strategy(r, sid, today):
     s = _random_strategy(r, sid, today)
     rl = random.Random(f"levels|{sid}|{today}")   # its own dice: ~1 in 7 new ideas is a support/resistance idea
     if rl.random() < 0.15:
-        s = levels_strategy(rl, sid, today)
+        s = sr_strategy(rl, sid, today) if rl.random() < 0.5 else levels_strategy(rl, sid, today)
     if r.random() < 0.2:                       # only trade in some market moods (Bitcoin up / down / choppy)
         moods = sorted(r.sample(["up", "down", "chop"], r.randint(1, 2)), key=["up", "down", "chop"].index)
         s["set"]["regime"] = moods
