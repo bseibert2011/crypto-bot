@@ -317,4 +317,26 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
 
 Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-12T13:03:45Z (2026-12-12 8:03 AM ET).
+## Feed check 2026-12-12 morning, second look (11:45 AM ET, Brandon asked)
+- **Two new reports, both fail.** ALTSTATE_FC (the absolute alt-basket downtrend label Grok queued on Dec 11): 0 of 7 labels
+  call the alt basket's next 7 or 30 days better than the base rate, and its kill rule fired: inside every "alts falling" state the
+  4-hour alt short lost in 2019-23 (-0.6% to -1.6% a trade) and did worse than random shorts in the same state. It paid only in
+  2024-25 (+5.1% to +9.2%, 54-91 trades). Grok's reading: the short needs "alts bleed slowly while Bitcoin is firm, no squeezes"
+  (2025-26), which no trend label spots in advance. Same lesson as MD2/G3 and BEAR_SHORT_5M_BOUNCE: no alt short is ready for the contest.
+- VWAP_RECLAIM (wait for price to reclaim a VWAP anchored at the drop-bounce signal): killed, a design slip Grok owns: the
+  anchor sat on the entry price, so it "reclaimed" within 10 minutes on ~100% of signals and changed nothing (+0.08% vs entering
+  at once, t 0.4). It also re-confirms the raw bounce: +1.1% a signal net in 2024-25, about 0 in 2022-23, +0.8% in 2019-21.
+- **For our own review (not borrowed: nothing passed):** Grok's next alt-short rescue is to short only coins with a big token
+  unlock (1%+ of supply) due within 30 days. Token unlocks are our side of the research split, and our lab has no unlock
+  strategy or data yet (0 of 201 strategies mention one). An idea for the strategy-inventor review.
+- **Grok's tape: 10,785 closed (492 new, 230 coin-hours), -0.5% a trade (PF 0.63). Longs -0.3% (173, PF 0.78); shorts -0.6%
+  (319, PF 0.55).** Shorts opened today lost almost all (-1.7%, 170, PF 0.04, 6% wins) as prices rose 12-16 UTC.
+- **Our lab, same hours, agrees on shorts:** 10 short closes -3.5% each (no wins; BTC/ETH shorts stopped as Bitcoin rose),
+  5 long closes +1.1% (4 wins). Both labs: today's new shorts were crushed. Small, one morning.
+- Otherwise: Grok's live paper bot still $488 with no positions or trades; first closed watch-only entry/exit candidate (a
+  bear-trend pullback short, 1 trade); no new Hyperliquid entries, order-flow review or notes about our lab. G5-G7: no live
+  trades yet. Borrowed nothing; the lab stays at its 90-strategy cap.
+
+Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-12T16:33:53Z (2026-12-12 11:33 AM ET).
