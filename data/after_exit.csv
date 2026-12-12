@@ -10,5 +10,5 @@ strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours
 ,2026-12-10T23:00:24+00:00,AAVE/USD,stop,89.45046,4.0,about right,1.84,-2.69,-1.26,2.24,24.0,True
 ,2026-12-10T23:00:54+00:00,SUSHI/USD,stop,0.1244754,4.0,about right,3.31,-0.7,1.31,0.23,24.0,True
 ,2026-12-11T07:33:42+00:00,PEPE/USD,stop,3.5664300000000003e-06,4.0,sold too early,4.03,-3.83,1.5,22.19,24.0,True
-,2026-12-12T11:00:00+00:00,YFI/USD,time,1404.73386,4.0,watching,0.27,-0.18,0.12,0.0,2.0,False
-,2026-12-12T11:45:00+00:00,POL/USD,time,0.061518420000000004,4.0,watching,0.49,0.0,0.28,0.75,1.25,False
+,2026-12-12T11:00:00+00:00,YFI/USD,time,1404.73386,4.0,watching,0.27,-0.18,-0.16,0.0,2.25,False
+,2026-12-12T11:45:00+00:00,POL/USD,time,0.061518420000000004,4.0,watching,0.49,0.0,0.43,0.75,1.5,False

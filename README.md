@@ -1,6 +1,6 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 12, 08:00 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 12, 08:15 AM ET_
 
 | | |
 |---|---|
