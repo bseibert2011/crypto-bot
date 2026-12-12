@@ -235,6 +235,258 @@
     "position_pct": 0.3
    },
    "at": "2026-12-11"
+  },
+  {
+   "id": "R261212-01",
+   "root": "BE1",
+   "what": "only coins in the stronger half of the week",
+   "why": "a 2-candle burst is continuation when the coin already leads the week (buyers adding to a winner, the cross-coin 1-4 week momentum that research finds in crypto); the same burst in a laggard is usually shorts covering, which fades",
+   "set": {
+    "when": [
+     [
+      "rank7",
+      0.5,
+      1e+18
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-02",
+   "root": "BE1",
+   "what": "only when longs aren't paying up (funding at or below the normal rate)",
+   "why": "buying a burst while leveraged longs already pay more than the normal 0.00125%/hour means buying from a crowded side that gets flushed; bursts with flat or negative funding are spot buyers",
+   "set": {
+    "when": [
+     [
+      "funding",
+      -1e+18,
+      1.25e-05
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-03",
+   "root": "Q",
+   "what": "only coins in the stronger half of the week",
+   "why": "Q has no trend check at all (1.5% in 2 candles on 1.5x volume); requiring the coin to lead the week gives it one, for the same momentum reason as BE1's fix",
+   "set": {
+    "when": [
+     [
+      "rank7",
+      0.5,
+      1e+18
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-04",
+   "root": "S120720",
+   "what": "only coins above their own 50-day average",
+   "why": "a volume spike in a coin in its own uptrend is usually accumulation that follows through; in a coin below its 50-day average it is mostly a dead-cat bounce or shorts covering",
+   "set": {
+    "when": [
+     [
+      "ma50",
+      0.0,
+      1e+18
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-05",
+   "root": "L2",
+   "what": "only coins above their own 50-day average",
+   "why": "same reason as S120720's fix: buy volume spikes only where the coin's own trend is up; with limit buys, a dip back to the limit in a downtrending coin is the trend resuming, not noise",
+   "set": {
+    "when": [
+     [
+      "ma50",
+      0.0,
+      1e+18
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-06",
+   "root": "S120823",
+   "what": "only in market-wide fear (Fear & Greed 25 or less)",
+   "why": "a 7% two-candle drop during market-wide fear is mostly forced selling (liquidations) that snaps back; in a calm market the same drop is usually coin-specific news that keeps falling",
+   "set": {
+    "when": [
+     [
+      "fng",
+      -1e+18,
+      25.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-07",
+   "root": "S120823",
+   "what": "only when shorts are paying (funding below zero)",
+   "why": "a crash bounce needs fuel: when shorts pay longs, late shorts piled in after the drop, and their buying back powers the bounce; with longs still paying, there is more selling to come",
+   "set": {
+    "when": [
+     [
+      "funding",
+      -1e+18,
+      0.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-08",
+   "root": "MR121206",
+   "what": "only when shorts are paying (funding below zero)",
+   "why": "a selling climax with shorts crowded in (negative funding) has squeeze fuel for the bounce; one with longs still paying is longs being unwound, which tends to continue",
+   "set": {
+    "when": [
+     [
+      "funding",
+      -1e+18,
+      0.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-09",
+   "root": "MR121206",
+   "what": "only the 11 biggest coins",
+   "why": "a 10% climax in a big coin is a market-wide flush that tends to snap back; in a small coin it is more often an unlock, a hack or other news that keeps going, and thin books make the exit costly",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-10",
+   "root": "G1",
+   "what": "only when shorts are paying (funding below zero)",
+   "why": "same squeeze-fuel reason as the other drop bounces: an 8% drop that shorts are chasing bounces harder than one where longs are still paying to hold",
+   "set": {
+    "when": [
+     [
+      "funding",
+      -1e+18,
+      0.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-11",
+   "root": "S120820",
+   "what": "only coins below their own 50-day average",
+   "why": "shorting a pump works when it is a rally inside the coin's own downtrend (a bear-market rally that sellers fade); shorting pumps in coins in their own uptrend gets run over",
+   "set": {
+    "when": [
+     [
+      "ma50",
+      -1e+18,
+      0.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-12",
+   "root": "S120820",
+   "what": "only when longs are paying up (funding above the normal rate)",
+   "why": "a pump with longs paying above the normal rate is leveraged chasing that tends to unwind; a pump with flat funding is spot buying, which is a bad thing to short",
+   "set": {
+    "when": [
+     [
+      "funding",
+      1.25e-05,
+      1e+18
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-13",
+   "root": "X120801",
+   "what": "only coins in the weaker half of the week",
+   "why": "it shorts coins rising while the S&P 500 falls; if the coin is one of the week's leaders that is shorting momentum, which persists in crypto; a pop in a laggard during a stock selloff is the one to fade",
+   "set": {
+    "when": [
+     [
+      "rank7",
+      -1e+18,
+      0.5
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-14",
+   "root": "X120901",
+   "what": "only when the Bitcoin ETF (IBIT) is down today",
+   "why": "the idea is that US risk-off spills into crypto; if IBIT is also down that session, US money is leaving crypto too and the coin's pop is against the flow; if IBIT is up, crypto has its own buyers that day",
+   "set": {
+    "when": [
+     [
+      "ibit_day",
+      -1e+18,
+      0.0
+     ]
+    ]
+   },
+   "at": "2026-12-12"
+  },
+  {
+   "id": "R261212-15",
+   "root": "N120912",
+   "what": "only the 11 biggest coins",
+   "why": "the stocks-to-crypto link runs through the coins institutions hold (the majors); small coins pop on their own news, which a stock selloff doesn't reverse",
+   "set": {
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD",
+     "BNB/USD",
+     "DOGE/USD",
+     "ADA/USD",
+     "LTC/USD",
+     "BCH/USD",
+     "LINK/USD",
+     "AVAX/USD"
+    ]
+   },
+   "at": "2026-12-12"
   }
  ]
 }

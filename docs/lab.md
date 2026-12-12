@@ -284,8 +284,12 @@ after 3 rounds of up to 5 fixes with none passing, or at once when no version sh
 it is in lab/pipeline/README.md.
 Since 2026-12-11 (idea rescuer): ideas no past-price test can replay (top-trader followers, 1-minute looks) are listed
 "live only" and get no fixes; a fix with a market-state gate set before testing may sit out a half of the quick test
-(under 5 trades, no more than -1%), like the 2-year check's sat-out periods; ideas with the fewest rounds are tested
-first. The rescuer's daily review is in lab/pipeline/audit/.
+(under 5 trades, no more than -1%), like the 2-year check's sat-out periods. The rescuer's daily review is in
+lab/pipeline/audit/.
+Since 2026-12-12 (idea rescuer): a gated fix that passes only by sitting out a half must also beat random entries of its
+side opened the same days (+-1) by 0.3% a trade (the quick test's random control under the same gate); the rescuer's
+fixes are queued first, then the idea that has waited longest, then the fewest rounds; placebo controls (UC3-UC6) are
+shelved, not rescued; an idea whose strategy is back in the lab gets no fixes while it trades.
 
 ## Chart sizes and coins (2026-12-09)
 

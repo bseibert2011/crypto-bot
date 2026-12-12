@@ -27,6 +27,9 @@ NO_SIGNAL = 0.15             # % per trade before costs: closer to random than t
 REOPEN_MAX = 1
 SAT_OUT = 5                  # a half with fewer closed trades than this was sat out (same line as the 2-year check)
 SAT_OUT_LOSS = -1.0          # ... and may lose at most this much (%), so a couple of bad trades can't hide there
+GATE_EDGE = 0.3              # % per trade after costs a gated fix that sat out a half must beat random entries of its side
+                             # opened the same days (+-1) by (same 0.3 bar as "picks the right side" in diagnose)
+GATE_RAND_MIN = 10           # random trades needed on those days to judge; fewer: judged as before
 
 # market states as a "when" gate on Bitcoin's distance from its 50-day average (bot/lab/context.py btc_regime)
 GATES = {"not in a downtrend": [["btc_regime", -0.05, 1e18]], "only in an uptrend": [["btc_regime", 0.03, 1e18]],
@@ -96,6 +99,43 @@ def quick_pass(r, gate=False):
     return any(sat) and all(pct > 0 or s for (pct, _), s in zip(h, sat))
 
 
+def _closed(trades):
+    """[(entry day, result % after costs)] of a 90-day test's closed trades (engine trade rows, oldest first)."""
+    from datetime import datetime
+    out, opened = [], {}
+    for t in trades or []:
+        if t.get("side") in ("buy", "short"):
+            opened[t.get("symbol")] = t
+        elif t.get("side") in ("sell", "cover") and t.get("pnl") is not None and t.get("symbol") in opened:
+            o = opened.pop(t["symbol"])
+            pct = t.get("pnl_pct")
+            pct = pct * 100 if pct is not None else (t["pnl"] / o["dollars"] * 100 if o.get("dollars") else None)
+            if pct is not None:
+                out.append((datetime.fromisoformat(str(o["ts"]).replace("Z", "+00:00")).date(), pct))
+    return out
+
+
+def same_days_edge(mine, rand):
+    """A gated strategy's average trade (% after costs) minus the average of random entries of its side opened the
+    same days (+-1 day): what it made beyond the market of the days its gate let it trade. None if too few to judge.
+    (Rescuer 2026-12-12: of 13 market-gated fixes that passed by sitting out a half and whose trades we could check,
+    6 - every MD2 and G3 fix - averaged within 0.5% a trade of random shorts opened the same days (-0.49 to +0.20):
+    their pass was the falling market, not the entries. The other 7 beat random by +0.8 to +3.0 a trade.)"""
+    mine, rand = _closed(mine), _closed(rand)
+    days = {d for d, _ in mine}
+    near = [p for d, p in rand if any(abs((d - x).days) <= 1 for x in days)]
+    if not mine or len(near) < GATE_RAND_MIN:
+        return None
+    return sum(p for _, p in mine) / len(mine) - sum(near) / len(near)
+
+
+def placebo(s):
+    """A placebo control (the panel's US-close placebo hours, UC3-UC6): it exists to show what luck looks like, so
+    there is nothing to rescue. Rescuer 2026-12-12: UC5/UC6 took 10 of the day's 30 test slots with 6 trades each in
+    90 days, and a fix of the UC4 placebo "passed"."""
+    return "placebo" in str((s or {}).get("name", "")).lower()
+
+
 def live_only(s):
     """No 90-day test can replay it (follows live trader feeds, or looks every minute): only live trading judges it.
     Same rule as bot/lab/manage.py live_only."""
@@ -161,47 +201,72 @@ def _new_id(today, taken):
     return sid
 
 
-def queue(state, today, taken, sugg, fingerprints, fingerprint):
-    """Today's fixes to test: the rescuer's suggestions first, then each idea's next mechanical fixes."""
+def _last_turn(idea):
+    """When the idea last had fixes queued (or entered the review, if never)."""
+    return max([f.get("queued") or "" for f in idea["fixes"]] + [idea.get("entered") or ""])
+
+
+def queue(state, today, taken, sugg, fingerprints, fingerprint, active=()):
+    """Today's fixes to test: the rescuer's suggestions first, then each idea's next mechanical fixes.
+    active: ids of strategies trading in the lab now; an idea whose own strategy is back in the lab (restored) waits."""
     out, used = [], set(state.get("used_suggestions", []))
     taken = taken | {f["id"] for i in state["ideas"].values() for f in i["fixes"] if f.get("id")}   # never reuse an id
-    # ideas with the fewest rounds first (rescuer 2026-12-11): with 30 fixes a day, the 5 oldest ideas took every slot
-    # while 8 newer ones waited untested; every idea now gets its first look before older ones get another round
-    for root, idea in sorted(state["ideas"].items(), key=lambda kv: kv[1].get("round", 0)):
-        if idea["status"] == "reviewing" and live_only(idea["base"]):
-            _live_only(idea, today)
-        if idea["status"] != "reviewing" or len(out) >= MAX_FIXES_PER_DAY:
-            continue
-        rnd = idea["round"]
-        if any(f["round"] == rnd and f.get("result") is None for f in idea["fixes"]):
-            continue                                       # this round is still waiting for its results
-        mine = [x for x in sugg if x.get("root") == root and x.get("id") not in used]
-        todo = [(x.get("what", "rescuer's fix"), x.get("set", {}), x.get("id")) for x in mine]
-        tried = {f["what"] for f in idea["fixes"]}
-        todo += [(w, c, None) for w, c in menu(idea["base"], idea["why"], idea.get("best_exit")) if w not in tried]
-        todo += [(w, c, None) for w, c in combos(idea) if w not in tried]          # then build on the closest ones
-        n = 0
-        for what, changes, sug in todo:
-            if n == PER_ROUND or len(out) >= MAX_FIXES_PER_DAY:
-                break
-            sid = _new_id(today, taken)
-            s = make_fix(idea["base"], what, changes, root, rnd + 1, sid, today, idea["why"],
-                         by="rescuer" if sug else "review")
-            if fingerprint(s) in fingerprints:
-                taken.discard(sid)
-                idea["fixes"].append({"round": rnd + 1, "what": what, "id": None, "result": "already tested"})
+    waiting = {x.get("root") for x in sugg if x.get("id") not in used}
+    # Order (rescuer 2026-12-12): the rescuer's fixes first (a pass of their own, so an idea's menu fixes don't crowd
+    # out another idea's rescuer fixes), then the idea that has waited longest, then the fewest rounds. "Fewest rounds
+    # first" alone (2026-12-11) let up to 6 new ideas a day (x5 fixes = all 30 slots) take every slot: on Dec 12 E, K,
+    # L, LB and B got none and 10 rescuer fixes for them sat untested. An idea given rescuer fixes gets its menu fixes
+    # in a later round.
+    order = sorted(state["ideas"].items(),
+                   key=lambda kv: (kv[0] not in waiting, _last_turn(kv[1]), kv[1].get("round", 0)))
+    for rescuer_pass in (True, False):          # pass 1: only the rescuer's fixes, so they are tested first
+        for root, idea in order:
+            if idea["status"] == "reviewing" and live_only(idea["base"]):
+                _live_only(idea, today)
+            if idea["status"] == "reviewing" and placebo(idea["base"]):
+                idea.update(status="shelved", shelved_at=today,
+                            verdict="a placebo control: it exists to show what luck looks like, so there is nothing to rescue")
                 continue
-            fingerprints.add(fingerprint(s))
-            idea["fixes"].append({"round": rnd + 1, "what": what, "id": sid, "by": "rescuer" if sug else "review",
-                                  "result": None, "queued": today, "changes": changes})
-            if sug:
-                used.add(sug)
-            out.append(s)
-            n += 1
-        if n:
-            idea["round"] = rnd + 1
-        elif not any(f.get("result") is None for f in idea["fixes"]):
-            idea.update(status="shelved", shelved_at=today, verdict="every fix on the menu has been tried")
+            if idea["status"] == "reviewing" and root in active:
+                idea["verdict"] = "back in the lab (restored): no fixes while it trades"
+                continue
+            if idea.get("verdict", "").startswith("back in the lab"):
+                idea.pop("verdict")
+            if idea["status"] != "reviewing" or len(out) >= MAX_FIXES_PER_DAY:
+                continue
+            rnd = idea["round"]
+            if any(f["round"] == rnd and f.get("result") is None for f in idea["fixes"]):
+                continue                                       # this round is still waiting for its results
+            mine = [x for x in sugg if x.get("root") == root and x.get("id") not in used]
+            if rescuer_pass and not mine:
+                continue
+            todo = [(x.get("what", "rescuer's fix"), x.get("set", {}), x.get("id")) for x in mine]
+            tried = {f["what"] for f in idea["fixes"]}
+            if not rescuer_pass:
+                todo += [(w, c, None) for w, c in menu(idea["base"], idea["why"], idea.get("best_exit")) if w not in tried]
+                todo += [(w, c, None) for w, c in combos(idea) if w not in tried]      # then build on the closest ones
+            n = 0
+            for what, changes, sug in todo:
+                if n == PER_ROUND or len(out) >= MAX_FIXES_PER_DAY:
+                    break
+                sid = _new_id(today, taken)
+                s = make_fix(idea["base"], what, changes, root, rnd + 1, sid, today, idea["why"],
+                             by="rescuer" if sug else "review")
+                if fingerprint(s) in fingerprints:
+                    taken.discard(sid)
+                    idea["fixes"].append({"round": rnd + 1, "what": what, "id": None, "result": "already tested"})
+                    continue
+                fingerprints.add(fingerprint(s))
+                idea["fixes"].append({"round": rnd + 1, "what": what, "id": sid, "by": "rescuer" if sug else "review",
+                                      "result": None, "queued": today, "changes": changes})
+                if sug:
+                    used.add(sug)
+                out.append(s)
+                n += 1
+            if n:
+                idea["round"] = rnd + 1
+            elif not rescuer_pass and not any(f.get("result") is None for f in idea["fixes"]):
+                idea.update(status="shelved", shelved_at=today, verdict="every fix on the menu has been tried")
     state["used_suggestions"] = sorted(used)
     return out
 
@@ -234,7 +299,8 @@ def combos(idea, top=3):
 def enter(state, base, r, rand, today, reason):
     """An idea joins the review (once; a reopened one keeps its history)."""
     root = base.get("root") or base["id"]
-    if root in state["ideas"] or base["id"] in ("A", "Y", "Z", "SR", "L7") or base.get("origin") == "review":
+    if root in state["ideas"] or base["id"] in ("A", "Y", "Z", "SR", "L7") or base.get("origin") == "review" \
+            or placebo(base):
         return False
     e = (r or {}).get("entry_exit") or {}
     state["ideas"][root] = {"name": base["name"], "family": base.get("family"), "entered": today, "reason": reason,
@@ -247,8 +313,10 @@ def enter(state, base, r, rand, today, reason):
     return True
 
 
-def update(state, past, rand, today):
-    """Records today's quick-test results. Returns the fixes that passed (to join the lab)."""
+def update(state, past, rand, today, trades=None):
+    """Records today's quick-test results. Returns the fixes that passed (to join the lab).
+    trades: the 90-day test's trades by strategy id; with them, a gated fix that passes only because it sat out a half
+    must also beat random entries of its side opened the same days by GATE_EDGE a trade (same_days_edge)."""
     passed = []
     for root, idea in state["ideas"].items():
         if idea["status"] != "reviewing":
@@ -262,10 +330,17 @@ def update(state, past, rand, today):
                 st = {**idea["base"].get("set", {}), **ch}
                 gate = gated({k: v for k, v in st.items() if v is not None})
                 ok = quick_pass(r, gate)
+                edge = None
+                if ok and gate and trades is not None and not quick_pass(r):     # passed only by sitting out a half
+                    edge = same_days_edge(trades.get(f["id"]), trades.get("SR" if st.get("side") == "short" else "Y"))
+                    if edge is not None and edge < GATE_EDGE:
+                        ok = False
                 f["result"] = {"return_pct": r.get("return_pct"), "closed": r.get("closed"), "pf": r.get("profit_factor"),
                                "gross": gross(r), "passed": ok,
                                "halves": [r.get("first_half_pct"), r.get("second_half_pct")],
                                "half_trades": [r.get("first_half_closed"), r.get("second_half_closed")]}
+                if edge is not None:
+                    f["result"]["vs_random_same_days"] = round(edge, 3)
                 if ok:
                     passed.append((root, f["id"]))
         done = [f for f in idea["fixes"] if isinstance(f.get("result"), dict)]

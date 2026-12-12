@@ -2246,5 +2246,13 @@
   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
   "reason": "Passed the quick test after review (+18.1% in 90 days, 34 trades, profit factor 5.29); next: the 2-year check. Review round 1 of 'Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise' (exits or costs): the exit its own trades liked best (target 2R, stop x2). Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "changed",
+  "id": "lab",
+  "name": "Idea pipeline: a random control for market-gated passes, rescuer fixes first, no placebos or restored ideas",
+  "reason": "A fix with a market-state gate that passes only by sitting out half of the 90 days must now also beat random entries of its side opened the same days (+-1) by 0.3% a trade: 6 of 13 such passes we could check (every MD2 and G3 fix) were no better than random shorts those days. The rescuer's fixes get a test pass of their own, then the idea that waited longest goes first (new ideas had taken all 30 daily slots, so E, K, L, LB and B and 10 rescuer fixes got none on Dec 12). Placebo controls (UC3-UC6) are shelved instead of rescued, and an idea whose strategy is back in the lab (G5, restored by the panel) gets no fixes while it trades.",
+  "by": "Claude (idea rescuer)"
  }
 ]

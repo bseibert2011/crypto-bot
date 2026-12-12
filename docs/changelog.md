@@ -267,3 +267,12 @@
   parent a day (retired 3 of 4 MD1 fixes), rescues picked on period 1 and judged on unseen periods only (chosen_on
   backfilled on 13 RS strategies), "beats random" skips seen periods, random twins trade at the strategy's rate under
   "when"/mood gates, and Bitcoin-hedged results (P12100102 shorts, P12120101 momentum longs). New standing questions 23-24.
+- 2026-12-12 (idea rescuer): market-context review. The 90-day window is one rising half and one falling half, so most
+  results are the market's direction: 19 of the 37 fixes that passed the quick test did so by sitting out the half that
+  went against them. Of the 13 we could check, 6 (every MD2 and G3 fix) made no more per trade than random shorts opened
+  the same days. Fixed (bot/lab/pipeline.py): such a pass must now beat random entries of its side on the same days by
+  0.3% a trade. Also fixed: new ideas took all 30 daily test slots (E, K, L, LB, B and 10 rescuer fixes got none), so
+  the rescuer's fixes now get a pass of their own and then the longest-waiting idea goes first; placebo controls
+  (UC5/UC6) are shelved instead of rescued; G5 (restored) gets no fixes while it trades. 15 new rescuer fixes use
+  context the lab collects as an on/off switch, set before testing: coin's weekly rank, coin vs its 50-day average and
+  Fear & Greed (never used as a switch before), funding, and the Bitcoin ETF's day. New panel idea P12120108 (options fear, free Deribit data).

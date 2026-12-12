@@ -1003,7 +1003,7 @@ def add_rescued(doc, rescued, past, live, today, why=RESCUE_ROOM, keep=()):
 PIPELINE_ROOM = "made room for an idea-pipeline fix that passed the 90-day quick test"
 
 
-def review_ideas(pipe, doc, cands, past, live, today, keep=()):
+def review_ideas(pipe, doc, cands, past, live, today, keep=(), trades=None):
     """The idea pipeline (bot/lab/pipeline.py): record today's fixes, let the ones that passed the quick test join the
     lab (marked for the 2-year check), and send today's failures into review: every strategy retired today, then the
     near misses among today's new ideas (picked the right side before costs but lost).
@@ -1012,7 +1012,7 @@ def review_ideas(pipe, doc, cands, past, live, today, keep=()):
     from bot.lab import pipeline
     rand = random_gross(past)
     by_id = {c["id"]: c for c in cands}
-    passed = pipeline.update(pipe, past, rand, today)
+    passed = pipeline.update(pipe, past, rand, today, trades)
     passed.sort(key=lambda x: -((past.get(x[1]) or {}).get("return_pct") or -999))
     roots = {x.get("parent") for x in doc["strategies"] if x.get("origin") == "review" and x.get("added") == today}
     join = []
@@ -1194,7 +1194,8 @@ def main():
     pipe = pipeline.load(pipe_dir)
     sugg = pipeline.suggestions(pipe_dir)
     pipeline.reopen(pipe, sugg, today)
-    fixes = pipeline.queue(pipe, today, taken | {c["id"] for c in cands}, sugg, set(known), fingerprint)
+    fixes = pipeline.queue(pipe, today, taken | {c["id"] for c in cands}, sugg, set(known), fingerprint,
+                           active={s["id"] for s in act})
     cands += fixes
     print(f"idea pipeline: {len(fixes)} fixes to test", flush=True)
     print(f"testing {len(act)} active + {len(cands)} new strategies on {DAYS} days of {len(symbols)} coins", flush=True)
@@ -1268,7 +1269,7 @@ def main():
                               keep)
     changes += add_rescued(new_doc, rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}),
                            past, live, today, keep=keep)
-    changes += review_ideas(pipe, new_doc, cands, past, live, today, keep)
+    changes += review_ideas(pipe, new_doc, cands, past, live, today, keep, trades=out["trades"])
     pipeline.write(pipe, pipe_dir)
 
     # report: active strategies plus the 10 best new ideas; trades only for active ones

@@ -494,6 +494,16 @@
    "result": "Hunter: 34%+ above the 20-day low -> 10%+ drop within 24 h 31% of the time vs 2.7% for a 10%+ jump (297 moments). Skeptic: threshold looks fitted, one market mood; fold into P12100104/P12090105 as a condition.",
    "added": "2026-12-12",
    "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120108",
+   "idea": "Options fear as a switch for crash bounces: trade the drop-bounce, selling-climax and flush-bounce entries only when Bitcoin's options-implied volatility (Deribit's DVOL index) is above its own 90-day median",
+   "why": "Idea rescuer 2026-12-12 (market context review): the lab measures fear with Fear & Greed (a daily blend of price and social data) and the VIX (stocks), but not with crypto's own options market, where traders pay up for crash protection. Bounces after forced selling should be strongest when protection is expensive (sellers were forced, not informed). Grok's deploy map found no gate that holds out of sample, so this needs its own frozen rule, not a learned threshold.",
+   "data": "Deribit public API (free, no login or key): DVOL index history since 2021 (BTC and ETH); needs a new fetch in bot/lab/context.py and a new context key",
+   "status": "proposed",
+   "rule": "Frozen before any test: DVOL at the last finished hour >= its trailing 90-day median (no other threshold tried). Judged in the 2-year check and on 2021-24 in the deep check against random longs under the same gate, on G5, MR121206 and S120823's entries only (3 tries). Pass: gated version beats the ungated one per trade by +0.3% on unseen periods and beats gated random longs.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
   }
  ]
 }
