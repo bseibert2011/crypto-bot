@@ -1,7 +1,7 @@
 {
- "at": "2026-12-12T14:40:03Z",
+ "at": "2026-12-12T16:24:03Z",
  "from": "2020-01-10T00:00:00Z",
- "to": "2026-12-12T14:00:00Z",
+ "to": "2026-12-12T15:00:00Z",
  "coins": [
   "AAVE/USD",
   "ADA/USD",
@@ -48,9 +48,101 @@
   156.1,
   119.7,
   -6.4,
-  -45.4
+  -45.2
  ],
  "rows": [
+  {
+   "id": "RV26121246",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
+   "years": [
+    {
+     "year": 2020,
+     "ret": -24.7,
+     "n": 58,
+     "pf": 0.4,
+     "own": -2.08,
+     "rand": -0.66,
+     "rand_n": 78,
+     "btc": 270.0
+    },
+    {
+     "year": 2021,
+     "ret": -33.6,
+     "n": 85,
+     "pf": 0.4,
+     "own": -2.37,
+     "rand": -0.6,
+     "rand_n": 93,
+     "btc": 60.4
+    },
+    {
+     "year": 2022,
+     "ret": -19.0,
+     "n": 106,
+     "pf": 0.66,
+     "own": -0.88,
+     "rand": 0.07,
+     "rand_n": 96,
+     "btc": -64.3
+    },
+    {
+     "year": 2023,
+     "ret": -7.2,
+     "n": 48,
+     "pf": 0.64,
+     "own": -0.68,
+     "rand": -1.83,
+     "rand_n": 99,
+     "btc": 156.1
+    },
+    {
+     "year": 2024,
+     "ret": -16.7,
+     "n": 132,
+     "pf": 0.68,
+     "own": -0.62,
+     "rand": -0.34,
+     "rand_n": 100,
+     "btc": 119.7
+    },
+    {
+     "year": 2025,
+     "ret": 22.7,
+     "n": 107,
+     "pf": 1.67,
+     "own": 1.07,
+     "rand": -0.02,
+     "rand_n": 101,
+     "btc": -6.4
+    },
+    {
+     "year": 2026,
+     "ret": 18.0,
+     "n": 111,
+     "pf": 1.65,
+     "own": 0.92,
+     "rand": -0.03,
+     "rand_n": 86,
+     "btc": -45.2
+    }
+   ],
+   "verdict": "doesn't last: made money in only 2 of 7 years, beat random entries in 3; made money in 0 of 4 years Bitcoin rose and 2 of 3 years it fell",
+   "regimes": {
+    "bull": {
+     "n": 236,
+     "avg": -0.61
+    },
+    "bear": {
+     "n": 212,
+     "avg": -0.81
+    },
+    "sideways": {
+     "n": 199,
+     "avg": 0.01
+    }
+   },
+   "regime_note": "only makes money in sideways markets"
+  },
   {
    "id": "SR1",
    "name": "Resistance zone break, lines on daily chart, 2+ touches (Brandon's rules) \u00b7 1-hour chart",
@@ -89,7 +181,7 @@
      "year": 2023,
      "ret": -12.5,
      "n": 115,
-     "pf": 0.81,
+     "pf": 0.82,
      "own": -0.32,
      "rand": -0.79,
      "rand_n": 63,
@@ -123,7 +215,7 @@
      "own": 0.41,
      "rand": -1.27,
      "rand_n": 73,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 3 of 7 years, beat random entries in 4; made money in 2 of 4 years Bitcoin rose and 1 of 3 years it fell",
@@ -153,8 +245,8 @@
      "n": 82,
      "pf": 0.93,
      "own": -0.08,
-     "rand": 0.22,
-     "rand_n": 72,
+     "rand": 0.25,
+     "rand_n": 71,
      "btc": 270.0
     },
     {
@@ -163,8 +255,8 @@
      "n": 74,
      "pf": 1.23,
      "own": 0.36,
-     "rand": -0.58,
-     "rand_n": 96,
+     "rand": -0.62,
+     "rand_n": 95,
      "btc": 60.4
     },
     {
@@ -173,8 +265,8 @@
      "n": 95,
      "pf": 0.53,
      "own": -0.78,
-     "rand": -0.36,
-     "rand_n": 141,
+     "rand": -0.35,
+     "rand_n": 140,
      "btc": -64.3
     },
     {
@@ -183,8 +275,8 @@
      "n": 142,
      "pf": 0.7,
      "own": -0.39,
-     "rand": -0.54,
-     "rand_n": 144,
+     "rand": -0.62,
+     "rand_n": 142,
      "btc": 156.1
     },
     {
@@ -193,7 +285,7 @@
      "n": 115,
      "pf": 1.2,
      "own": 0.31,
-     "rand": 0.51,
+     "rand": 0.52,
      "rand_n": 146,
      "btc": 119.7
     },
@@ -209,13 +301,13 @@
     },
     {
      "year": 2026,
-     "ret": -16.2,
-     "n": 124,
-     "pf": 0.73,
-     "own": -0.47,
+     "ret": -14.6,
+     "n": 123,
+     "pf": 0.75,
+     "own": -0.43,
      "rand": -0.86,
      "rand_n": 147,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 3 of 7 years, beat random entries in 4; made money in 2 of 4 years Bitcoin rose and 1 of 3 years it fell",
@@ -226,10 +318,10 @@
     },
     "bear": {
      "n": 169,
-     "avg": 0.09
+     "avg": 0.11
     },
     "sideways": {
-     "n": 247,
+     "n": 246,
      "avg": -0.33
     }
    },
@@ -245,8 +337,8 @@
      "n": 87,
      "pf": 0.67,
      "own": -0.72,
-     "rand": -1.56,
-     "rand_n": 63,
+     "rand": -1.52,
+     "rand_n": 62,
      "btc": 270.0,
      "in_sample": false
     },
@@ -267,8 +359,8 @@
      "n": 69,
      "pf": 1.38,
      "own": 0.99,
-     "rand": 0.17,
-     "rand_n": 58,
+     "rand": 0.13,
+     "rand_n": 57,
      "btc": -64.3,
      "in_sample": false
     },
@@ -311,9 +403,9 @@
      "n": 93,
      "pf": 0.92,
      "own": -0.08,
-     "rand": -0.36,
-     "rand_n": 87,
-     "btc": -45.4,
+     "rand": -0.32,
+     "rand_n": 86,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -344,8 +436,8 @@
      "n": 35,
      "pf": 1.48,
      "own": 1.17,
-     "rand": -0.69,
-     "rand_n": 10,
+     "rand": -0.35,
+     "rand_n": 11,
      "btc": 270.0,
      "in_sample": true
     },
@@ -388,8 +480,8 @@
      "n": 33,
      "pf": 3.58,
      "own": 4.87,
-     "rand": 5.79,
-     "rand_n": 24,
+     "rand": 5.48,
+     "rand_n": 25,
      "btc": 119.7,
      "in_sample": true
     },
@@ -398,7 +490,7 @@
      "ret": -15.0,
      "n": 41,
      "pf": 0.43,
-     "own": -1.8,
+     "own": -1.79,
      "rand": 0.2,
      "rand_n": 17,
      "btc": -6.4,
@@ -412,7 +504,7 @@
      "own": 1.96,
      "rand": 2.17,
      "rand_n": 10,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": true
     }
    ],
@@ -483,7 +575,7 @@
     },
     {
      "year": 2024,
-     "ret": 40.3,
+     "ret": 40.8,
      "n": 105,
      "pf": 1.37,
      "own": 1.32,
@@ -511,7 +603,7 @@
      "own": 2.23,
      "rand": -0.8,
      "rand_n": 30,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": true
     }
    ],
@@ -586,7 +678,7 @@
      "n": 115,
      "pf": 1.07,
      "own": 0.33,
-     "rand": -0.74,
+     "rand": -0.73,
      "rand_n": 126,
      "btc": 119.7,
      "in_sample": true
@@ -610,7 +702,7 @@
      "own": -0.97,
      "rand": -0.89,
      "rand_n": 80,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": true
     }
    ],
@@ -703,7 +795,7 @@
      "own": 0.53,
      "rand": -1.68,
      "rand_n": 25,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 1 (of 2 years with 20+ random trades); made money in 2 of 4 years Bitcoin rose and 2 of 3 years it fell",
@@ -729,7 +821,7 @@
    "years": [
     {
      "year": 2020,
-     "ret": -20.6,
+     "ret": -20.5,
      "n": 58,
      "pf": 0.51,
      "own": -1.72,
@@ -795,13 +887,13 @@
     },
     {
      "year": 2026,
-     "ret": 24.1,
+     "ret": 23.9,
      "n": 111,
      "pf": 1.84,
      "own": 1.16,
      "rand": 0.05,
      "rand_n": 86,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -852,7 +944,7 @@
      "n": 36,
      "pf": 0.94,
      "own": -0.01,
-     "rand": -1.1,
+     "rand": -1.09,
      "rand_n": 14,
      "btc": -64.3
     },
@@ -881,20 +973,20 @@
      "ret": 6.2,
      "n": 45,
      "pf": 1.19,
-     "own": 0.62,
+     "own": 0.63,
      "rand": 1.88,
      "rand_n": 18,
      "btc": -6.4
     },
     {
      "year": 2026,
-     "ret": -3.9,
+     "ret": -3.8,
      "n": 37,
      "pf": 0.87,
      "own": -0.34,
-     "rand": -0.4,
+     "rand": -0.39,
      "rand_n": 23,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 2 (of 4 years with 20+ random trades); made money in 3 of 4 years Bitcoin rose and 1 of 3 years it fell",
@@ -913,6 +1005,105 @@
     }
    },
    "regime_note": "only makes money in bull and bear markets"
+  },
+  {
+   "id": "RS121006",
+   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
+   "years": [
+    {
+     "year": 2020,
+     "ret": -20.0,
+     "n": 87,
+     "pf": 0.67,
+     "own": -0.72,
+     "rand": -1.52,
+     "rand_n": 62,
+     "btc": 270.0,
+     "in_sample": false
+    },
+    {
+     "year": 2021,
+     "ret": -50.0,
+     "n": 153,
+     "pf": 0.48,
+     "own": -1.59,
+     "rand": -2.04,
+     "rand_n": 72,
+     "btc": 60.4,
+     "in_sample": false
+    },
+    {
+     "year": 2022,
+     "ret": 21.2,
+     "n": 69,
+     "pf": 1.38,
+     "own": 0.99,
+     "rand": 0.13,
+     "rand_n": 57,
+     "btc": -64.3,
+     "in_sample": false
+    },
+    {
+     "year": 2023,
+     "ret": -15.6,
+     "n": 119,
+     "pf": 0.76,
+     "own": -0.42,
+     "rand": -0.55,
+     "rand_n": 123,
+     "btc": 156.1,
+     "in_sample": false
+    },
+    {
+     "year": 2024,
+     "ret": -5.5,
+     "n": 137,
+     "pf": 0.92,
+     "own": 0.01,
+     "rand": 0.09,
+     "rand_n": 118,
+     "btc": 119.7,
+     "in_sample": true
+    },
+    {
+     "year": 2025,
+     "ret": 14.3,
+     "n": 104,
+     "pf": 1.2,
+     "own": 0.57,
+     "rand": 0.82,
+     "rand_n": 102,
+     "btc": -6.4,
+     "in_sample": true
+    },
+    {
+     "year": 2026,
+     "ret": -4.5,
+     "n": 93,
+     "pf": 0.92,
+     "own": -0.08,
+     "rand": -0.32,
+     "rand_n": 86,
+     "btc": -45.2,
+     "in_sample": false
+    }
+   ],
+   "verdict": "doesn't last: made money in only 1 of 5 years, beat random entries in 5; made money in 0 of 3 years Bitcoin rose and 1 of 2 years it fell",
+   "regimes": {
+    "bull": {
+     "n": 428,
+     "avg": -0.55
+    },
+    "bear": {
+     "n": 60,
+     "avg": -1.27
+    },
+    "sideways": {
+     "n": 274,
+     "avg": 0.29
+    }
+   },
+   "regime_note": "only makes money in sideways markets"
   },
   {
    "id": "RV261211123@4h",
@@ -986,7 +1177,7 @@
      "own": -0.78,
      "rand": -1.49,
      "rand_n": 30,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 5 of 7 years, beat random entries in 1 (of 5 years with 20+ random trades); made money in 3 of 4 years Bitcoin rose and 2 of 3 years it fell",
@@ -1005,105 +1196,6 @@
     }
    },
    "regime_note": "only makes money in bull and bear markets"
-  },
-  {
-   "id": "RS121006",
-   "name": "Short: Moving-average cross, any trend, Bitcoin-up only \u00b7 15m \u00b7 only in up / chop markets",
-   "years": [
-    {
-     "year": 2020,
-     "ret": -20.0,
-     "n": 87,
-     "pf": 0.67,
-     "own": -0.72,
-     "rand": -1.56,
-     "rand_n": 63,
-     "btc": 270.0,
-     "in_sample": false
-    },
-    {
-     "year": 2021,
-     "ret": -50.0,
-     "n": 153,
-     "pf": 0.48,
-     "own": -1.59,
-     "rand": -2.04,
-     "rand_n": 72,
-     "btc": 60.4,
-     "in_sample": false
-    },
-    {
-     "year": 2022,
-     "ret": 21.2,
-     "n": 69,
-     "pf": 1.38,
-     "own": 0.99,
-     "rand": 0.17,
-     "rand_n": 58,
-     "btc": -64.3,
-     "in_sample": false
-    },
-    {
-     "year": 2023,
-     "ret": -15.6,
-     "n": 119,
-     "pf": 0.76,
-     "own": -0.42,
-     "rand": -0.55,
-     "rand_n": 123,
-     "btc": 156.1,
-     "in_sample": false
-    },
-    {
-     "year": 2024,
-     "ret": -5.5,
-     "n": 137,
-     "pf": 0.92,
-     "own": 0.01,
-     "rand": 0.09,
-     "rand_n": 118,
-     "btc": 119.7,
-     "in_sample": true
-    },
-    {
-     "year": 2025,
-     "ret": 14.3,
-     "n": 104,
-     "pf": 1.2,
-     "own": 0.57,
-     "rand": 0.82,
-     "rand_n": 102,
-     "btc": -6.4,
-     "in_sample": true
-    },
-    {
-     "year": 2026,
-     "ret": -4.5,
-     "n": 93,
-     "pf": 0.92,
-     "own": -0.08,
-     "rand": -0.36,
-     "rand_n": 87,
-     "btc": -45.4,
-     "in_sample": false
-    }
-   ],
-   "verdict": "doesn't last: made money in only 1 of 5 years, beat random entries in 5; made money in 0 of 3 years Bitcoin rose and 1 of 2 years it fell",
-   "regimes": {
-    "bull": {
-     "n": 428,
-     "avg": -0.55
-    },
-    "bear": {
-     "n": 60,
-     "avg": -1.27
-    },
-    "sideways": {
-     "n": 274,
-     "avg": 0.29
-    }
-   },
-   "regime_note": "only makes money in sideways markets"
   },
   {
    "id": "RV26121183@4h",
@@ -1177,7 +1269,7 @@
      "own": 0.02,
      "rand": -1.51,
      "rand_n": 43,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 3 of 7 years, beat random entries in 3 (of 6 years with 20+ random trades); made money in 1 of 4 years Bitcoin rose and 2 of 3 years it fell",
@@ -1235,7 +1327,7 @@
      "year": 2023,
      "ret": 14.3,
      "n": 9,
-     "pf": 23.43,
+     "pf": 23.42,
      "own": 6.87,
      "rand": 1.16,
      "rand_n": 52,
@@ -1246,7 +1338,7 @@
      "ret": 25.0,
      "n": 18,
      "pf": 5.91,
-     "own": 6.65,
+     "own": 6.66,
      "rand": 1.83,
      "rand_n": 39,
      "btc": 119.7
@@ -1269,7 +1361,7 @@
      "own": 1.48,
      "rand": -1.34,
      "rand_n": 42,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 5 (of 6 years with 20+ random trades); made money in 2 of 4 years Bitcoin rose and 2 of 3 years it fell",
@@ -1332,7 +1424,7 @@
      "n": 86,
      "pf": 0.69,
      "own": -0.64,
-     "rand": -0.71,
+     "rand": -0.7,
      "rand_n": 60,
      "btc": 156.1,
      "in_sample": false
@@ -1367,7 +1459,7 @@
      "own": 0.66,
      "rand": 0.66,
      "rand_n": 38,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -1460,7 +1552,7 @@
      "own": -0.8,
      "rand": -0.75,
      "rand_n": 126,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 5; made money in 4 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -1552,7 +1644,7 @@
      "own": -0.76,
      "rand": -0.89,
      "rand_n": 142,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 7; made money in 4 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -1573,8 +1665,8 @@
    "regime_note": "only makes money in bull and sideways markets"
   },
   {
-   "id": "RS121004~H48",
-   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 exit: target 3R, stop x2 \u00b7 held 48 h, fixed 8% stop",
+   "id": "RV26121246~H48",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2) \u00b7 held 48 h, fixed 8% stop",
    "years": [
     {
      "year": 2020,
@@ -1584,8 +1676,7 @@
      "own": -2.29,
      "rand": -1.14,
      "rand_n": 65,
-     "btc": 270.0,
-     "in_sample": false
+     "btc": 270.0
     },
     {
      "year": 2021,
@@ -1595,8 +1686,7 @@
      "own": -3.29,
      "rand": -0.26,
      "rand_n": 81,
-     "btc": 60.4,
-     "in_sample": false
+     "btc": 60.4
     },
     {
      "year": 2022,
@@ -1606,8 +1696,7 @@
      "own": -0.54,
      "rand": 0.46,
      "rand_n": 88,
-     "btc": -64.3,
-     "in_sample": false
+     "btc": -64.3
     },
     {
      "year": 2023,
@@ -1617,19 +1706,17 @@
      "own": -1.03,
      "rand": -1.92,
      "rand_n": 95,
-     "btc": 156.1,
-     "in_sample": false
+     "btc": 156.1
     },
     {
      "year": 2024,
      "ret": -12.1,
      "n": 123,
-     "pf": 0.53,
+     "pf": 0.54,
      "own": -1.04,
      "rand": -0.74,
      "rand_n": 80,
-     "btc": 119.7,
-     "in_sample": true
+     "btc": 119.7
     },
     {
      "year": 2025,
@@ -1639,8 +1726,7 @@
      "own": 0.74,
      "rand": -0.14,
      "rand_n": 81,
-     "btc": -6.4,
-     "in_sample": true
+     "btc": -6.4
     },
     {
      "year": 2026,
@@ -1650,11 +1736,10 @@
      "own": 1.36,
      "rand": 0.11,
      "rand_n": 82,
-     "btc": -45.4,
-     "in_sample": false
+     "btc": -45.2
     }
    ],
-   "verdict": "doesn't last: made money in only 1 of 5 years, beat random entries in 2; made money in 0 of 3 years Bitcoin rose and 1 of 2 years it fell",
+   "verdict": "doesn't last: made money in only 2 of 7 years, beat random entries in 3; made money in 0 of 4 years Bitcoin rose and 2 of 3 years it fell",
    "regimes": {
     "bull": {
      "n": 208,
@@ -1707,10 +1792,10 @@
     },
     {
      "year": 2023,
-     "ret": 1.4,
-     "n": 1010,
+     "ret": 1.7,
+     "n": 1008,
      "pf": 1.01,
-     "own": -0.0,
+     "own": 0.0,
      "rand": null,
      "rand_n": 0,
      "btc": 156.1
@@ -1737,19 +1822,19 @@
     },
     {
      "year": 2026,
-     "ret": -46.5,
-     "n": 884,
+     "ret": -46.4,
+     "n": 885,
      "pf": 0.62,
      "own": -0.82,
      "rand": null,
      "rand_n": 0,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "random entries: the yardstick, not judged",
    "regimes": {
     "bull": {
-     "n": 2185,
+     "n": 2184,
      "avg": 0.23
     },
     "bear": {
@@ -1793,7 +1878,7 @@
      "n": 134,
      "pf": 0.5,
      "own": -1.54,
-     "rand": -0.35,
+     "rand": -0.21,
      "rand_n": 72,
      "btc": -64.3
     },
@@ -1829,13 +1914,13 @@
     },
     {
      "year": 2026,
-     "ret": -17.0,
+     "ret": -16.7,
      "n": 104,
      "pf": 0.69,
      "own": -0.81,
      "rand": -1.17,
      "rand_n": 77,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 3 of 7 years, beat random entries in 5; made money in 3 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -1891,7 +1976,7 @@
     },
     {
      "year": 2023,
-     "ret": -49.4,
+     "ret": -49.3,
      "n": 193,
      "pf": 0.47,
      "own": -1.44,
@@ -1921,13 +2006,13 @@
     },
     {
      "year": 2026,
-     "ret": -1.9,
+     "ret": -2.1,
      "n": 184,
      "pf": 0.98,
      "own": 0.08,
      "rand": 0.04,
      "rand_n": 145,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 1 of 7 years, beat random entries in 5; made money in 0 of 4 years Bitcoin rose and 1 of 3 years it fell",
@@ -1977,8 +2062,8 @@
      "n": 140,
      "pf": 0.93,
      "own": -0.28,
-     "rand": -1.07,
-     "rand_n": 87,
+     "rand": -1.03,
+     "rand_n": 86,
      "btc": -64.3
     },
     {
@@ -1987,7 +2072,7 @@
      "n": 134,
      "pf": 0.86,
      "own": -0.45,
-     "rand": -0.46,
+     "rand": -0.5,
      "rand_n": 83,
      "btc": 156.1
     },
@@ -2007,19 +2092,19 @@
      "n": 121,
      "pf": 0.96,
      "own": -0.29,
-     "rand": -1.37,
+     "rand": -1.41,
      "rand_n": 99,
      "btc": -6.4
     },
     {
      "year": 2026,
-     "ret": -6.0,
+     "ret": -5.7,
      "n": 77,
      "pf": 0.84,
-     "own": -0.33,
-     "rand": -0.41,
+     "own": -0.32,
+     "rand": -0.4,
      "rand_n": 75,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "doesn't last: made money in only 1 of 7 years, beat random entries in 7; made money in 1 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -2082,8 +2167,8 @@
      "n": 118,
      "pf": 1.3,
      "own": 0.73,
-     "rand": -0.53,
-     "rand_n": 78,
+     "rand": -0.57,
+     "rand_n": 77,
      "btc": 156.1,
      "in_sample": false
     },
@@ -2102,7 +2187,7 @@
      "year": 2025,
      "ret": -14.7,
      "n": 126,
-     "pf": 0.77,
+     "pf": 0.78,
      "own": -0.63,
      "rand": -0.29,
      "rand_n": 65,
@@ -2111,13 +2196,13 @@
     },
     {
      "year": 2026,
-     "ret": -16.6,
+     "ret": -16.3,
      "n": 108,
      "pf": 0.72,
      "own": -0.87,
-     "rand": -0.44,
+     "rand": -0.52,
      "rand_n": 79,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -2201,7 +2286,7 @@
      "year": 2025,
      "ret": -14.7,
      "n": 126,
-     "pf": 0.77,
+     "pf": 0.78,
      "own": -0.63,
      "rand": -0.23,
      "rand_n": 64,
@@ -2210,13 +2295,13 @@
     },
     {
      "year": 2026,
-     "ret": -16.6,
+     "ret": -16.3,
      "n": 108,
      "pf": 0.72,
      "own": -0.87,
-     "rand": -0.46,
+     "rand": -0.45,
      "rand_n": 75,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -2313,9 +2398,9 @@
      "n": 93,
      "pf": 0.92,
      "own": -0.08,
-     "rand": -0.31,
+     "rand": -0.3,
      "rand_n": 85,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -2364,7 +2449,7 @@
     },
     {
      "year": 2022,
-     "ret": -9.6,
+     "ret": -9.5,
      "n": 134,
      "pf": 0.81,
      "own": -0.45,
@@ -2414,7 +2499,7 @@
      "own": -0.09,
      "rand": 0.12,
      "rand_n": 35,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -2463,7 +2548,7 @@
     },
     {
      "year": 2022,
-     "ret": 2.3,
+     "ret": 2.4,
      "n": 415,
      "pf": 1.01,
      "own": -0.04,
@@ -2474,7 +2559,7 @@
     },
     {
      "year": 2023,
-     "ret": -51.2,
+     "ret": -51.1,
      "n": 365,
      "pf": 0.55,
      "own": -0.91,
@@ -2496,10 +2581,10 @@
     },
     {
      "year": 2025,
-     "ret": -23.6,
+     "ret": -23.4,
      "n": 343,
      "pf": 0.81,
-     "own": -0.29,
+     "own": -0.28,
      "rand": -0.55,
      "rand_n": 291,
      "btc": -6.4,
@@ -2507,13 +2592,13 @@
     },
     {
      "year": 2026,
-     "ret": -14.3,
+     "ret": -14.1,
      "n": 364,
      "pf": 0.89,
      "own": -0.19,
      "rand": -0.02,
      "rand_n": 311,
-     "btc": -45.4,
+     "btc": -45.2,
      "in_sample": false
     }
    ],
@@ -2529,7 +2614,7 @@
     },
     "sideways": {
      "n": 745,
-     "avg": -0.21
+     "avg": -0.2
     }
    },
    "regime_note": "loses in every market state"
@@ -2544,8 +2629,8 @@
      "n": 193,
      "pf": 1.32,
      "own": 0.99,
-     "rand": 0.1,
-     "rand_n": 62,
+     "rand": 0.09,
+     "rand_n": 61,
      "btc": 270.0
     },
     {
@@ -2554,8 +2639,8 @@
      "n": 184,
      "pf": 1.18,
      "own": 0.7,
-     "rand": -0.89,
-     "rand_n": 68,
+     "rand": -0.81,
+     "rand_n": 66,
      "btc": 60.4
     },
     {
@@ -2564,8 +2649,8 @@
      "n": 193,
      "pf": 0.95,
      "own": -0.17,
-     "rand": -0.92,
-     "rand_n": 132,
+     "rand": -0.95,
+     "rand_n": 130,
      "btc": -64.3
     },
     {
@@ -2594,19 +2679,19 @@
      "n": 153,
      "pf": 0.85,
      "own": -0.44,
-     "rand": -1.56,
-     "rand_n": 121,
+     "rand": -1.5,
+     "rand_n": 120,
      "btc": -6.4
     },
     {
      "year": 2026,
-     "ret": -9.6,
+     "ret": -9.4,
      "n": 112,
      "pf": 0.7,
      "own": -0.92,
      "rand": -0.71,
      "rand_n": 126,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 6; made money in 4 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -2656,8 +2741,8 @@
      "n": 193,
      "pf": 0.95,
      "own": -0.17,
-     "rand": -1.03,
-     "rand_n": 113,
+     "rand": -1.11,
+     "rand_n": 112,
      "btc": -64.3
     },
     {
@@ -2666,8 +2751,8 @@
      "n": 161,
      "pf": 1.25,
      "own": 0.69,
-     "rand": -0.87,
-     "rand_n": 120,
+     "rand": -0.97,
+     "rand_n": 118,
      "btc": 156.1
     },
     {
@@ -2676,8 +2761,8 @@
      "n": 182,
      "pf": 1.19,
      "own": 0.68,
-     "rand": -0.1,
-     "rand_n": 120,
+     "rand": 0.01,
+     "rand_n": 118,
      "btc": 119.7
     },
     {
@@ -2692,13 +2777,13 @@
     },
     {
      "year": 2026,
-     "ret": -9.6,
+     "ret": -9.4,
      "n": 112,
      "pf": 0.7,
      "own": -0.92,
-     "rand": -0.62,
+     "rand": -0.64,
      "rand_n": 112,
-     "btc": -45.4
+     "btc": -45.2
     }
    ],
    "verdict": "fits some markets only: made money in 4 of 7 years, beat random entries in 6; made money in 4 of 4 years Bitcoin rose and 0 of 3 years it fell",
@@ -2717,111 +2802,12 @@
     }
    },
    "regime_note": "makes money in every market state"
-  },
-  {
-   "id": "RS121010~H48~no-vix_day",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5 \u00b7 held 48 h, fixed 8% stop \u00b7 without its vix_day condition",
-   "years": [
-    {
-     "year": 2020,
-     "ret": 20.4,
-     "n": 143,
-     "pf": 1.36,
-     "own": 0.97,
-     "rand": -0.05,
-     "rand_n": 56,
-     "btc": 270.0,
-     "in_sample": false
-    },
-    {
-     "year": 2021,
-     "ret": -1.2,
-     "n": 107,
-     "pf": 0.97,
-     "own": -0.3,
-     "rand": -1.31,
-     "rand_n": 71,
-     "btc": 60.4,
-     "in_sample": false
-    },
-    {
-     "year": 2022,
-     "ret": -7.8,
-     "n": 116,
-     "pf": 0.84,
-     "own": -0.6,
-     "rand": -0.02,
-     "rand_n": 119,
-     "btc": -64.3,
-     "in_sample": false
-    },
-    {
-     "year": 2023,
-     "ret": 4.5,
-     "n": 153,
-     "pf": 1.1,
-     "own": 0.08,
-     "rand": 0.12,
-     "rand_n": 111,
-     "btc": 156.1,
-     "in_sample": false
-    },
-    {
-     "year": 2024,
-     "ret": 6.3,
-     "n": 153,
-     "pf": 1.13,
-     "own": 0.5,
-     "rand": -0.13,
-     "rand_n": 128,
-     "btc": 119.7,
-     "in_sample": true
-    },
-    {
-     "year": 2025,
-     "ret": -7.1,
-     "n": 147,
-     "pf": 0.84,
-     "own": -0.44,
-     "rand": -0.16,
-     "rand_n": 113,
-     "btc": -6.4,
-     "in_sample": true
-    },
-    {
-     "year": 2026,
-     "ret": -15.1,
-     "n": 124,
-     "pf": 0.67,
-     "own": -0.92,
-     "rand": -1.0,
-     "rand_n": 128,
-     "btc": -45.4,
-     "in_sample": false
-    }
-   ],
-   "verdict": "doesn't last: made money in only 2 of 5 years, beat random entries in 3; made money in 2 of 3 years Bitcoin rose and 0 of 2 years it fell",
-   "regimes": {
-    "bull": {
-     "n": 430,
-     "avg": 0.1
-    },
-    "bear": {
-     "n": 235,
-     "avg": -0.1
-    },
-    "sideways": {
-     "n": 278,
-     "avg": -0.26
-    }
-   },
-   "regime_note": "only makes money in bull markets"
   }
  ],
- "commit": "4735567",
+ "commit": "23f45d5",
  "longcheck": {
-  "at": "2026-12-12T14:03:44Z",
-  "commit": "d953a9f56b7b"
+  "at": "2026-12-12T15:41:53Z",
+  "commit": "70553e48adcc"
  },
  "hedged": [
   {
@@ -2976,7 +2962,7 @@
      "trade": -0.94,
      "btc": -0.14,
      "beta": 1.23,
-     "t": -2.08
+     "t": -2.09
     }
    ],
    "judged": {
@@ -3018,7 +3004,7 @@
      "trade": 0.85,
      "btc": 0.52,
      "beta": 0.91,
-     "t": 0.42
+     "t": 0.43
     },
     {
      "year": 2022,
@@ -3031,12 +3017,12 @@
     },
     {
      "year": 2023,
-     "n": 919,
-     "hedged": -0.74,
-     "trade": -0.01,
-     "btc": 0.54,
+     "n": 917,
+     "hedged": -0.73,
+     "trade": -0.0,
+     "btc": 0.55,
      "beta": 1.0,
-     "t": -3.09
+     "t": -3.06
     },
     {
      "year": 2024,
@@ -3058,21 +3044,21 @@
     },
     {
      "year": 2026,
-     "n": 856,
+     "n": 857,
      "hedged": -0.79,
      "trade": -0.85,
-     "btc": -0.24,
+     "btc": -0.23,
      "beta": 1.15,
-     "t": -5.21
+     "t": -5.17
     }
    ],
    "judged": {
-    "n": 3721,
+    "n": 3719,
     "hedged": -0.65,
     "trade": -0.13,
     "btc": 0.33,
     "beta": 1.03,
-    "t": -6.31
+    "t": -6.29
    },
    "verdict": "yardstick (random longs held 48 h)"
   }
@@ -3131,11 +3117,6 @@
   {
    "id": "W121002~H48",
    "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R \u00b7 only when VIX fear gauge today -0.3% or more \u00b7 held 48 h, fixed 8% stop",
-   "why": "needs vix_day history (funding only from 2023, stock market 2 years, open interest none)"
-  },
-  {
-   "id": "RS121010~H48",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more \u00b7 1-hour chart \u00b7 exit: hold 24h, stop x1.5 \u00b7 held 48 h, fixed 8% stop",
    "why": "needs vix_day history (funding only from 2023, stock market 2 years, open interest none)"
   }
  ]
