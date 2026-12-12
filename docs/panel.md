@@ -67,5 +67,8 @@ can't be fitted after the fact), builds it, and logs it.
   testing, result, dates. Failed ideas stay there so nobody retests them by accident.
 - An idea passes only by the lab's normal tests: beats random entries, both halves of the 90-day test, unseen check
   days, and finally the 2-year check. Borrowed ideas from Grok stay tagged and at most a quarter of the lab.
+- Workflow schedules (Brandon, 2026-12-11): the panel may change a workflow's schedule time (the cron line in
+  .github/workflows/*.yml) on its own when the reason is clear, e.g. a job GitHub starts too late for the panel to read
+  its results. It says why in the report and docs/changelog.md. Nothing else in workflows changes without Brandon.
 - Daily reports: lab/panel/YYYY-MM-DD.md: (1) the "why" of the day, (2) new ideas, (3) what we should change,
   (4) what was built, (5) anything that needs Brandon.

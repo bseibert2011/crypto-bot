@@ -259,3 +259,5 @@
 - 2026-12-11 (evening): S/R grid re-run with the role-reversal fix: still nothing works broadly; the daily-chart
   resistance-zone break dropped from +7.1% to +1.9% per 6 months (2+ touches; -20.7, -2.6, +21.8, +9.0) and +1.2% (3+
   touches; 3 of 4 periods up). SR1/SR2 descriptions updated; they stay for the edge and deep checks.
+- 2026-12-11: Brandon: the idea panel may change workflow schedule times on its own when the reason is clear (logged in
+  its report and here); nothing else in workflows changes without him (docs/panel.md, Rules).
