@@ -2796,7 +2796,7 @@
    "origin": "learned",
    "parent": "D120802",
    "added": "2026-12-09",
-   "status": "active",
+   "status": "retired",
    "about": "Same entries as D120802, but sells by 'target 1.5R, stop x1.5'. Replayed on D120802's own entries, that exit averaged +0.59% per trade on the learn days and +3.40% on the unseen check days, vs -0.07% with its own exits.",
    "past_test": {
     "return_pct": 26.6,
@@ -2804,7 +2804,9 @@
     "win_rate": 60.7,
     "profit_factor": 1.5,
     "max_drawdown_pct": -17.58
-   }
+   },
+   "retired_at": "2026-12-12",
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test"
   },
   {
    "id": "UC1",
@@ -3102,7 +3104,7 @@
    "origin": "sweep",
    "parent": "X120901",
    "added": "2026-12-09",
-   "status": "active",
+   "status": "retired",
    "about": "Settings sweep of X120901: the same strategy with time limit x2.",
    "past_test": {
     "return_pct": 28.96,
@@ -3110,7 +3112,9 @@
     "win_rate": 57.8,
     "profit_factor": 1.58,
     "max_drawdown_pct": -18.31
-   }
+   },
+   "retired_at": "2026-12-12",
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test"
   },
   {
    "id": "W120901",
@@ -7065,6 +7069,139 @@
     "win_rate": 50.0,
     "profit_factor": 1.33,
     "max_drawdown_pct": -12.87
+   }
+  },
+  {
+   "id": "N121207",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 3.0,
+    "stop_atr": 6.75,
+    "stop_max": 0.3,
+    "regime": [
+     "down",
+     "chop"
+    ]
+   },
+   "origin": "sweep",
+   "parent": "N121113",
+   "added": "2026-12-12",
+   "status": "active",
+   "about": "Settings sweep of N121113: the same strategy with stop x1.5.",
+   "past_test": {
+    "return_pct": 61.76,
+    "closed": 30,
+    "win_rate": 80.0,
+    "profit_factor": 7.21,
+    "max_drawdown_pct": -7.85
+   }
+  },
+  {
+   "id": "RV26121233",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
+   "family": "early_signs",
+   "check_every": 5,
+   "set": {
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_4h",
+      0.011583624246271018,
+      1e+18
+     ]
+    ],
+    "side": "short",
+    "trail_start_r": 99,
+    "time_stop_hours": 96,
+    "time_stop_min_gain": 1.0,
+    "take_profit_r": 2.0,
+    "when": [
+     [
+      "btc_regime",
+      -1e+18,
+      -0.03
+     ]
+    ]
+   },
+   "origin": "review",
+   "added": "2026-12-12",
+   "status": "active",
+   "about": "Passed the quick test after review (+25.7% in 90 days, 30 trades, profit factor 2.51); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2' (unknown): trade only in a downtrend. Settings sweep of X120801: the same strategy with time limit x2.",
+   "root": "N120816",
+   "round": 1,
+   "long_check": true,
+   "parent": "N120816",
+   "past_test": {
+    "return_pct": 25.72,
+    "closed": 30,
+    "win_rate": 60.0,
+    "profit_factor": 2.51,
+    "max_drawdown_pct": -5.54
+   }
+  },
+  {
+   "id": "RV26121246",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
+   "family": "us_close_fade",
+   "check_every": 15,
+   "set": {
+    "at_hour_et": 11,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
+    ],
+    "stop_move_x": 3.0,
+    "stop_min": 0.03,
+    "stop_max": 0.08,
+    "take_profit_r": 2.0,
+    "trail_start_r": 99,
+    "time_stop_hours": 48,
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
+    "side": "short",
+    "stop_atr": 4.0
+   },
+   "about": "Passed the quick test after review (+18.1% in 90 days, 34 trades, profit factor 5.29); next: the 2-year check. Review round 1 of 'Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise' (exits or costs): the exit its own trades liked best (target 2R, stop x2). Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+   "origin": "review",
+   "added": "2026-12-12",
+   "status": "active",
+   "root": "UC4",
+   "round": 1,
+   "long_check": true,
+   "parent": "UC4",
+   "past_test": {
+    "return_pct": 18.14,
+    "closed": 34,
+    "win_rate": 73.5,
+    "profit_factor": 5.29,
+    "max_drawdown_pct": -6.2
    }
   }
  ]

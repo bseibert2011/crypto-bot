@@ -2206,5 +2206,45 @@
   "name": "Contest rules, up market only \u00b7 fix: read 1-hour candles",
   "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three",
   "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "added",
+  "id": "N121207",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+  "reason": "made money in both halves of the 90-day test (+61.8%, 30 trades, profit factor 7.21; last 30 days on its own: $+3480.88 over 12 trades, profit factor 427.88)",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "retired",
+  "id": "X120901",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5",
+  "reason": "made room for an idea-pipeline fix that passed the 90-day quick test",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "added",
+  "id": "RV26121233",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
+  "reason": "Passed the quick test after review (+25.7% in 90 days, 30 trades, profit factor 2.51); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2' (unknown): trade only in a downtrend. Settings sweep of X120801: the same strategy with time limit x2.",
+  "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "retired",
+  "id": "N120912",
+  "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2",
+  "reason": "made room for an idea-pipeline fix that passed the 90-day quick test",
+  "by": "daily lab job"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "added",
+  "id": "RV26121246",
+  "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
+  "reason": "Passed the quick test after review (+18.1% in 90 days, 34 trades, profit factor 5.29); next: the 2-year check. Review round 1 of 'Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise' (exits or costs): the exit its own trades liked best (target 2R, stop x2). Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+  "by": "daily lab job (idea pipeline)"
  }
 ]

@@ -1,41 +1,51 @@
 {
  "add": [
   {
-   "id": "S121235",
-   "name": "Selling climax: -14% in 36h on 2.9x volume \u00b7 1-hour chart \u00b7 15m",
-   "family": "capitulation",
-   "check_every": 15,
+   "id": "N121207",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+   "family": "early_signs",
+   "check_every": 5,
    "set": {
-    "cap_look": 36,
-    "cap_drop": 0.138,
-    "cap_recent": 2,
-    "cap_vol": 2.9,
-    "max_rebound": 0.05,
-    "stop_move_x": 1.5,
-    "stop_atr": 2.5,
-    "stop_min": 0.015,
-    "stop_max": 0.12,
-    "take_profit_r": 2.0,
+    "conds": [
+     [
+      "spx_1h",
+      -1e+18,
+      -0.001151462630659017
+     ],
+     [
+      "mom_1h",
+      0.005623125438608101,
+      1e+18
+     ]
+    ],
+    "side": "short",
     "trail_start_r": 99,
-    "time_stop_hours": 24,
+    "time_stop_hours": 96,
     "time_stop_min_gain": 1.0,
-    "chart": 60
+    "take_profit_r": 3.0,
+    "stop_atr": 6.75,
+    "stop_max": 0.3,
+    "regime": [
+     "down",
+     "chop"
+    ]
    },
-   "about": "After a 14%+ fall within the last 36 hours that ended in a volume climax (2.9x the usual volume, low within the last 2 candles), buys the first up candle while the low holds and the price is within 5% of it; stop just under the climax low (max 12%), sells at 2.0x the risk or after 24h. As a short: a blow-off top on climax volume that turns down.",
-   "origin": "search",
+   "origin": "sweep",
+   "parent": "N121113",
    "added": "2026-12-12",
    "status": "active",
+   "about": "Settings sweep of N121113: the same strategy with stop x1.5.",
    "past_test": {
-    "return_pct": 19.89,
-    "closed": 49,
-    "win_rate": 42.9,
-    "profit_factor": 1.55,
-    "max_drawdown_pct": -6.68
+    "return_pct": 61.76,
+    "closed": 30,
+    "win_rate": 80.0,
+    "profit_factor": 7.21,
+    "max_drawdown_pct": -7.85
    }
   },
   {
-   "id": "RV26121210",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
+   "id": "RV26121233",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
    "family": "early_signs",
    "check_every": 5,
    "set": {
@@ -55,7 +65,7 @@
     "trail_start_r": 99,
     "time_stop_hours": 96,
     "time_stop_min_gain": 1.0,
-    "take_profit_r": 3.0,
+    "take_profit_r": 2.0,
     "when": [
      [
       "btc_regime",
@@ -67,576 +77,114 @@
    "origin": "review",
    "added": "2026-12-12",
    "status": "active",
-   "about": "Passed the quick test after review (+39.6% in 90 days, 27 trades, profit factor 3.05); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2' (exits or costs): trade only in a downtrend. Settings sweep of X120804: the same strategy with time limit x2.",
-   "root": "N120804",
+   "about": "Passed the quick test after review (+25.7% in 90 days, 30 trades, profit factor 2.51); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2' (unknown): trade only in a downtrend. Settings sweep of X120801: the same strategy with time limit x2.",
+   "root": "N120816",
    "round": 1,
    "long_check": true,
-   "parent": "N120804",
+   "parent": "N120816",
    "past_test": {
-    "return_pct": 39.56,
-    "closed": 27,
-    "win_rate": 55.6,
-    "profit_factor": 3.05,
-    "max_drawdown_pct": -5.28
+    "return_pct": 25.72,
+    "closed": 30,
+    "win_rate": 60.0,
+    "profit_factor": 2.51,
+    "max_drawdown_pct": -5.54
    }
   },
   {
-   "id": "RV26121211",
-   "name": "Contest rules, up market only \u00b7 fix: the exit its own trades liked best (target 3R, stop x2)",
-   "family": "breakout",
+   "id": "RV26121246",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
+   "family": "us_close_fade",
    "check_every": 15,
    "set": {
-    "regime": [
-     "up"
+    "at_hour_et": 11,
+    "w_min": 0.01,
+    "b_min": 0.004,
+    "coins": [
+     "BTC/USD",
+     "ETH/USD",
+     "SOL/USD",
+     "XRP/USD"
     ],
-    "trail_start_r": 99,
-    "time_stop_min_gain": 1.0,
-    "time_stop_hours": 48,
-    "take_profit_r": 3.0,
-    "stop_atr": 4.0,
-    "stop_max": 0.24
-   },
-   "about": "Passed the quick test after review (+11.8% in 90 days, 42 trades, profit factor 1.3); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): the exit its own trades liked best (target 3R, stop x2). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "MD1",
-   "round": 1,
-   "long_check": true,
-   "parent": "MD1",
-   "past_test": {
-    "return_pct": 11.83,
-    "closed": 42,
-    "win_rate": 38.1,
-    "profit_factor": 1.3,
-    "max_drawdown_pct": -19.82
-   }
-  },
-  {
-   "id": "RV26121212",
-   "name": "Contest rules, up market only \u00b7 fix: sell at 2x the risk (fixed target)",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "regime": [
-     "up"
-    ],
+    "stop_move_x": 3.0,
+    "stop_min": 0.03,
+    "stop_max": 0.08,
     "take_profit_r": 2.0,
     "trail_start_r": 99,
-    "time_stop_hours": 72,
-    "time_stop_min_gain": 1.0
-   },
-   "about": "Passed the quick test after review (+25.3% in 90 days, 48 trades, profit factor 1.7); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): sell at 2x the risk (fixed target). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "MD1",
-   "round": 1,
-   "long_check": true,
-   "parent": "MD1",
-   "past_test": {
-    "return_pct": 25.29,
-    "closed": 48,
-    "win_rate": 52.1,
-    "profit_factor": 1.7,
-    "max_drawdown_pct": -10.07
-   }
-  },
-  {
-   "id": "RV26121213",
-   "name": "Contest rules, up market only \u00b7 fix: let winners run (trailing stop)",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "regime": [
-     "up"
-    ],
-    "trail_start_r": 1.0,
-    "trail_atr": [
-     [
-      0.0,
-      3.5
-     ],
-     [
-      0.1,
-      4.5
-     ],
-     [
-      0.25,
-      5.5
-     ]
-    ],
-    "time_stop_hours": 168,
-    "time_stop_min_gain": 0.0
-   },
-   "about": "Passed the quick test after review (+38.8% in 90 days, 33 trades, profit factor 2.5); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): let winners run (trailing stop). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "MD1",
-   "round": 1,
-   "long_check": true,
-   "parent": "MD1",
-   "past_test": {
-    "return_pct": 38.76,
-    "closed": 33,
-    "win_rate": 51.5,
-    "profit_factor": 2.5,
-    "max_drawdown_pct": -8.91
-   }
-  },
-  {
-   "id": "RV26121214",
-   "name": "Contest rules, up market only \u00b7 fix: read 1-hour candles",
-   "family": "breakout",
-   "check_every": 15,
-   "set": {
-    "regime": [
-     "up"
-    ],
-    "chart": 60
-   },
-   "about": "Passed the quick test after review (+18.1% in 90 days, 45 trades, profit factor 1.53); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): read 1-hour candles. The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "MD1",
-   "round": 1,
-   "long_check": true,
-   "parent": "MD1",
-   "past_test": {
-    "return_pct": 18.07,
-    "closed": 45,
-    "win_rate": 35.6,
-    "profit_factor": 1.53,
-    "max_drawdown_pct": -14.72
-   }
-  },
-  {
-   "id": "RV26121219",
-   "name": "Big breakouts \u00b7 fix: trade only in an uptrend",
-   "family": "breakout",
-   "check_every": 5,
-   "set": {
-    "breakout_lookback": 48,
-    "vol_mult": 2.5,
-    "btc_daily": true,
-    "stop_atr": 3.0,
-    "stop_max": 0.15,
-    "trail_start_r": 2.0,
-    "trail_atr": [
-     [
-      0.0,
-      4.0
-     ],
-     [
-      0.1,
-      5.0
-     ],
-     [
-      0.25,
-      6.0
-     ]
-    ],
     "time_stop_hours": 48,
-    "when": [
-     [
-      "btc_regime",
-      0.03,
-      1e+18
-     ]
-    ]
-   },
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "about": "Passed the quick test after review (+30.2% in 90 days, 30 trades, profit factor 2.61); next: the 2-year check. Review round 1 of 'Big breakouts' (unknown): trade only in an uptrend. Only 12-hour highs on 2.5x volume with Bitcoin trending up; wide stops, holds runners up to 2 days. Fewer, bigger trades so fees bite less.",
-   "root": "M",
-   "round": 1,
-   "long_check": true,
-   "parent": "M",
-   "past_test": {
-    "return_pct": 30.24,
-    "closed": 30,
-    "win_rate": 53.3,
-    "profit_factor": 2.61,
-    "max_drawdown_pct": -8.0
-   }
-  },
-  {
-   "id": "RV26121223",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 fix: trade not in a downtrend",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.02,
-    "spike_vol": 5.0,
-    "stop_atr": 1.6,
-    "stop_max": 0.1,
-    "trail_start_r": 2.2,
-    "trail_atr": [
-     [
-      0.0,
-      3.9
-     ],
-     [
-      0.1,
-      4.9
-     ],
-     [
-      0.25,
-      5.9
-     ]
-    ],
-    "time_stop_hours": 12,
-    "time_stop_min_gain": 0.034,
-    "position_pct": 0.33,
-    "max_positions": 1,
-    "entry_order": "limit",
-    "limit_wait_min": 15,
-    "when": [
-     [
-      "btc_regime",
-      -0.05,
-      1e+18
-     ]
-    ]
-   },
-   "about": "Passed the quick test after review (+15.6% in 90 days, 34 trades, profit factor 1.87); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys' (unknown): trade not in a downtrend. Same as S120708, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "L1",
-   "round": 1,
-   "long_check": true,
-   "parent": "L1",
-   "past_test": {
-    "return_pct": 15.59,
-    "closed": 34,
-    "win_rate": 52.9,
-    "profit_factor": 1.87,
-    "max_drawdown_pct": -6.48
-   }
-  },
-  {
-   "id": "RV26121224",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 fix: trade only in an uptrend",
-   "family": "vol_spike",
-   "check_every": 5,
-   "set": {
-    "spike_pct": 0.02,
-    "spike_vol": 5.0,
-    "stop_atr": 1.6,
-    "stop_max": 0.1,
-    "trail_start_r": 2.2,
-    "trail_atr": [
-     [
-      0.0,
-      3.9
-     ],
-     [
-      0.1,
-      4.9
-     ],
-     [
-      0.25,
-      5.9
-     ]
-    ],
-    "time_stop_hours": 12,
-    "time_stop_min_gain": 0.034,
-    "position_pct": 0.33,
-    "max_positions": 1,
-    "entry_order": "limit",
-    "limit_wait_min": 15,
-    "when": [
-     [
-      "btc_regime",
-      0.03,
-      1e+18
-     ]
-    ]
-   },
-   "about": "Passed the quick test after review (+15.0% in 90 days, 22 trades, profit factor 2.37); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys' (unknown): trade only in an uptrend. Same as S120708, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-   "origin": "review",
-   "added": "2026-12-12",
-   "status": "active",
-   "root": "L1",
-   "round": 1,
-   "long_check": true,
-   "parent": "L1",
-   "past_test": {
-    "return_pct": 15.01,
-    "closed": 22,
-    "win_rate": 54.5,
-    "profit_factor": 2.37,
-    "max_drawdown_pct": -5.73
-   }
-  },
-  {
-   "id": "RV26121228",
-   "name": "Short: daily downtrend, new 20-day low \u00b7 fix: trade only in a downtrend",
-   "family": "trend_daily",
-   "check_every": 15,
-   "set": {
+    "time_stop_min_gain": 1.0,
+    "position_pct": 0.25,
+    "max_positions": 4,
     "side": "short",
-    "stop_atr": 6.0,
-    "stop_max": 0.2,
-    "trail_start_r": 2.0,
-    "trail_atr": [
-     [
-      0.0,
-      8.0
-     ],
-     [
-      0.1,
-      10.0
-     ],
-     [
-      0.25,
-      12.0
-     ]
-    ],
-    "time_stop_hours": 336,
-    "time_stop_min_gain": 0.0,
-    "max_positions": 3,
-    "position_pct": 0.33,
-    "when": [
-     [
-      "btc_regime",
-      -1e+18,
-      -0.03
-     ]
-    ]
+    "stop_atr": 4.0
    },
-   "about": "Passed the quick test after review (+9.3% in 90 days, 26 trades, profit factor 1.33); next: the 2-year check. Review round 1 of 'Short: daily downtrend, new 20-day low' (unknown): trade only in a downtrend. Bets on a fall when a coin closes at a new 20-day low below its 50-day average, Bitcoin not in an uptrend; holds up to 2 weeks.",
+   "about": "Passed the quick test after review (+18.1% in 90 days, 34 trades, profit factor 5.29); next: the 2-year check. Review round 1 of 'Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise' (exits or costs): the exit its own trades liked best (target 2R, stop x2). Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
    "origin": "review",
    "added": "2026-12-12",
    "status": "active",
-   "root": "TD2",
+   "root": "UC4",
    "round": 1,
    "long_check": true,
-   "parent": "TD2",
+   "parent": "UC4",
    "past_test": {
-    "return_pct": 9.29,
-    "closed": 26,
-    "win_rate": 50.0,
-    "profit_factor": 1.33,
-    "max_drawdown_pct": -12.87
+    "return_pct": 18.14,
+    "closed": 34,
+    "win_rate": 73.5,
+    "profit_factor": 5.29,
+    "max_drawdown_pct": -6.2
    }
   }
  ],
  "retire": [
   {
-   "id": "UC1",
+   "id": "X120901",
    "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test"
   },
   {
-   "id": "UC4",
+   "id": "N120912",
    "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "UC5",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "UC6",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "G5",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "BE1",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "W120901",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "S120929",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "W120903",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
-  },
-  {
-   "id": "UC2",
-   "retired_at": "2026-12-12",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+6.04% vs random -0.10%) but its exits or costs give it back; entries went its way first 60% of the time (random 43%); exit 'hold 24h' would have done +2.20% a trade vs -1.44% on unseen days"
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test"
   }
  ],
  "changes": [
   {
    "at": "2026-12-12",
-   "action": "retired",
-   "id": "UC2",
-   "name": "Short: US-close fade 4 PM ET: BTC/ETH/SOL/XRP after a 1% rise",
-   "reason": "made room for a stronger new strategy. Why: picks the right side (+6.04% vs random -0.10%) but its exits or costs give it back; entries went its way first 60% of the time (random 43%); exit 'hold 24h' would have done +2.20% a trade vs -1.44% on unseen days",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
    "action": "added",
-   "id": "S121235",
-   "name": "Selling climax: -14% in 36h on 2.9x volume \u00b7 1-hour chart \u00b7 15m",
-   "reason": "made money in both halves of the 90-day test (+19.9%, 49 trades, profit factor 1.55)",
+   "id": "N121207",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: stop x1.5",
+   "reason": "made money in both halves of the 90-day test (+61.8%, 30 trades, profit factor 7.21; last 30 days on its own: $+3480.88 over 12 trades, profit factor 427.88)",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-12",
    "action": "retired",
-   "id": "UC6",
-   "name": "Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
-   "reason": "made room for a strategy the 2-year check rescued",
+   "id": "X120901",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5",
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-12",
    "action": "added",
-   "id": "RV26121210",
-   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
-   "reason": "Passed the quick test after review (+39.6% in 90 days, 27 trades, profit factor 3.05); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 3R \u00b7 sweep: time limit x2' (exits or costs): trade only in a downtrend. Settings sweep of X120804: the same strategy with time limit x2.",
+   "id": "RV26121233",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2 \u00b7 fix: trade only in a downtrend",
+   "reason": "Passed the quick test after review (+25.7% in 90 days, 30 trades, profit factor 2.51); next: the 2-year check. Review round 1 of 'Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2' (unknown): trade only in a downtrend. Settings sweep of X120801: the same strategy with time limit x2.",
    "by": "daily lab job (idea pipeline)"
   },
   {
    "at": "2026-12-12",
    "action": "retired",
-   "id": "UC1",
-   "name": "US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
-   "reason": "made room for a strategy the 2-year check rescued",
+   "id": "N120912",
+   "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 1.5R, stop x1.5 \u00b7 sweep: time limit x2",
+   "reason": "made room for an idea-pipeline fix that passed the 90-day quick test",
    "by": "daily lab job"
   },
   {
    "at": "2026-12-12",
    "action": "added",
-   "id": "RV26121211",
-   "name": "Contest rules, up market only \u00b7 fix: the exit its own trades liked best (target 3R, stop x2)",
-   "reason": "Passed the quick test after review (+11.8% in 90 days, 42 trades, profit factor 1.3); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): the exit its own trades liked best (target 3R, stop x2). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "UC5",
-   "name": "Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121212",
-   "name": "Contest rules, up market only \u00b7 fix: sell at 2x the risk (fixed target)",
-   "reason": "Passed the quick test after review (+25.3% in 90 days, 48 trades, profit factor 1.7); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): sell at 2x the risk (fixed target). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "UC4",
-   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121213",
-   "name": "Contest rules, up market only \u00b7 fix: let winners run (trailing stop)",
-   "reason": "Passed the quick test after review (+38.8% in 90 days, 33 trades, profit factor 2.5); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): let winners run (trailing stop). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "G5",
-   "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121214",
-   "name": "Contest rules, up market only \u00b7 fix: read 1-hour candles",
-   "reason": "Passed the quick test after review (+18.1% in 90 days, 45 trades, profit factor 1.53); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): read 1-hour candles. The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "S120929",
-   "name": "Short: Daily trend: new 20-day high \u00b7 15m",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121219",
-   "name": "Big breakouts \u00b7 fix: trade only in an uptrend",
-   "reason": "Passed the quick test after review (+30.2% in 90 days, 30 trades, profit factor 2.61); next: the 2-year check. Review round 1 of 'Big breakouts' (unknown): trade only in an uptrend. Only 12-hour highs on 2.5x volume with Bitcoin trending up; wide stops, holds runners up to 2 days. Fewer, bigger trades so fees bite less.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "W120903",
-   "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121223",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 fix: trade not in a downtrend",
-   "reason": "Passed the quick test after review (+15.6% in 90 days, 34 trades, profit factor 1.87); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys' (unknown): trade not in a downtrend. Same as S120708, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "BE1",
-   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121224",
-   "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys \u00b7 fix: trade only in an uptrend",
-   "reason": "Passed the quick test after review (+15.0% in 90 days, 22 trades, profit factor 2.37); next: the 2-year check. Review round 1 of 'Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys' (unknown): trade only in an uptrend. Same as S120708, but buys with a limit order instead of a market order (15-min wait at the bid): Alpaca's 0.15% fee instead of 0.25% and no spread or slippage. The catch: some buys never fill, often the best ones.",
-   "by": "daily lab job (idea pipeline)"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "retired",
-   "id": "W120901",
-   "name": "Grok exit on volume spike (futures fees), 2.5x target \u00b7 only when VIX fear gauge today -1.6% or more",
-   "reason": "made room for a strategy the 2-year check rescued",
-   "by": "daily lab job"
-  },
-  {
-   "at": "2026-12-12",
-   "action": "added",
-   "id": "RV26121228",
-   "name": "Short: daily downtrend, new 20-day low \u00b7 fix: trade only in a downtrend",
-   "reason": "Passed the quick test after review (+9.3% in 90 days, 26 trades, profit factor 1.33); next: the 2-year check. Review round 1 of 'Short: daily downtrend, new 20-day low' (unknown): trade only in a downtrend. Bets on a fall when a coin closes at a new 20-day low below its 50-day average, Bitcoin not in an uptrend; holds up to 2 weeks.",
+   "id": "RV26121246",
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise \u00b7 fix: the exit its own trades liked best (target 2R, stop x2)",
+   "reason": "Passed the quick test after review (+18.1% in 90 days, 34 trades, profit factor 5.29); next: the 2-year check. Review round 1 of 'Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise' (exits or costs): the exit its own trades liked best (target 2R, stop x2). Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
    "by": "daily lab job (idea pipeline)"
   }
  ]
