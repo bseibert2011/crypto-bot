@@ -299,4 +299,22 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
 
 Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-12T02:02:51Z (2026-12-11 9:02 PM ET).
+## Feed check 2026-12-12 morning (8:15 AM ET)
+- **Grok's tape: 10,293 closed (1,000 new, 455 coin-hours), -1.1% a trade (PF 0.43). Longs -1.1% (501, PF 0.44, 21% wins);
+  shorts -1.2% (499, PF 0.42).** A whipsaw night: 672 of 1,000 hit their stop. Longs closing 0-4 UTC made +2.8% (43) while
+  shorts lost -3.0% (75); after 4 UTC longs lost (-1.9% between 8 and 12 UTC, 208) and shorts about broke even. Trades opened
+  today lost on both sides (longs -1.7% on 351, shorts -2.0% on 231). Longs on coins already trending down +0.8% (40, PF 1.55):
+  too few to mean anything. Whole tape: every family with 100+ closes still loses (longs -1.3% on 5,045, shorts -0.8% on 5,248).
+- **Our lab, same hours: shorts lost too, longs didn't.** 5 short closes -2.2% each (no wins; two ZEC shorts stopped at -4.2%),
+  13 long closes +1.1% (PF 2.5). But 3 of the 7 trailing-stop winners were our random-entry controls (Y, L7 on ZEC and AVAX),
+  so the long gain was ZEC/ENA running up, not better entries. Small, one night.
+- Nothing else new: no new backtest report (newest still STP_FULL, Dec 11), order-flow rules unchanged since the Dec 11 review
+  (liquidation fade still 16 events in one window; funding + rising open interest 23 events, -0.16% at 15 min). 6 new
+  Hyperliquid top-trader entries, all shorts (BTC 3, ZEC 2, XRP 1). Grok's live paper bot: $488, flat, no positions and no
+  trades since DOT closed Dec 11. Entry/exit candidates: still 0 closed. Meme-wallet review unchanged. No new notes about our lab.
+- Our borrowed ideas live: G5, G6, G7 no trades yet. Borrowed nothing: nothing new passes Grok's gate, and the lab is at its
+  90-strategy cap.
+
+Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-12T13:03:45Z (2026-12-12 8:03 AM ET).
