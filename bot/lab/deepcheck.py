@@ -16,10 +16,10 @@ from pathlib import Path
 from bot.data import market_data
 from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
-from bot.lab.longcheck import (CONTROLS, H48, TWIN_MIN, chart_versions, closed_n, coin_days, per_trade, slice_bars,
-                                slow_entry_real, tradable, twin_looks, twins, unjudgeable)
+from bot.lab.longcheck import (CONTROLS, H48, TWIN_MIN, chart_versions, closed_n, coin_days, gate_samples, has_gate,
+                                per_trade, slice_bars, slow_entry_real, tradable, twin_looks, twins, unjudgeable)
 from bot.lab.variants import load
-from bot.lab import context, regime
+from bot.lab import context, hedge, regime
 
 ROOT = Path(__file__).resolve().parents[2]
 START = datetime(2020, 1, 1, tzinfo=timezone.utc)
@@ -34,6 +34,11 @@ MIN_TRADES = 5                  # a year with fewer trades counts as sat out
 # all, so every strategy that reads it (flush bounce, market moods, "when" conditions) never fired (idea panel).
 NO_DEEP = {"funding", "premium", "oi_chg", "oi_2h", "oi_24h", *context.STOCK_KEYS}
 FAMILY_NEEDS = {"crowded_fade": "funding", "stocks_follow": "ndx_day"}
+# P12120101 (frozen 2026-12-12): the two declared tries, Bitcoin's move taken out, against random longs held the same
+# way (Y~H48). The S120734 entry is W121103 without its VIX gate (W121103~H48 runs here as W121103~H48~no-vix_day).
+HEDGE_TRIES = ("W121103~H48~no-vix_day", "RV261211108~H48")
+HEDGE_YARD = "Y~H48"
+HEDGE_BASES = ("W121103", "RV261211108", "Y")      # their H48 versions always run (unless --ids names others)
 
 
 def cant_deepcheck(s):
@@ -117,7 +122,14 @@ def finalists(lab, ids=None):
             pool[f"{x['id']}~H48"] = slow_version(pool[x["id"]])
             n2y[f"{x['id']}~H48"] = x.get("trades")
             slow.append(f"{x['id']}~H48")
-    want = ids or list(dict.fromkeys(edge + held + resc + slow))
+    hedged = []                   # P12120101's tries and their yardstick, whatever the 2-year check found
+    for b in HEDGE_BASES if any(b in pool for b in HEDGE_BASES[:-1]) else ():
+        if b in pool and f"{b}~H48" not in pool:
+            pool[f"{b}~H48"] = slow_version(pool[b])
+            n2y[f"{b}~H48"] = next((x.get("trades") for x in lc.get("slow_exit", []) if x["id"] == b), None)
+        if b in pool:
+            hedged.append(f"{b}~H48")
+    want = ids or list(dict.fromkeys(edge + held + resc + slow + hedged))
     return [(pool[i], n2y.get(i) or 100) for i in want if i in pool]
 
 
@@ -177,6 +189,55 @@ def verdict(yrs, chosen=None):
     return f"fits some markets only: made money in {len(won)} of {len(act)} years, beat random entries in {beat}{nj}; {mood}"
 
 
+def hedge_table(strats, res, years_, prices):
+    """P12120101 (frozen 2026-12-12): the declared tries and Y~H48, Bitcoin's move taken out of every trade
+    (bot/lab/hedge.py): per year hedged mean a trade, day-clustered t and trades, and the verdict on 2020-2024 only.
+    Per-trade rows stay in memory; only these summaries are saved."""
+    ids = [s["id"] for s in strats if s["id"] in HEDGE_TRIES + (HEDGE_YARD,)]
+    by = {i: {y: hedge.rows(pr["trades"].get(i, []), prices) for y, pr in zip(years_, res)} for i in ids}
+    names = {s["id"]: s["name"] for s in strats}
+    out = []
+    for i in sorted(ids, key=lambda i: (i == HEDGE_YARD, i)):
+        judged = [r for y in hedge.JUDGED_YEARS for r in by[i].get(y, [])]
+        row = {"id": i, "name": names[i], "years": [{"year": y, **hedge.summary(by[i][y])} for y in years_],
+               "judged": hedge.summary(judged)}
+        if i == HEDGE_YARD:
+            row["verdict"] = "yardstick (random longs held 48 h)"
+        else:
+            row["verdict"], row["checks"] = hedge.momentum_verdict(by[i], by.get(HEDGE_YARD, {}))
+        out.append(row)
+    return out
+
+
+def hedge_lines(rows):
+    """README section for hedge_table()."""
+    if not rows:
+        return []
+    pc = lambda v: "—" if v is None else f"{v:+.2f}%"
+    yrs = [y["year"] for y in rows[0]["years"]]
+    lines = ["", "## Momentum longs with Bitcoin's move taken out (idea P12120101)", "",
+             "The two declared tries (the S120734 entry, i.e. W121103 without its VIX gate, and RV261211108's volume spike, "
+             "both held 48 hours) and random longs held the same way (Y~H48), as if each trade had been hedged with "
+             "Bitcoin: hedged % = trade % - beta x Bitcoin's % over the same hold - 0.2% x beta (the Bitcoin leg's cost); "
+             "beta = the coin's 30-day beta to Bitcoin from daily returns before the entry day (20+ days, else 1.0), "
+             "clipped to 0.5-1.5. Bitcoin's own trades are left out (hedged with itself only the cost would remain). "
+             "Rule frozen 2026-12-12 before any hedged number was seen (lab/panel/ideas.json), judged on "
+             f"{hedge.JUDGED_YEARS[0]}-{hedge.JUDGED_YEARS[-1]} only ({', '.join(str(y) for y in yrs if y not in hedge.JUDGED_YEARS)} "
+             "shown for information: H48 and W121103 were picked there). Passes only with all of: hedged > 0 in 4 of 5 "
+             f"years; beats hedged Y~H48 by +{hedge.YARD_EDGE:.2f}% a trade in 4 of 5 years (a year where Y~H48 made under "
+             f"{hedge.YARD_MIN} trades is not a beat); still > 0 a trade with its best year's trades removed; day-clustered "
+             f"t {hedge.MIN_T}+ (trades clustered by UTC entry day); {hedge.MIN_N}+ trades.", "",
+             f"| Strategy | {' | '.join(str(y) for y in yrs)} | {hedge.JUDGED_YEARS[0]}-{hedge.JUDGED_YEARS[-1]}: hedged / before / t / trades | Verdict |",
+             "|---" * (len(yrs) + 3) + "|"]
+    for r in rows:
+        cells = " | ".join(f"{pc(y['hedged'])} ({y['n']}{'' if y['year'] in hedge.JUDGED_YEARS else ', info'})" for y in r["years"])
+        j = r["judged"]
+        lines.append(f"| {r['id']}. {r['name'][:60]} | {cells} | {pc(j['hedged'])} / {pc(j['trade'])} / "
+                     f"{'—' if j['t'] is None else j['t']} / {j['n']} | {r['verdict']} |")
+    lines += ["", "Each year: hedged mean a trade after costs (trades, Bitcoin's own left out)."]
+    return lines
+
+
 def write(out, folder):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(out, indent=1))
@@ -210,6 +271,7 @@ def write(out, folder):
               if r.get("regimes")]
     if out.get("not_checked"):
         lines += ["", "Can't be deep-checked (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
+    lines += hedge_lines(out.get("hedged") or [])
     lc = out.get("longcheck") or {}
     lines += ["", f"Finalists from the 2-year check run of {lc.get('at') or 'unknown'} (code {lc.get('commit') or '?'}). Market "
               "context: daily trends and Fear & Greed rebuilt since 2019 (no funding, stock market or open interest)."]
@@ -248,9 +310,12 @@ def main():
     btc_long = cache.bars(md, ["BTC/USD"], START - timedelta(days=WARMUP_DAYS + 212), end, "15Min",
                           lambda d, s, a0, e, tf: fetch_history(d, s, a0, e, timeframe=tf), 15).get("BTC/USD")
     reg = regime.daily(btc_long or bars.get("BTC/USD") or [])
-    tw = [t for s, n in cands for t in twins(s, n / 2 * span, looks=twin_looks(s, days_by, reg, base_p))
-          if t["family"] == "random"]
     tl = deep_timeline(md, coins, bars, START, end, log=lambda m: print(m, flush=True))
+    gs = None                     # how often each "when"/mood gate is open, for the twins' rate (panel 2026-12-12)
+    if any(has_gate(s) for s, _ in cands):
+        gs = gate_samples(bars, tl, yrs[0][1], end, sorted({s.get("set", {}).get("chart", 15) for s, _ in cands if has_gate(s)}))
+    tw = [t for s, n in cands if s.get("family") != "random"           # random entries (Y~H48) need no random twin
+          for t in twins(s, n / 2 * span, looks=twin_looks(s, days_by, reg, base_p, gs)) if t["family"] == "random"]
     res = []
     for y, y0, y1 in yrs:
         print(f"year {y}", flush=True)
@@ -267,9 +332,11 @@ def main():
                         "rand": per_trade(pr["trades"].get(f"{s['id']}~random", [])),
                         "rand_n": closed_n(pr["trades"].get(f"{s['id']}~random", [])), "btc": b})
         br = regime.by_regime([pr["trades"].get(s["id"], []) for pr in res], reg)
-        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": verdict(per, s.get("chosen_on")), "regimes": br,
+        v = "random entries: the yardstick, not judged" if s.get("family") == "random" else verdict(per, s.get("chosen_on"))
+        rows.append({"id": s["id"], "name": s["name"], "years": per, "verdict": v, "regimes": br,
                      "regime_note": regime.summary(br)})
         print(f"  {s['id']}: {rows[-1]['verdict']}", flush=True)
+    hedged = hedge_table(strats, res, [y for y, _, _ in yrs], hedge.Prices(bars))
     try:
         import subprocess
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
@@ -278,7 +345,7 @@ def main():
     out = {"at": iso(datetime.now(timezone.utc)), "from": iso(yrs[0][1]), "to": iso(end), "coins": coins,
            "listed_coins": tradable({"id": "_", "set": {}}, coins, base_p),
            "years": [y for y, _, _ in yrs], "btc": btc, "rows": rows, "commit": commit,
-           "longcheck": longcheck_source(lab),
+           "longcheck": longcheck_source(lab), "hedged": hedged,
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped]}
     write(out, lab / "deepcheck")
     return 0

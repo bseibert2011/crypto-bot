@@ -60,6 +60,12 @@ can't be fitted after the fact), builds it, and logs it.
 22. How much of a strategy's profit is just the market's direction? Would it make money in a year Bitcoin went nowhere,
     and does it beat random entries of the same side, in the same kinds of market (panel 2026-12-11: between half and
     all of our long strategies' since-2020 profit is the years Bitcoin rose)?
+23. Does the lab's own housekeeping undo its tests? When a slot is needed, what gets retired, and is it a finalist of
+    the hardest checks? Does one idea fill many slots (clones of one entry, several fixes of one parent) (panel
+    2026-12-12: the daily job retired 2-year finalists G5 and W120903 for idea-pipeline fixes, 4 of them fixes of MD1)?
+24. How many truly different entries have we tried, and of each entry's edge before costs, how much is left after
+    costs and after our own exits (panel 2026-12-12: +0.81% a trade at 24 hours before costs, +0.43% held 48 hours after
+    costs, +0.17% with our own exits; 23 of 36 90-day passers were one entry)?
 
 ## Rules
 - Every idea gets a line in lab/panel/ideas.json: id (P + date + number), idea, why it could work (who is forced

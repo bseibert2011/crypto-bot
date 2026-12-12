@@ -261,3 +261,9 @@
   touches; 3 of 4 periods up). SR1/SR2 descriptions updated; they stay for the edge and deep checks.
 - 2026-12-11: Brandon: the idea panel may change workflow schedule times on its own when the reason is clear (logged in
   its report and here); nothing else in workflows changes without him (docs/panel.md, Rules).
+- 2026-12-12 (idea panel): why don't we have more winners? 42% of 2-year failures had no edge before costs, 17% were
+  just the market's direction; 23 of 36 90-day passers were one entry. Fixes: 2-year finalists can no longer be retired
+  to make room (the daily job had retired G5 and W120903 for 90-day fixes; both restored), one idea-pipeline join per
+  parent a day (retired 3 of 4 MD1 fixes), rescues picked on period 1 and judged on unseen periods only (chosen_on
+  backfilled on 13 RS strategies), "beats random" skips seen periods, random twins trade at the strategy's rate under
+  "when"/mood gates, and Bitcoin-hedged results (P12100102 shorts, P12120101 momentum longs). New standing questions 23-24.

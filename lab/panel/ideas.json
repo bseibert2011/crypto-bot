@@ -239,7 +239,7 @@
    "data": "cached 15-minute candles before the 90-day window",
    "status": "proposed",
    "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days). Frozen addition 2026-12-12 (root-cause analyst + skeptic): an entry-only gate, shadow mode first. xs24 = coin's 24-hour return from the entry fill in the trade's direction minus the equal-weight 24-hour return of all other listed coins, before costs. Tries N = distinct entry fingerprints (family, entry settings, gates, chart; exits don't count) tested on any window overlapping the one judged, from an append-only ledger written by the test code. Gate: 20+ distinct entry days, day-clustered t >= max(3.0, z(1-0.05/N)), mean xs24 >= +0.40%. Validation on saved 2-year results: gate on periods 1-2, judge on period 3 with the H48 exit Bitcoin-hedged (P12100102 formula); rescues and ~fix versions left out (their rescue used period 3); passers counted by distinct entry. Success = 5+ distinct passing entries, passers' hedged H48 in period 3 > 0 and +0.30%/trade better than non-passers, passers' period-3 xs24 > 0 with day-clustered t >= 2. Fewer than 5 passers = inconclusive; one declared rerun at a bar of 2.5, both reported.",
-   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued. 2026-12-11: the skeptic folded the auditor's calibration test in here: run ~20 random-seed copies of Y and SR through the same 2-year rules with the same number of tries a real strategy gets (3 chart sizes, up to 2 rescues, H48), with and without costs, and raise the bar until under 5% of them pass. Queued; today's build first fixes the random twins it would rely on.",
+   "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued. 2026-12-11: the skeptic folded the auditor's calibration test in here: run ~20 random-seed copies of Y and SR through the same 2-year rules with the same number of tries a real strategy gets (3 chart sizes, up to 2 rescues, H48), with and without costs, and raise the bar until under 5% of them pass. Queued; today's build first fixes the random twins it would rely on. 2026-12-12: entry-only gate and try ledger frozen (rule above); not built yet. Today's build makes random twins trade at the strategy's rate under 'when'/mood gates, which the luck bar needs.",
    "added": "2026-12-09",
    "updated": "2026-12-12"
   },
@@ -259,9 +259,9 @@
    "idea": "Short winners with Bitcoin's move taken out: does picking the coin add anything, or is it just being short in a falling market?",
    "why": "W120903@4h (the only strategy that holds up over 2 years) moves -0.71x Bitcoin; 45 of 109 strategies in the 90-day test are shorts in a year Bitcoin fell 44%; random shorts lost 23% then made 9% in the two halves.",
    "data": "existing candles (BTC and coin), per-trade entry/exit times in the 2-year check",
-   "status": "proposed",
+   "status": "testing",
    "rule": "Frozen 2026-12-10: for every short trade, hedged % = trade % + beta x BTC % over the same hold - 0.2% x beta (cost of the BTC leg), beta = 30-day daily-return beta of the coin to BTC using only days before the entry day (20+ days, else 1.0), clipped 0.5-1.5. Computed after the fact on the 2-year check's trades for every short strategy and SR (random shorts). Passes if hedged results make money in 3 of 4 periods and beat SR hedged on average. Not built today (queued for the data builder plan).",
-   "result": "2026-12-12: extended to longs as P12120101 (same formula).",
+   "result": "2026-12-12: extended to longs as P12120101 (same formula). Built 2026-12-12 (bot/lab/hedge.py): the 2-year check now shows every short and SR hedged per period with this verdict; first numbers at its next run.",
    "added": "2026-12-10",
    "updated": "2026-12-12"
   },
@@ -425,7 +425,7 @@
    "data": "per-trade coin, entry and exit times of the H48 versions in the deep check (since 2020); BTC daily and 15-minute candles from Dec 2019",
    "status": "testing",
    "rule": "Frozen 2026-12-12 before any hedged number was seen: same formula as P12100102 with the sign for longs: hedged % = trade % - beta x BTC % over the same hold - 0.2% x beta; beta = 30-day daily-return beta of the coin to BTC from days before the entry day only (20+ days, else 1.0), clipped 0.5-1.5. Two declared tries: S120734-entry~H48 and RV261211108~H48 (nothing else). Judged on 2020-2024 only (2025-26 shown for information: H48 and W121103 were picked there). Passes only with all of: hedged mean > 0 in 4 of 5 years; beats hedged random longs held the same way (Y~H48, 50+ twin trades a year) by +0.30% a trade in 4 of 5 years; still > 0 with its best year removed; day-clustered t >= 2.7 (Bonferroni for ~12 momentum variants tried); 500+ trades. Anything less = failed.",
-   "result": "",
+   "result": "Built 2026-12-12 (bot/lab/hedge.py, deep check): judged at the next deep check.",
    "added": "2026-12-12",
    "updated": "2026-12-12"
   },

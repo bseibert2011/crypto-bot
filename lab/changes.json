@@ -2166,5 +2166,45 @@
   "name": "Short: daily downtrend, new 20-day low \u00b7 fix: trade only in a downtrend",
   "reason": "Passed the quick test after review (+9.3% in 90 days, 26 trades, profit factor 1.33); next: the 2-year check. Review round 1 of 'Short: daily downtrend, new 20-day low' (unknown): trade only in a downtrend. Bets on a fall when a coin closes at a new 20-day low below its 50-day average, Bitcoin not in an uptrend; holds up to 2 weeks.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "restored",
+  "id": "G5",
+  "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
+  "reason": "2-year check finalist (holds up on a bigger chart: G5@4h / W120903@4h) retired by mistake to make room for an idea-pipeline join picked on the 90 days; finalists now can't be retired to make room",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "restored",
+  "id": "W120903",
+  "name": "Short: weakest coins (bottom 15% by 7 days) \u00b7 only when S&P 500 today -0.0% or more",
+  "reason": "2-year check finalist (holds up on a bigger chart: G5@4h / W120903@4h) retired by mistake to make room for an idea-pipeline join picked on the 90 days; finalists now can't be retired to make room",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "retired",
+  "id": "RV26121211",
+  "name": "Contest rules, up market only \u00b7 fix: the exit its own trades liked best (target 3R, stop x2)",
+  "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "retired",
+  "id": "RV26121212",
+  "name": "Contest rules, up market only \u00b7 fix: sell at 2x the risk (fixed target)",
+  "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three",
+  "by": "Claude (idea panel)"
+ },
+ {
+  "at": "2026-12-12",
+  "action": "retired",
+  "id": "RV26121214",
+  "name": "Contest rules, up market only \u00b7 fix: read 1-hour candles",
+  "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three",
+  "by": "Claude (idea panel)"
  }
 ]

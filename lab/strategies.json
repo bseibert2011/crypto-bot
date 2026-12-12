@@ -3029,10 +3029,8 @@
    "about": "From Grok's 3-year test (big, fast flushes: a 3-day fall of 15%+ held for days, profit factor 1.88 on 277 unseen trades, but only break-even in its held-back year), written as our own rule. After a coin fell 15%+ over the last 3 finished days, buys the first up 15-minute candle while it is still within 6% of its 12-hour low. Stop 6 ATR (4-20%), sells at 2.5x the risk or after 4 days. Our 2-year check agrees bounce entries have a real edge, mostly in falling markets.",
    "origin": "grok",
    "added": "2026-12-09",
-   "status": "retired",
-   "long_check": true,
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
+   "status": "active",
+   "long_check": true
   },
   {
    "id": "BE1",
@@ -3221,7 +3219,7 @@
    "origin": "learned",
    "parent": "ST2",
    "added": "2026-12-09",
-   "status": "retired",
+   "status": "active",
    "about": "ST2, switched on only when S&P 500 today -0.0% or more. Learned on the first 60 days; on the unseen last 30 days its trades in that condition made $+868.36 vs $+354.64 for all its trades.",
    "past_test": {
     "return_pct": 10.62,
@@ -3229,9 +3227,7 @@
     "win_rate": 50.9,
     "profit_factor": 1.2,
     "max_drawdown_pct": -23.99
-   },
-   "retired_at": "2026-12-12",
-   "reason": "made room for a strategy the 2-year check rescued"
+   }
   },
   {
    "id": "S121015",
@@ -3315,7 +3311,12 @@
    "parent": "BE1@4h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: BE1@4h with one fix (only in chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: BE1@4h with one fix (only in chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "RS121002",
@@ -3348,7 +3349,12 @@
    "parent": "UC4",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09T19:15:00Z",
+    "to": "2025-12-09T19:00:00Z"
+   }
   },
   {
    "id": "RS121003",
@@ -3565,7 +3571,12 @@
    "parent": "UC4",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: UC4 with one fix (exit: target 3R, stop x2), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09T19:15:00Z",
+    "to": "2025-12-09T19:00:00Z"
+   }
   },
   {
    "id": "G6",
@@ -3781,7 +3792,12 @@
    "parent": "N120816",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: N120816 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: N120816 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "RS121006",
@@ -3820,7 +3836,12 @@
    "parent": "S121015",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: S121015 with one fix (only in up / chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: S121015 with one fix (only in up / chop markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "LV1",
@@ -4276,7 +4297,12 @@
    "parent": "S120720@4h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: S120720@4h with one fix (exit: target 3R, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09T19:15:00Z",
+    "to": "2025-12-09T19:00:00Z"
+   }
   },
   {
    "id": "W121006",
@@ -4411,7 +4437,12 @@
    "parent": "W121002@1h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: W121002@1h with one fix (exit: target 3R), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W121002@1h with one fix (exit: target 3R), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "RS121009",
@@ -4447,7 +4478,12 @@
    "parent": "W120901@1h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: W120901@1h with one fix (only in chop / up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W120901@1h with one fix (only in chop / up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "RS121010",
@@ -4479,7 +4515,12 @@
    "parent": "W120901@1h",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: W120901@1h with one fix (exit: hold 24h, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W120901@1h with one fix (exit: hold 24h, stop x1.5), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "RS121011",
@@ -4504,7 +4545,12 @@
    "parent": "X121003",
    "added": "2026-12-10",
    "status": "active",
-   "about": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: X121003 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-09",
+    "to": "2025-12-10"
+   }
   },
   {
    "id": "LV11",
@@ -4896,7 +4942,12 @@
    "parent": "W120903@1h",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Rescued by the 2-year check: W120903@1h with one fix (only in up / down markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W120903@1h with one fix (only in up / down markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-10T21:15:00Z",
+    "to": "2025-12-10T21:00:00Z"
+   }
   },
   {
    "id": "RS121102",
@@ -4922,7 +4973,12 @@
    "parent": "X121003@1h",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Rescued by the 2-year check: X121003@1h with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: X121003@1h with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-10T21:15:00Z",
+    "to": "2025-12-10T21:00:00Z"
+   }
   },
   {
    "id": "RS121103",
@@ -5163,7 +5219,12 @@
    "parent": "W121006",
    "added": "2026-12-11",
    "status": "active",
-   "about": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on."
+   "about": "Rescued by the 2-year check: W121006 with one fix (only in up markets), chosen on its first year of prices, that also made money on the second year it wasn't chosen on.",
+   "chosen_on": {
+    "by": "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)",
+    "from": "2024-12-10",
+    "to": "2025-12-11"
+   }
   },
   {
    "id": "RS121105",
@@ -6674,7 +6735,7 @@
    "about": "Passed the quick test after review (+11.8% in 90 days, 42 trades, profit factor 1.3); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): the exit its own trades liked best (target 3R, stop x2). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
    "origin": "review",
    "added": "2026-12-12",
-   "status": "active",
+   "status": "retired",
    "root": "MD1",
    "round": 1,
    "long_check": true,
@@ -6685,7 +6746,9 @@
     "win_rate": 38.1,
     "profit_factor": 1.3,
     "max_drawdown_pct": -19.82
-   }
+   },
+   "retired_at": "2026-12-12",
+   "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three"
   },
   {
    "id": "RV26121212",
@@ -6704,7 +6767,7 @@
    "about": "Passed the quick test after review (+25.3% in 90 days, 48 trades, profit factor 1.7); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): sell at 2x the risk (fixed target). The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
    "origin": "review",
    "added": "2026-12-12",
-   "status": "active",
+   "status": "retired",
    "root": "MD1",
    "round": 1,
    "long_check": true,
@@ -6715,7 +6778,9 @@
     "win_rate": 52.1,
     "profit_factor": 1.7,
     "max_drawdown_pct": -10.07
-   }
+   },
+   "retired_at": "2026-12-12",
+   "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three"
   },
   {
    "id": "RV26121213",
@@ -6774,7 +6839,7 @@
    "about": "Passed the quick test after review (+18.1% in 90 days, 45 trades, profit factor 1.53); next: the 2-year check. Review round 1 of 'Contest rules, up market only' (exits or costs): read 1-hour candles. The contest bot's rules, but only opens trades while Bitcoin is 3%+ above its 50-day average.",
    "origin": "review",
    "added": "2026-12-12",
-   "status": "active",
+   "status": "retired",
    "root": "MD1",
    "round": 1,
    "long_check": true,
@@ -6785,7 +6850,9 @@
     "win_rate": 35.6,
     "profit_factor": 1.53,
     "max_drawdown_pct": -14.72
-   }
+   },
+   "retired_at": "2026-12-12",
+   "reason": "one idea-pipeline join per idea a day: kept the best MD1 fix (RV26121213), retired the other three"
   },
   {
    "id": "RV26121219",

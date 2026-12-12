@@ -32,7 +32,7 @@ from bot.lab.backtest import WARMUP_DAYS, fetch_history, run_parallel
 from bot.lab.engine import iso, parse
 from bot.lab.manage import _rounded
 from bot.lab.variants import load
-from bot.lab import regime, scorecard
+from bot.lab import hedge, regime, scorecard
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PERIODS = 4
@@ -168,10 +168,60 @@ def in_sample(per, chosen):
     periods left to judge it on (Brandon/panel G1, 2026-12-11)."""
     if not chosen or not chosen.get("from") or not chosen.get("to"):
         return per
-    a, z = chosen["from"], chosen["to"] + "T23:59:59Z"
+    a, z = chosen["from"], _end(chosen["to"])
     for c in per:
         c["in_sample"] = c["from"] < z and c["to"] > a
     return [c for c in per if not c["in_sample"]]
+
+
+def _end(to):
+    """A chosen_on "to" as a comparable end: a day (YYYY-MM-DD) means its last second; a full time stays as it is."""
+    return to if "T" in to else to + "T23:59:59Z"
+
+
+def widen(chosen, a, z, by):
+    """chosen_on covering both `chosen` (or None) and the window a..z (rescues: the parent's window plus the period
+    the fix was picked on)."""
+    if not chosen or not chosen.get("from") or not chosen.get("to"):
+        return {"by": by, "from": a, "to": z}
+    return {"by": f"{chosen.get('by')} + {by}", "from": min(chosen["from"], a), "to": max(chosen["to"], z, key=_end)}
+
+
+def backfill_chosen_on(doc, runs=()):
+    """One-off, idempotent (panel 2026-12-12): rescues that joined before rescue fixes carried "chosen_on" (active RS
+    strategies) had their fix picked on periods 1-2 of the 2-year run that rescued them. Sets chosen_on to those two
+    periods: from a run in `runs` (2-year results.json docs from days before it joined) whose rescue list has it, else
+    estimated from the day it joined (that run ended on it or the day before: joined - 731 days to joined - 365 days).
+    Chart-size joins ("with one fix (4-hour chart)") were picked on all four periods: left as they are, listed for the
+    chair. Skips any strategy whose chosen_on already names a rescue fix. Returns [(id, chosen_on or None, how)]."""
+    import re
+    from datetime import date
+    out = []
+    for s in doc.get("strategies", []):
+        if s.get("status", "active") != "active" or not s["id"].startswith("RS") or s.get("origin") != "rescue":
+            continue
+        if "rescue" in ((s.get("chosen_on") or {}).get("by") or ""):
+            continue
+        if re.search(r"\(\d+-hour chart\)", s.get("about", "")):
+            out.append((s["id"], None, "chart-size join (held up on all 4 periods): not set"))
+            continue
+        found = None
+        for r in sorted(runs, key=lambda r: r.get("at") or ""):
+            if (r.get("at") or "9")[:10] >= s.get("added", ""):
+                continue
+            for x in r.get("rescue", []):
+                if x.get("rescued") and (x.get("strategy") or {}).get("name") == s["name"] and len(x.get("periods") or []) >= 2:
+                    found = (r, x)
+        if found:
+            per = found[1]["periods"]
+            a, z, how = per[0]["from"], per[1]["to"], f"periods 1-2 of the 2-year run of {found[0]['at']}"
+        else:
+            d = date.fromisoformat(s["added"])
+            a, z = (d - timedelta(days=731)).isoformat(), (d - timedelta(days=365)).isoformat()
+            how = f"estimated from the day it joined ({s['added']})"
+        s["chosen_on"] = widen(s.get("chosen_on"), a, z, "2-year rescue fix, periods 1-2 (backfilled 2026-12-12)")
+        out.append((s["id"], s["chosen_on"], how))
+    return out
 
 
 def without_best(per):
@@ -329,10 +379,11 @@ def tradable(s, symbols, base_p=None):
             and (p.get("venue") != "cb_futures" or venue.listed(c))]
 
 
-def twin_looks(s, days_by_coin, states=None, base_p=None):
+def twin_looks(s, days_by_coin, states=None, base_p=None, samples=None):
     """How many times the engine lets this strategy look for an entry: one look per tradable coin per 15-minute step
-    on days the coin has candles, only on days in its market states ("states") and in its trading hours. Not
-    counted: "when", "regime" and the family's own gates (the twin's saved trade count shows what's left)."""
+    on days the coin has candles, only on days in its market states ("states") and in its trading hours, and (with
+    samples from gate_samples()) only the share of those looks where its "when" condition and market moods ("regime")
+    let it trade (panel 2026-12-12: W121103's twin made 103 trades to its 247). Not counted: the family's own gates."""
     from bot.lab.sessions import SESSIONS
     st = s.get("set") or {}
     ok = None if not st.get("states") else {d for d, x in (states or {}).items() if x in st["states"]}
@@ -340,7 +391,81 @@ def twin_looks(s, days_by_coin, states=None, base_p=None):
     days = sum(len(d if ok is None else d & ok) for c, d in days_by_coin.items() if c in can)
     hrs = st.get("hours")
     share = 1.0 if not hrs else sum(b - a for k, _, a, b in SESSIONS if k in hrs) / 24
-    return days * 1440 / STEP_MIN * share
+    gate = 1.0 if samples is None else gate_share(s, samples, states, base_p)
+    return days * 1440 / STEP_MIN * share * gate
+
+
+GATE_SAMPLES = 20000         # looks sampled per chart size to measure how often a "when"/"regime" gate is open
+
+
+def has_gate(s):
+    """True when a "when" condition or market moods ("regime") switch the strategy's looks on and off."""
+    st = s.get("set") or {}
+    return bool(st.get("when") or st.get("regime"))
+
+
+def gate_samples(bars, timeline, start, end, charts=(15,), n=GATE_SAMPLES):
+    """What the engine sees at evenly spaced looks in [start, end) (about n per chart size): {chart: [(coin, moment,
+    features, Bitcoin's mood)]}. Same inputs as engine.step: the coin's finished candles at that moment (on a 1-hour or
+    4-hour chart: its finished candles plus the forming one, as chart_view builds them), Bitcoin's 4-hour change from
+    finished candles, and the market context known then (timeline.ctx). Nothing from after the moment."""
+    import bisect
+    from bot.lab.backtest import Coin
+    from bot.lab.context import regime as regime_of
+    from bot.lab.moves import features
+    step = timedelta(minutes=STEP_MIN)
+    a, z = iso(start), iso(end)
+    total = sum(1 for v in bars.values() for x in v if a <= x["t"] < z)
+    every = max(1, total // max(n, 1))
+    btc = bars.get("BTC/USD") or []
+    bt, bc = [parse(x["t"]) for x in btc], [x["c"] for x in btc]
+    moods, out = {}, {ch: [] for ch in charts}
+    for sym, v in sorted(bars.items()):
+        if not v:
+            continue
+        coin = Coin(v, step) if any(ch != 15 for ch in charts) else None      # bigger charts only
+        for i in range(0, len(v), every):
+            now = parse(v[i]["t"]) + step                   # candle i has just finished: the engine looks now
+            if not (start <= now < end):
+                continue
+            if coin:
+                coin.advance(now)
+            j = bisect.bisect_right(bt, now - step) - 1     # Bitcoin's last finished candle
+            b4 = bc[j] / bc[j - 16] - 1 if j >= 16 and bc[j - 16] else None
+            ctx = timeline.ctx(sym, now) if timeline else None
+            if now not in moods:
+                moods[now] = regime_of(((timeline.ctx("BTC/USD", now) if timeline and btc else None) or {}).get("btc_regime"))
+            for ch in charts:
+                if ch == 15:                                # the last 60 finished candles, as the engine's window
+                    w, frac = v[max(0, i - 59):i + 1], 1.0
+                else:
+                    w, frac = coin.chart(now, ch, 60)
+                out[ch].append((sym, now, features(w, frac, b4, ctx) if w else None, moods[now]))
+    return out
+
+
+def gate_share(s, samples, states=None, base_p=None):
+    """The share of this strategy's looks (tradable coins, its market states and hours) where its "when" condition and
+    market moods let it trade, from gate_samples() (1.0 without a gate or without samples)."""
+    from bot.lab.sessions import hours_ok
+    st = s.get("set") or {}
+    when, moods = st.get("when"), st.get("regime")
+    if not when and not moods:
+        return 1.0
+    pool = samples.get(st.get("chart", 15)) or samples.get(15) or []
+    can = set(tradable(s, sorted({x[0] for x in pool}), base_p))
+    ok = None if not st.get("states") else {d for d, x in (states or {}).items() if x in st["states"]}
+    seen = opened = 0
+    for sym, now, f, mood in pool:
+        if sym not in can or (ok is not None and now.strftime("%Y-%m-%d") not in ok) or not hours_ok(now, st.get("hours")):
+            continue
+        seen += 1
+        if moods and mood not in moods:
+            continue
+        if when and not (f and all(f.get(k) is not None and lo <= f[k] < hi for k, lo, hi in when)):
+            continue
+        opened += 1
+    return opened / seen if seen else 1.0
 
 
 def twins(s, n_trades, n_coins=None, days=None, looks=None):
@@ -369,24 +494,29 @@ def per_trade(trs):
     return round(sum(xs) / len(xs) * 100, 2) if xs else None
 
 
-def edge_verdict(own, rand, own_per, rand_per, hours, rand_n=None):
-    """own/rand: per-trade % over all periods; own_per/rand_per: per period; hours: per-trade % of the other hours.
+def edge_verdict(own, rand, own_per, rand_per, hours, rand_n=None, skip=None):
+    """own/rand: per-trade % over the judged periods; own_per/rand_per: per period; hours: per-trade % of the other hours.
     rand_n: the random twin's closed trades per period (None: all judged); a period where the twin closed fewer than
-    TWIN_MIN isn't judged for "beats random" (panel G3, 2026-12-11)."""
+    TWIN_MIN isn't judged for "beats random" (panel G3, 2026-12-11). skip: per period, True when it overlaps the 90-day
+    test or the strategy's chosen_on window: not judged either, like holds() (panel 2026-12-12)."""
     if own is None or rand is None or (rand_n is not None and sum(rand_n) < TWIN_MIN):
         return "not enough trades to compare"
-    ok = [rand_n is None or (k < len(rand_n) and rand_n[k] >= TWIN_MIN) for k in range(len(own_per))]
+    sk = [bool(skip and k < len(skip) and skip[k]) for k in range(len(own_per))]
+    few = [not sk[k] and rand_n is not None and not (k < len(rand_n) and rand_n[k] >= TWIN_MIN) for k in range(len(own_per))]
+    ok = [not a and not b for a, b in zip(sk, few)]
     pairs = [(a, b) for (a, b), j in zip(zip(own_per, rand_per), ok) if j and a is not None and b is not None]
     beats, nj = sum(1 for a, b in pairs if a > b), len(pairs)
+    why_not = ", ".join(x for x in ((f"{sum(sk)} in-sample or in the 90-day test" if any(sk) else ""),
+                                    (f"{sum(few)} with under {TWIN_MIN} random trades" if any(few) else "")) if x)
     msg = []
     if own <= 0:
         msg.append(f"loses {own:+.2f}% a trade here (random entries with the same exit: {rand:+.2f}%)")
     elif own - rand >= EDGE_MARGIN and nj >= 2 and beats >= nj - 1:
         msg.append(f"the entry adds {own - rand:+.2f}% a trade over random entries with the same exit (better in {beats} of {nj} periods"
-                   + (")" if nj == len(own_per) else f" judged; {len(own_per) - nj} with under {TWIN_MIN} random trades not judged)"))
+                   + (")" if nj == len(own_per) else f" judged; {why_not or 'others without trades'} not judged)"))
     elif own - rand >= EDGE_MARGIN and nj < 2:
-        msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but the random "
-                   f"twin made {TWIN_MIN}+ trades in only {nj} of {len(own_per)} periods: not judged")
+        msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but only {nj} of "
+                   f"{len(own_per)} periods can be judged ({why_not or 'no trades'}): not judged")
     elif own - rand >= EDGE_MARGIN:          # wording fixed 2026-12-10: it does beat random on average, just not steadily
         msg.append(f"beats random entries with the same exit on average ({own:+.2f}% vs {rand:+.2f}% a trade) but only in "
                    f"{beats} of {nj} periods: not steady enough to call an edge")
@@ -452,6 +582,10 @@ def _menu(results):
     return {n: a[0] / a[1] for n, a in acc.items() if a[1]}, (own[0] / own[1] if own[1] else None)
 
 
+RESCUE_LEARN = (0,)          # rescue fixes are picked on period 1 only (panel 2026-12-12: periods 1-2 left period 2 judged
+                             # on the data its fix was picked on, and period 4 overlaps the 90-day test)
+
+
 def diagnose(sid, per_results, per_trades, base_gross, learn=(0, 1), base_up=None, side="long"):
     """Why it doesn't work: costs vs direction, exits, and which market. Returns (plain text, fixes chosen on the
     learn periods only)."""
@@ -498,7 +632,7 @@ def diagnose(sid, per_results, per_trades, base_gross, learn=(0, 1), base_up=Non
         best = max(menu, key=menu.get)
         if menu[best] > own + 0.1:
             words.append(f"exit: '{best}' would have averaged {menu[best]:+.2f}% a trade vs {own:+.2f}% with its own exits "
-                         "(periods 1-2)")
+                         f"(period{'s' if len(learn) > 1 else ''} {'-'.join(str(i + 1) for i in learn)})")
     # fixes, chosen on the learn periods only
     lm = sorted(((m, x) for m, x in moods.items() if m in ("up", "down", "chop") and x[1] >= 20 and x[0] > 0),
                 key=lambda kv: -kv[1][0])
@@ -517,6 +651,57 @@ def diagnose(sid, per_results, per_trades, base_gross, learn=(0, 1), base_up=Non
         fixes.append(("entry", {"entry_order": "limit", "limit_offset": 0.005, "limit_wait_min": 60},
                       "entry: wait for a 0.5% cheaper price (up to 1 h)"))
     return "; ".join(words) or "not enough data", fixes
+
+
+def hedge_table(variants, per_res, prices):
+    """P12100102 (frozen 2026-12-10): every short strategy's trades and random shorts' (SR) with Bitcoin's move taken
+    out (bot/lab/hedge.py), per period, and the idea's verdict: hedged makes money in 3 of 4 periods and beats SR hedged
+    on average. Per-trade rows stay in memory; only these summaries are saved."""
+    shorts = [v for v in variants if not v.get("slow_of") and (v["id"] == "SR" or (v.get("set") or {}).get("side") == "short")]
+    per = {v["id"]: [hedge.rows(pr["trades"].get(v["id"], []), prices) for pr in per_res] for v in shorts}
+    yard = hedge.mean(sum(per["SR"], [])) if "SR" in per else None
+    out = []
+    for v in shorts:
+        ps = per[v["id"]]
+        allr = sum(ps, [])
+        if not allr and v["id"] != "SR":            # never traded here (or only Bitcoin): nothing to show
+            continue
+        out.append({"id": v["id"], "name": v["name"], **hedge.summary(allr), "periods": [hedge.summary(p) for p in ps],
+                    "verdict": "yardstick (random shorts)" if v["id"] == "SR" else
+                    hedge.short_verdict([hedge.mean(p) for p in ps], hedge.mean(allr), yard)})
+    out.sort(key=lambda r: (r["id"] != "SR", -(r["hedged"] if r["hedged"] is not None else -999)))
+    return out
+
+
+def hedge_lines(rows):
+    """README section for hedge_table()."""
+    if not rows:
+        return []
+    pc = lambda v: "—" if v is None else f"{v:+.2f}%"
+    lines = ["", "## Shorts with Bitcoin's move taken out (idea P12100102)", "",
+             "Every short strategy's trades (and random shorts, SR) as if each had been hedged with Bitcoin: hedged % = "
+             "trade % + beta x Bitcoin's % over the same hold - 0.2% x beta (the Bitcoin leg's cost); beta = the coin's "
+             "30-day beta to Bitcoin from daily returns before the entry day (20+ days, else 1.0), clipped to 0.5-1.5. "
+             "Bitcoin's own trades are left out (hedged with itself only the cost would remain). Rule frozen 2026-12-10 "
+             "before any hedged number was seen (lab/panel/ideas.json): passes if hedged makes money in 3 of 4 periods "
+             "and beats SR hedged on average a trade. A short that only made money because the market fell loses here.", "",
+             "| Strategy | Hedged a trade | Before hedging | Bitcoin over the hold | Beta | Trades | "
+             + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Verdict |", "|---" * (7 + PERIODS) + "|"]
+    for r in rows:
+        per = " | ".join(f"{pc(c['hedged'])} ({c['n']})" for c in r["periods"])
+        lines.append(f"| {r['id']}. {r['name'][:60]} | {pc(r['hedged'])} | {pc(r['trade'])} | {pc(r['btc'])} | "
+                     f"{'—' if r['beta'] is None else r['beta']} | {r['n']} | {per} | {r['verdict']} |")
+    return lines
+
+
+def rescue_verdict(per, pf, closed, chosen):
+    """A fix rescues its strategy when the fixed version passes holds() (periods inside its chosen_on, i.e. the period
+    the fix was picked on, left out) AND makes money on average over the periods it traded in that are neither in that
+    window nor in the 90-day test (panel 2026-12-12: "later" used to be periods 3-4, and period 4 overlaps the 90 days).
+    Returns (holds() result, rescued)."""
+    h = holds(per, pf, closed, chosen)
+    later = [c["return_pct"] for c in per if c["n"] >= SAT_OUT and not c.get("in_sample") and not c.get("overlaps_90d")]
+    return h, h["holds_up"] and bool(later) and sum(later) / len(later) > 0
 
 
 def write(out, folder):
@@ -564,13 +749,14 @@ def write(out, folder):
         lines += [f"- **{r['id']}**: {r['why']}." for r in why]
     if out.get("rescue"):
         lines += ["", "## Rescue attempts", "",
-                  "One fix per strategy, chosen on periods 1-2 only (market filter, exit or flip). Rescued only if the fixed "
-                  "version passes the full rule above AND makes money on average in periods 3-4, which the fix wasn't "
-                  "chosen on. Rescued versions join the lab.", "",
+                  "One fix per strategy, chosen on period 1 only (market filter, exit or flip; until 2026-12-12 periods "
+                  "1-2). Period 1 is then the fix's chosen_on (in-sample, left out). Rescued only if the fixed version passes "
+                  "the full rule above AND makes money on average in the later periods that don't overlap the 90-day test "
+                  "(periods 2-3). Rescued versions join the lab.", "",
                   "| Strategy | Fix | Average per 6 months | Trades | Profit factor | "
                   + " | ".join(f"Period {k + 1}" for k in range(PERIODS)) + " | Rescued |", "|---" * (5 + PERIODS) + "|"]
         for x in out["rescue"]:
-            per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']})" for c in x["periods"])
+            per = " | ".join(f"{c['return_pct']:+.1f}% ({c['n']}){' in-sample' if c.get('in_sample') else ''}" for c in x["periods"])
             lines.append(f"| {x['parent']} | {x['fix']} | {x['avg_period_return_pct']:+.1f}% | {x['closed']} | "
                          f"{x.get('profit_factor')} | {per} | {'**yes**' if x['rescued'] else 'no'} |")
     if any(r.get("regimes") for r in out["results"]):
@@ -588,7 +774,11 @@ def write(out, folder):
         lines += ["", "## Is it the entry, or just the exit and the market?", "",
                   "Every strategy that holds up or was rescued, re-run next to twins with the same coins, side and exit: "
                   "random entries at about the same rate and, for a time-of-day rule, the same rule at other hours. A real "
-                  f"entry edge beats random entries by {EDGE_MARGIN}%+ a trade in most periods. Beta: how much its daily "
+                  f"entry edge beats random entries by {EDGE_MARGIN}%+ a trade in most periods. Only unseen periods are "
+                  "judged (since 2026-12-12): periods overlapping the 90-day test or the data a strategy or its fix was "
+                  "picked on are shown as \"seen, not judged\" and left out of the per-trade averages too. Random twins of "
+                  "a strategy with a \"when\" condition or market moods get their chance per look only from the looks where "
+                  "that gate is open (measured on the same context the engine reads). Beta: how much its daily "
                   "results follow Bitcoin (-1 = a plain Bitcoin short).", "",
                   "Costs doubled: the same strategy with fees, slippage and funding all doubled (live results usually come in "
                   "30-50% below tests; a real edge needs that cushion).", "",
@@ -596,8 +786,10 @@ def write(out, folder):
                   "|---|---|---|---|---|---|---|---|"]
         for e in out["edge_check"]:
             rn = e.get("random_periods_n") or [None] * len(e["own_periods"])
+            sk = e.get("skipped_periods") or [False] * len(e["own_periods"])
             per = ", ".join(f"{pc(a)} / {pc(b)}" + ("" if n is None else f" ({n}{'' if n >= TWIN_MIN else ', not judged'})")
-                            for a, b, n in zip(e["own_periods"], e["random_periods"], rn))
+                            + (" (seen, not judged)" if k else "")
+                            for a, b, n, k in zip(e["own_periods"], e["random_periods"], rn, sk))
             hrs = ", ".join(f"{k.split('at ')[-1]}: {pc(v)}" for k, v in e["hours"].items()) or "—"
             lines.append(f"| {e['id']}. {e['name'][:60]} | {pc(e['own'])} | {pc(e['random'])}"
                          f"{'' if e.get('random_n') is None else ' (' + str(e['random_n']) + ' trades)'} | {per} | {hrs} | "
@@ -620,6 +812,7 @@ def write(out, folder):
             per = ", ".join(f"{pc(a)} / {pc(b)}" for a, b in zip(x["h48_periods"], x["random_periods"]))
             lines.append(f"| {x['id']}. {x['name'][:60]} | {pc(x['own'])} | {pc(x['own_unseen'])} | {pc(x['h48'])} | "
                          f"{pc(x['h48_unseen'])} | {x['trades']} | {pc(x['random'])} / {pc(x['random_unseen'])} | {per} |")
+    lines += hedge_lines(out.get("hedged") or [])
     if out.get("not_checked"):
         lines += ["", "Can't be checked here (not failed): " + "; ".join(f"{x['id']} ({x['why']})" for x in out["not_checked"]) + "."]
     if out.get("costly_coins"):
@@ -639,8 +832,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=730)
     ap.add_argument("--top", type=int, default=12)
+    ap.add_argument("--backfill-chosen-on", action="store_true",
+                    help="one-off: set chosen_on on active rescues (RS) in lab/strategies.json, then exit (no check)")
     a = ap.parse_args()
     lab = ROOT / "lab"
+    if a.backfill_chosen_on:
+        runs = []
+        try:                              # every committed 2-year run (a shallow clone only has the latest)
+            log = subprocess.run(["git", "log", "--format=%H", "--", "lab/longcheck/results.json"], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=60).stdout.split()
+            for h in log:
+                txt = subprocess.run(["git", "show", f"{h}:lab/longcheck/results.json"], cwd=ROOT, capture_output=True,
+                                     text=True, timeout=60).stdout
+                try:
+                    runs.append(json.loads(txt))
+                except ValueError:
+                    pass
+        except (OSError, subprocess.SubprocessError):
+            pass
+        path = lab / "strategies.json"
+        doc = json.loads(path.read_text())
+        done = backfill_chosen_on(doc, runs)
+        for sid, c, how in done:
+            print(f"  {sid}: {c} ({how})", flush=True)
+        if any(c for _, c, _ in done):
+            path.write_text(json.dumps(doc, indent=1))
+        print(f"backfill: {sum(1 for _, c, _ in done if c)} set, {len(runs)} 2-year runs read", flush=True)
+        return 0
     doc = load()
     try:
         past = json.loads((lab / "backtest" / "results.json").read_text())["results"]
@@ -732,8 +950,8 @@ def main():
         res_v = [{x["id"]: x for x in pr["results"]}.get(r["id"]) for pr in per_res]
         side = by_id[r["id"]].get("set", {}).get("side", "long")
         base, base_up = yard["short" if side == "short" else "long"]
-        r["why"], fixes = diagnose(r["id"], res_v, [pr["trades"].get(r["id"], []) for pr in per_res], base, base_up=base_up,
-                                   side=side)
+        r["why"], fixes = diagnose(r["id"], res_v, [pr["trades"].get(r["id"], []) for pr in per_res], base,
+                                   learn=RESCUE_LEARN, base_up=base_up, side=side)
         if r["holds_up"] or r["id"] in CONTROLS or r["status"] != "fails":
             continue
         for kind, fix, label in fixes[:2]:
@@ -744,8 +962,11 @@ def main():
                 extra = exitlab.settings_for(fix, params_for(s0, base_p))
             else:
                 extra = fix
+            picked = [per_res[i] for i in RESCUE_LEARN]           # the fix was picked here: never judged on it
             rescue.append({**s0, "id": f"{s0['id']}~{kind}", "name": f"{s0['name']} · {label}", "parent": s0["id"],
-                           "fix": label, "set": {**s0.get("set", {}), **extra}})
+                           "fix": label, "set": {**s0.get("set", {}), **extra},
+                           "chosen_on": widen(s0.get("chosen_on"), picked[0]["from"], picked[-1]["to"],
+                                              "2-year rescue fix")})
     rescue = rescue[:RESCUE_MAX]
     rescued_rows = []
     if rescue:
@@ -764,9 +985,7 @@ def main():
             for c, o in zip(per, overlaps(per, window)):
                 c["overlaps_90d"] = o
             pf, n = pooled([pr["trades"][v["id"]] for pr in rp])
-            h = holds(per, pf, n, v.get("chosen_on"))
-            later = [c["return_pct"] for c in per[2:] if c["n"] >= SAT_OUT and not c.get("in_sample")]
-            ok = h["holds_up"] and bool(later) and sum(later) / len(later) > 0
+            h, ok = rescue_verdict(per, pf, n, v.get("chosen_on"))
             rescued_rows.append({"id": v["id"], "parent": v["parent"], "fix": v["fix"], "periods": per, "closed": n,
                                  "profit_factor": pf, "avg_period_return_pct": round(sum(c["return_pct"] for c in per) / PERIODS, 1),
                                  **h, "rescued": ok, "strategy": {k: v[k] for k in ("id", "name", "family", "check_every", "set", "parent", "fix", "chosen_on") if k in v}})
@@ -777,7 +996,10 @@ def main():
     if cands:
         n_of = {r["id"]: r["closed"] for r in rows} | {x["id"]: x["closed"] for x in rescued_rows}
         days_by = coin_days(bars, first, end)
-        tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), looks=twin_looks(c, days_by, reg, base_p))]
+        gs = None
+        if any(has_gate(c) for c in cands):        # how often each "when"/mood gate is open, for the twins' rate
+            gs = gate_samples(bars, timeline, first, end, sorted({c.get("set", {}).get("chart", 15) for c in cands if has_gate(c)}))
+        tw = [t for c in cands for t in twins(c, n_of.get(c["id"], 50), looks=twin_looks(c, days_by, reg, base_p, gs))]
         tw += [{**c, "id": f"{c['id']}~2xcost", "name": f"{c['name']} · costs doubled", "twin_of": c["id"],
                 "twin": "costs doubled", "family": c["family"], "set": {**c.get("set", {}), "cost_x": 2.0}} for c in cands]
         print(f"edge check: {len(cands)} winners, {len(tw)} twins", flush=True)
@@ -786,12 +1008,16 @@ def main():
             p0, p1 = first + span * k, first + span * (k + 1)
             ep.append(run_parallel(slice_bars(bars, p0 - timedelta(days=WARMUP_DAYS), p1), base_p, cands + tw,
                                    timeline=timeline, candle=timedelta(minutes=15), warmup_days=WARMUP_DAYS, states=reg))
+        unjudged = {x["id"]: [bool(c.get("overlaps_90d") or c.get("in_sample")) for c in x["periods"]]
+                    for x in rows + rescued_rows}
         for c in cands:
             trs = lambda vid: [pr["trades"].get(vid, []) for pr in ep]
             own_per, rid = [per_trade(t) for t in trs(c["id"])], f"{c['id']}~random"
             rand_per = [per_trade(t) for t in trs(rid)]
             rand_n = [closed_n(t) for t in trs(rid)]
-            own, rand = per_trade(sum(trs(c["id"]), [])), per_trade(sum(trs(rid), []))
+            skip = unjudged.get(c["id"]) or [False] * len(ep)
+            judged = lambda vid: sum((t for t, s in zip(trs(vid), skip) if not s), [])
+            own, rand = per_trade(judged(c["id"])), per_trade(judged(rid))
             hrs = [t for t in tw if t["twin_of"] == c["id"] and t["family"] != "random" and t["twin"] != "costs doubled"]
             dbl = [pr["results"] for pr in ep]
             dbl = [({x["id"]: x for x in res}.get(f"{c['id']}~2xcost") or {}).get("return_pct") for res in dbl]
@@ -805,13 +1031,14 @@ def main():
                               "beta_btc": round(sum(betas) / len(betas), 2) if betas else None,
                               "double_cost_avg": round(sum(dbl) / len(dbl), 1) if dbl else None,
                               "double_cost_per_trade": per_trade(sum(trs(f"{c['id']}~2xcost"), [])),
-                              "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()), rand_n)})
+                              "skipped_periods": skip,
+                              "verdict": edge_verdict(own, rand, own_per, rand_per, list(hours.values()), rand_n, skip)})
     out = {"at": iso(datetime.now(timezone.utc)), "from": per_res[0]["from"], "to": per_res[-1]["to"], "days": a.days,
            "coins": per_res[-1]["coins"], "n_coins": len(bars), "coin_list": sorted(bars),
            "n_listed": len(tradable({"id": "_", "set": {}}, sorted(bars), base_p)), "venue": venue.info(),
            "costly_coins": costly(sorted(bars)), "commit": code_commit(), "window_90d": list(window) if window else None,
            "not_checked": [{"id": s["id"], "name": s["name"], "why": why} for s, why in skipped], "results": rows,
-           "rescue": rescued_rows, "edge_check": edge_rows,
+           "rescue": rescued_rows, "edge_check": edge_rows, "hedged": hedge_table(variants, per_res, hedge.Prices(bars)),
            "slow_exit": slow_exit_table(variants, per_res, [not o for o in overlaps(
                [{"from": pr["from"], "to": pr["to"]} for pr in per_res], window)])}
     write(out, lab / "longcheck")

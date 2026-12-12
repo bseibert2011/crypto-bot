@@ -884,8 +884,8 @@ def autopsy(r, past):
 
 
 def rescued_from_longcheck(doc, today, taken):
-    """Strategies the 2-year check rescued (a fix chosen on its first year that also held up on the second): they
-    join the lab as new strategies."""
+    """Strategies the 2-year check rescued (a fix chosen on its first 6-month period that also held up on the later
+    unseen ones), and chart sizes that held up with a real entry edge: they join the lab as new strategies."""
     try:
         got = json.loads((ROOT / "lab" / "longcheck" / "rescued.json").read_text())
     except (OSError, ValueError):
@@ -899,8 +899,11 @@ def rescued_from_longcheck(doc, today, taken):
         taken.add(sid)
         out.append({"id": sid, "name": s["name"], "family": s["family"], "check_every": s["check_every"], "set": s["set"],
                     "origin": "rescue", "parent": s.get("parent"), "added": today, "status": "active",
-                    "about": f"Rescued by the 2-year check: {s.get('parent')} with one fix ({s.get('fix')}), chosen on its first "
-                             "year of prices, that also made money on the second year it wasn't chosen on."})
+                    "about": f"Rescued by the 2-year check: {s.get('parent')} with one fix ({s.get('fix')}), " + (
+                        "which held up over the 2 years and whose entry beat random entries with the same exit."
+                        if str(s.get("fix", "")).endswith("chart") else
+                        "picked on its first 6 months of prices, that also made money in the later periods it wasn't "
+                        "picked on (outside the 90-day test).")})
         if s.get("chosen_on"):            # picked on past data: only the years outside that window judge it (G1)
             out[-1]["chosen_on"] = s["chosen_on"]
     return out
@@ -929,10 +932,37 @@ def protected(strategies, today):
     return {s["id"] for s in young[:LIVE_ONLY_PROTECTED]}
 
 
-def weakest(strategies, live_by, past, today):
+def base_id(i):
+    """The strategy a chart, exit, rescue or H48 version came from: "G5@4h" -> "G5", "W120903@1h~market" -> "W120903"."""
+    return (i or "").split("@")[0].split("~")[0]
+
+
+def finalists(prev):
+    """Panel 2026-12-12 (B1): base ids the latest 2-year check (lab/longcheck/results.json, `prev`) found holding up
+    (any chart size), rescued, or with a real entry edge, whatever their status today (longcheck.kept_from's rule).
+    They can't be retired to make room: on 2026-12-12 the daily job retired G5 and W120903, both 2-year finalists, for
+    idea-pipeline joins picked on the 90 days."""
+    from bot.lab.longcheck import kept_from          # imported late: longcheck imports this module
+    return set(kept_from(prev or {}))
+
+
+def kept_versions_of(strategies):
+    """Base ids of active chart (@), exit/rescue (~) and rescue (RS) versions' parents, plus strategies asked for by name
+    in the deep check ("deep_check": true): retiring them would cut the line the version is judged against."""
+    act = [s for s in strategies if s.get("status", "active") == "active"]
+    out = {base_id(s.get("parent")) for s in act if s.get("parent") and (
+        s.get("origin") == "rescue" or s["id"].startswith("RS") or "@" in s["id"] or "~" in s["id"])}
+    out |= {base_id(s["id"]) for s in act if "@" in s["id"] or "~" in s["id"]}
+    out |= {s["id"] for s in act if s.get("deep_check")}
+    return out - {""}
+
+
+def weakest(strategies, live_by, past, today, keep=()):
     """The active strategy to retire when the lab is full: 3+ days old, never a control, judged on its live return
     once it has RETIRE_MIN_TRADES+ live trades, else on its 90-day test (Claude review 2026-12-09: the live lab restarts
-    from scratch at times, and a few hours of live noise used to decide, which could even retire a random control)."""
+    from scratch at times, and a few hours of live noise used to decide, which could even retire a random control).
+    keep: base ids that stay (finalists(), panel 2026-12-12); parents of active chart/rescue versions stay too.
+    None left to retire: None (the newcomer waits)."""
     now = datetime.fromisoformat(today)
 
     def score(s):
@@ -940,24 +970,27 @@ def weakest(strategies, live_by, past, today):
         if (L.get("closed") or 0) >= RETIRE_MIN_TRADES:
             return L.get("return_pct", 0)
         return (past.get(s["id"]) or {}).get("return_pct", 0)
-    safe = protected(strategies, today)
+    safe = protected(strategies, today) | set(keep) | kept_versions_of(strategies)
     pool = [s for s in strategies if s.get("status", "active") == "active" and s["id"] not in CONTROLS
             and s["id"] not in safe and (now - datetime.fromisoformat(s.get("added", today))).days >= 3]
     return min(pool, key=score) if pool else None
 
 
-def add_rescued(doc, rescued, past, live, today):
+RESCUE_ROOM = "made room for a strategy the 2-year check rescued"
+
+
+def add_rescued(doc, rescued, past, live, today, why=RESCUE_ROOM, keep=()):
     """Adds the 2-year check's rescues to doc (in place). A rescue passed the hardest test we have (2 years, fix
-    chosen on year 1, held up on year 2), so when the lab is full it retires the weakest strategy to get in
-    (Claude review 2026-12-09: two rescues sat outside the full lab). Returns the change log lines."""
+    chosen on its first period, held up on the later ones), so when the lab is full it retires the weakest strategy to
+    get in (Claude review 2026-12-09: two rescues sat outside the full lab). why: the retirement reason (the caller says
+    who the room is for); keep: see weakest(). Returns the change log lines."""
     live_by = {r["id"]: r for r in (live or {}).get("results", [])}
     changes = []
     for s in rescued:
         if sum(1 for x in doc["strategies"] if x.get("status", "active") == "active") >= MAX_ACTIVE:
-            worst = weakest(doc["strategies"], live_by, past, today)
+            worst = weakest(doc["strategies"], live_by, past, today, keep)
             if not worst:
                 continue
-            why = "made room for a strategy the 2-year check rescued"
             worst.update(status="retired", retired_at=today, reason=why)
             changes.append({"at": today, "action": "retired", "id": worst["id"], "name": worst["name"], "reason": why,
                             "by": "daily lab job"})
@@ -967,25 +1000,35 @@ def add_rescued(doc, rescued, past, live, today):
     return changes
 
 
-def review_ideas(pipe, doc, cands, past, live, today):
+PIPELINE_ROOM = "made room for an idea-pipeline fix that passed the 90-day quick test"
+
+
+def review_ideas(pipe, doc, cands, past, live, today, keep=()):
     """The idea pipeline (bot/lab/pipeline.py): record today's fixes, let the ones that passed the quick test join the
     lab (marked for the 2-year check), and send today's failures into review: every strategy retired today, then the
-    near misses among today's new ideas (picked the right side before costs but lost)."""
+    near misses among today's new ideas (picked the right side before costs but lost).
+    At most one join per idea (root) a day, the best 90-day one (panel 2026-12-12: 4 of the day's 8 joins were fixes
+    of MD1, each retiring a strategy to make room)."""
     from bot.lab import pipeline
     rand = random_gross(past)
     by_id = {c["id"]: c for c in cands}
     passed = pipeline.update(pipe, past, rand, today)
+    passed.sort(key=lambda x: -((past.get(x[1]) or {}).get("return_pct") or -999))
+    roots = {x.get("parent") for x in doc["strategies"] if x.get("origin") == "review" and x.get("added") == today}
     join = []
     for root, fid in passed:
         c = by_id.get(fid)
+        if root in roots:
+            continue
         if c and not any(x["id"] == fid for x in doc["strategies"]):
+            roots.add(root)
             r = past[fid]
             c = {**c, "status": "active", "long_check": True, "parent": root,
                  "past_test": {k: r.get(k) for k in ("return_pct", "closed", "win_rate", "profit_factor", "max_drawdown_pct")},
                  "about": f"Passed the quick test after review ({r['return_pct']:+.1f}% in 90 days, {r['closed']} trades, "
                           f"profit factor {r.get('profit_factor')}); next: the 2-year check. " + c.get("about", "")}
             join.append(c)
-    changes = add_rescued(doc, join, past, live, today)
+    changes = add_rescued(doc, join, past, live, today, PIPELINE_ROOM, keep)
     for c in changes:
         if c["action"] == "added":
             c["by"] = "daily lab job (idea pipeline)"
@@ -1004,9 +1047,9 @@ def review_ideas(pipe, doc, cands, past, live, today):
     return changes
 
 
-def decide(doc, past, live, today):
-    """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None.
-    Returns (new doc, list of changes)."""
+def decide(doc, past, live, today, finals=()):
+    """doc: lab/strategies.json; past: {id: 90-day result}; live: lab/live-summary.json or None; finals: finalists()
+    (never retired to make room). Returns (new doc, list of changes)."""
     strategies = [dict(s) for s in doc.get("strategies", []) if s.get("status") != "candidate"]
     act = [s for s in strategies if s.get("status", "active") == "active"]
     live_by = {r["id"]: r for r in (live or {}).get("results", [])}
@@ -1050,7 +1093,7 @@ def decide(doc, past, live, today):
                 break
     for c, why in picks:
         if len([s for s in strategies if s.get("status", "active") == "active"]) >= MAX_ACTIVE:
-            worst = weakest(strategies, live_by, past, today)
+            worst = weakest(strategies, live_by, past, today, finals)
             if not worst:
                 break
             retire(worst, "made room for a stronger new strategy")
@@ -1217,10 +1260,15 @@ def main():
         live = json.loads((lab / "live-summary.json").read_text())
     except (OSError, ValueError):
         live = None
-    new_doc, changes = decide({**doc, "_candidates": [c for c in cands if c.get("origin") != "review"]}, past, live, today)
+    try:                              # the 2-year check's finalists are never retired to make room (panel 2026-12-12)
+        keep = finalists(json.loads((lab / "longcheck" / "results.json").read_text()))
+    except (OSError, ValueError):
+        keep = set()
+    new_doc, changes = decide({**doc, "_candidates": [c for c in cands if c.get("origin") != "review"]}, past, live, today,
+                              keep)
     changes += add_rescued(new_doc, rescued_from_longcheck(new_doc, today, {x["id"] for x in new_doc["strategies"]}),
-                           past, live, today)
-    changes += review_ideas(pipe, new_doc, cands, past, live, today)
+                           past, live, today, keep=keep)
+    changes += review_ideas(pipe, new_doc, cands, past, live, today, keep)
     pipeline.write(pipe, pipe_dir)
 
     # report: active strategies plus the 10 best new ideas; trades only for active ones

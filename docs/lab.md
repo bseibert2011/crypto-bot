@@ -214,8 +214,9 @@ periods that each start fresh (lab strategies $10,000, A $500). Fair to every st
   periods that don't overlap the 90-day test it was picked on.
 Before giving up on a strategy it says **why it doesn't work**: wrong side, no edge before costs, entries no better
 than random, exits giving the gains back, or the wrong market. Then it tries one fix per strategy, chosen on the
-first year only (market filter, a better exit, waiting for a cheaper entry, or flipped); a fix that also makes
-money on the second year **rescues** it into the lab (RS ids). Results: lab/longcheck/README.md.
+first 6-month period only (market filter, a better exit, waiting for a cheaper entry, or flipped; periods 1-2 until
+2026-12-12); a fix that passes on the other periods and also makes money on average in the later periods outside the
+90-day test **rescues** it into the lab (RS ids). Results: lab/longcheck/README.md.
 Since 2026-12-10 (idea panel): random shorts (SR) are a control in the 2-year check too, and shorts are judged against
 them, not against random longs; every entry idea is also run with one pre-set slow exit ("~H48": held 48 hours, fixed
 8% stop, no trailing stop or target, half the size), next to random entries held the same way, to test whether our
@@ -235,6 +236,24 @@ Since 2026-12-11 (idea panel):
   count is saved and shown; a period or year where it closed fewer than 20 trades isn't counted for "beats random".
 - **Finalists stay.** The strategies the previous run found holding up, rescued or with a real entry edge stay in the
   next run even if their 90-day result drops them from the top 12.
+Since 2026-12-12 (idea panel):
+- **Finalists stay in the lab too.** Making room never retires a strategy the latest 2-year run found holding up (any
+  chart size), rescued or with a real entry edge, the parent of an active chart or rescue version, or one asked for by
+  name in the deep check; with nothing else to retire, the newcomer waits. G5 and W120903 (2-year finalists) had been
+  retired for idea-pipeline joins picked on the 90 days. At most one idea-pipeline fix joins per idea a day (4 of 8
+  joins on 2026-12-12 were fixes of MD1), and the change log says who the room was made for.
+- **Rescues aren't judged on what their fix was picked on.** The fix is picked on period 1 only, which becomes the
+  rescue's chosen_on (in-sample); "later" is the periods outside that window and the 90-day test (2-3). Rescues that
+  joined earlier get periods 1-2 of the run that rescued them (`python -m bot.lab.longcheck --backfill-chosen-on`).
+- **Beats random only on unseen periods.** The entry-edge check leaves out periods overlapping the 90-day test or a
+  strategy's chosen_on, like the holds-up rule.
+- **Twins of gated strategies.** A random twin's chance per look counts only the looks where the strategy's "when"
+  condition and market moods are open (sampled from the same context the engine reads); W121103's twin had made 103
+  trades to its 247.
+- **Bitcoin's move taken out** (bot/lab/hedge.py, rules frozen in lab/panel/ideas.json): every short and random shorts
+  in the 2-year check (P12100102), and the two declared momentum tries next to random longs held 48 h in the deep
+  check (P12120101): hedged % = trade % - side x beta x Bitcoin's % over the hold - 0.2% x beta, beta from the 30 days
+  before the entry day. Bitcoin's own trades are left out. Tables in both READMEs.
 
 ## The deep check (since 2020)
 bot/lab/deepcheck.py, started when the 2-year check finishes (GitHub workflow_run, since 2026-12-10; the 2-year check
