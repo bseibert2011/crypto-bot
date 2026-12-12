@@ -9,4 +9,4 @@ strategy,ts,symbol,reason,exit,r_pct,verdict,missed_pct,dodged_pct,end_pct,hours
 ,2026-12-10T13:31:06+00:00,GRT/USD,stop,0.014796189,4.0,good exit,1.2,-4.71,-3.04,0.98,24.0,True
 ,2026-12-10T23:00:24+00:00,AAVE/USD,stop,89.45046,4.0,about right,1.84,-2.69,-1.26,2.24,24.0,True
 ,2026-12-10T23:00:54+00:00,SUSHI/USD,stop,0.1244754,4.0,about right,3.31,-0.7,1.31,0.23,24.0,True
-,2026-12-11T07:33:42+00:00,PEPE/USD,stop,3.5664300000000003e-06,4.0,sold too early,4.03,-3.83,1.5,22.19,23.94,False
+,2026-12-11T07:33:42+00:00,PEPE/USD,stop,3.5664300000000003e-06,4.0,sold too early,4.03,-3.83,1.5,22.19,24.0,True
