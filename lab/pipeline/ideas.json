@@ -6292,9 +6292,156 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a strategy the 2-year check rescued"
    },
-   "round": 0,
+   "round": 1,
    "status": "reviewing",
-   "fixes": [],
+   "fixes": [
+    {
+     "round": 1,
+     "what": "the exit its own trades liked best (target 1.5R, stop x1.5)",
+     "id": "RV26121201",
+     "by": "review",
+     "result": {
+      "return_pct": 7.02,
+      "closed": 84,
+      "pf": 1.17,
+      "gross": 1.091,
+      "passed": false,
+      "halves": [
+       -6.41,
+       14.34
+      ],
+      "half_trades": [
+       40,
+       44
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "_exit": "target 1.5R, stop x1.5"
+     }
+    },
+    {
+     "round": 1,
+     "what": "sell at 2x the risk (fixed target)",
+     "id": "RV26121202",
+     "by": "review",
+     "result": {
+      "return_pct": 20.83,
+      "closed": 75,
+      "pf": 1.47,
+      "gross": 0.817,
+      "passed": false,
+      "halves": [
+       -10.39,
+       34.84
+      ],
+      "half_trades": [
+       36,
+       39
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "take_profit_r": 2.0,
+      "trail_start_r": 99,
+      "time_stop_hours": 72,
+      "time_stop_min_gain": 1.0
+     }
+    },
+    {
+     "round": 1,
+     "what": "let winners run (trailing stop)",
+     "id": "RV26121203",
+     "by": "review",
+     "result": {
+      "return_pct": 16.0,
+      "closed": 79,
+      "pf": 1.42,
+      "gross": 0.444,
+      "passed": false,
+      "halves": [
+       -9.41,
+       28.05
+      ],
+      "half_trades": [
+       39,
+       40
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "trail_start_r": 1.0,
+      "trail_atr": [
+       [
+        0.0,
+        3.5
+       ],
+       [
+        0.1,
+        4.5
+       ],
+       [
+        0.25,
+        5.5
+       ]
+      ],
+      "time_stop_hours": 168,
+      "time_stop_min_gain": 0.0,
+      "take_profit_r": null
+     }
+    },
+    {
+     "round": 1,
+     "what": "wider stop (x1.5)",
+     "id": "RV26121204",
+     "by": "review",
+     "result": {
+      "return_pct": 15.54,
+      "closed": 79,
+      "pf": 1.36,
+      "gross": 1.055,
+      "passed": false,
+      "halves": [
+       -8.86,
+       26.77
+      ],
+      "half_trades": [
+       37,
+       42
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "stop_atr": 3.0,
+      "stop_max": 0.12
+     }
+    },
+    {
+     "round": 1,
+     "what": "limit buys (cheaper, may not fill)",
+     "id": "RV26121205",
+     "by": "review",
+     "result": {
+      "return_pct": 18.13,
+      "closed": 80,
+      "pf": 1.41,
+      "gross": 1.043,
+      "passed": false,
+      "halves": [
+       -6.36,
+       26.14
+      ],
+      "half_trades": [
+       38,
+       42
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "entry_order": "limit"
+     }
+    }
+   ],
    "reopened": 0
   },
   "N120804": {
@@ -6338,10 +6485,175 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a strategy the 2-year check rescued"
    },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
+   "round": 1,
+   "status": "promoted",
+   "fixes": [
+    {
+     "round": 1,
+     "what": "the exit its own trades liked best (target 1.5R, stop x1.5)",
+     "id": null,
+     "result": "already tested"
+    },
+    {
+     "round": 1,
+     "what": "sell at 2x the risk (fixed target)",
+     "id": null,
+     "result": "already tested"
+    },
+    {
+     "round": 1,
+     "what": "let winners run (trailing stop)",
+     "id": null,
+     "result": "already tested"
+    },
+    {
+     "round": 1,
+     "what": "wider stop (x1.5)",
+     "id": "RV26121206",
+     "by": "review",
+     "result": {
+      "return_pct": 15.38,
+      "closed": 58,
+      "pf": 1.3,
+      "gross": 0.86,
+      "passed": false,
+      "halves": [
+       -19.34,
+       43.05
+      ],
+      "half_trades": [
+       29,
+       29
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "stop_atr": 3.0,
+      "stop_max": 0.12
+     }
+    },
+    {
+     "round": 1,
+     "what": "limit buys (cheaper, may not fill)",
+     "id": "RV26121207",
+     "by": "review",
+     "result": {
+      "return_pct": 15.86,
+      "closed": 58,
+      "pf": 1.32,
+      "gross": 0.86,
+      "passed": false,
+      "halves": [
+       -18.61,
+       42.36
+      ],
+      "half_trades": [
+       29,
+       29
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "entry_order": "limit"
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade not in a downtrend",
+     "id": "RV26121208",
+     "by": "review",
+     "result": {
+      "return_pct": -16.58,
+      "closed": 33,
+      "pf": 0.45,
+      "gross": -0.752,
+      "passed": false,
+      "halves": [
+       -18.61,
+       2.5
+      ],
+      "half_trades": [
+       29,
+       4
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -0.05,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in an uptrend",
+     "id": "RV26121209",
+     "by": "review",
+     "result": {
+      "return_pct": -15.12,
+      "closed": 19,
+      "pf": 0.26,
+      "gross": -1.181,
+      "passed": false,
+      "halves": [
+       -15.12,
+       0.0
+      ],
+      "half_trades": [
+       19,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        0.03,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in a downtrend",
+     "id": "RV26121210",
+     "by": "review",
+     "result": {
+      "return_pct": 39.56,
+      "closed": 27,
+      "pf": 3.05,
+      "gross": 2.657,
+      "passed": true,
+      "halves": [
+       0.0,
+       39.56
+      ],
+      "half_trades": [
+       0,
+       27
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -1e+18,
+        -0.03
+       ]
+      ]
+     }
+    }
+   ],
+   "reopened": 0,
+   "promoted_at": "2026-12-12",
+   "verdict": "fix 'trade only in a downtrend' passed the quick test"
   },
   "MD1": {
    "name": "Contest rules, up market only",
@@ -6369,10 +6681,158 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a strategy the 2-year check rescued"
    },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
+   "round": 1,
+   "status": "promoted",
+   "fixes": [
+    {
+     "round": 1,
+     "what": "the exit its own trades liked best (target 3R, stop x2)",
+     "id": "RV26121211",
+     "by": "review",
+     "result": {
+      "return_pct": 11.83,
+      "closed": 42,
+      "pf": 1.3,
+      "gross": 1.7,
+      "passed": true,
+      "halves": [
+       11.83,
+       0.0
+      ],
+      "half_trades": [
+       42,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "_exit": "target 3R, stop x2"
+     }
+    },
+    {
+     "round": 1,
+     "what": "sell at 2x the risk (fixed target)",
+     "id": "RV26121212",
+     "by": "review",
+     "result": {
+      "return_pct": 25.29,
+      "closed": 48,
+      "pf": 1.7,
+      "gross": 3.435,
+      "passed": true,
+      "halves": [
+       25.29,
+       0.0
+      ],
+      "half_trades": [
+       48,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "take_profit_r": 2.0,
+      "trail_start_r": 99,
+      "time_stop_hours": 72,
+      "time_stop_min_gain": 1.0
+     }
+    },
+    {
+     "round": 1,
+     "what": "let winners run (trailing stop)",
+     "id": "RV26121213",
+     "by": "review",
+     "result": {
+      "return_pct": 38.76,
+      "closed": 33,
+      "pf": 2.5,
+      "gross": 3.747,
+      "passed": true,
+      "halves": [
+       38.76,
+       0.0
+      ],
+      "half_trades": [
+       33,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "trail_start_r": 1.0,
+      "trail_atr": [
+       [
+        0.0,
+        3.5
+       ],
+       [
+        0.1,
+        4.5
+       ],
+       [
+        0.25,
+        5.5
+       ]
+      ],
+      "time_stop_hours": 168,
+      "time_stop_min_gain": 0.0,
+      "take_profit_r": null
+     }
+    },
+    {
+     "round": 1,
+     "what": "read 1-hour candles",
+     "id": "RV26121214",
+     "by": "review",
+     "result": {
+      "return_pct": 18.07,
+      "closed": 45,
+      "pf": 1.53,
+      "gross": 1.002,
+      "passed": true,
+      "halves": [
+       18.07,
+       0.0
+      ],
+      "half_trades": [
+       45,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 60
+     }
+    },
+    {
+     "round": 1,
+     "what": "read 4-hour candles",
+     "id": "RV26121215",
+     "by": "review",
+     "result": {
+      "return_pct": 5.72,
+      "closed": 18,
+      "pf": 1.27,
+      "gross": -3.089,
+      "passed": false,
+      "halves": [
+       5.72,
+       0.0
+      ],
+      "half_trades": [
+       18,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 240
+     }
+    }
+   ],
+   "reopened": 0,
+   "promoted_at": "2026-12-12",
+   "verdict": "fix 'the exit its own trades liked best (target 3R, stop x2)' passed the quick test"
   },
   "M": {
    "name": "Big breakouts",
@@ -6418,10 +6878,156 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a stronger new strategy. Why: picks the right side (+0.73% vs random -0.12%) but its exits or costs give it back; entries went its way first 50% of the time (random 43%); exit 'hold 12h' would have done -3.38% a trade vs -4.26% on unseen days"
    },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
+   "round": 1,
+   "status": "promoted",
+   "fixes": [
+    {
+     "round": 1,
+     "what": "read 1-hour candles",
+     "id": "RV26121216",
+     "by": "review",
+     "result": {
+      "return_pct": -11.71,
+      "closed": 40,
+      "pf": 0.73,
+      "gross": -1.484,
+      "passed": false,
+      "halves": [
+       5.53,
+       -16.34
+      ],
+      "half_trades": [
+       27,
+       13
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 60
+     }
+    },
+    {
+     "round": 1,
+     "what": "read 4-hour candles",
+     "id": "RV26121217",
+     "by": "review",
+     "result": {
+      "return_pct": -2.41,
+      "closed": 17,
+      "pf": 0.89,
+      "gross": -0.764,
+      "passed": false,
+      "halves": [
+       9.67,
+       -11.01
+      ],
+      "half_trades": [
+       12,
+       5
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 240
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade not in a downtrend",
+     "id": "RV26121218",
+     "by": "review",
+     "result": {
+      "return_pct": 27.9,
+      "closed": 38,
+      "pf": 2.04,
+      "gross": 1.564,
+      "passed": false,
+      "halves": [
+       33.41,
+       -4.13
+      ],
+      "half_trades": [
+       34,
+       4
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -0.05,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in an uptrend",
+     "id": "RV26121219",
+     "by": "review",
+     "result": {
+      "return_pct": 30.24,
+      "closed": 30,
+      "pf": 2.61,
+      "gross": 2.42,
+      "passed": true,
+      "halves": [
+       30.24,
+       0.0
+      ],
+      "half_trades": [
+       30,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        0.03,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in a downtrend",
+     "id": "RV26121220",
+     "by": "review",
+     "result": {
+      "return_pct": -14.83,
+      "closed": 10,
+      "pf": 0.0,
+      "gross": -2.561,
+      "passed": false,
+      "halves": [
+       0.0,
+       -14.83
+      ],
+      "half_trades": [
+       0,
+       10
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -1e+18,
+        -0.03
+       ]
+      ]
+     }
+    }
+   ],
+   "reopened": 0,
+   "promoted_at": "2026-12-12",
+   "verdict": "fix 'trade only in an uptrend' passed the quick test"
   },
   "L1": {
    "name": "Volume spike +2.0% on 5.0x volume \u00b7 5m \u00b7 limit buys",
@@ -6472,10 +7078,156 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a strategy the 2-year check rescued"
    },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
+   "round": 1,
+   "status": "promoted",
+   "fixes": [
+    {
+     "round": 1,
+     "what": "read 1-hour candles",
+     "id": "RV26121221",
+     "by": "review",
+     "result": {
+      "return_pct": 1.96,
+      "closed": 52,
+      "pf": 1.08,
+      "gross": 1.076,
+      "passed": false,
+      "halves": [
+       11.53,
+       -8.58
+      ],
+      "half_trades": [
+       26,
+       26
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 60
+     }
+    },
+    {
+     "round": 1,
+     "what": "read 4-hour candles",
+     "id": "RV26121222",
+     "by": "review",
+     "result": {
+      "return_pct": 5.14,
+      "closed": 25,
+      "pf": 1.34,
+      "gross": 0.777,
+      "passed": false,
+      "halves": [
+       11.93,
+       -6.06
+      ],
+      "half_trades": [
+       11,
+       14
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "chart": 240
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade not in a downtrend",
+     "id": "RV26121223",
+     "by": "review",
+     "result": {
+      "return_pct": 15.59,
+      "closed": 34,
+      "pf": 1.87,
+      "gross": 1.676,
+      "passed": true,
+      "halves": [
+       15.41,
+       0.15
+      ],
+      "half_trades": [
+       31,
+       3
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -0.05,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in an uptrend",
+     "id": "RV26121224",
+     "by": "review",
+     "result": {
+      "return_pct": 15.01,
+      "closed": 22,
+      "pf": 2.37,
+      "gross": 1.909,
+      "passed": true,
+      "halves": [
+       15.01,
+       0.0
+      ],
+      "half_trades": [
+       22,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        0.03,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in a downtrend",
+     "id": "RV26121225",
+     "by": "review",
+     "result": {
+      "return_pct": -2.11,
+      "closed": 26,
+      "pf": 0.84,
+      "gross": -0.18,
+      "passed": false,
+      "halves": [
+       0.0,
+       -2.11
+      ],
+      "half_trades": [
+       0,
+       26
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -1e+18,
+        -0.03
+       ]
+      ]
+     }
+    }
+   ],
+   "reopened": 0,
+   "promoted_at": "2026-12-12",
+   "verdict": "fix 'trade not in a downtrend' passed the quick test"
   },
   "TD2": {
    "name": "Short: daily downtrend, new 20-day low",
@@ -6522,10 +7274,171 @@
     "retired_at": "2026-12-11",
     "reason": "made room for a stronger new strategy. Why: picks the right side (+1.59% vs random -0.12%) but its exits or costs give it back; entries went its way first 71% of the time (random 43%); exit 'target 1.5R, stop x2' would have done +2.73% a trade vs +2.44% on unseen days"
    },
-   "round": 0,
-   "status": "reviewing",
-   "fixes": [],
-   "reopened": 0
+   "round": 1,
+   "status": "promoted",
+   "fixes": [
+    {
+     "round": 1,
+     "what": "trade not in a downtrend",
+     "id": "RV26121226",
+     "by": "review",
+     "result": {
+      "return_pct": 5.07,
+      "closed": 8,
+      "pf": 2.28,
+      "gross": 0.655,
+      "passed": false,
+      "halves": [
+       1.44,
+       3.57
+      ],
+      "half_trades": [
+       4,
+       4
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -0.05,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in an uptrend",
+     "id": "RV26121227",
+     "by": "review",
+     "result": {
+      "return_pct": 0.0,
+      "closed": 0,
+      "pf": null,
+      "gross": null,
+      "passed": false,
+      "halves": [
+       0.0,
+       0.0
+      ],
+      "half_trades": [
+       0,
+       0
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        0.03,
+        1e+18
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in a downtrend",
+     "id": "RV26121228",
+     "by": "review",
+     "result": {
+      "return_pct": 9.29,
+      "closed": 26,
+      "pf": 1.33,
+      "gross": 1.681,
+      "passed": true,
+      "halves": [
+       0.0,
+       9.29
+      ],
+      "half_trades": [
+       0,
+       26
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -1e+18,
+        -0.03
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "trade only in a flat market",
+     "id": "RV26121229",
+     "by": "review",
+     "result": {
+      "return_pct": 5.07,
+      "closed": 8,
+      "pf": 2.28,
+      "gross": 0.655,
+      "passed": false,
+      "halves": [
+       1.44,
+       3.57
+      ],
+      "half_trades": [
+       4,
+       4
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "when": [
+       [
+        "btc_regime",
+        -0.05,
+        0.05
+       ]
+      ]
+     }
+    },
+    {
+     "round": 1,
+     "what": "bet the other way",
+     "id": null,
+     "result": "already tested"
+    },
+    {
+     "round": 1,
+     "what": "sell at 2x the risk (fixed target)",
+     "id": "RV26121230",
+     "by": "review",
+     "result": {
+      "return_pct": -0.88,
+      "closed": 50,
+      "pf": 0.98,
+      "gross": 0.915,
+      "passed": false,
+      "halves": [
+       -1.6,
+       0.73
+      ],
+      "half_trades": [
+       7,
+       43
+      ]
+     },
+     "queued": "2026-12-12",
+     "changes": {
+      "take_profit_r": 2.0,
+      "trail_start_r": 99,
+      "time_stop_hours": 72,
+      "time_stop_min_gain": 1.0
+     }
+    }
+   ],
+   "reopened": 0,
+   "promoted_at": "2026-12-12",
+   "verdict": "fix 'trade only in a downtrend' passed the quick test"
   },
   "N120816": {
    "name": "Short: early signs of a drop: S&P 500 over the last hour (market open) +0.1% or more and price change over the \u00b7 5m \u00b7 exit: target 2R \u00b7 sweep: time limit x2",
@@ -6617,6 +7530,292 @@
     "status": "retired",
     "about": "Settings sweep of TD2: the same strategy with time limit x2.",
     "retired_at": "2026-12-11",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "UC1": {
+   "name": "US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+   "family": "us_close_fade",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.601,
+   "random_gross": -0.0995,
+   "best_exit": "target 1.5R",
+   "base": {
+    "id": "UC1",
+    "name": "US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+    "family": "us_close_fade",
+    "check_every": 15,
+    "set": {
+     "at_hour_et": 16,
+     "w_min": 0.01,
+     "b_min": 0.004,
+     "coins": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD"
+     ],
+     "stop_move_x": 1.5,
+     "stop_min": 0.015,
+     "stop_max": 0.04,
+     "take_profit_r": 1.0,
+     "trail_start_r": 99,
+     "time_stop_hours": 4,
+     "time_stop_min_gain": 1.0,
+     "position_pct": 0.25,
+     "max_positions": 4
+    },
+    "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 16:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours.",
+    "origin": "claude",
+    "added": "2026-12-09",
+    "status": "retired",
+    "long_check": true,
+    "retired_at": "2026-12-12",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "UC4": {
+   "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+   "family": "us_close_fade",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 1.821,
+   "random_gross": -0.0995,
+   "best_exit": "target 2R, stop x2",
+   "base": {
+    "id": "UC4",
+    "name": "Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+    "family": "us_close_fade",
+    "check_every": 15,
+    "set": {
+     "at_hour_et": 11,
+     "w_min": 0.01,
+     "b_min": 0.004,
+     "coins": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD"
+     ],
+     "stop_move_x": 1.5,
+     "stop_min": 0.015,
+     "stop_max": 0.04,
+     "take_profit_r": 1.0,
+     "trail_start_r": 99,
+     "time_stop_hours": 4,
+     "time_stop_min_gain": 1.0,
+     "position_pct": 0.25,
+     "max_positions": 4,
+     "side": "short"
+    },
+    "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 11:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+    "origin": "claude",
+    "added": "2026-12-09",
+    "status": "retired",
+    "long_check": true,
+    "retired_at": "2026-12-12",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "UC5": {
+   "name": "Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+   "family": "us_close_fade",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 0.91,
+   "random_gross": -0.0995,
+   "best_exit": "target 2R, 12h",
+   "base": {
+    "id": "UC5",
+    "name": "Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall",
+    "family": "us_close_fade",
+    "check_every": 15,
+    "set": {
+     "at_hour_et": 2,
+     "w_min": 0.01,
+     "b_min": 0.004,
+     "coins": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD"
+     ],
+     "stop_move_x": 1.5,
+     "stop_min": 0.015,
+     "stop_max": 0.04,
+     "take_profit_r": 1.0,
+     "trail_start_r": 99,
+     "time_stop_hours": 4,
+     "time_stop_min_gain": 1.0,
+     "position_pct": 0.25,
+     "max_positions": 4
+    },
+    "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 2:00 New York time: buys BTC, ETH, SOL or XRP if it fell 1%+ over that hour while Bitcoin fell 0.4%+. Stop 1.5x the hour's fall (1.5-4%), sells at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+    "origin": "claude",
+    "added": "2026-12-09",
+    "status": "retired",
+    "long_check": true,
+    "retired_at": "2026-12-12",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "UC6": {
+   "name": "Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+   "family": "us_close_fade",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 2.306,
+   "random_gross": -0.0995,
+   "best_exit": null,
+   "base": {
+    "id": "UC6",
+    "name": "Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise",
+    "family": "us_close_fade",
+    "check_every": 15,
+    "set": {
+     "at_hour_et": 2,
+     "w_min": 0.01,
+     "b_min": 0.004,
+     "coins": [
+      "BTC/USD",
+      "ETH/USD",
+      "SOL/USD",
+      "XRP/USD"
+     ],
+     "stop_move_x": 1.5,
+     "stop_min": 0.015,
+     "stop_max": 0.04,
+     "take_profit_r": 1.0,
+     "trail_start_r": 99,
+     "time_stop_hours": 4,
+     "time_stop_min_gain": 1.0,
+     "position_pct": 0.25,
+     "max_positions": 4,
+     "side": "short"
+    },
+    "about": "Panel 2026-12-09, rule frozen before testing. On NYSE days at the close of the candle ending 2:00 New York time: shorts BTC, ETH, SOL or XRP if it rose 1%+ over that hour while Bitcoin rose 0.4%+. Stop 1.5x the hour's rise (1.5-4%), buys back at 1x the risk or after 4 hours. Placebo: the same rule away from the US close; if it does as well, the US close isn't the reason.",
+    "origin": "claude",
+    "added": "2026-12-09",
+    "status": "retired",
+    "long_check": true,
+    "retired_at": "2026-12-12",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "G5": {
+   "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
+   "family": "flush_bounce",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 2.259,
+   "random_gross": -0.0995,
+   "best_exit": "hold 24h, stop x2",
+   "base": {
+    "id": "G5",
+    "name": "Grok idea: flush bounce, -15% in 3 days, 2.5x target, held up to 4 days",
+    "family": "flush_bounce",
+    "check_every": 15,
+    "set": {
+     "flush_pct": 0.15,
+     "max_rebound": 0.06,
+     "fb_vol": 1.0,
+     "stop_atr": 6.0,
+     "stop_min": 0.04,
+     "stop_max": 0.2,
+     "take_profit_r": 2.5,
+     "trail_start_r": 99,
+     "time_stop_hours": 96,
+     "time_stop_min_gain": 1.0,
+     "position_pct": 0.25,
+     "max_positions": 3
+    },
+    "about": "From Grok's 3-year test (big, fast flushes: a 3-day fall of 15%+ held for days, profit factor 1.88 on 277 unseen trades, but only break-even in its held-back year), written as our own rule. After a coin fell 15%+ over the last 3 finished days, buys the first up 15-minute candle while it is still within 6% of its 12-hour low. Stop 6 ATR (4-20%), sells at 2.5x the risk or after 4 days. Our 2-year check agrees bounce entries have a real edge, mostly in falling markets.",
+    "origin": "grok",
+    "added": "2026-12-09",
+    "status": "retired",
+    "long_check": true,
+    "retired_at": "2026-12-12",
+    "reason": "made room for a strategy the 2-year check rescued"
+   },
+   "round": 0,
+   "status": "reviewing",
+   "fixes": [],
+   "reopened": 0
+  },
+  "BE1": {
+   "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
+   "family": "momentum",
+   "entered": "2026-12-12",
+   "reason": "retired: made room for a strategy the 2-year check rescued",
+   "why": "exits or costs",
+   "gross": 1.083,
+   "random_gross": -0.0995,
+   "best_exit": "target 2R, stop x2",
+   "base": {
+    "id": "BE1",
+    "name": "Momentum +2.7% in 2 candles \u00b7 5m \u00b7 stop to breakeven after +1R",
+    "family": "momentum",
+    "check_every": 5,
+    "set": {
+     "mom_bars": 2,
+     "mom_pct": 0.027,
+     "mom_vol": 2.3,
+     "stop_atr": 3.4,
+     "stop_max": 0.12,
+     "trail_start_r": 2.0,
+     "trail_atr": [
+      [
+       0.0,
+       5.9
+      ],
+      [
+       0.1,
+       6.9
+      ],
+      [
+       0.25,
+       7.9
+      ]
+     ],
+     "time_stop_hours": 48,
+     "time_stop_min_gain": 0.029,
+     "position_pct": 0.27,
+     "max_positions": 1,
+     "breakeven_r": 1.0,
+     "breakeven_lock": 0.003
+    },
+    "about": "S120734 (the only strategy that holds up in the 2-year check) with one change: once a trade is up 1x its risk, the stop moves to the buy price +0.3%. Tests Grok's exit finding (44% of its trades that were up 1R closed at break-even or worse) and our own (18% of S120734's losers had been up 1R first). Runs beside S120734, its twin.",
+    "origin": "claude",
+    "parent": "S120734",
+    "added": "2026-12-09",
+    "status": "retired",
+    "retired_at": "2026-12-12",
     "reason": "made room for a strategy the 2-year check rescued"
    },
    "round": 0,

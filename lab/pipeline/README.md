@@ -2,12 +2,18 @@
 
 Every idea that fails gets reviewed and retested before it is given up on (Brandon, 2026-12-10; bot/lab/pipeline.py). Fixes are set before testing and run in the next daily 90-day test (the quick test: 20+ trades, profit factor 1.1+, money made in both halves). A fix that passes joins the lab and goes on to the 2-year check, the deep check since 2020 and live paper trading. Enough is enough: shelved after 3 rounds of up to 5 fixes with none passing, or at once when no version shows any direction before costs. The idea rescuer (AI agent) adds its own fixes through lab/pipeline/suggestions.json and can reopen a shelved idea once.
 
-Reviewing 23 · promoted 14 · shelved 0 · live only 6
+Reviewing 24 · promoted 19 · shelved 0 · live only 6
 
 ## Being reviewed
 
 | Idea | What went wrong | Round | Fixes tried (90-day result) | Verdict |
 |---|---|---|---|---|
+| UC1. US-close fade 4 PM ET: buy BTC/ETH/SOL/XRP after a 1% fall | exits or costs | 0 | — |  |
+| UC4. Short: Placebo 11 AM ET: BTC/ETH/SOL/XRP after a 1% rise | exits or costs | 0 | — |  |
+| UC5. Placebo 2 AM ET: buy BTC/ETH/SOL/XRP after a 1% fall | exits or costs | 0 | — |  |
+| UC6. Short: Placebo 2 AM ET: BTC/ETH/SOL/XRP after a 1% rise | exits or costs | 0 | — |  |
+| G5. Grok idea: flush bounce, -15% in 3 days, 2.5x target, held u | exits or costs | 0 | — |  |
+| BE1. Momentum +2.7% in 2 candles · 5m · stop to breakeven after + | exits or costs | 0 | — |  |
 | S120820. Short: Momentum +2.9% in 5 candles · 15m | exits or costs | 1 | only the 11 biggest coins (+0.7%); give up after 12 hours unless up 1% (-15.6%); the exit its own trades liked best (target 3R) (-7.2%); sell at 2x the risk (fixed target) (-17.1%); let winners run (trailing stop) (-15.2%) |  |
 | TD1. Daily trend: new 20-day high | no edge | 1 | trade not in a downtrend (+0.2%); trade only in an uptrend (+0.2%); trade only in a downtrend (+0.0%); trade only in a flat market (-3.6%); bet the other way (already tested); the exit its own trades liked best (target 3R) (-2.5%) |  |
 | FG2. Short: extreme greed (Fear & Greed over 80) | unknown | 1 | read 1-hour candles (+0.0%); read 4-hour candles (+0.0%); trade not in a downtrend (+0.0%); trade only in an uptrend (+0.0%); trade only in a downtrend (+0.0%) |  |
@@ -18,12 +24,7 @@ Reviewing 23 · promoted 14 · shelved 0 · live only 6
 | X120804. Short: early signs of a drop: S&P 500 over the last hour (ma | exits or costs | 1 | the exit its own trades liked best (target 1.5R, stop x1.5) (+15.0%); sell at 2x the risk (fixed target) (+26.6%); let winners run (trailing stop) (+21.2%); wider stop (x1.5) (+15.7%); limit buys (cheaper, may not fill) (+17.2%) |  |
 | S120823. Bounce after a 7% drop · 5m | exits or costs | 1 | the exit its own trades liked best (hold 24h, stop x2) (+15.9%); sell at 2x the risk (fixed target) (+19.9%); let winners run (trailing stop) (+15.9%); read 1-hour candles (-7.6%); read 4-hour candles (-2.4%) |  |
 | S120720. Volume spike +2.4% on 3.2x volume · 5m | exits or costs | 1 | the exit its own trades liked best (hold 12h) (+15.0%); sell at 2x the risk (fixed target) (+1.4%); let winners run (trailing stop) (-3.8%); read 1-hour candles (-10.6%); read 4-hour candles (-5.1%) |  |
-| X120801. Short: early signs of a drop: S&P 500 over the last hour (ma | exits or costs | 0 | — |  |
-| N120804. Short: early signs of a drop: S&P 500 over the last hour (ma | exits or costs | 0 | — |  |
-| MD1. Contest rules, up market only | exits or costs | 0 | — |  |
-| M. Big breakouts | unknown | 0 | — |  |
-| L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | unknown | 0 | — |  |
-| TD2. Short: daily downtrend, new 20-day low | unknown | 0 | — |  |
+| X120801. Short: early signs of a drop: S&P 500 over the last hour (ma | exits or costs | 1 | the exit its own trades liked best (target 1.5R, stop x1.5) (+7.0%); sell at 2x the risk (fixed target) (+20.8%); let winners run (trailing stop) (+16.0%); wider stop (x1.5) (+15.5%); limit buys (cheaper, may not fill) (+18.1%) |  |
 | N120816. Short: early signs of a drop: S&P 500 over the last hour (ma | unknown | 0 | — |  |
 | N120806. Short: daily downtrend, new 20-day low · sweep: time limit x | unknown | 0 | — |  |
 | E. Looser breakout, every 5 min | exits or costs | 2 | the exit its own trades liked best (target 3R, stop x2) (+12.9%); sell at 2x the risk (fixed target) (+1.2%); let winners run (trailing stop) (+3.1%); read 1-hour candles (+1.8%); read 4-hour candles (-20.9%); wider stop (x1.5) (-7.3%); limit buys (cheaper, may not fill) (-8.4%); trade not in a downtrend (+16.2%); trade only in an uptrend (+25.1%); trade only in a downtrend (-28.3%) |  |
@@ -50,6 +51,11 @@ Reviewing 23 · promoted 14 · shelved 0 · live only 6
 | S120734. Momentum +2.7% in 2 candles · 5m | exits or costs | 1 | the exit its own trades liked best (target 2R, stop x2) (+15.6%); sell at 2x the risk (fixed target) (+11.2%); let winners run (trailing stop) (+6.3%); read 1-hour candles (-0.5%); read 4-hour candles (-4.0%) | fix 'let winners run (trailing stop)' passed the quick test |
 | R120801. Volume spike (5x), futures fees · up/chop market only | exits or costs | 1 | the exit its own trades liked best (hold 12h) (+12.3%); sell at 2x the risk (fixed target) (+8.9%); let winners run (trailing stop) (+17.3%); read 1-hour candles (+8.2%); read 4-hour candles (+11.9%) | fix 'the exit its own trades liked best (hold 12h)' passed the quick test |
 | R120803. Grok exit on volume spike (futures fees), 2.5x target · up/c | exits or costs | 1 | the exit its own trades liked best (hold 12h) (+8.7%); sell at 2x the risk (fixed target) (+8.9%); let winners run (trailing stop) (already tested); read 1-hour candles (+12.2%); read 4-hour candles (+24.7%); wider stop (x1.5) (+18.4%) | fix 'the exit its own trades liked best (hold 12h)' passed the quick test |
+| N120804. Short: early signs of a drop: S&P 500 over the last hour (ma | exits or costs | 1 | the exit its own trades liked best (target 1.5R, stop x1.5) (already tested); sell at 2x the risk (fixed target) (already tested); let winners run (trailing stop) (already tested); wider stop (x1.5) (+15.4%); limit buys (cheaper, may not fill) (+15.9%); trade not in a downtrend (-16.6%); trade only in an uptrend (-15.1%); trade only in a downtrend (+39.6%) | fix 'trade only in a downtrend' passed the quick test |
+| MD1. Contest rules, up market only | exits or costs | 1 | the exit its own trades liked best (target 3R, stop x2) (+11.8%); sell at 2x the risk (fixed target) (+25.3%); let winners run (trailing stop) (+38.8%); read 1-hour candles (+18.1%); read 4-hour candles (+5.7%) | fix 'the exit its own trades liked best (target 3R, stop x2)' passed the quick test |
+| M. Big breakouts | unknown | 1 | read 1-hour candles (-11.7%); read 4-hour candles (-2.4%); trade not in a downtrend (+27.9%); trade only in an uptrend (+30.2%); trade only in a downtrend (-14.8%) | fix 'trade only in an uptrend' passed the quick test |
+| L1. Volume spike +2.0% on 5.0x volume · 5m · limit buys | unknown | 1 | read 1-hour candles (+2.0%); read 4-hour candles (+5.1%); trade not in a downtrend (+15.6%); trade only in an uptrend (+15.0%); trade only in a downtrend (-2.1%) | fix 'trade not in a downtrend' passed the quick test |
+| TD2. Short: daily downtrend, new 20-day low | unknown | 1 | trade not in a downtrend (+5.1%); trade only in an uptrend (+0.0%); trade only in a downtrend (+9.3%); trade only in a flat market (+5.1%); bet the other way (already tested); sell at 2x the risk (fixed target) (-0.9%) | fix 'trade only in a downtrend' passed the quick test |
 
 ## Shelved (enough is enough)
 
