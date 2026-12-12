@@ -238,10 +238,10 @@
    "why": "we tried ~1,000 new ideas in 3 days; our best result today (t 1.98 per trade, 1.49 per day) is what the luckiest of ~30 random strategies would show",
    "data": "cached 15-minute candles before the 90-day window",
    "status": "proposed",
-   "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days).",
+   "rule": "Candidate must make 100+ trades, PF 1.1+, profit in 2 of 3 older blocks, and a daily t-score above the expected best of K random strategies (K = confirms in the last 30 days). Frozen addition 2026-12-12 (root-cause analyst + skeptic): an entry-only gate, shadow mode first. xs24 = coin's 24-hour return from the entry fill in the trade's direction minus the equal-weight 24-hour return of all other listed coins, before costs. Tries N = distinct entry fingerprints (family, entry settings, gates, chart; exits don't count) tested on any window overlapping the one judged, from an append-only ledger written by the test code. Gate: 20+ distinct entry days, day-clustered t >= max(3.0, z(1-0.05/N)), mean xs24 >= +0.40%. Validation on saved 2-year results: gate on periods 1-2, judge on period 3 with the H48 exit Bitcoin-hedged (P12100102 formula); rescues and ~fix versions left out (their rescue used period 3); passers counted by distinct entry. Success = 5+ distinct passing entries, passers' hedged H48 in period 3 > 0 and +0.30%/trade better than non-passers, passers' period-3 xs24 > 0 with day-clustered t >= 2. Fewer than 5 passers = inconclusive; one declared rerun at a bar of 2.5, both reported.",
    "result": "Today: first step built instead (learned versions must also win the unseen last 30 days; live trials must make money). Full confirm step needs its own data cache; queued. 2026-12-10: the deep check (since 2020) now runs every strategy that holds up or was rescued, with rebuilt market context (it ran none before, so context strategies never traded) and costs from today's contract values. The rising bar for the number of ideas tried is still queued. 2026-12-11: the skeptic folded the auditor's calibration test in here: run ~20 random-seed copies of Y and SR through the same 2-year rules with the same number of tries a real strategy gets (3 chart sizes, up to 2 rescues, H48), with and without costs, and raise the bar until under 5% of them pass. Queued; today's build first fixes the random twins it would rely on.",
    "added": "2026-12-09",
-   "updated": "2026-12-11"
+   "updated": "2026-12-12"
   },
   {
    "id": "P12100101",
@@ -261,9 +261,9 @@
    "data": "existing candles (BTC and coin), per-trade entry/exit times in the 2-year check",
    "status": "proposed",
    "rule": "Frozen 2026-12-10: for every short trade, hedged % = trade % + beta x BTC % over the same hold - 0.2% x beta (cost of the BTC leg), beta = 30-day daily-return beta of the coin to BTC using only days before the entry day (20+ days, else 1.0), clipped 0.5-1.5. Computed after the fact on the 2-year check's trades for every short strategy and SR (random shorts). Passes if hedged results make money in 3 of 4 periods and beat SR hedged on average. Not built today (queued for the data builder plan).",
-   "result": "",
+   "result": "2026-12-12: extended to longs as P12120101 (same formula).",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-12"
   },
   {
    "id": "P12100103",
@@ -417,6 +417,83 @@
    "result": "Parked by the skeptic 2026-12-11: close to the existing price-vs-50-day-average feature combined with the 3-day change (ma50 + ret3), testable as conditions without new code; not a new strategy.",
    "added": "2026-12-11",
    "updated": "2026-12-11"
+  },
+  {
+   "id": "P12120101",
+   "idea": "Momentum longs with Bitcoin's move taken out: does the +2.7% two-candle burst (S120734/W121103 entry) and the volume spike (RV261211108) pick coins that beat Bitcoin, or just ride rising years?",
+   "why": "Deep check: W121103~H48 (ungated entry) beat random longs held 48 h in 6 of 7 years since 2020 by +0.75 to +1.50 a trade in 2020-24, but made money only in years Bitcoin rose. If the excess is coin choice, a Bitcoin-hedged version makes money in any year; if it is just alt beta, it doesn't.",
+   "data": "per-trade coin, entry and exit times of the H48 versions in the deep check (since 2020); BTC daily and 15-minute candles from Dec 2019",
+   "status": "testing",
+   "rule": "Frozen 2026-12-12 before any hedged number was seen: same formula as P12100102 with the sign for longs: hedged % = trade % - beta x BTC % over the same hold - 0.2% x beta; beta = 30-day daily-return beta of the coin to BTC from days before the entry day only (20+ days, else 1.0), clipped 0.5-1.5. Two declared tries: S120734-entry~H48 and RV261211108~H48 (nothing else). Judged on 2020-2024 only (2025-26 shown for information: H48 and W121103 were picked there). Passes only with all of: hedged mean > 0 in 4 of 5 years; beats hedged random longs held the same way (Y~H48, 50+ twin trades a year) by +0.30% a trade in 4 of 5 years; still > 0 with its best year removed; day-clustered t >= 2.7 (Bonferroni for ~12 momentum variants tried); 500+ trades. Anything less = failed.",
+   "result": "",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120102",
+   "idea": "US spot-ETF outflows: buy BTC/ETH after a 3-day net outflow in the bottom 10% of the past 60 trading days, hold 72 h",
+   "why": "ETF dealers must sell coins to pay redemptions; flows chase returns, so outflows bunch near local lows (forced-selling, Coval & Stafford 2007).",
+   "data": "daily per-ETF flows (farside.co.uk HTML, free, no login; behind Cloudflare)",
+   "status": "parked",
+   "rule": "If ever tested: signal known by 10:00 ET next day; buy at 10:00 ET, hold 72 h, 8% stop; must beat 'buy after a 3-day BTC fall of the same size' (flows follow price).",
+   "result": "Skeptic: flows mostly follow price (close to buy-after-a-drop, tried in both labs); BTC+ETH are one bet, ~25-35 independent episodes since 2024; scraped page, last day may be revised. Unlock: a fetch that works from the lab server, plus a one-off test that flow predicts the next 72 h after removing the 3-day BTC return.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120103",
+   "idea": "Yen carry-trade unwind: short BTC/ETH/SOL/XRP after USD/JPY falls 0.8%+ between two 5 PM ET marks, hold 48 h",
+   "why": "Traders who borrowed cheap yen face margin calls when the yen jumps and sell whatever trades at night and on weekends (5 Aug 2024).",
+   "data": "USD/JPY hourly (Yahoo JPY=X, free)",
+   "status": "parked",
+   "rule": "If ever tested: a move-study feature first (yen 1-day change known at the hour), judged on 2020-24 events, by event not by coin.",
+   "result": "Skeptic: one famous episode plus April 2025, ~15-20 independent events in 2 years; a risk-off proxy, and S&P-led shorts already failed the 2-year check; the stock fetch is US-session hourly, so a 5 PM ET FX mark needs new code.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120104",
+   "idea": "Weekly net liquidity (Fed balance sheet - Treasury cash - reverse repo) sets the side: long BTC/ETH a week when its 4-week change is up, else short",
+   "why": "Treasury cash rebuilds drain bank reserves and dealers' room for leverage.",
+   "data": "FRED WALCL, WTREGEN, RRPONTSYD (free CSV)",
+   "status": "failed",
+   "rule": "Not tested (killed before testing).",
+   "result": "Killed: a whole-market direction call (Grok's 21-predictor test: none beat 'always up'); flips ~10-15 times in 2 years; widely followed.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120105",
+   "idea": "Follow Strategy (MSTR): after a weekly Bitcoin purchase of $500M+ while its stock is worth more than its Bitcoin, buy BTC Monday 10 AM ET, sell Friday 3 PM",
+   "why": "A mechanical buyer with public capacity.",
+   "data": "SEC EDGAR 8-K filings",
+   "status": "failed",
+   "rule": "Not tested (killed before testing).",
+   "result": "Killed: the purchase is public (Sunday post, ~8 AM Monday filing) before the entry; ~40 one-bet weeks in 2 years; a Monday-Friday long is mostly the market's direction.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120106",
+   "idea": "Same-sector pair snap-back: when two coins with 60-day correlation 0.85+ drift 3+ standard deviations apart in 24 h, short the leader, buy the laggard, exit at half closed or 48 h",
+   "why": "One-off flows in one coin overshoot; shorting alts is costly, so arbitrage is slow.",
+   "data": "existing 15-minute candles",
+   "status": "parked",
+   "rule": "If ever tested: offline, entry-only (no fitted exit), costs 0.8% a round trip (4 orders).",
+   "result": "Skeptic: the engine can't trade two legs (as P12100104); 5 free settings; a 3-SD gap is usually coin news that doesn't revert; overlaps parked P12090108.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
+  },
+  {
+   "id": "P12120107",
+   "idea": "Stretched above the 20-day low: a coin that closed far above its 20-day low drops 10%+ in the next 24 h more often than it jumps",
+   "why": "Late buyers of a run-up; overlaps the lottery-coin and big-week short ideas.",
+   "data": "existing daily candles (lab/moves/big-drops)",
+   "status": "parked",
+   "rule": "If ever tested: as a drops-study feature with a round threshold fixed in advance (e.g. 30%+), judged on 2020-24 only.",
+   "result": "Hunter: 34%+ above the 20-day low -> 10%+ drop within 24 h 31% of the time vs 2.7% for a 10%+ jump (297 moments). Skeptic: threshold looks fitted, one market mood; fold into P12100104/P12090105 as a condition.",
+   "added": "2026-12-12",
+   "updated": "2026-12-12"
   }
  ]
 }
