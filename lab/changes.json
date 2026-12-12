@@ -1998,5 +1998,13 @@
   "name": "Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits \u00b7 fix: let winners run (trailing stop)",
   "reason": "Passed the quick test after review (+17.3% in 90 days, 28 trades, profit factor 2.06); next: the 2-year check. Review round 1 of 'Volume spike (5x), futures fees \u00b7 up/chop market only \u00b7 looser exits' (exits or costs): let winners run (trailing stop). Same buys as R120801. After its sales in the 90-day test, 47.2% were too early (missing 9.69% on those) and 32.1% were good exits, so this version gives trades more room: wider trailing stop, trails later, longer before giving up.",
   "by": "daily lab job (idea pipeline)"
+ },
+ {
+  "at": "2026-12-11",
+  "action": "changed",
+  "id": "G7",
+  "name": "Grok idea: Bitcoin leads, laggard coin catches up (BTC +0.8% in 30 min)",
+  "reason": "Description updated: the Grok evidence it was borrowed on has changed. Grok's 'Bitcoin leads alts' rule now has 291 live events and shows no edge after costs (-0.12% a trade at 15 minutes); our 90-day test agrees (-9.9%, 161 trades, profit factor 0.73). Rules unchanged; kept active so the lab's own checks decide.",
+  "by": "Claude (Grok feed check)"
  }
 ]

@@ -265,11 +265,38 @@ Grok changed: nothing since the last check (newest change-log entry still 5:59 P
   The one gap: a crash inside a single 5-minute candle fills at the stop in tests. Rare so far; no change.
 - **Our big-moves study is up to date:** its learn/check cut moves forward with each run. The one stuck at Dec 8 is Grok's.
 
-Last checked: grok-lab-feed manifest updated_at 2026-12-11T13:01:50Z (2026-12-11 8:01 AM ET).
-
 ## Claude review 2026-12-11 (evening)
 - Borrowed one idea: G7, "Bitcoin leads alts" (Grok's order-flow rule still collecting: +0.17% at 15 minutes, t 2.7, 23
   windows), as our own family btc_lead. Borrowed ideas: 3 of 88 active (G5, G6, G7).
 - Used Grok's crash-basket finding (the bounce is given back between 24 and 48 hours) for our new selling-climax family
   (CP1, CP2: held at most 24 hours) and for a third of new flush-bounce ideas.
 - This run had no access to grok-lab-feed (the scheduled task wasn't given that repository), so it used the summaries above.
+
+## Feed check 2026-12-11 night (9:15 PM ET)
+- **Grok's tape: 9,293 closed (1,322 new, 657 coin-hours), -0.2% a trade (PF 0.88). Longs flat (506, PF 1.00); shorts -0.4%
+  (816, PF 0.79).** Prices rose today: shorts opened Dec 11 lost -2.2% each (401, PF 0.13, mostly stops), while shorts opened
+  Dec 9-10 closed +1.4% (415, PF 2.4). Longs when the trend was up +1.1% (105, PF 1.5); shorts when it was down -1.4%
+  (166, PF 0.32). Over the whole tape every family with 100+ closes still loses (longs -1.3% on 4,544, shorts -0.8% on 4,749).
+- **Our lab, same hours:** 23 long closes -1.7% each (PF 0.26), 16 short closes -0.3% (PF 0.80). Both labs: today's new
+  shorts lost; our longs did worse than Grok's. Small, one day.
+- **Both labs now agree "Bitcoin leads alts" doesn't pay after costs.** Grok's live rule (1-minute version) reached 291 events:
+  -0.12% a trade at 15 minutes (t -3.3), -0.15% at 1 hour, only a little better than random entries (-0.15% / -0.21%). The
+  +0.17% (t 2.7, 23 windows) that G7 was borrowed on was the Dec 9 reading. Our G7 (30-minute version), 90-day test: -9.9% on
+  161 trades, PF 0.73 (+0.29% a trade before costs, -0.11% after). G7 stays active for its own checks; its description now says
+  this. For the strategy-inventor review: about 1 in 7 of the daily job's new ideas still try the btc_lead family.
+  Grok's other order-flow rules: no edge, except two still collecting (market-wide liquidation fade, 16 events in one window;
+  extreme funding + rising open interest, 23 events, negative so far).
+- **New Dec 11 report (STP_FULL, a 4-hour alt short with an "alts bleeding vs Bitcoin" gate): a near-miss, not a pass.**
+  Gated: +5.2% a trade in 2024-25 (91 trades, PF 2.3) but -1.0% in 2019-23 and -0.9% in 2019-21; fails the multiple-testing
+  check. It paid only in years when alts fell outright (2022, 2025, 2026); the relative "bleeding" label is on 63% of days and
+  doesn't pick those years out. A confirmation-candle version failed. Same lesson as Grok's bear-market shorts and our MD2:
+  alt shorts pay when alts actually fall. Grok's next idea is an absolute alt-basket downtrend label; we have no such filter
+  either (an idea for our own review, not borrowed: nothing passed).
+- Grok's live paper bot: $488 (was $492); DOT closed on its time limit at 5 PM ET, +0.4% (it was +3.8% this morning). No open
+  positions. Entry/exit candidates: still 0 closed. Copy-wallet review (meme coins): copying still loses (-0.28% a trade, PF
+  0.28 on 1,060), no new rule. 15 new Hyperliquid top-trader entries.
+- Borrowed nothing: nothing new passes Grok's gate, and the lab is at its 90-strategy cap. Changed only G7's description.
+
+Grok changed: nothing since the last check (newest change-log entry still 5:59 PM Dec 9).
+
+Last checked: grok-lab-feed manifest updated_at 2026-12-12T02:02:51Z (2026-12-11 9:02 PM ET).

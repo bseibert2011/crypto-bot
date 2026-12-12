@@ -6398,7 +6398,7 @@
     "position_pct": 0.25,
     "max_positions": 3
    },
-   "about": "Idea from Grok's order-flow research, where 'Bitcoin leads alts' is the one rule still showing an edge (+0.17% at 15 minutes, t 2.7 over 23 separate windows; still collecting, so one lab only), written as our own rule. Gets in before a move instead of after it: when Bitcoin rose 0.8%+ over the last 30 minutes and a coin has moved less than 30% as much, buys the coin before it catches up. Stop 2 ATR (1-6%), sells at 1.5x the risk or after 4 hours. Never trades Bitcoin itself.",
+   "about": "Idea from Grok's order-flow research, where 'Bitcoin leads alts' is the one rule still showing an edge (+0.17% at 15 minutes, t 2.7 over 23 separate windows; still collecting, so one lab only), written as our own rule. Gets in before a move instead of after it: when Bitcoin rose 0.8%+ over the last 30 minutes and a coin has moved less than 30% as much, buys the coin before it catches up. Stop 2 ATR (1-6%), sells at 1.5x the risk or after 4 hours. Never trades Bitcoin itself. Update Dec 11 night: Grok's rule (1-minute version) now has 291 live events and shows no edge after costs (-0.12% a trade at 15 minutes, though better than random entries), and our 90-day test agrees (-9.9%, 161 trades, profit factor 0.73: +0.29% a trade before costs, -0.11% after). Kept to finish its checks; the lab's own tests decide.",
    "origin": "grok",
    "added": "2026-12-11",
    "status": "active",
