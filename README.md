@@ -1,25 +1,24 @@
 # Claude's Crypto Bot - Scoreboard
 
-_Paper money. Updated every 15 minutes. Last update: Dec 12, 06:30 AM ET_
+_Paper money. Updated every 15 minutes. Last update: Dec 12, 06:45 AM ET_
 
 | | |
 |---|---|
-| **Total value** | **$428.29** (-14.3% vs $500.00 start) |
+| **Total value** | **$427.59** (-14.5% vs $500.00 start) |
 | Vault (locked profit) | $2.88 |
-| Trading money | $425.42 (stops opening trades if total value falls to $250.00) |
-| Cash | $256.33 |
-| Closed trades | 12 (2 wins, 17% win rate), net -$69.38 |
+| Trading money | $424.72 (stops opening trades if total value falls to $250.00) |
+| Cash | $424.72 |
+| Closed trades | 13 (2 wins, 15% win rate), net -$72.41 |
 
 ## Open trades
 
-| Coin | Entry | Now | Gain | Stop | Opened |
-|---|---|---|---|---|---|
-| POL/USD | 0.0623122 | 0.06162 | -1.1% | 0.0598198 | Dec 11 06:45 AM |
+None right now - waiting for a breakout.
 
 ## Last 15 closed trades
 
 | Closed | Coin | Result | Why it closed | Held |
 |---|---|---|---|---|
+| Dec 12 06:45 AM | POL/USD | -$3.03 (-1.8%) | time | 24.0h |
 | Dec 12 06:00 AM | YFI/USD | -$1.53 (-0.9%) | time | 24.0h |
 | Dec 11 02:33 AM | PEPE/USD | -$8.69 (-5.0%) | stop | 6.6h |
 | Dec 10 06:00 PM | SUSHI/USD | -$12.73 (-6.9%) | stop | 9.0h |
